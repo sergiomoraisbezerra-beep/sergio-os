@@ -894,6 +894,10 @@ a.xmedia{color:#fff;text-decoration:none}
 .qchip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;background:var(--fill);color:var(--label);text-align:left;min-width:0}
 .qchip span{font-size:20px}.qchip b{font-size:14px;line-height:1.2}.qchip small{font-size:12px;color:var(--label2)}
 .qchip:active{transform:scale(.97);background:var(--fill-strong)}
+.intg-ic.pay{background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M16.4 12.6c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.8 2.2 1.1 0 1.6-.7 2.9-.7s1.7.7 2.9.7c1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6 0 0-2.3-.9-2.3-3.6zM14.2 6c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.6 1.3-.6.6-1.1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z'/%3E%3C/svg%3E") center/58% no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.intg-ic.pay.sm{width:26px;height:26px;border-radius:8px}
+.paybtn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border-radius:14px;background:var(--fill);font-weight:650;font-size:14px;color:var(--label);margin-top:4px}
+.apay{display:inline-block;font-size:10px;font-weight:800;padding:1px 5px;border-radius:5px;background:var(--label);color:var(--bg);vertical-align:2px;margin-left:4px}
 
 </style>
 </head>
@@ -2290,7 +2294,7 @@ LIVE.libq = el => { lib.q = el.value; $('#libList').innerHTML = libListHTML(); }
 A.openLib = () => {
   const muscles = ['all', ...new Set(EXERCISE_LIBRARY.map(e => e.muscle))];
   openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Biblioteca de exercícios"><div class="grab"></div>
-    <div class="sh-h"><span></span><h2>Biblioteca (56)</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">Pronto</button></div>
+    <div class="sh-h"><span></span><h2>Biblioteca (${EXERCISE_LIBRARY.length})</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">Pronto</button></div>
     <input type="search" placeholder="Buscar exercício" data-live="libq" aria-label="Buscar exercício" value="${esc(lib.q)}">
     <div class="nbs">${muscles.map(m => `<button type="button" class="chip" data-act="libMuscle" data-m="${esc(m)}" aria-pressed="${lib.muscle === m}">${m === 'all' ? 'Todos' : esc(m)}</button>`).join('')}</div>
     <div class="list inset" id="libList">${libListHTML()}</div></div>`);
@@ -2302,7 +2306,7 @@ SCREENS.treinos = {
     const ex = p.exerciseIds.map(id => EXERCISE_LIBRARY.find(e => e.id === id)).filter(Boolean);
     const exRows = ex.length ? ex.map(e => row({ lead: exThumb(e), title: esc(e.name), sub: `${esc(e.muscle)} · ${esc(e.sets)} · descanso ${esc(e.rest)}`, act: restSecs(e.rest) ? 'exRest' : '', data: { s: restSecs(e.rest) }, trail: `<button type="button" class="nbtn" data-act="exRemove" data-id="${e.id}" aria-label="Remover ${esc(e.name)}">${ico('x')}</button>` })).join('') : empty('Ficha vazia', 'Adicione exercícios da biblioteca.');
     return {
-      title: 'Treinos', navTitle: 'Treinos', sub: 'Ciclo de 45 sessões e 56 exercícios', right: '', body: `
+      title: 'Treinos', navTitle: 'Treinos', sub: `Ciclo de 45 sessões e ${EXERCISE_LIBRARY.length} exercícios`, right: '', body: `
       <div class="cards">
         ${card(`<div class="card-h"><h3>Ciclo atual</h3><span class="pill on">${cyc} de 45</span></div>${bar((cyc / 45) * 100, 'var(--emerald-f)')}
           <div class="stats3"><div><b class="num">${total}</b><span>sessões</span></div><div><b class="num">${workoutStreak(S)}</b><span>dias seguidos</span></div><div><b class="num">${Math.max(0, 45 - cyc)}</b><span>faltam</span></div></div>
@@ -2507,7 +2511,7 @@ A.quickEdit = el => editQuick(Number(el.dataset.id) || null);
 A.quickManage = () => openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Atalhos de gasto"><div class="grab"></div><div class="sh-h"><span></span><h2>Atalhos de gasto</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">OK</button></div><div class="glass-flat list inset">${quickList().map(q => row({ lead: `<span class="emoji">${esc(q.icon)}</span>`, title: esc(q.label), sub: `${esc(q.cat)} · ${q.amount ? brl(q.amount) + ' fixo' : 'pergunta o valor'}`, act: 'quickEdit', data: { id: q.id }, chev: true })).join('')}${row({ lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, title: '<span style="color:var(--accent)">Novo atalho</span>', act: 'quickEdit', data: { id: 0 } })}</div></div>`);
 function txRow(t) {
   const sub = [shortDate(t.dateISO), esc(t.category), t.paid ? '' : 'pendente'].filter(Boolean).join(' · ');
-  return row({ lead: `<span class="emoji">${esc(catIcon(S, t.category))}</span>`, title: esc(t.desc), sub, act: 'txEdit', data: { id: t.id }, trail: `<span class="num ${t.type === 'income' ? 'pos' : ''}">${t.type === 'income' ? '+' : '−'}${brl(t.amount)}</span>` });
+  return row({ lead: `<span class="emoji">${esc(catIcon(S, t.category))}</span>`, title: esc(t.desc) + (t.via === 'applepay' ? ' <span class="apay">Pay</span>' : ''), sub, act: 'txEdit', data: { id: t.id }, trail: `<span class="num ${t.type === 'income' ? 'pos' : ''}">${t.type === 'income' ? '+' : '−'}${brl(t.amount)}</span>` });
 }
 
 /* ---------- resumo de finanças (aba Pessoal › Finanças) ---------- */
@@ -2518,7 +2522,7 @@ function finBody() {
   const hero = card(`
     <div><span class="muted">Saldo em caixa</span><div class="num big ${led.balance < 0 ? 'neg' : ''}">${brl(led.balance)}</div></div>
     <div class="kpis"><div class="kpi"><span class="k">Entradas de ${MONTHS[new Date().getMonth()]}</span><span class="v num pos">${brl(led.monthIncome)}</span></div><div class="kpi"><span class="k">Saídas do mês</span><span class="v num">${brl(led.monthExpense)}</span></div></div>
-    <div class="btns">${btn(`${ico('plus')} Lançar`, 'newTx', {}, 'btn-primary')}${btn('Extrato', 'push', { to: 'extrato' }, 'btn-glass')}</div>`);
+    <div class="btns">${btn(`${ico('plus')} Lançar`, 'newTx', {}, 'btn-primary')}${btn('Extrato', 'push', { to: 'extrato' }, 'btn-glass')}</div>${S.gsync && S.gsync.on ? `<button type="button" class="paybtn" data-act="payPull"><span class="intg-ic pay sm"></span>Buscar compras do Apple Pay</button>` : `<button type="button" class="paybtn" data-act="integracoes"><span class="intg-ic pay sm"></span>Lançar compras do Apple Pay sozinho</button>`}`);
   const quick = card(`<div class="card-h"><h3>Lançar rápido</h3><button type="button" class="linkish" data-act="quickManage">Editar</button></div><div class="qchips">${quickList().map(q => `<button type="button" class="qchip" data-act="quickTx" data-id="${q.id}"><span>${esc(q.icon)}</span><b>${esc(q.label)}</b><small>${q.amount ? brl(q.amount) : 'valor'}</small></button>`).join('')}</div>`);
   const tetos = finTetos(5);
   const rows = row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('target')}</span>`, title: 'Plano Dez → Jan', sub: `Dezembro fecha em ${brlSigned(res.endingDec)}`, trail: `<span class="num ${res.janEnding < 0 ? 'neg' : 'pos'}">${brlSigned(res.janEnding)}</span>`, act: 'push', data: { to: 'plano' }, chev: true })
@@ -4406,7 +4410,8 @@ async function gEnsureCal(interactive) {
 async function gSync(quiet, interactive) {
   if (Gx.busy) return; Gx.busy = true; const g = gs();
   try {
-    const cal = await gEnsureCal(interactive), want = gEvents(), keys = new Set(want.map(x => x[0])); let made = 0, upd = 0, del = 0;
+    const cal = await gEnsureCal(interactive); const imp = await gImportPayments(cal);
+    const want = gEvents(), keys = new Set(want.map(x => x[0])); let made = 0, upd = 0, del = 0;
     for (const [key, ev] of want) {
       const h = hashOf(ev), cur = g.map[key];
       if (cur && cur.h === h) continue;
@@ -4415,6 +4420,7 @@ async function gSync(quiet, interactive) {
     }
     for (const key of Object.keys(g.map)) if (!keys.has(key)) { try { await gApi(`/calendars/${encodeURIComponent(cal)}/events/${g.map[key].id}`, { method: 'DELETE' }); } catch (e) { if (![404, 410].includes(e.status)) throw e; } delete g.map[key]; del++; }
     g.last = Date.now(); g.err = ''; save();
+    if (imp) toast(`${imp} ${imp === 1 ? 'gasto do Apple Pay importado' : 'gastos do Apple Pay importados'} para Finanças`);
     if (!quiet || made + upd + del) toast(made + upd + del ? `Google Agenda atualizada: ${made} novos, ${upd} alterados, ${del} removidos` : 'Google Agenda já estava em dia');
   } catch (e) { g.err = e.message; save(); if (!quiet) toast('Google Agenda: ' + e.message); }
   finally { Gx.busy = false; if (['ajustes', 'integracoes'].includes(ui.lastKey)) render(); }
@@ -4436,6 +4442,35 @@ const gWhereSheet = () => `<div class="sheet glass glass-strong" role="dialog" a
 /* sincroniza sozinho quando você abre o app (se já estiver conectado e com autorização válida) */
 let gAutoT = 0;
 hooks.afterSave.push(() => { const g = gs(); if (!g.on || !GOOGLE_ORIGIN_OK || !Gx.token || Date.now() > Gx.exp - 60000) return; clearTimeout(gAutoT); gAutoT = setTimeout(() => gSync(true), 4000); });
+
+/* ============================ APPLE PAY → FINANÇAS ============================
+   A automação "Transação" do app Atalhos (iOS 17+) cria um evento "Gasto <valor> <loja>" na agenda Sérgio OS.
+   Na sincronização o app transforma esses eventos em lançamentos e apaga o evento. Funciona sem servidor. */
+const PAY_CATS = [[/uber|99|99app|cabify|indriver|moto|t[aá]xi|onibus|ônibus|passagem|posto|combust|ipiranga|shell|petro/i, 'Transporte'],
+  [/ifood|rappi|aiqfome|burger|mc ?donald|bk |pizza|lanch|restaur|bar |padaria|caf[eé]|sorvet|açaí|acai|subway|habib/i, 'Comida Fora / Delivery'],
+  [/mercad|supermerc|atacad|assa[ií]|carrefour|extra|p[aã]o de a[cç]|hortifrut|a[cç]ougue|bretas|super |mart/i, 'Mercado & Casa'],
+  [/farm[aá]c|drogar|droga|pague menos|raia|panvel/i, 'Saúde'], [/netflix|spotify|apple|google|amazon|prime|disney|max|youtube|icloud/i, 'Assinaturas']];
+function guessCat(store) { const hit = PAY_CATS.find(([re]) => re.test(store)); const cats = S.finance.categories.map(c => c.name); if (hit && cats.includes(hit[1])) return hit[1]; return cats.includes('Outros') ? 'Outros' : (hit ? hit[1] : 'Outros'); }
+function parsePay(txt) { // "Gasto R$ 12,50 Uber" / "Gasto 1.234,56 Mercado Bom Preço"
+  const m = String(txt || '').replace(/\u00a0/g, ' ').match(/^\s*gasto\s*[:\-]?\s*(?:R\$\s*)?([\d.]+(?:,\d{1,2})?|\d+(?:\.\d{1,2})?)\s*(.*)$/i); if (!m) return null;
+  let v = m[1]; v = /,\d{1,2}$/.test(v) ? v.replace(/\./g, '').replace(',', '.') : v.replace(/,/g, ''); const amount = Math.round(parseFloat(v) * 100) / 100;
+  return amount > 0 ? { amount, store: m[2].replace(/^[-·:\s]+/, '').trim() || 'Apple Pay' } : null;
+}
+async function gImportPayments(cal) {
+  const known = new Set(Object.values(gs().map || {}).map(x => x.id)), since = new Date(Date.now() - 45 * 864e5).toISOString();
+  const r = await gApi(`/calendars/${encodeURIComponent(cal)}/events?singleEvents=true&maxResults=100&q=Gasto&timeMin=${encodeURIComponent(since)}`);
+  let n = 0;
+  for (const ev of (r.items || [])) {
+    if (known.has(ev.id)) continue; const p = parsePay(ev.summary) || parsePay('Gasto ' + (ev.description || '')); if (!p) continue;
+    const when = ev.start && (ev.start.dateTime || ev.start.date) ? new Date(ev.start.dateTime || ev.start.date + 'T12:00:00') : new Date(), iso = `${when.getFullYear()}-${pad(when.getMonth() + 1)}-${pad(when.getDate())}`;
+    S.transactions.unshift({ id: uid() + n, desc: p.store, amount: p.amount, type: 'expense', category: guessCat(p.store), account: 'checking', dateISO: iso, date: shortDate(iso), paid: true, recurring: false, via: 'applepay' });
+    try { await gApi(`/calendars/${encodeURIComponent(cal)}/events/${ev.id}`, { method: 'DELETE' }); } catch (e) {}
+    n++;
+  }
+  if (n) save();
+  return n;
+}
+A.payPull = () => { if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; } if (!gs().on) { push('integracoes'); return; } gSync(false, true); };
 
 /* ============================ INTEGRAÇÃO: Lembretes do iPhone (iCloud) via app Atalhos ============================ */
 const SHORTCUT_NAME = 'Sérgio OS Lembrete';
@@ -4464,7 +4499,18 @@ SCREENS.integracoes = {
         <li>Adicione <b>Adicionar Novo Lembrete</b> com esse título, ative <b>Lembrar Em</b> e use o <b>Item no Índice 2</b> da lista como data.</li>
         <li>Toque em <b>OK</b>. Pronto: os botões Lembretes do app passam a funcionar.</li></ol></details>
       ${(() => { const up = agendaItems(S).filter(i => !i.done && i.date && i.date >= todayISO()).sort(byTime).slice(0, 8); return up.length ? `<div class="glass-flat list inset" style="margin-top:10px">${up.map(i => `<div class="row"><div class="row-main"><span class="row-t">${esc(i.title)}</span><span class="row-s">${esc(i.tag || '')} · ${i.date.split('-').reverse().slice(0, 2).join('/')}${i.time ? ' ' + i.time : ''}</span></div><div class="row-trail"><button type="button" class="btn btn-tint btn-sm" data-act="toReminders" data-k="${i.kind}-${i.id}">Lembretes</button></div></div>`).join('')}</div>` : ''; })()}`);
-    return { title: 'Integrações', sub: 'Google e iPhone', body: `${google}${icloud}` };
+    const pay = card(`<div class="intg-h"><span class="intg-ic pay"></span><div><b>Apple Pay → Finanças</b><span>Gastos lançados sozinhos</span></div></div>
+      <p class="intg-p">Cada compra com o cartão da Carteira vira um lançamento no app, com valor, loja e categoria adivinhada (Uber e 99 vão para Transporte, iFood para Comida fora, mercado para Mercado & Casa…). Precisa da Google Agenda conectada.</p>
+      <details class="intg-d" open><summary>Configurar uma vez no iPhone (2 minutos)</summary><ol>
+        <li>Abra o app <b>Atalhos</b> → aba <b>Automação</b> → <b>+</b> (Nova Automação).</li>
+        <li>Escolha <b>Transação</b>, marque seus cartões, selecione <b>Executar Imediatamente</b> e toque em <b>Avançar</b> → <b>Nova Automação em Branco</b>.</li>
+        <li>Adicione a ação <b>Adicionar Novo Evento</b>.</li>
+        <li>No título escreva <b>Gasto</b>, um espaço, toque em <b>Quantia</b> (valor da compra), outro espaço, e toque em <b>Comerciante</b>. Fica: <i>Gasto Quantia Comerciante</i>.</li>
+        <li>Em <b>Calendário</b> escolha <b>Sérgio OS</b>. Início e fim: deixe a data atual.</li>
+        <li>Toque em <b>OK</b>. Pronto.</li></ol></details>
+      <p class="intg-s">As compras entram em Finanças quando você toca em "Buscar compras do Apple Pay" (em Finanças ou aqui), ou quando o app sincroniza com o Google. Dá para mudar a categoria tocando no lançamento.</p>
+      ${g.on ? `<button type="button" class="btn btn-tint btn-block" data-act="payPull">Buscar compras do Apple Pay</button>` : ''}`);
+    return { title: 'Integrações', sub: 'Google e iPhone', body: `${google}${pay}${icloud}` };
   }
 };
 A.integracoes = () => push('integracoes');
