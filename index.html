@@ -905,7 +905,7 @@ a.xmedia{color:#fff;text-decoration:none}
 'use strict';
 /* ============================ utilidades ============================ */
 const STORAGE_KEY = 'sergio_os_v16_loans_fixed'; // mesma chave do app antigo: os dados continuam valendo
-const APP_VERSION = 17;
+const APP_VERSION = 18;
 
 const _mem = {};
 const store = {
@@ -1006,7 +1006,15 @@ const EXERCISE_LIBRARY = [
     { id: 45, name: 'Esteira Inclinada (Caminhada Forte)', muscle: 'Core & Cardio', sets: '20 min', rest: '—' },
     { id: 46, name: 'Bicicleta Ergométrica HIIT', muscle: 'Core & Cardio', sets: '15 min', rest: '—' },
     { id: 47, name: 'Roda Abdominal (Ab Wheel)', muscle: 'Core & Cardio', sets: '3x10', rest: '60s' },
-    { id: 48, name: 'Russian Twist com Anilha', muscle: 'Core & Cardio', sets: '3x20', rest: '45s' }
+    { id: 48, name: 'Russian Twist com Anilha', muscle: 'Core & Cardio', sets: '3x20', rest: '45s' },
+    { id: 49, name: 'Hip Thrust com Barra', muscle: 'Glúteos', sets: '4x10-12', rest: '90s' },
+    { id: 50, name: 'Glúteo na Polia (Coice)', muscle: 'Glúteos', sets: '3x12 cada', rest: '60s' },
+    { id: 51, name: 'Elevação Pélvica Unilateral', muscle: 'Glúteos', sets: '3x10 cada', rest: '60s' },
+    { id: 52, name: 'Agachamento Sumô com Halter', muscle: 'Glúteos', sets: '3x10-12', rest: '75s' },
+    { id: 53, name: 'Step-up no Banco', muscle: 'Glúteos', sets: '3x10 cada', rest: '60s' },
+    { id: 54, name: 'Afundo com Passada', muscle: 'Glúteos', sets: '3x10 cada', rest: '60s' },
+    { id: 55, name: 'Crossover Alto para Baixo', muscle: 'Peito', sets: '3x12', rest: '60s' },
+    { id: 56, name: 'Abdominal Bicicleta', muscle: 'Core & Cardio', sets: '3x15 cada', rest: '45s' }
 ];
 
 /* ============================ animações de movimento (miniaturas que "passam" ao lado do nome) ============================ */
@@ -1043,7 +1051,7 @@ const MOTIONS = {
   abwheel: { A: _P([36, 30, 38, 42, 40, 62, 40, 84, 56, 88, 40, 52, 38, 66]), B: _P([78, 62, 70, 66, 42, 66, 40, 84, 56, 88, 76, 72, 84, 80]), scene: '<path d="M6 92H94"/>' },
   twist: { A: _P([34, 38, 40, 50, 52, 72, 70, 58, 84, 70, 54, 54, 64, 58]), B: _P([34, 38, 40, 50, 52, 72, 70, 58, 84, 70, 46, 58, 38, 66]), scene: '<path d="M6 80H94"/>' }
 };
-const EX_MOTION = { 1: 'pressH', 2: 'pressI', 3: 'fly', 4: 'pressH', 5: 'fly', 6: 'pressH', 7: 'pushup', 8: 'pullover', 9: 'pulldown', 10: 'row', 11: 'rowS', 12: 'row', 13: 'pulldown', 14: 'pulldown', 15: 'row', 16: 'hyper', 17: 'squat', 18: 'legpress', 19: 'legext', 20: 'legcurl', 21: 'hinge', 22: 'lunge', 23: 'calf', 24: 'legext', 25: 'pressV', 26: 'raiseLat', 27: 'raiseLat', 28: 'fly', 29: 'pressV', 30: 'raiseLat', 31: 'raiseLat', 32: 'shrug', 33: 'curl', 34: 'curl', 35: 'curl', 36: 'curl', 37: 'tri', 38: 'tri', 39: 'tri', 40: 'pushup', 41: 'crunch', 42: 'plank', 43: 'legRaise', 44: 'crunch', 45: 'run', 46: 'run', 47: 'abwheel', 48: 'twist' };
+const EX_MOTION = { 1: 'pressH', 2: 'pressI', 3: 'fly', 4: 'pressH', 5: 'fly', 6: 'pressH', 7: 'pushup', 8: 'pullover', 9: 'pulldown', 10: 'row', 11: 'rowS', 12: 'row', 13: 'pulldown', 14: 'pulldown', 15: 'row', 16: 'hyper', 17: 'squat', 18: 'legpress', 19: 'legext', 20: 'legcurl', 21: 'hinge', 22: 'lunge', 23: 'calf', 24: 'legext', 25: 'pressV', 26: 'raiseLat', 27: 'raiseLat', 28: 'fly', 29: 'pressV', 30: 'raiseLat', 31: 'raiseLat', 32: 'shrug', 33: 'curl', 34: 'curl', 35: 'curl', 36: 'curl', 37: 'tri', 38: 'tri', 39: 'tri', 40: 'pushup', 41: 'crunch', 42: 'plank', 43: 'legRaise', 44: 'crunch', 45: 'run', 46: 'run', 47: 'abwheel', 48: 'twist', 49: 'hinge', 50: 'hinge', 51: 'hinge', 52: 'squat', 53: 'lunge', 54: 'lunge', 55: 'fly', 56: 'crunch' };
 const _reduce = () => { try { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 function motionSVG(id) {
   const m = MOTIONS[EX_MOTION[id]] || MOTIONS.pressV, A = m.A, B = m.B, still = _reduce();
@@ -1107,14 +1115,29 @@ const EX_TIPS = {
   45: 'Inclinação moderada, postura ereta e passos firmes. Evite se apoiar nas barras e mantenha um ritmo em que ainda dá para conversar.',
   46: 'Banco na altura do quadril, joelho quase estendido embaixo. Alterne esforço forte e leve conforme o seu protocolo, com a coluna reta.',
   47: 'Joelhos no chão, abdômen contraído. Role só até onde a lombar não cede e volte puxando com o abdômen, sem arquear a coluna.',
-  48: 'Tronco inclinado para trás, coluna reta. Gire o tronco levando o peso de um lado ao outro, sem mexer só os braços.'
+  48: 'Tronco inclinado para trás, coluna reta. Gire o tronco levando o peso de um lado ao outro, sem mexer só os braços.',
+  49: 'Escápulas apoiadas no banco, queixo levemente para dentro. Suba o quadril até alinhar joelhos e ombros, contraindo o glúteo 1 segundo no topo, sem arquear a lombar.',
+  50: 'Tronco levemente inclinado, abdômen firme. Chute a perna para trás estendendo o quadril, sem balançar o tronco e sem arquear a lombar.',
+  51: 'Costas apoiadas, um pé no chão. Suba o quadril de um lado só até alinhar, contraindo o glúteo, e desça devagar sem deixar o quadril cair.',
+  52: 'Pés bem abertos, pontas levemente para fora. Desça com o quadril para trás, joelhos na direção dos pés, e suba empurrando pelo calcanhar.',
+  53: 'Suba no banco com o pé todo apoiado. Empurre pelo calcanhar da perna de cima, sem dar impulso com a de baixo, e desça devagar.',
+  54: 'Passos firmes, tronco ereto. Desça com o joelho da frente seguindo a direção do pé e suba empurrando pelo calcanhar.',
+  55: 'Polias no alto, cotovelos levemente flexionados. Cruze os braços para baixo à frente do peito, contraindo o peito, e volte controlando.',
+  56: 'Lombar no chão, mãos atrás da cabeça sem puxar o pescoço. Leve o cotovelo em direção ao joelho oposto, girando o tronco, e alterne devagar.'
 };
 
 function getDefaultWorkoutPlans() {
     return [
         { id: 901, name: 'Treino A • Peito, Ombro & Tríceps', exerciseIds: [1, 2, 25, 26, 37, 38] },
         { id: 902, name: 'Treino B • Costas, Posterior & Bíceps', exerciseIds: [9, 10, 11, 28, 33, 35] },
-        { id: 903, name: 'Treino C • Pernas & Core', exerciseIds: [17, 18, 19, 20, 21, 23, 41] }
+        { id: 903, name: 'Treino C • Pernas & Core', exerciseIds: [17, 18, 19, 20, 21, 23, 41] },
+        { id: 904, name: 'Segunda • Glúteos & Abdômen', exerciseIds: [49, 17, 22, 24, 42, 43] },
+        { id: 905, name: 'Terça • Peito & Abdômen', exerciseIds: [1, 2, 3, 7, 41, 48] },
+        { id: 906, name: 'Quarta • Glúteos & Posterior & Abdômen', exerciseIds: [21, 50, 51, 20, 56, 42] },
+        { id: 907, name: 'Quinta • Peito & Abdômen', exerciseIds: [2, 1, 55, 40, 43, 44] },
+        { id: 908, name: 'Sexta • Glúteos & Abdômen', exerciseIds: [49, 52, 53, 50, 42, 48] },
+        { id: 909, name: 'Sábado • Peito & Glúteo Leve & Abdômen', exerciseIds: [1, 3, 54, 24, 41, 43] },
+        { id: 910, name: 'Domingo • Recuperação Ativa & Abdômen Leve', exerciseIds: [45, 42, 44] }
     ];
 }
 
@@ -1307,6 +1330,7 @@ function normalizeState(raw) {
   f.categories.forEach(c => { if (f.budgets[c.name] === undefined) f.budgets[c.name] = Number(c.budget) || 0; });
   ['habits', 'transactions', 'workTasks', 'workProjects', 'workLinks', 'disciplines', 'studyItems', 'dailyPriorities', 'workoutPlans', 'workoutDates'].forEach(k => { if (!Array.isArray(st[k])) st[k] = def[k] || []; });
   if (!st.workoutPlans.length) st.workoutPlans = getDefaultWorkoutPlans();
+  getDefaultWorkoutPlans().forEach(dp => { if (!st.workoutPlans.some(p => p.id === dp.id)) st.workoutPlans.push(dp); });
   if (!Array.isArray(st.notebooks) || !st.notebooks.length) st.notebooks = def.notebooks;
   st.notebooks.forEach(n => { if (!Array.isArray(n.strokes)) n.strokes = []; if (!Array.isArray(n.checklist)) n.checklist = []; n.typedNotes = n.typedNotes || ''; n.context = n.context || 'geral'; });
   if (!st.notebooks.some(n => n.id === st.activeNotebookId)) st.activeNotebookId = st.notebooks[0].id;
@@ -2267,7 +2291,7 @@ LIVE.libq = el => { lib.q = el.value; $('#libList').innerHTML = libListHTML(); }
 A.openLib = () => {
   const muscles = ['all', ...new Set(EXERCISE_LIBRARY.map(e => e.muscle))];
   openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Biblioteca de exercícios"><div class="grab"></div>
-    <div class="sh-h"><span></span><h2>Biblioteca (48)</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">Pronto</button></div>
+    <div class="sh-h"><span></span><h2>Biblioteca (56)</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">Pronto</button></div>
     <input type="search" placeholder="Buscar exercício" data-live="libq" aria-label="Buscar exercício" value="${esc(lib.q)}">
     <div class="nbs">${muscles.map(m => `<button type="button" class="chip" data-act="libMuscle" data-m="${esc(m)}" aria-pressed="${lib.muscle === m}">${m === 'all' ? 'Todos' : esc(m)}</button>`).join('')}</div>
     <div class="list inset" id="libList">${libListHTML()}</div></div>`);
@@ -2279,7 +2303,7 @@ SCREENS.treinos = {
     const ex = p.exerciseIds.map(id => EXERCISE_LIBRARY.find(e => e.id === id)).filter(Boolean);
     const exRows = ex.length ? ex.map(e => row({ lead: exThumb(e), title: esc(e.name), sub: `${esc(e.muscle)} · ${esc(e.sets)} · descanso ${esc(e.rest)}`, act: restSecs(e.rest) ? 'exRest' : '', data: { s: restSecs(e.rest) }, trail: `<button type="button" class="nbtn" data-act="exRemove" data-id="${e.id}" aria-label="Remover ${esc(e.name)}">${ico('x')}</button>` })).join('') : empty('Ficha vazia', 'Adicione exercícios da biblioteca.');
     return {
-      title: 'Treinos', navTitle: 'Treinos', sub: 'Ciclo de 45 sessões e 48 exercícios', right: '', body: `
+      title: 'Treinos', navTitle: 'Treinos', sub: 'Ciclo de 45 sessões e 56 exercícios', right: '', body: `
       <div class="cards">
         ${card(`<div class="card-h"><h3>Ciclo atual</h3><span class="pill on">${cyc} de 45</span></div>${bar((cyc / 45) * 100, 'var(--emerald-f)')}
           <div class="stats3"><div><b class="num">${total}</b><span>sessões</span></div><div><b class="num">${workoutStreak(S)}</b><span>dias seguidos</span></div><div><b class="num">${Math.max(0, 45 - cyc)}</b><span>faltam</span></div></div>
@@ -2296,7 +2320,7 @@ SCREENS.treinos = {
 /* ============================ INICIAR TREINO: lista, exercício em andamento, mídia ============================ */
 const MUSCLE_STYLE = {
   'Peito': ['#38bdf8', '#6366f1', 'dumbbell'], 'Costas': ['#6366f1', '#a78bfa', 'dumbbell'], 'Pernas': ['#10b981', '#0ea5a4', 'dumbbell'],
-  'Ombros': ['#f59e0b', '#fb7185', 'dumbbell'], 'Bíceps & Tríceps': ['#fb7185', '#f97316', 'dumbbell'], 'Core & Cardio': ['#14b8a6', '#38bdf8', 'pulse']
+  'Ombros': ['#f59e0b', '#fb7185', 'dumbbell'], 'Bíceps & Tríceps': ['#fb7185', '#f97316', 'dumbbell'], 'Core & Cardio': ['#14b8a6', '#38bdf8', 'pulse'], 'Glúteos': ['#ec4899', '#f97316', 'dumbbell']
 };
 const ytId = u => { const m = String(u || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/); return m ? m[1] : ''; };
 const isImgUrl = u => /^https:\/\/\S+\.(?:jpe?g|png|gif|webp|avif)(?:\?\S*)?$/i.test(u || '');
