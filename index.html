@@ -905,7 +905,7 @@ a.xmedia{color:#fff;text-decoration:none}
 'use strict';
 /* ============================ utilidades ============================ */
 const STORAGE_KEY = 'sergio_os_v16_loans_fixed'; // mesma chave do app antigo: os dados continuam valendo
-const APP_VERSION = 18;
+const APP_VERSION = 19;
 
 const _mem = {};
 const store = {
@@ -1128,11 +1128,8 @@ const EX_TIPS = {
 
 function getDefaultWorkoutPlans() {
     return [
-        { id: 901, name: 'Treino A • Peito, Ombro & Tríceps', exerciseIds: [1, 2, 25, 26, 37, 38] },
-        { id: 902, name: 'Treino B • Costas, Posterior & Bíceps', exerciseIds: [9, 10, 11, 28, 33, 35] },
-        { id: 903, name: 'Treino C • Pernas & Core', exerciseIds: [17, 18, 19, 20, 21, 23, 41] },
-        { id: 904, name: 'Segunda • Glúteos & Abdômen', exerciseIds: [49, 17, 22, 24, 42, 43] },
-        { id: 905, name: 'Terça • Peito & Abdômen', exerciseIds: [1, 2, 3, 7, 41, 48] },
+        { id: 904, name: 'Segunda • Peito & Abdômen', exerciseIds: [1, 2, 3, 7, 41, 48] },
+        { id: 905, name: 'Terça • Glúteos & Abdômen', exerciseIds: [49, 17, 22, 24, 42, 43] },
         { id: 906, name: 'Quarta • Glúteos & Posterior & Abdômen', exerciseIds: [21, 50, 51, 20, 56, 42] },
         { id: 907, name: 'Quinta • Peito & Abdômen', exerciseIds: [2, 1, 55, 40, 43, 44] },
         { id: 908, name: 'Sexta • Glúteos & Abdômen', exerciseIds: [49, 52, 53, 50, 42, 48] },
@@ -1159,7 +1156,7 @@ function getDefaultState() {
             { id: 3, text: 'Usar combo Ônibus + Assinatura Moto', done: false }
         ],
         workoutPlans: getDefaultWorkoutPlans(),
-        activeWorkoutPlanId: 901,
+        activeWorkoutPlanId: 904,
         habits: [
             { id: 101, text: 'Preparar marmitas da semana (zero delivery)', date: today, time: '19:30', done: false, gcalSynced: true },
             { id: 102, text: 'Treino de Musculação (Ciclo 45)', date: today, time: '18:00', done: false, gcalSynced: true },
@@ -1330,7 +1327,9 @@ function normalizeState(raw) {
   f.categories.forEach(c => { if (f.budgets[c.name] === undefined) f.budgets[c.name] = Number(c.budget) || 0; });
   ['habits', 'transactions', 'workTasks', 'workProjects', 'workLinks', 'disciplines', 'studyItems', 'dailyPriorities', 'workoutPlans', 'workoutDates'].forEach(k => { if (!Array.isArray(st[k])) st[k] = def[k] || []; });
   if (!st.workoutPlans.length) st.workoutPlans = getDefaultWorkoutPlans();
+  st.workoutPlans = st.workoutPlans.filter(p => ![901, 902, 903].includes(p.id));
   getDefaultWorkoutPlans().forEach(dp => { if (!st.workoutPlans.some(p => p.id === dp.id)) st.workoutPlans.push(dp); });
+  if (!st.workoutPlans.some(p => p.id === st.activeWorkoutPlanId)) st.activeWorkoutPlanId = 904;
   if (!Array.isArray(st.notebooks) || !st.notebooks.length) st.notebooks = def.notebooks;
   st.notebooks.forEach(n => { if (!Array.isArray(n.strokes)) n.strokes = []; if (!Array.isArray(n.checklist)) n.checklist = []; n.typedNotes = n.typedNotes || ''; n.context = n.context || 'geral'; });
   if (!st.notebooks.some(n => n.id === st.activeNotebookId)) st.activeNotebookId = st.notebooks[0].id;
