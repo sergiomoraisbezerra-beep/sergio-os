@@ -847,6 +847,17 @@ a.xmedia{color:#fff;text-decoration:none}
 .ins>span{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--fill);font-size:15px}
 .ins>span .ic{width:24px;height:24px}
 .ins:active>span{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+/* integrações */
+.intg-h{display:flex;align-items:center;gap:12px}
+.intg-h>div{display:flex;flex-direction:column;min-width:0}.intg-h b{font-size:17px}.intg-h span{font-size:13px;color:var(--label2)}
+.intg-h .bad{color:var(--red);font-style:normal}
+.intg-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;font-weight:800;font-size:17px}
+.intg-ic.gcal{background:#fff;color:#1a73e8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.intg-ic.rem{background:#ff9f0a;color:#fff}.intg-ic.rem .ic{width:24px;height:24px}
+.intg-p{margin:12px 0;font-size:15px;line-height:1.45;color:var(--label)}
+.intg-s{margin:12px 0 0;font-size:13px;color:var(--label3);line-height:1.4}
+.intg-d summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6px 0}
+.intg-d ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--label2)}
 
 </style>
 </head>
@@ -2062,7 +2073,7 @@ SCREENS.ajustes = {
     return {
       title: 'Ajustes', navTitle: 'Ajustes', body: `
       ${grp('Você', row({ title: 'Nome', trail: esc(S.settings.name || 'Sem nome'), act: 'editName', chev: true }))}
-      ${grp('Aparência', `<div class="row">${seg('theme', [['dark', 'Preto'], ['auto', 'Automático'], ['light', 'Claro']].map(([v, l]) => [v === 'auto' ? 'auto' : v, l]), S.settings.theme || 'dark')}</div>`, 'Preto de verdade, ideal para tela OLED do iPhone. No automático, segue o tema do aparelho.')}
+      ${grp('Integrações', row({ lead: `<span class="row-ic" style="background:#4285f4">${ico('calendar')}</span>`, title: 'Google Agenda e Lembretes do iPhone', sub: (S.gsync && S.gsync.on) ? 'Google conectado' : 'Avisos no seu celular', act: 'integracoes', chev: true }))}${grp('Aparência', `<div class="row">${seg('theme', [['dark', 'Preto'], ['auto', 'Automático'], ['light', 'Claro']].map(([v, l]) => [v === 'auto' ? 'auto' : v, l]), S.settings.theme || 'dark')}</div>`, 'Preto de verdade, ideal para tela OLED do iPhone. No automático, segue o tema do aparelho.')}
       ${IS_ARTIFACT ? grp('Sincronização', `<div id="syncRow">${syncRowHTML()}</div>`, 'Seus dados ficam numa área privada da sua conta. Só você lê.') : ''}
       ${!IS_ARTIFACT ? grp('Calendário', row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('calendar')}</span>`, title: 'Enviar ao Calendário do iPhone', sub: 'Hábitos, demandas, provas e contas com data', act: 'exportIcs', chev: true }), 'Cada vez que exportar, apague os eventos antigos do Sérgio OS no Calendário para não duplicar.') : ''}
       ${grp('Seus dados', row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('share')}</span>`, title: 'Exportar backup', sub: 'Arquivo .json com tudo', act: 'exportBackup', chev: true }) + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('doc')}</span>`, title: 'Importar backup', sub: 'Do app antigo ou de outro aparelho', act: 'importBackup', chev: true }) + row({ title: '<span class="neg">Apagar tudo</span>', act: 'resetAll' }))}
@@ -4091,6 +4102,134 @@ A.srcDel = el => {
   const t = setTimeout(() => { if (!S.sources.some(x => x.id === id) && s.kind === 'pdf') { PdfDB.del(id).catch(() => {}); if (srcUrls[id]) URL.revokeObjectURL(srcUrls[id]); delete srcUrls[id]; if (s.assetId) getAssets().then(a => a && a.delete(s.assetId)).catch(() => {}); } }, 6000);
   toast('Fonte removida', () => { clearTimeout(t); S.sources.push(s); commit(); });
 };
+
+/* ============================ INTEGRAÇÃO: Google Agenda (aparece no Calendário do iPhone com alerta) ============================
+   Usa o Google Identity Services só no navegador (sem servidor). Escopos mínimos:
+   - calendar.app.created: o app cria a agenda "Sérgio OS" e só mexe nela;
+   - calendar.freebusy: lê apenas os horários ocupados (para a rotina inteligente). */
+const GOOGLE_CLIENT_ID = '475983625069-7bpogrpmtcetfjq0ocratiaegcejua54.apps.googleusercontent.com';
+const GOOGLE_ORIGIN_OK = /^https:\/\/sergiomoraisbezerra-beep\.github\.io$/.test(location.origin) || /^http:\/\/localhost(:\d+)?$/.test(location.origin);
+const GSCOPES = 'https://www.googleapis.com/auth/calendar.app.created https://www.googleapis.com/auth/calendar.freebusy';
+const GCAL = 'https://www.googleapis.com/calendar/v3';
+const Gx = { token: null, exp: 0, client: null, busy: false };
+const gs = () => S.gsync || (S.gsync = { on: false, calId: '', map: {}, last: 0, err: '' });
+function loadGis() {
+  return new Promise((res, rej) => {
+    if (window.google && google.accounts && google.accounts.oauth2) return res();
+    const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+    s.onload = () => res(); s.onerror = () => rej(new Error('Não deu para carregar o login do Google.')); document.head.appendChild(s);
+  });
+}
+async function gToken(interactive) {
+  if (Gx.token && Date.now() < Gx.exp - 60000) return Gx.token;
+  await loadGis();
+  return new Promise((res, rej) => {
+    Gx.client = google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID, scope: GSCOPES, prompt: interactive ? 'consent' : '',
+      callback: r => { if (r && r.access_token) { Gx.token = r.access_token; Gx.exp = Date.now() + (Number(r.expires_in) || 3500) * 1000; res(Gx.token); } else rej(new Error((r && r.error) || 'Autorização cancelada')); },
+      error_callback: e => rej(new Error(e && e.type === 'popup_closed' ? 'Janela do Google fechada' : (e && e.message) || 'Não autorizado'))
+    });
+    Gx.client.requestAccessToken();
+  });
+}
+async function gApi(path, opt = {}) {
+  const t = await gToken(false);
+  const r = await fetch(GCAL + path, { ...opt, headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json', ...(opt.headers || {}) } });
+  if (r.status === 204) return null;
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error((j.error && j.error.message) || ('Erro ' + r.status)); e.status = r.status; throw e; }
+  return j;
+}
+const TZ = 'America/Sao_Paulo';
+const hashOf = o => { const s = JSON.stringify(o); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
+function gEvents() { // o que vai para a agenda
+  const out = [], add = (key, summary, date, time, mins, color, remind, desc) => {
+    const ev = { summary, description: (desc ? desc + '\n\n' : '') + 'Criado pelo Sérgio OS', colorId: color, reminders: { useDefault: false, overrides: remind.map(m => ({ method: 'popup', minutes: m })) } };
+    if (time) { const [y, mo, d] = date.split('-').map(Number), [hh, mm] = time.split(':').map(Number), a = new Date(y, mo - 1, d, hh, mm), b = new Date(a.getTime() + (mins || 60) * 60000), f = x => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}T${pad(x.getHours())}:${pad(x.getMinutes())}:00`; ev.start = { dateTime: f(a), timeZone: TZ }; ev.end = { dateTime: f(b), timeZone: TZ }; }
+    else { ev.start = { date }; ev.end = { date: addDaysISO(1, date) }; }
+    out.push([key, ev]);
+  };
+  const from = addDaysISO(-1, todayISO());
+  agendaItems(S).forEach(it => {
+    if (it.done || !it.date || it.date < from) return;
+    if (it.kind === 'study') add(`study:${it.id}`, `📚 ${it.title}${it.tag && it.tag !== 'Faculdade' ? ' · ' + it.tag : ''}`, it.date, it.time, 90, '3', it.time ? [1440, 60] : [900, 2340], 'Faculdade');
+    else if (it.kind === 'work') add(`work:${it.id}`, `💼 ${it.title}`, it.date, it.time, 60, '9', it.time ? [15] : [540], 'Trabalho');
+    else add(`habit:${it.id}`, it.title, it.date, it.time, 30, '2', it.time ? [10] : [480]);
+  });
+  const now = new Date();
+  (S.finance.decemberBills || []).forEach(b => { if (b.paid) return; const day = clamp(Number(b.dueDay) || 10, 1, 28), date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(day)}`; if (date < from) return; add(`bill:${b.id}`, `💸 Pagar ${b.name} · ${brl(b.amount)}`, date, '', 0, '11', [900], 'Conta a pagar'); });
+  (S.routine || []).forEach(r => { if (r.date >= from) add(`rot:${r.id}`, `${r.icon || '⏱'} ${r.title}`, r.date, r.time, r.mins, '5', [5], 'Rotina inteligente'); });
+  return out;
+}
+async function gEnsureCal() {
+  const g = gs();
+  if (g.calId) { try { await gApi(`/calendars/${encodeURIComponent(g.calId)}`); return g.calId; } catch (e) { if (e.status !== 404 && e.status !== 403) throw e; g.calId = ''; g.map = {}; } }
+  const c = await gApi('/calendars', { method: 'POST', body: JSON.stringify({ summary: 'Sérgio OS', description: 'Provas, entregas, contas, treinos e rotina — criados pelo app Sérgio OS.', timeZone: TZ }) });
+  g.calId = c.id; g.map = {}; save(); return c.id;
+}
+async function gSync(quiet) {
+  if (Gx.busy) return; Gx.busy = true; const g = gs();
+  try {
+    const cal = await gEnsureCal(), want = gEvents(), keys = new Set(want.map(x => x[0])); let made = 0, upd = 0, del = 0;
+    for (const [key, ev] of want) {
+      const h = hashOf(ev), cur = g.map[key];
+      if (cur && cur.h === h) continue;
+      if (cur && cur.id) { try { await gApi(`/calendars/${encodeURIComponent(cal)}/events/${cur.id}`, { method: 'PUT', body: JSON.stringify(ev) }); g.map[key] = { id: cur.id, h }; upd++; continue; } catch (e) { if (e.status !== 404 && e.status !== 410) throw e; } }
+      const r = await gApi(`/calendars/${encodeURIComponent(cal)}/events`, { method: 'POST', body: JSON.stringify(ev) }); g.map[key] = { id: r.id, h }; made++;
+    }
+    for (const key of Object.keys(g.map)) if (!keys.has(key)) { try { await gApi(`/calendars/${encodeURIComponent(cal)}/events/${g.map[key].id}`, { method: 'DELETE' }); } catch (e) { if (![404, 410].includes(e.status)) throw e; } delete g.map[key]; del++; }
+    g.last = Date.now(); g.err = ''; save();
+    if (!quiet || made + upd + del) toast(made + upd + del ? `Google Agenda atualizada: ${made} novos, ${upd} alterados, ${del} removidos` : 'Google Agenda já estava em dia');
+  } catch (e) { g.err = e.message; save(); if (!quiet) toast('Google Agenda: ' + e.message); }
+  finally { Gx.busy = false; if (['ajustes', 'integracoes'].includes(ui.lastKey)) render(); }
+}
+async function gFreeBusy(dateISO) { // horários ocupados no Google (agenda principal)
+  const a = new Date(dateISO + 'T00:00:00'), b = new Date(a.getTime() + 86400000);
+  const r = await gApi('/freeBusy', { method: 'POST', body: JSON.stringify({ timeMin: a.toISOString(), timeMax: b.toISOString(), timeZone: TZ, items: [{ id: 'primary' }] }) });
+  return ((r.calendars && r.calendars.primary && r.calendars.primary.busy) || []).map(x => [new Date(x.start), new Date(x.end)]);
+}
+A.gConnect = async () => {
+  if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; }
+  try { await gToken(true); gs().on = true; save(); toast('Google conectado'); await gSync(false); } catch (e) { toast(e.message); }
+};
+A.gSyncNow = () => { if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; } gSync(false); render(); };
+A.gDisconnect = () => { const g = gs(); g.on = false; Gx.token = null; save(); try { google.accounts.oauth2.revoke && Gx.token && google.accounts.oauth2.revoke(Gx.token); } catch (e) {} toast('Google desconectado. A agenda "Sérgio OS" continua na sua conta.'); render(); };
+const SITE_URL = 'https://sergiomoraisbezerra-beep.github.io/sergio-os/';
+const gWhereSheet = () => `<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Google Agenda"><div class="grab"></div><div class="sh-h"><span></span><h2>Google Agenda</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">OK</button></div><p class="phint" style="font-size:15px">A conexão com o Google funciona no seu app instalado pelo site:</p><a class="btn btn-tint btn-block" href="${SITE_URL}" target="_blank" rel="noopener">Abrir sergiomoraisbezerra-beep.github.io/sergio-os</a><p class="phint">Lá, vá em Ajustes → Integrações e toque em Conectar Google.</p></div>`;
+/* sincroniza sozinho quando você abre o app (se já estiver conectado e com autorização válida) */
+let gAutoT = 0;
+hooks.afterSave.push(() => { const g = gs(); if (!g.on || !GOOGLE_ORIGIN_OK || !Gx.token || Date.now() > Gx.exp - 60000) return; clearTimeout(gAutoT); gAutoT = setTimeout(() => gSync(true), 4000); });
+
+/* ============================ INTEGRAÇÃO: Lembretes do iPhone (iCloud) via app Atalhos ============================ */
+const SHORTCUT_NAME = 'Sérgio OS Lembrete';
+function remindLink(title, date, time, notes) {
+  const payload = [title, date ? `${date}${time ? ' ' + time : ' 09:00'}` : '', notes || ''].join('\n');
+  return `shortcuts://run-shortcut?name=${encodeURIComponent(SHORTCUT_NAME)}&input=text&text=${encodeURIComponent(payload)}`;
+}
+A.toReminders = el => { const it = agendaItems(S).find(x => `${x.kind}-${x.id}` === el.dataset.k); if (!it) return; location.href = remindLink(it.title, it.date, it.time, it.tag); };
+
+SCREENS.integracoes = {
+  label: 'Integrações',
+  render() {
+    const g = gs(), when = g.last ? new Date(g.last) : null, n = Object.keys(g.map || {}).length;
+    const google = card(`<div class="intg-h"><span class="intg-ic gcal">31</span><div><b>Google Agenda</b><span>${g.on ? (g.err ? `<i class="bad">Erro: ${esc(g.err)}</i>` : `Conectado · ${n} ${n === 1 ? 'evento' : 'eventos'}${when ? ` · ${pad(when.getHours())}:${pad(when.getMinutes())}` : ''}`) : 'Não conectado'}</span></div></div>
+      <p class="intg-p">Provas, entregas, demandas, contas e a rotina do dia vão para a agenda <b>Sérgio OS</b> na sua conta Google, com lembrete. Como o Google já está no seu iPhone e no tablet, tudo aparece no app Calendário e avisa como notificação normal.</p>
+      ${g.on ? `<div class="btns"><button type="button" class="btn btn-primary" data-act="gSyncNow">${Gx.busy ? 'Sincronizando…' : 'Sincronizar agora'}</button><button type="button" class="btn btn-glass" data-act="gDisconnect">Desconectar</button></div>` : `<button type="button" class="btn btn-primary btn-block" data-act="gConnect">Conectar Google</button>`}
+      <p class="intg-s">Se a agenda não aparecer no iPhone: Ajustes do iPhone → Calendário → Contas → Gmail → ative Calendários. No app Calendário, toque em Calendários e marque "Sérgio OS".</p>`);
+    const icloud = card(`<div class="intg-h"><span class="intg-ic rem">${ico('ckl')}</span><div><b>Lembretes do iPhone (iCloud)</b><span>Pelo app Atalhos</span></div></div>
+      <p class="intg-p">Cada prova, entrega ou tarefa ganha o botão <b>Lembretes</b>. Ele cria o lembrete com data e alerta no app Lembretes, que sincroniza com o iPad e o Mac pelo iCloud.</p>
+      <details class="intg-d"><summary>Configurar uma vez (2 minutos)</summary><ol>
+        <li>No iPhone, abra o app <b>Atalhos</b> e toque em <b>+</b>.</li>
+        <li>Dê o nome exato: <b>${SHORTCUT_NAME}</b>.</li>
+        <li>Adicione a ação <b>Dividir Texto</b> (Entrada do Atalho, por Novas Linhas).</li>
+        <li>Adicione <b>Obter Item da Lista</b> → Primeiro Item (é o título).</li>
+        <li>Adicione <b>Adicionar Novo Lembrete</b> com esse título, ative <b>Lembrar Em</b> e use o <b>Item no Índice 2</b> da lista como data.</li>
+        <li>Toque em <b>OK</b>. Pronto: os botões Lembretes do app passam a funcionar.</li></ol></details>
+      ${(() => { const up = agendaItems(S).filter(i => !i.done && i.date && i.date >= todayISO()).sort(byTime).slice(0, 8); return up.length ? `<div class="glass-flat list inset" style="margin-top:10px">${up.map(i => `<div class="row"><div class="row-main"><span class="row-t">${esc(i.title)}</span><span class="row-s">${esc(i.tag || '')} · ${i.date.split('-').reverse().slice(0, 2).join('/')}${i.time ? ' ' + i.time : ''}</span></div><div class="row-trail"><button type="button" class="btn btn-tint btn-sm" data-act="toReminders" data-k="${i.kind}-${i.id}">Lembretes</button></div></div>`).join('')}</div>` : ''; })()}`);
+    return { title: 'Integrações', sub: 'Google e iPhone', body: `${google}${icloud}` };
+  }
+};
+A.integracoes = () => push('integracoes');
 
 /* ============================ sincronização (somente quando aberto como artefato) ============================ */
 /* Usa a área privada da conta (db + user). Último a salvar vence; troca por "meta" + pedaços de texto (<256 KiB cada). */
