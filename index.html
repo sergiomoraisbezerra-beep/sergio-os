@@ -823,6 +823,31 @@ a.xmedia{color:#fff;text-decoration:none}
 .pslider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3),0 0 0 .5px rgba(0,0,0,.08)}
 .pslider input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 
+/* =================== barra de escrita v6: presa sobre o teclado (Apple Notas / Samsung Notes) =================== */
+.ntools{left:0;right:0;transform:none;width:auto;max-width:none;bottom:var(--kb,0px);border-radius:22px 22px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 var(--sep),0 -12px 30px -18px rgba(0,0,0,.45)}
+.ntools.typing{padding-bottom:6px}
+@media (min-width:820px){.ntools{left:116px;right:0;width:auto}}
+.ntools .tpanel{width:auto;max-width:560px;margin:0 auto 6px;align-self:stretch}
+.trow.dock{display:flex;justify-content:space-around;align-items:center;gap:0;max-width:560px;margin:0 auto;width:100%;overflow:visible}
+.dk{flex:1;max-width:64px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--label)}
+.dk .ic{width:25px;height:25px;stroke-width:1.75}
+.dk:active{background:var(--fill-strong)}
+.dk[aria-pressed="true"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.dk .aa{font-family:var(--round);font-size:20px;font-weight:700;letter-spacing:-.02em}
+.dk[data-kb]{display:none}
+.ntools.typing .dk[data-kb]{display:grid}
+.trow.dock.draw{justify-content:space-around}
+.trow.dock.draw .tbn{flex:1;max-width:60px;height:46px;border-radius:14px}
+.trow.dock.draw .tbn .ic{width:24px;height:24px}
+.trow.dock.draw .tdone{flex:none;max-width:none}
+.note-wrap{padding-bottom:200px}
+.ins-h{margin:6px 4px 0;font-size:13px;font-weight:650;color:var(--label2)}
+.insgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.ins{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--label);padding:4px 0;text-align:center}
+.ins>span{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--fill);font-size:15px}
+.ins>span .ic{width:24px;height:24px}
+.ins:active>span{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+
 </style>
 </head>
 <body>
@@ -3018,6 +3043,12 @@ Object.assign(ICONS, {
   toc: '<path d="M4 6h2M9 6h11M6 12h2M11 12h9M6 18h2M11 18h9"/>',
   info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/>',
   done: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16.5 9"/>',
+  tbCheck: '<circle cx="7" cy="7.5" r="3.3"/><path d="M5.6 7.6l1 1 1.9-2.1"/><path d="M13.5 7.5h7"/><circle cx="7" cy="16.5" r="3.3"/><path d="M13.5 16.5h7"/>',
+  tbTable: '<rect x="3.5" y="4.5" width="17" height="15" rx="3.2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10M14.5 9.5v10"/>',
+  tbPhoto: '<rect x="3.5" y="5" width="17" height="14" rx="3.2"/><circle cx="9" cy="10" r="1.7"/><path d="M20.5 15.5l-4.6-4.6L7 19"/>',
+  tbPlus: '<rect x="3.5" y="3.5" width="17" height="17" rx="5.5"/><path d="M12 8.2v7.6M8.2 12h7.6"/>',
+  tbMarkup: '<circle cx="12" cy="12" r="8.6"/><path d="M8.6 15.4l.9-3.1 4.9-4.9 2.2 2.2-4.9 4.9z"/><path d="M13.4 8.4l2.2 2.2"/>',
+  tbKbd: '<rect x="3" y="3.5" width="18" height="11.5" rx="2.6"/><path d="M7 7.3h.01M10 7.3h.01M13 7.3h.01M16 7.3h.01M7.5 11.2h9"/><path d="M9.2 18.3l2.8 2.4 2.8-2.4"/>',
   sparkle: '<path d="M12 3.5l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>'
 });
 function sortNotes(list) {
@@ -3657,10 +3688,11 @@ function toolsHTML() {
     const t = ui.ntool, pt = PEN_TYPES.find(x => x[0] === P.tool) || PEN_TYPES[0];
     const T = (k, ic, l, dot) => `<button type="button" class="tbn tool" data-act="ntool" data-t="${k}" aria-pressed="${t === k}" aria-label="${l}" title="${l}">${ico(ic)}${dot ? `<i class="tdot" style="background:${dot}"></i>` : ''}</button>`;
     const cur = t === 'highlighter' ? P.hl : t === 'pen' || t === 'shape' ? dotCol(P.color) : null;
-    return `${pn}<div class="trow main">${T('pen', pt[2], pt[1], dotCol(P.color))}${T('highlighter', 'highlighter', 'Marca-texto', P.hl)}${T('eraser', P.er === 'stroke' ? 'strokeEr' : 'eraser', 'Borracha')}${T('lasso', 'lasso', 'Seleção (laço)')}${T('shape', (SHAPES.find(s => s[0] === P.shape) || SHAPES[2])[2], 'Formas')}
+    return `${pn}<div class="trow dock draw">${T('pen', pt[2], pt[1], dotCol(P.color))}${T('highlighter', 'highlighter', 'Marca-texto', P.hl)}${T('eraser', P.er === 'stroke' ? 'strokeEr' : 'eraser', 'Borracha')}${T('lasso', 'lasso', 'Seleção (laço)')}${T('shape', (SHAPES.find(s => s[0] === P.shape) || SHAPES[2])[2], 'Formas')}
       ${cur ? `<button type="button" class="tbn ccol" data-act="npanel" data-p="${t}" aria-label="Cor e espessura"><i style="background:${cur}"></i></button>` : ''}<span class="tsep"></span><button type="button" class="tbn tdone" data-act="ntool" data-t="text" aria-label="Concluir desenho">${ico('check')}<span>OK</span></button></div>`;
   }
-  return `${pn}<div class="trow main">${tb('npanel', '<b class="aa">Aa</b>', { p: 'style' }, ui.npanel === 'style', 'Formatação')}${tb('fmtCheck', 'ckl', {}, null, 'Checklist')}${tb('fmt', 'list', { cmd: 'insertUnorderedList' }, null, 'Lista')}${tb('fmtTable', 'table', {}, null, 'Tabela')}${tb('fmtImage', 'image', {}, null, 'Imagem')}${tb('slashOpen', '<b class="slashk">/</b>', {}, null, 'Inserir bloco')}<span class="tsep"></span>${tb('ntool', 'penb', { t: 'pen' }, false, 'Desenhar')}</div>`;
+  const D = (act, icon, label, data = {}, extra = '') => `<button type="button" class="dk" data-act="${act}"${dattr(data)} aria-label="${label}" title="${label}"${extra}>${ICONS[icon] ? ico(icon) : icon}</button>`;
+  return `${pn}<div class="trow dock">${D('npanel', '<span class="aa">Aa</span>', 'Formatação do texto', { p: 'style' }, ` aria-pressed="${ui.npanel === 'style'}"`)}${D('fmtCheck', 'tbCheck', 'Checklist')}${D('fmtTable', 'tbTable', 'Tabela')}${D('fmtImage', 'tbPhoto', 'Foto ou imagem')}${D('insertMenu', 'tbPlus', 'Inserir bloco')}${D('ntool', 'tbMarkup', 'Desenhar', { t: 'pen' })}${D('kbHide', 'tbKbd', 'Fechar teclado', {}, ' data-kb')}</div>`;
 }
 function refreshTools() { const t = $('#ntools'); if (t) { t.innerHTML = toolsHTML(); t.dataset.mode = ui.nmode; } updateFmtState(); penPreview(); }
 function updateFmtState() {
@@ -3794,6 +3826,23 @@ function slashUpdate() {
 A.slashOpen = () => { ensureText(); const b = bodyEl(); b.focus(); exec('insertText', ' /'.slice(caretAtLineStart() ? 1 : 0)); const sel = getSelection(); slashOpenAt(sel.anchorNode, sel.anchorOffset - 1); };
 function caretAtLineStart() { const sel = getSelection(); if (!sel.rangeCount) return true; const n = sel.anchorNode; return n.nodeType !== 3 || sel.anchorOffset === 0 || /\s/.test(n.textContent[sel.anchorOffset - 1]); }
 A.slashPick = el => slashRun(el.dataset.k);
+const INSERT_GROUPS = [['Texto', ['h1', 'h2', 'p', 'callout', 'quote', 'code']], ['Listas', ['cl', 'ul', 'ol']], ['Inserir', ['table', 'img', 'hr', 'date', 'draw']], ['Modelos', ['tpl:reuniao', 'tpl:aula', 'tpl:diario', 'tpl:projeto']]];
+A.insertMenu = () => {
+  ensureText(); const b = bodyEl(), s = getSelection(); ui.nrange = s.rangeCount && b.contains(s.anchorNode) ? s.getRangeAt(0).cloneRange() : null;
+  const item = k => { const it = SLASH.find(x => x[0] === k); return `<button type="button" class="ins" data-act="insertPick" data-k="${k}"><span>${ICONS[it[2]] ? ico(it[2]) : it[2]}</span>${it[1].replace('Modelo: ', '')}</button>`; };
+  openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Inserir"><div class="grab"></div><div class="sh-h"><span></span><h2>Inserir</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">Fechar</button></div>${INSERT_GROUPS.map(([t, ks]) => `<p class="ins-h">${t}</p><div class="insgrid">${ks.map(item).join('')}</div>`).join('')}<p class="phint" style="text-align:center">Dica: digitar / no texto abre este menu sem tirar a mão do teclado.</p></div>`);
+};
+A.insertPick = el => {
+  const k = el.dataset.k; closeSheet(true); const b = bodyEl(); if (!b) return;
+  setTimeout(() => { b.focus(); if (ui.nrange) { const s = getSelection(); s.removeAllRanges(); s.addRange(ui.nrange); } else { const r = document.createRange(); r.selectNodeContents(b); r.collapse(false); getSelection().removeAllRanges(); getSelection().addRange(r); }
+    if (['h1', 'h2', 'p', 'callout', 'quote', 'code', 'cl', 'ul', 'ol'].includes(k)) { // linha com texto: cria o bloco na linha de baixo
+      const sel = getSelection(), blk = closestIn(sel.anchorNode, n => /^(DIV|P|H1|H2|BLOCKQUOTE|PRE|LI)$/.test(n.tagName));
+      const txt = blk ? blk.textContent : (sel.anchorNode && sel.anchorNode.nodeType === 3 ? sel.anchorNode.textContent : '');
+      if (txt.trim()) { const r = document.createRange(); r.selectNodeContents(blk || sel.anchorNode); r.collapse(false); sel.removeAllRanges(); sel.addRange(r); exec('insertParagraph'); if (blk && blk.tagName === 'LI') { exec('insertParagraph'); } if (closestIn(getSelection().anchorNode, n => n.tagName === 'BLOCKQUOTE' || n.tagName === 'PRE')) exec('formatBlock', '<div>'); }
+    }
+    runBlock(k); }, 30);
+};
+A.kbHide = () => { const a = document.activeElement; if (a && a.blur) a.blur(); };
 function slashRun(k) {
   const s = ui.slash; slashClose(); const b = bodyEl(); b.focus();
   if (s && s.node && s.node.isConnected) { const sel = getSelection(), r = document.createRange(); const end = sel.anchorNode === s.node ? sel.anchorOffset : s.off + 1 + s.q.length; r.setStart(s.node, s.off); r.setEnd(s.node, Math.min(end, s.node.textContent.length)); sel.removeAllRanges(); sel.addRange(r); exec('delete'); }
@@ -3901,7 +3950,8 @@ function initNote() {
     if (html) exec('insertHTML', sanitizeHTML(html)); else exec('insertText', cd.getData('text/plain'));
     onBodyInput();
   });
-  b.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== b) slashClose(); }, 150));
+  b.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== b) slashClose(); const t = $('#ntools'); if (t) t.classList.toggle('typing', document.activeElement === b); }, 150));
+  b.addEventListener('focus', () => { const t = $('#ntools'); if (t) t.classList.add('typing'); });
   b.classList.toggle('empty', !htmlToText(n.html).trim() && !/<(img|table|hr|li)\b/i.test(n.html));
   applyNoteLook(); applyMode(); sizeCanvas(); bindInk(); sizeNoteSheet(); updateMeta();
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => { if ($('#nsheet')) sizeNoteSheet(); }); ro.observe($('#nsheet').parentElement); ui.nro = ro; }
