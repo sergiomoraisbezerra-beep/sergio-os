@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <title>Sérgio OS</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e8eef9">
+<meta name="theme-color" content="#000000">
+<script>try{var _s=JSON.parse(localStorage.getItem("sergio_os_v16_loans_fixed")||"{}"),_t=_s.settings&&_s.settings.blackV1?_s.settings.theme:"dark";if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -36,30 +37,30 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#060a14; --solid:#121a2e;
-    --b1:rgba(56,189,248,.34); --b2:rgba(99,102,241,.36); --b3:rgba(52,211,153,.22);
-    --label:#f5f7ff; --label2:rgba(235,240,255,.68); --label3:rgba(235,240,255,.40);
-    --sep:rgba(255,255,255,.12); --fill:rgba(255,255,255,.08); --fill-strong:rgba(255,255,255,.16); --seg-on:rgba(255,255,255,.20);
-    --glass:rgba(30,38,62,.46); --glass-strong:rgba(22,29,50,.74);
-    --sheen:rgba(255,255,255,.14); --edge-top:rgba(255,255,255,.38); --edge-a:rgba(255,255,255,.55); --edge-b:rgba(255,255,255,.10); --edge-c:rgba(255,255,255,.05); --edge-d:rgba(255,255,255,.28);
-    --shadow:0 14px 36px -12px rgba(0,0,0,.65), 0 2px 8px rgba(0,0,0,.25);
+    --bg:#000000; --solid:#1c1c1e;
+    --b1:rgba(56,189,248,.20); --b2:rgba(99,102,241,.22); --b3:rgba(52,211,153,.12);
+    --label:#f5f5f7; --label2:rgba(235,235,245,.62); --label3:rgba(235,235,245,.34);
+    --sep:rgba(255,255,255,.11); --fill:rgba(255,255,255,.07); --fill-strong:rgba(255,255,255,.14); --seg-on:rgba(255,255,255,.18);
+    --glass:rgba(28,28,30,.55); --glass-strong:rgba(20,20,22,.84);
+    --sheen:rgba(255,255,255,.10); --edge-top:rgba(255,255,255,.30); --edge-a:rgba(255,255,255,.55); --edge-b:rgba(255,255,255,.10); --edge-c:rgba(255,255,255,.05); --edge-d:rgba(255,255,255,.28);
+    --shadow:0 14px 36px -12px rgba(0,0,0,.9), 0 2px 8px rgba(0,0,0,.5);
     --sky:#58c4ff; --indigo:#8d8dff; --emerald:#3ddba5; --amber:#ffb84d; --violet:#b69cff; --red:#ff7595; --green:#4ade80; --yellow:#ffd60a;
     --sky-f:#58c4ff; --indigo-f:#8d8dff; --emerald-f:#3ddba5; --amber-f:#ffb84d; --violet-f:#b69cff;
-    --on-accent:#06101f;
+    --on-accent:#000;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#060a14; --solid:#121a2e;
-  --b1:rgba(56,189,248,.34); --b2:rgba(99,102,241,.36); --b3:rgba(52,211,153,.22);
-  --label:#f5f7ff; --label2:rgba(235,240,255,.68); --label3:rgba(235,240,255,.40);
-  --sep:rgba(255,255,255,.12); --fill:rgba(255,255,255,.08); --fill-strong:rgba(255,255,255,.16); --seg-on:rgba(255,255,255,.20);
-  --glass:rgba(30,38,62,.46); --glass-strong:rgba(22,29,50,.74);
-  --sheen:rgba(255,255,255,.14); --edge-top:rgba(255,255,255,.38); --edge-a:rgba(255,255,255,.55); --edge-b:rgba(255,255,255,.10); --edge-c:rgba(255,255,255,.05); --edge-d:rgba(255,255,255,.28);
-  --shadow:0 14px 36px -12px rgba(0,0,0,.65), 0 2px 8px rgba(0,0,0,.25);
+  --bg:#000000; --solid:#1c1c1e;
+  --b1:rgba(56,189,248,.20); --b2:rgba(99,102,241,.22); --b3:rgba(52,211,153,.12);
+  --label:#f5f5f7; --label2:rgba(235,235,245,.62); --label3:rgba(235,235,245,.34);
+  --sep:rgba(255,255,255,.11); --fill:rgba(255,255,255,.07); --fill-strong:rgba(255,255,255,.14); --seg-on:rgba(255,255,255,.18);
+  --glass:rgba(28,28,30,.55); --glass-strong:rgba(20,20,22,.84);
+  --sheen:rgba(255,255,255,.10); --edge-top:rgba(255,255,255,.30); --edge-a:rgba(255,255,255,.55); --edge-b:rgba(255,255,255,.10); --edge-c:rgba(255,255,255,.05); --edge-d:rgba(255,255,255,.28);
+  --shadow:0 14px 36px -12px rgba(0,0,0,.9), 0 2px 8px rgba(0,0,0,.5);
   --sky:#58c4ff; --indigo:#8d8dff; --emerald:#3ddba5; --amber:#ffb84d; --violet:#b69cff; --red:#ff7595; --green:#4ade80; --yellow:#ffd60a;
   --sky-f:#58c4ff; --indigo-f:#8d8dff; --emerald-f:#3ddba5; --amber-f:#ffb84d; --violet-f:#b69cff;
-  --on-accent:#06101f;
+  --on-accent:#000;
 }
 /* cor da seção: o app inteiro muda de acento conforme a aba */
 #app[data-tab="hoje"]{--accent:var(--sky);--accent-f:var(--sky-f)}
@@ -607,9 +608,9 @@ a.xmedia{color:#fff;text-decoration:none}
 .prow-in .swatch{width:26px;height:26px;margin:3px 2px}.sizeR{height:30px}
 
 /* =================== NOTAS v4 — visual limpo (Bear / Apple Notas / Craft) =================== */
-:root{--paper:#fcfcfd;--paper-2:#f2f3f7;--nline:rgba(10,132,255,.16)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e1117;--paper-2:#181c25;--nline:rgba(120,170,255,.16)}}
-:root[data-theme="dark"]{--paper:#0e1117;--paper-2:#181c25;--nline:rgba(120,170,255,.16)}
+:root{--paper:#fcfcfd;--paper-2:#f2f3f7;--card:rgba(252,252,253,.92);--nline:rgba(10,132,255,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#000;--paper-2:#1c1c1e;--card:rgba(28,28,30,.9);--nline:rgba(120,170,255,.16)}}
+:root[data-theme="dark"]{--paper:#000;--paper-2:#1c1c1e;--card:rgba(28,28,30,.9);--nline:rgba(120,170,255,.16)}
 #bg{transition:opacity .4s}
 #app[data-zone="notes"] #bg{opacity:.4}
 #app[data-screen="nota"] #bg{opacity:0}
@@ -624,7 +625,7 @@ a.xmedia{color:#fff;text-decoration:none}
 .ntiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (min-width:700px){.ntiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .ntile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:8px 6px;padding:12px 14px;border-radius:16px;text-align:left;color:inherit;
-  background:color-mix(in srgb,var(--paper) 90%,transparent);box-shadow:0 1px 2px rgba(15,25,60,.06),0 6px 18px -10px rgba(15,25,60,.25);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+  background:var(--card);box-shadow:0 1px 2px rgba(15,25,60,.06),0 6px 18px -10px rgba(15,25,60,.25);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .ntile:active{transform:scale(.97)}
 .ntile-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff}
 .ntile-ic .ic{width:18px;height:18px}
@@ -637,7 +638,7 @@ a.xmedia{color:#fff;text-decoration:none}
 .ntag.sm{min-height:0;padding:2px 8px;font-size:12.5px}
 
 /* lista de notas */
-.nlist{border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--paper) 92%,transparent);box-shadow:0 1px 2px rgba(15,25,60,.06),0 8px 24px -14px rgba(15,25,60,.28);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.nlist{border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 1px 2px rgba(15,25,60,.06),0 8px 24px -14px rgba(15,25,60,.28);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .nrow{padding:12px 16px;min-height:0;align-items:flex-start;gap:12px}
 .nrow::after{display:none}
 .nrow+.nrow::before{left:16px}
@@ -669,7 +670,7 @@ a.xmedia{color:#fff;text-decoration:none}
 .ngcard-m{font-size:12px;color:var(--label3)}
 
 /* pastas */
-.nfolders{border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--paper) 92%,transparent);box-shadow:0 1px 2px rgba(15,25,60,.06),0 8px 24px -14px rgba(15,25,60,.28);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.nfolders{border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 1px 2px rgba(15,25,60,.06),0 8px 24px -14px rgba(15,25,60,.28);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .nfrow{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:0 14px 0 16px;min-height:50px;color:inherit;text-align:left}
 .nfrow+.nfrow::before{content:"";position:absolute;top:0;left:52px;right:0;height:1px;background:var(--sep)}
 .nfrow:active{background:var(--fill)}
@@ -1221,7 +1222,8 @@ function normalizeState(raw) {
   if (st.health.waterGoalMl) st.health.waterGoalMl = clamp(Number(st.health.waterGoalMl) || 2500, 500, 8000);
   st.workoutGoal = { ...def.workoutGoal, ...(p.workoutGoal || {}) };
   st.gcal = { ...def.gcal, ...(p.gcal || {}) };
-  st.settings = { name: 'Sérgio', theme: 'auto', ...(p.settings || {}) };
+  st.settings = { name: 'Sérgio', theme: 'dark', ...(p.settings || {}) };
+  if (!st.settings.blackV1) { st.settings.blackV1 = true; st.settings.theme = 'dark'; } // tema preto (OLED) passa a ser o padrão
   st.finance = { ...def.finance, ...(p.finance || {}) };
   const f = st.finance;
   ['decemberBills', 'friendInstallments', 'cltLoans', 'groceryItems', 'categories'].forEach(k => { if (!Array.isArray(f[k])) f[k] = def.finance[k]; });
@@ -1641,7 +1643,7 @@ function applyTheme() {
   const t = S.settings.theme, r = document.documentElement;
   if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t); else r.removeAttribute('data-theme');
   const dark = t === 'dark' || (t !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-  const m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#060a14' : '#e8eef9');
+  const m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#000000' : '#e8eef9');
 }
 
 /* ---------- folhas (sheets) e formulários ---------- */
@@ -2035,7 +2037,7 @@ SCREENS.ajustes = {
     return {
       title: 'Ajustes', navTitle: 'Ajustes', body: `
       ${grp('Você', row({ title: 'Nome', trail: esc(S.settings.name || 'Sem nome'), act: 'editName', chev: true }))}
-      ${grp('Aparência', `<div class="row">${seg('theme', [['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Escuro']].map(([v, l]) => [v === 'auto' ? 'auto' : v, l]), S.settings.theme || 'auto')}</div>`, 'O visual de vidro segue o tema do aparelho no modo automático.')}
+      ${grp('Aparência', `<div class="row">${seg('theme', [['dark', 'Preto'], ['auto', 'Automático'], ['light', 'Claro']].map(([v, l]) => [v === 'auto' ? 'auto' : v, l]), S.settings.theme || 'dark')}</div>`, 'Preto de verdade, ideal para tela OLED do iPhone. No automático, segue o tema do aparelho.')}
       ${IS_ARTIFACT ? grp('Sincronização', `<div id="syncRow">${syncRowHTML()}</div>`, 'Seus dados ficam numa área privada da sua conta. Só você lê.') : ''}
       ${!IS_ARTIFACT ? grp('Calendário', row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('calendar')}</span>`, title: 'Enviar ao Calendário do iPhone', sub: 'Hábitos, demandas, provas e contas com data', act: 'exportIcs', chev: true }), 'Cada vez que exportar, apague os eventos antigos do Sérgio OS no Calendário para não duplicar.') : ''}
       ${grp('Seus dados', row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('share')}</span>`, title: 'Exportar backup', sub: 'Arquivo .json com tudo', act: 'exportBackup', chev: true }) + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('doc')}</span>`, title: 'Importar backup', sub: 'Do app antigo ou de outro aparelho', act: 'importBackup', chev: true }) + row({ title: '<span class="neg">Apagar tudo</span>', act: 'resetAll' }))}
