@@ -890,6 +890,10 @@ a.xmedia{color:#fff;text-decoration:none}
 .tl-i.fixed .tl-b{background:transparent;box-shadow:inset 0 0 0 1px var(--sep)}.tl-i.fixed .tl-b b{color:var(--label2);font-weight:600}
 .tin{background:var(--fill);border:0;border-radius:10px;padding:6px 8px;color:var(--label);font:inherit;font-variant-numeric:tabular-nums}
 .tl-b{text-align:left;align-items:flex-start}
+.qchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.qchip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;background:var(--fill);color:var(--label);text-align:left;min-width:0}
+.qchip span{font-size:20px}.qchip b{font-size:14px;line-height:1.2}.qchip small{font-size:12px;color:var(--label2)}
+.qchip:active{transform:scale(.97);background:var(--fill-strong)}
 
 </style>
 </head>
@@ -2456,11 +2460,28 @@ A.txDup = el => {
   const t = S.transactions.find(x => x.id === Number(el.dataset.id)); if (!t) return;
   closeSheet(); S.transactions.unshift({ ...t, id: uid(), dateISO: todayISO(), date: shortDate(todayISO()), paid: true }); commit(); toast('Lançamento duplicado');
 };
+/* atalhos de gasto: valor fixo lança na hora; sem valor pergunta quanto foi */
+const QUICK_DEF = () => [{ id: 1, label: 'Recarga do ônibus', icon: '🚌', cat: 'Transporte', amount: 50 }, { id: 2, label: 'Uber / 99', icon: '🏍️', cat: 'Transporte', amount: null }, { id: 3, label: 'Mercado', icon: '🛒', cat: 'Mercado & Casa', amount: null }, { id: 4, label: 'Comida fora', icon: '🍔', cat: 'Comida Fora / Delivery', amount: null }];
+const quickList = () => S.finance.quick || (S.finance.quick = QUICK_DEF());
+const addExpense = (desc, amount, cat) => { const t = { id: uid(), desc, amount, type: 'expense', category: cat, account: 'checking', dateISO: todayISO(), date: shortDate(todayISO()), paid: true, recurring: false }; S.transactions.unshift(t); commit(); toast(`${desc} · ${brl(amount)} lançado`, () => { S.transactions = S.transactions.filter(x => x !== t); commit(); }); };
 A.quickTx = el => {
-  const amount = Number(el.dataset.amount), label = el.dataset.label;
-  S.transactions.unshift({ id: uid(), desc: label, amount, type: 'expense', category: 'Transporte', account: 'checking', dateISO: todayISO(), date: shortDate(todayISO()), paid: true, recurring: false });
-  commit(); toast(`${label} · ${brl(amount)} lançado`);
+  const q = quickList().find(x => x.id === Number(el.dataset.id));
+  if (!q) { addExpense(el.dataset.label, Number(el.dataset.amount), 'Transporte'); return; }
+  if (q.amount) { addExpense(q.label, q.amount, q.cat); return; }
+  openForm({ title: `${q.icon} ${q.label}`, submit: 'Lançar', autofocus: true, fields: [{ name: 'amount', label: 'Quanto foi', type: 'number', min: 0, step: '0.01', required: true, placeholder: 'R$', wide: true }, { name: 'desc', label: 'Descrição', type: 'text', value: q.label }],
+    onSubmit: v => { if (!(v.amount > 0)) return 'Digite o valor.'; setTimeout(() => addExpense(v.desc || q.label, v.amount, q.cat), 0); } });
 };
+function editQuick(id) {
+  const q = id ? quickList().find(x => x.id === id) : null, cats = S.finance.categories.filter(c => !INCOME_CATS.includes(c.name));
+  openForm({ title: q ? 'Editar atalho' : 'Novo atalho de gasto', autofocus: !q,
+    intro: 'Com valor fixo, um toque já lança. Sem valor, o app pergunta quanto foi.',
+    fields: [{ name: 'icon', label: 'Ícone', type: 'text', value: q ? q.icon : '💸', maxlength: 4 }, { name: 'label', label: 'Nome', type: 'text', required: true, value: q ? q.label : '', placeholder: 'Ex.: Recarga do ônibus' },
+      { name: 'cat', label: 'Categoria', type: 'select', options: cats.map(c => [c.name, `${c.icon} ${c.name}`]), value: q ? q.cat : 'Transporte' }, { name: 'amount', label: 'Valor fixo (opcional)', type: 'number', min: 0, step: '0.01', value: q && q.amount ? q.amount : '' }],
+    onSubmit: v => { const d = { icon: v.icon || '💸', label: v.label, cat: v.cat, amount: v.amount > 0 ? v.amount : null }; if (q) Object.assign(q, d); else quickList().push({ id: uid(), ...d }); },
+    onDelete: q ? () => withUndo('Atalho removido', () => { S.finance.quick = quickList().filter(x => x !== q); }) : null });
+}
+A.quickEdit = el => editQuick(Number(el.dataset.id) || null);
+A.quickManage = () => openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Atalhos de gasto"><div class="grab"></div><div class="sh-h"><span></span><h2>Atalhos de gasto</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">OK</button></div><div class="glass-flat list inset">${quickList().map(q => row({ lead: `<span class="emoji">${esc(q.icon)}</span>`, title: esc(q.label), sub: `${esc(q.cat)} · ${q.amount ? brl(q.amount) + ' fixo' : 'pergunta o valor'}`, act: 'quickEdit', data: { id: q.id }, chev: true })).join('')}${row({ lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, title: '<span style="color:var(--accent)">Novo atalho</span>', act: 'quickEdit', data: { id: 0 } })}</div></div>`);
 function txRow(t) {
   const sub = [shortDate(t.dateISO), esc(t.category), t.paid ? '' : 'pendente'].filter(Boolean).join(' · ');
   return row({ lead: `<span class="emoji">${esc(catIcon(S, t.category))}</span>`, title: esc(t.desc), sub, act: 'txEdit', data: { id: t.id }, trail: `<span class="num ${t.type === 'income' ? 'pos' : ''}">${t.type === 'income' ? '+' : '−'}${brl(t.amount)}</span>` });
@@ -2469,18 +2490,27 @@ function txRow(t) {
 /* ---------- resumo de finanças (aba Pessoal › Finanças) ---------- */
 function finBody() {
   const led = ledgerSummary(S), res = rescueSummary(S), clt = cltSummary(S);
-  const recent = S.transactions.slice().sort((a, b) => (b.dateISO || '').localeCompare(a.dateISO || '') || b.id - a.id).slice(0, 6);
+  const recent = S.transactions.slice().sort((a, b) => b.id - a.id).slice(0, 6); // o último lançado aparece primeiro
   const mk = spentIn(S, 'Mercado & Casa'), mkCap = envelopeCap(S, 'Mercado & Casa');
   const hero = card(`
     <div><span class="muted">Saldo em caixa</span><div class="num big ${led.balance < 0 ? 'neg' : ''}">${brl(led.balance)}</div></div>
     <div class="kpis"><div class="kpi"><span class="k">Entradas de ${MONTHS[new Date().getMonth()]}</span><span class="v num pos">${brl(led.monthIncome)}</span></div><div class="kpi"><span class="k">Saídas do mês</span><span class="v num">${brl(led.monthExpense)}</span></div></div>
     <div class="btns">${btn(`${ico('plus')} Lançar`, 'newTx', {}, 'btn-primary')}${btn('Extrato', 'push', { to: 'extrato' }, 'btn-glass')}</div>`);
-  const moto = card(`<div class="card-h"><h3>Trajeto de hoje</h3><span class="pill">com combo 40%</span></div><div class="btns">${btn('Moto · R$ 5,70', 'quickTx', { label: 'Uber Moto (c/ 40% off)', amount: 5.7 }, 'btn-tint')}${btn('Ônibus · R$ 5,00', 'quickTx', { label: 'Ônibus Trabalho', amount: 5 }, 'btn-tint')}</div>`);
+  const quick = card(`<div class="card-h"><h3>Lançar rápido</h3><button type="button" class="linkish" data-act="quickManage">Editar</button></div><div class="qchips">${quickList().map(q => `<button type="button" class="qchip" data-act="quickTx" data-id="${q.id}"><span>${esc(q.icon)}</span><b>${esc(q.label)}</b><small>${q.amount ? brl(q.amount) : 'valor'}</small></button>`).join('')}</div>`);
+  const tetos = finTetos(5);
   const rows = row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('target')}</span>`, title: 'Plano Dez → Jan', sub: `Dezembro fecha em ${brlSigned(res.endingDec)}`, trail: `<span class="num ${res.janEnding < 0 ? 'neg' : 'pos'}">${brlSigned(res.janEnding)}</span>`, act: 'push', data: { to: 'plano' }, chev: true })
     + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('bank')}</span>`, title: 'Empréstimos e parcelas', sub: `Saldo devedor ${brl(clt.totalBalance)}`, trail: `<span class="num">${brl(clt.simulatedTotal)}/mês</span>`, act: 'push', data: { to: 'emprestimos' }, chev: true })
-    + row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('cart')}</span>`, title: 'Casa e marmitas', sub: `Mercado ${brl(mk)} de ${brl(mkCap)}`, act: 'push', data: { to: 'casa' }, chev: true })
-    + row({ lead: `<span class="row-ic" style="background:var(--amber-f)">${ico('wallet')}</span>`, title: 'Categorias e tetos', sub: 'Quanto gastar em cada área', act: 'push', data: { to: 'tetos' }, chev: true });
-  return `<div class="cards">${hero}${moto}</div>${grp('Planejamento', rows)}${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em “Lançar” para registrar o primeiro.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}`;
+    + row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('cart')}</span>`, title: 'Casa e marmitas', sub: `Mercado ${brl(mk)} de ${brl(mkCap)}`, act: 'push', data: { to: 'casa' }, chev: true });
+  return `<div class="cards">${hero}${quick}</div>${tetos}${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em “Lançar” para registrar o primeiro.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}${grp('Planejamento', rows)}`;
+}
+function tetoRow(c) {
+  const sp = spentIn(S, c.name), cap = envelopeCap(S, c.name), over = cap > 0 && sp > cap, pct = cap ? (sp / cap) * 100 : 0;
+  return `<div class="row"><span class="emoji">${esc(c.icon)}</span><button type="button" class="row-main" data-act="catEdit" data-name="${esc(c.name)}"><span class="row-t">${esc(c.name)}</span><span class="row-s">${cap ? `${brl(sp)} de ${brl(cap)}${over ? ` · passou ${brl(sp - cap)}` : ` · resta ${brl(cap - sp)}`}` : `${brl(sp)} · sem teto`}</span>${cap ? bar(pct, over ? 'var(--red)' : pct > 80 ? 'var(--amber-f)' : 'var(--green)') : ''}</button></div>`;
+}
+function finTetos(limit) { // categorias e tetos sempre abertos: as que mais gastaram primeiro
+  const cats = S.finance.categories.filter(c => !INCOME_CATS.includes(c.name)).map(c => ({ c, sp: spentIn(S, c.name), cap: envelopeCap(S, c.name) })).sort((a, b) => (b.cap ? b.sp / b.cap : 0) - (a.cap ? a.sp / a.cap : 0) || b.sp - a.sp);
+  const show = limit ? cats.slice(0, limit) : cats, tot = cats.reduce((a, x) => a + x.sp, 0), cap = cats.reduce((a, x) => a + x.cap, 0);
+  return grp(`Categorias e tetos · ${MONTHS[new Date().getMonth()]}`, show.map(x => tetoRow(x.c)).join(''), `${brl(tot)} de ${brl(cap)} no mês. Toque numa categoria para ajustar o teto.`, cats.length > show.length ? `<button type="button" class="more" data-act="push" data-to="tetos">Ver todas (${cats.length})</button>` : '');
 }
 
 /* ============================ EXTRATO ============================ */
@@ -2545,11 +2575,12 @@ A.billsToLedger = () => {
 };
 A.bestBorrow = () => { const v = optimalFriendBorrow(S); S.finance.friendNewBorrowDec = v; commit(); toast(`Reforço ideal: ${brl(v)}`); };
 A.applyTransport = () => {
-  const p = transportPlan(S.finance.transport), label = `Transporte Trabalho (Combo ${p.busTrips} Ônibus + ${p.motoTrips} Moto)`;
-  const ex = S.finance.decemberBills.find(b => /transporte|uber|[oô]nibus/i.test(b.name));
-  if (ex) { ex.name = label; ex.amount = p.comboTotal; } else S.finance.decemberBills.push({ id: uid(), name: label, amount: p.comboTotal, dueDay: '05', onlyDec: false, paid: false });
-  commit(); toast(`Transporte atualizado: ${brl(p.comboTotal)}/mês`);
+  const v = S.finance.busRecharge == null ? 220 : S.finance.busRecharge, label = 'Recarga do cartão do ônibus';
+  const ex = S.finance.decemberBills.find(b => /transporte|uber|[oô]nibus|recarga/i.test(b.name));
+  if (ex) { ex.name = label; ex.amount = v; } else S.finance.decemberBills.push({ id: uid(), name: label, amount: v, dueDay: '05', onlyDec: false, paid: false });
+  commit(); toast(`Recarga do ônibus: ${brl(v)}/mês nas contas`);
 };
+LIVE.busRecharge = el => { S.finance.busRecharge = Math.max(0, num(el.value, 0)); save(); };
 LIVE.borrow = el => { S.finance.friendNewBorrowDec = Math.max(0, num(el.value, 0)); save(); };
 LIVE.janExtra = el => { S.finance.januaryExtraInflow = Math.max(0, num(el.value, 0)); save(); $$('[data-live=janExtra]').forEach(o => { if (o !== el) o.value = el.value; }); };
 LIVE.friendPay = el => { const f = S.finance.friendInstallments.find(x => x.id === Number(el.dataset.id)); if (f) { f.payDec = clamp(num(el.value, 0), 0, f.dueAmount); save(); } };
@@ -2600,9 +2631,8 @@ SCREENS.plano = {
       <div class="row"><div class="row-main"><span class="row-t" data-out="res.foodBadge"></span><span class="row-s" data-out="res.foodNote"></span></div></div>`);
     const bills = grp('Contas de dezembro', f.decemberBills.slice().sort((a, b) => Number(a.dueDay) - Number(b.dueDay)).map(b => row({ lead: check(b.paid, 'billPaid', { id: b.id }, 'var(--green)'), title: esc(b.name), sub: `Dia ${pad(Number(b.dueDay))} · ${b.onlyDec ? 'só dezembro' : 'todo mês'}`, trail: `<span class="num">${brl(b.amount)}</span>`, act: 'billEdit', data: { id: b.id }, cls: b.paid ? 'done' : '' })).join('') + row({ lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, title: `<span style="color:var(--accent)">Nova conta</span>`, act: 'newBill' }), `Total do mês: ${brl(r.billsTotalDec)}.`);
     const billsBtn = btn(`${ico('doc')} Lançar contas no extrato`, 'billsToLedger', {}, 'btn-glass btn-block');
-    const transport = card(`<div class="card-h"><h3>Transporte do trabalho</h3></div><p class="muted" data-out="tr.badge" style="font-weight:600;color:var(--label)"></p>
-      <div class="list inset">${[['workDays', 'Dias de trabalho por mês', '1', ''], ['busFare', 'Passagem de ônibus', '0.1', 'R$'], ['motoAvg', 'Corrida média de moto', '0.5', 'R$'], ['subFee', 'Assinatura da moto', '0.1', 'R$'], ['motoTrips', 'Corridas de moto (até 15 com 40%)', '1', '']].map(([k, l, st, suf]) => numField(l, `<input type="number" inputmode="decimal" step="${st}" min="0" value="${f.transport[k]}" data-live="transport" data-k="${k}" aria-label="${l}">`, suf)).join('')}</div>
-      <p class="muted" data-out="tr.text"></p>${btn('Aplicar no orçamento', 'applyTransport', {}, 'btn-tint btn-block')}`);
+    const transport = card(`<div class="card-h"><h3>Recarga do ônibus</h3></div><p class="muted">Valor que você coloca no cartão por mês. Corridas de moto (Uber, 99) entram como gasto normal, pelo atalho "Uber / 99" em Finanças.</p>
+      <div class="list inset">${numField('Recarga por mês', `<input type="number" inputmode="decimal" step="1" min="0" value="${f.busRecharge == null ? 220 : f.busRecharge}" data-live="busRecharge" aria-label="Recarga por mês">`, 'R$')}</div>${btn('Colocar nas contas do mês', 'applyTransport', {}, 'btn-tint btn-block')}`);
     return { title: 'Plano Dez → Jan', navTitle: 'Plano Dez → Jan', sub: 'Quitar o amigo em janeiro sem faltar caixa em dezembro', right: '', body: `${hero}${timeline}${incomes}${friend}${food}${bills}${billsBtn}${transport}` };
   }
 };
@@ -2737,10 +2767,7 @@ SCREENS.tetos = {
   label: 'Tetos',
   render() {
     const f = S.finance, spendCats = f.categories.filter(c => !INCOME_CATS.includes(c.name)), incCats = f.categories.filter(c => INCOME_CATS.includes(c.name));
-    const rows = spendCats.map(c => {
-      const sp = spentIn(S, c.name), cap = envelopeCap(S, c.name), over = cap > 0 && sp > cap, pct = cap ? (sp / cap) * 100 : 0;
-      return `<div class="row"><span class="emoji">${esc(c.icon)}</span><button type="button" class="row-main" data-act="catEdit" data-name="${esc(c.name)}"><span class="row-t">${esc(c.name)}</span><span class="row-s">${cap ? `${brl(sp)} de ${brl(cap)}${over ? ` · passou ${brl(sp - cap)}` : ` · resta ${brl(cap - sp)}`}` : `${brl(sp)} · sem teto`}</span>${cap ? bar(pct, over ? 'var(--red)' : pct > 80 ? 'var(--amber-f)' : 'var(--green)') : ''}</button></div>`;
-    }).join('');
+    const rows = spendCats.map(tetoRow).join('');
     const inc = incCats.map(c => row({ lead: `<span class="emoji">${esc(c.icon)}</span>`, title: esc(c.name), trail: `<span class="num pos">${brl(earnedIn(S, c.name))}</span>` })).join('');
     return { title: 'Categorias e tetos', navTitle: 'Tetos', sub: `Gastos de ${monthTitle(monthNow())}`, right: plusBtn('newCat', 'Nova categoria'), body: `${grp('Gastos', rows, 'Toque numa categoria para ajustar o teto do mês.')}${grp('Entradas do mês', inc)}` };
   }
