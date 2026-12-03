@@ -858,6 +858,38 @@ a.xmedia{color:#fff;text-decoration:none}
 .intg-s{margin:12px 0 0;font-size:13px;color:var(--label3);line-height:1.4}
 .intg-d summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6px 0}
 .intg-d ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--label2)}
+.intg-h2{margin:14px 0 6px;font-size:13px;font-weight:650;color:var(--label2)}.intg-t{width:100%;padding:10px 14px}.intg-t+.intg-t{border-top:1px solid var(--sep)}
+/* score de vida, semana, rotina */
+.vida{display:flex;flex-direction:column;gap:14px}
+.vida-score{display:flex;align-items:center;gap:16px;cursor:pointer}
+.vida-score>div:last-child{display:flex;flex-direction:column;gap:2px}
+.vida-n{font-family:var(--round);font-size:28px;font-weight:800}
+.vida-k{font-size:13px;font-weight:650;color:var(--label2);text-transform:uppercase;letter-spacing:.04em}
+.vida-score b{font-size:20px}
+.vida-d{font-size:13px;font-weight:600}.vida-d.up{color:#30d158}.vida-d.down{color:#ff6961}
+.vida-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vb{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border-radius:14px;background:var(--fill);font-weight:650;font-size:14px;color:var(--label);text-align:left}
+.vb .ic{width:20px;height:20px;color:var(--accent);flex:none}
+.sbig{align-items:center;text-align:center;gap:8px}
+.sbig-l{font-size:22px;font-family:var(--round)}
+.sring .ring b{font-family:var(--round);font-size:calc(var(--sz) * .3);font-weight:800;display:block;line-height:1}
+.sring .ring small{font-size:12px;color:var(--label2)}
+.sarea .row-t{display:flex;justify-content:space-between;gap:8px}.sarea .row-t b{font-variant-numeric:tabular-nums}
+.sarea .row-main{gap:4px}
+.wrow .row-trail{display:flex;flex-direction:column;align-items:flex-end;gap:1px}.wrow .row-trail b{font-size:16px;font-variant-numeric:tabular-nums}
+.cmp{font-size:12px;font-weight:650;color:var(--label3)}.cmp.good{color:#30d158}.cmp.bad{color:#ff6961}
+.wsum{flex-direction:row;align-items:center;gap:16px}
+.wsum-t{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--label2)}.wsum-t>b{font-size:20px;color:var(--label)}.wsum-t span b{color:var(--label)}
+.tl{display:flex;flex-direction:column;gap:2px;position:relative}
+.tl::before{content:"";position:absolute;left:73px;top:16px;bottom:16px;width:2px;background:var(--sep)}
+.tl-i{display:grid;grid-template-columns:52px 44px 1fr auto;align-items:center;gap:4px;padding:6px 0}
+.tl-i time{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;text-align:right;padding-right:6px}
+.tl-dot{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card,var(--solid));box-shadow:0 0 0 1px var(--sep);font-size:17px;justify-self:center}
+.tl-b{display:flex;flex-direction:column;min-width:0;padding:8px 12px;border-radius:14px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge-c)}
+.tl-b b{font-size:15px;overflow:hidden;text-overflow:ellipsis}.tl-b span{font-size:12.5px;color:var(--label2)}
+.tl-i.fixed .tl-b{background:transparent;box-shadow:inset 0 0 0 1px var(--sep)}.tl-i.fixed .tl-b b{color:var(--label2);font-weight:600}
+.tin{background:var(--fill);border:0;border-radius:10px;padding:6px 8px;color:var(--label);font:inherit;font-variant-numeric:tabular-nums}
+.tl-b{text-align:left;align-items:flex-start}
 
 </style>
 </head>
@@ -1783,6 +1815,7 @@ A.seg = el => {
   else if (name === 'nbmode') ui.nbMode = val;
   else if (name === 'theme') { S.settings.theme = val; save(); }
   else if (name === 'fstatus') ui.seg.fstatus = val;
+  else if (name === 'rotDay') { const top = ui.stack[ui.stack.length - 1]; if (top) top.params = { d: val }; ui.rdraft = null; }
   render();
 };
 
@@ -1995,7 +2028,7 @@ SCREENS.hoje = {
       <div class="kpis"><div class="kpi"><span class="k">Dezembro fecha em</span><span class="v num ${res.endingDec < 0 ? 'neg' : 'pos'}">${brlSigned(res.endingDec)}</span></div>
       <div class="kpi"><span class="k">Janeiro sobra</span><span class="v num ${res.janEnding < 0 ? 'neg' : 'pos'}">${brlSigned(res.janEnding)}</span></div></div></button>`;
 
-    return { title: `${greet}${name ? ', ' + esc(name) : ''}`, navTitle: 'Hoje', sub, right: gearBtn, body: `${hero}${workoutCard()}${monthCard()}${agenda}${focus}${dinheiro}` };
+    return { title: `${greet}${name ? ', ' + esc(name) : ''}`, navTitle: 'Hoje', sub, right: gearBtn, body: `${hero}${vidaCard()}${workoutCard()}${monthCard()}${agenda}${focus}${dinheiro}` };
   }
 };
 A.openFin = () => { ui.seg.pessoal = 'financas'; go('pessoal', { force: true }); };
@@ -2109,7 +2142,7 @@ function Timer(key, total, onDone) {
   timers[key] = T; return T;
 }
 const restT = Timer('rest', 60, () => toast('Descanso terminado. Próxima série!'));
-const pomoT = Timer('pomo', 25 * 60, () => { S.pomoSessions = (S.pomoSessions || 0) + 1; commit(); toast('Foco concluído. Hora de uma pausa.'); });
+const pomoT = Timer('pomo', 25 * 60, () => { S.pomoSessions = (S.pomoSessions || 0) + 1; S.pomoLog = S.pomoLog || {}; S.pomoLog[todayISO()] = (S.pomoLog[todayISO()] || 0) + 25; commit(); toast('Foco concluído. Hora de uma pausa.'); });
 ['rest', 'pomo'].forEach(k => {
   const T = timers[k];
   OUT[`${k}.time`] = () => mmss(T.left());
@@ -2954,6 +2987,158 @@ SCREENS.faculdade = {
       body: `${discs}${seg('fstatus', [['open', 'Em aberto'], ['done', 'Concluídas']], st)}${list}${none ? grp('', empty(st === 'done' ? 'Nada concluído ainda' : 'Sem entregas', st === 'done' ? '' : 'Toque em + para cadastrar uma prova ou trabalho.')) : ''}${pomo}` };
   }
 };
+
+/* ============================ SCORE DE VIDA · REVISÃO DA SEMANA · ROTINA INTELIGENTE ============================ */
+Object.assign(ICONS, {
+  chart: ICONS.chart || '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+  bell: ICONS.bell || '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  heart: ICONS.heart || '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z"/>'
+});
+const isoBack = (n, from = todayISO()) => addDaysISO(-n, from);
+const daysRange = (endISO, n) => Array.from({ length: n }, (_, i) => isoBack(n - 1 - i, endISO));
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const cl01 = v => Math.max(0, Math.min(1, v));
+const MOOD_PTS = { '🔥 Focado': 1, '😊 Bem': .85, '⚡ Pilhado': .6, '😴 Cansado': .35 };
+
+/* ---------- números de um período (7 dias terminando em endISO) ---------- */
+function periodStats(endISO) {
+  const days = daysRange(endISO, 7), set = new Set(days), wset = new Set(S.workoutDates || []);
+  const goal = S.health.waterGoalMl || 2500;
+  const water = days.map(d => waterOn(d)), waterDays = water.filter(v => v > 0);
+  const sleep = days.map(d => (S.sleepLog || {})[d]).filter(v => v > 0);
+  const moods = days.map(d => (S.moodLog || {})[d]).filter(Boolean);
+  const exp = (S.transactions || []).filter(t => t.type === 'expense' && set.has(t.dateISO)).reduce((a, t) => a + Number(t.amount || 0), 0);
+  const inc = (S.transactions || []).filter(t => t.type === 'income' && set.has(t.dateISO)).reduce((a, t) => a + Number(t.amount || 0), 0);
+  const items = agendaItems(S).filter(i => i.date && set.has(i.date) && i.kind !== 'habit' && (i.date < endISO || i.done));
+  const focus = days.reduce((a, d) => a + ((S.pomoLog || {})[d] || 0), 0);
+  return {
+    days, treinos: days.filter(d => wset.has(d)).length, aguaMedia: Math.round(avg(water)), aguaMeta: days.filter((d, i) => water[i] >= goal).length, aguaDias: waterDays.length,
+    sono: sleep.length ? Math.round(avg(sleep) * 10) / 10 : null, humor: moods.length ? avg(moods.map(m => MOOD_PTS[m] ?? .6)) : null, humorDias: moods.length,
+    gastos: exp, entradas: inc, feitas: items.filter(i => i.done).length, total: items.length, foco: focus,
+    atrasadas: agendaItems(S).filter(i => !i.done && i.date && i.date < todayISO() && i.kind !== 'habit').length
+  };
+}
+/* ---------- score de vida: média ponderada de 5 áreas ---------- */
+function lifeScore(endISO = todayISO()) {
+  const s = periodStats(endISO), goal = S.health.waterGoalMl || 2500;
+  const budget = Object.entries(S.finance.budgets || {}).filter(([k, v]) => v > 0 && !/Renda|Benef|13º/.test(k)).reduce((a, [, v]) => a + v, 0);
+  const weekBudget = budget ? budget * 7 / 30 : 0;
+  const areas = [
+    { k: 'treino', l: 'Treino', ic: 'dumbbell', c: 'var(--emerald)', w: 22, v: cl01(s.treinos / 4), d: `${s.treinos} de 4 na semana` },
+    { k: 'saude', l: 'Água e sono', ic: 'drop', c: 'var(--sky)', w: 20, v: (cl01(s.aguaMedia / goal) * .6 + (s.sono == null ? .5 : cl01(1 - Math.abs(7.5 - s.sono) / 3)) * .4), d: `${(s.aguaMedia / 1000).toFixed(1).replace('.', ',')} L/dia · ${s.sono == null ? 'sono sem registro' : s.sono.toString().replace('.', ',') + ' h de sono'}` },
+    { k: 'dinheiro', l: 'Dinheiro', ic: 'wallet', c: 'var(--amber)', w: 20, v: weekBudget ? cl01(1.25 - s.gastos / weekBudget * .75) : .7, d: weekBudget ? `${brl(s.gastos)} gastos · teto da semana ${brl(weekBudget)}` : `${brl(s.gastos)} gastos` },
+    { k: 'tarefas', l: 'Faculdade e trabalho', ic: 'cap', c: 'var(--violet)', w: 23, v: cl01((s.total ? s.feitas / s.total : .7) - s.atrasadas * .12 + Math.min(.15, s.foco / 600)), d: `${s.feitas}/${s.total} concluídas${s.atrasadas ? ` · ${s.atrasadas} atrasada${s.atrasadas > 1 ? 's' : ''}` : ''}${s.foco ? ` · ${Math.round(s.foco / 60 * 10) / 10} h de foco` : ''}` },
+    { k: 'humor', l: 'Humor', ic: 'heart', c: '#ff375f', w: 15, v: s.humor == null ? .6 : s.humor, d: s.humorDias ? `${s.humorDias} dia${s.humorDias > 1 ? 's' : ''} registrados` : 'registre como você está na tela Hoje' }
+  ];
+  const score = Math.round(areas.reduce((a, x) => a + x.v * x.w, 0) / areas.reduce((a, x) => a + x.w, 0) * 100);
+  return { score, areas, s };
+}
+const scoreLabel = v => v >= 85 ? 'Excelente' : v >= 70 ? 'Muito bom' : v >= 55 ? 'No caminho' : v >= 40 ? 'Atenção' : 'Hora de ajustar';
+const scoreColor = v => v >= 70 ? '#30d158' : v >= 50 ? '#ffd60a' : '#ff453a';
+function scoreTips(r) {
+  const tips = [], a = Object.fromEntries(r.areas.map(x => [x.k, x]));
+  if (a.treino.v < .75) tips.push(['dumbbell', `Faltam ${Math.max(1, 4 - r.s.treinos)} treino${4 - r.s.treinos > 1 ? 's' : ''} para fechar a meta da semana.`]);
+  if (r.s.aguaMedia < (S.health.waterGoalMl || 2500) * .8) tips.push(['drop', 'Sua água está abaixo da meta. Deixe uma garrafa à vista e use os botões rápidos.']);
+  if (r.s.sono != null && r.s.sono < 6.5) tips.push(['moon', 'Você está dormindo pouco. Tente adiantar o horário de dormir em 30 minutos.']);
+  if (r.s.atrasadas) tips.push(['cap', `${r.s.atrasadas} entrega${r.s.atrasadas > 1 ? 's' : ''} atrasada${r.s.atrasadas > 1 ? 's' : ''}. Monte a rotina de hoje para encaixar um horário para ela${r.s.atrasadas > 1 ? 's' : ''}.`]);
+  if (a.dinheiro.v < .6) tips.push(['wallet', 'Os gastos da semana passaram do ritmo do orçamento. Confira as categorias em Finanças.']);
+  if (!r.s.humorDias) tips.push(['heart', 'Registre seu humor na tela Hoje. Ele entra no score.']);
+  return tips.slice(0, 4);
+}
+function scoreRing(v, size = 132) { return `<div class="sring" style="--sz:${size}px;--sc:${scoreColor(v)}">${ring(v / 100, { size, stroke: 9, color: scoreColor(v), center: `<b>${v}</b><small>de 100</small>` })}</div>`; }
+function vidaCard() {
+  const r = lifeScore(), prev = lifeScore(isoBack(7)).score, diff = r.score - prev, rt = (S.routine || []).filter(x => x.date === todayISO());
+  return card(`<div class="vida">
+    <div class="vida-score" data-open="score">${ring(r.score / 100, { size: 86, stroke: 9, color: scoreColor(r.score), center: `<b class="vida-n">${r.score}</b>` })}<div><span class="vida-k">Score de vida</span><b>${scoreLabel(r.score)}</b><span class="vida-d ${diff >= 0 ? 'up' : 'down'}">${diff === 0 ? 'igual à semana passada' : `${diff > 0 ? '▲' : '▼'} ${Math.abs(diff)} vs. semana passada`}</span></div></div>
+    <div class="vida-btns"><button type="button" class="vb" data-act="openRotina">${ico('sparkle')}<span>${rt.length ? `Rotina de hoje · ${rt.length}` : 'Montar meu dia'}</span></button><button type="button" class="vb" data-act="openSemana">${ico('chart')}<span>Revisão da semana</span></button></div></div>`, 'vida-card', 'score');
+}
+A.openRotina = () => push('rotina', { d: todayISO() });
+A.openSemana = () => push('semana');
+SCREENS.score = {
+  label: 'Score',
+  render() {
+    const r = lifeScore(), hist = Array.from({ length: 6 }, (_, i) => ({ l: i === 5 ? 'Agora' : `-${5 - i} sem`, v: lifeScore(isoBack((5 - i) * 7)).score }));
+    const tips = scoreTips(r);
+    return { title: 'Score de vida', sub: 'Últimos 7 dias', body: `
+      <div class="glass card sbig">${scoreRing(r.score, 150)}<b class="sbig-l">${scoreLabel(r.score)}</b><span class="muted">Junta treino, água e sono, dinheiro, faculdade e trabalho, e humor.</span></div>
+      ${grp('Áreas', r.areas.map(a => `<div class="row sarea"><div class="row-lead"><span class="row-ic" style="background:${a.c}">${ico(a.ic)}</span></div><div class="row-main"><span class="row-t">${a.l}<b>${Math.round(a.v * 100)}</b></span>${bar(Math.round(a.v * 100), a.c)}<span class="row-s">${esc(a.d)}</span></div></div>`).join(''))}
+      ${tips.length ? grp('O que melhora sua nota', tips.map(([ic, t]) => `<div class="row"><div class="row-lead"><span class="row-ic" style="background:var(--fill-strong);color:var(--label)">${ico(ic)}</span></div><div class="row-main"><span class="row-t" style="white-space:normal;font-weight:500">${esc(t)}</span></div></div>`).join('')) : ''}
+      ${card(`<div class="card-h"><h3>Evolução</h3></div>${barChart(hist.map((h, i) => ({ label: h.l, v: h.v, today: i === 5 })), 70, 'var(--accent)', v => v)}`)}` };
+  }
+};
+
+/* ---------- revisão da semana ---------- */
+SCREENS.semana = {
+  label: 'Semana',
+  render() {
+    const a = periodStats(todayISO()), b = periodStats(isoBack(7)), r = lifeScore(), rb = lifeScore(isoBack(7));
+    const cmp = (cur, old, better = 'up', fmt = v => v) => { if (cur == null) return '<span class="cmp">—</span>'; if (old == null || cur === old) return `<span class="cmp">${old == null ? 'sem dado anterior' : 'igual'}</span>`; const up = cur > old, good = better === 'up' ? up : !up; return `<span class="cmp ${good ? 'good' : 'bad'}">${up ? '▲' : '▼'} ${fmt(Math.abs(Math.round((cur - old) * 10) / 10))}</span>`; };
+    const line = (ic, c, l, v, cm) => `<div class="row wrow"><div class="row-lead"><span class="row-ic" style="background:${c}">${ico(ic)}</span></div><div class="row-main"><span class="row-t">${l}</span></div><div class="row-trail"><b>${v}</b>${cm}</div></div>`;
+    const d0 = a.days[0].split('-').reverse().slice(0, 2).join('/'), d1 = a.days[6].split('-').reverse().slice(0, 2).join('/');
+    const best = [...r.areas].sort((x, y) => y.v - x.v)[0], worst = [...r.areas].sort((x, y) => x.v - y.v)[0];
+    return { title: 'Revisão da semana', sub: `${d0} a ${d1} · comparada com os 7 dias anteriores`, body: `
+      <div class="glass card wsum"><div>${scoreRing(r.score, 96)}</div><div class="wsum-t"><b>Score ${r.score}</b>${cmp(r.score, rb.score)}<span>Melhor área: <b>${best.l}</b></span><span>Para cuidar: <b>${worst.l}</b></span></div></div>
+      ${grp('Corpo', line('dumbbell', 'var(--emerald)', 'Treinos', a.treinos, cmp(a.treinos, b.treinos)) + line('drop', 'var(--sky)', 'Água por dia', `${(a.aguaMedia / 1000).toFixed(1).replace('.', ',')} L`, cmp(a.aguaMedia / 1000, b.aguaMedia / 1000, 'up', v => v.toString().replace('.', ',') + ' L')) + line('moon', 'var(--indigo)', 'Sono médio', a.sono == null ? '—' : `${String(a.sono).replace('.', ',')} h`, cmp(a.sono, b.sono, 'up', v => String(v).replace('.', ',') + ' h')))}
+      ${grp('Dinheiro', line('wallet', 'var(--amber)', 'Gastos', brl(a.gastos), cmp(a.gastos, b.gastos, 'down', v => brl(v))) + line('plus', '#30d158', 'Entradas', brl(a.entradas), cmp(a.entradas, b.entradas, 'up', v => brl(v))))}
+      ${grp('Faculdade e trabalho', line('check', 'var(--violet)', 'Concluídas', `${a.feitas}/${a.total}`, cmp(a.feitas, b.feitas)) + line('clock', '#ff9f0a', 'Tempo de foco', `${Math.round(a.foco / 6) / 10} h`, cmp(a.foco / 60, b.foco / 60, 'up', v => String(v).replace('.', ',') + ' h')) + (a.atrasadas ? line('bell', '#ff453a', 'Atrasadas agora', a.atrasadas, '') : ''))}
+      ${grp('Bem-estar', line('heart', '#ff375f', 'Humor', a.humor == null ? '—' : `${Math.round(a.humor * 100)}%`, cmp(a.humor == null ? null : Math.round(a.humor * 100), b.humor == null ? null : Math.round(b.humor * 100))))}
+      <button type="button" class="btn btn-primary btn-block" data-act="openRotina">${ico('sparkle')} Montar meu dia com base nisso</button>` };
+  }
+};
+
+/* ---------- rotina inteligente ---------- */
+const hm = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`, toMin = t => { const [h, m] = (t || '0:0').split(':').map(Number); return h * 60 + m; };
+async function buildRoutine(date, useGoogle) {
+  const R = S.routinePrefs || (S.routinePrefs = { wake: '06:30', sleep: '23:00', workStart: '08:00', workEnd: '17:30', workDays: [1, 2, 3, 4, 5], study: 2, treino: true });
+  const dow = new Date(date + 'T12:00:00').getDay(), isWork = R.workDays.includes(dow), now = new Date(), isToday = date === todayISO();
+  let start = toMin(R.wake), end = toMin(R.sleep); if (isToday) start = Math.max(start, Math.ceil((now.getHours() * 60 + now.getMinutes() + 10) / 15) * 15);
+  const busy = [];
+  if (isWork) busy.push([toMin(R.workStart), toMin(R.workEnd), 'Trabalho']);
+  agendaItems(S).forEach(i => { if (i.date === date && i.time && !i.done) busy.push([toMin(i.time), toMin(i.time) + (i.kind === 'study' ? 90 : 45), i.title]); });
+  let gnote = '';
+  if (useGoogle) { try { (await gFreeBusy(date)).forEach(([a, b]) => { const am = a.getHours() * 60 + a.getMinutes(), bm = b.getHours() * 60 + b.getMinutes() || 1440; busy.push([am, bm, 'Google']); }); gnote = 'considerando sua Google Agenda'; } catch (e) { gnote = 'sem a Google Agenda (' + e.message + ')'; } }
+  busy.push([toMin('12:00'), toMin('13:00'), 'Almoço']);
+  busy.sort((a, b) => a[0] - b[0]);
+  const free = []; let cur = start;
+  busy.forEach(([a, b]) => { if (a > cur) free.push([cur, Math.min(a, end)]); cur = Math.max(cur, b); }); if (cur < end) free.push([cur, end]);
+  const take = (mins, prefFrom = 0, prefTo = 1440) => { // primeiro encaixe que cabe, preferindo a janela pedida
+    const tries = [free.filter(f => f[1] > prefFrom && f[0] < prefTo), free];
+    for (const list of tries) for (const f of list) { const s0 = Math.max(f[0], list === tries[0] ? prefFrom : f[0]); if (f[1] - s0 >= mins) { const i = free.indexOf(f), blk = [s0, s0 + mins]; free.splice(i, 1, ...[[f[0], s0], [s0 + mins + 10, f[1]]].filter(x => x[1] - x[0] >= 15)); return blk; } }
+    return null;
+  };
+  const out = [], push_ = (blk, title, icon, why, kind) => { if (blk) out.push({ id: uid() + out.length, date, time: hm(blk[0]), mins: blk[1] - blk[0], title, icon, why, kind }); };
+  push_(take(15, toMin(R.sleep) - 45, toMin(R.sleep)), 'Revisar o dia e planejar amanhã', '📝', 'fecha o dia', 'revisao');
+  const trained = (S.workoutDates || []).includes(date) || agendaItems(S).some(i => i.date === date && /treino|academia|muscula/i.test(i.title)), weekT = periodStats(date).treinos;
+  if (R.treino && !trained && weekT < 5) { const plan = (S.workoutPlans || []).find(p => p.id === S.activeWorkoutPlanId) || (S.workoutPlans || [])[0]; push_(take(60, toMin('17:45'), toMin('21:00')), plan ? plan.name.split('•')[0].trim() : 'Treino', '💪', `${weekT} treino${weekT === 1 ? '' : 's'} na semana até agora`, 'treino'); }
+  const exams = S.studyItems.filter(s => !s.done && s.date && s.date >= date).sort((a, b) => a.date.localeCompare(b.date)).slice(0, R.study);
+  exams.forEach((s, i) => { const d = discName(s.disciplineId) || 'Faculdade', left = Math.round((new Date(s.date) - new Date(date)) / 864e5); push_(take(left <= 2 ? 75 : 50, toMin('19:00'), toMin('22:30')), `Estudar ${d}: ${s.title}`, '📚', left === 0 ? 'é hoje' : left === 1 ? 'é amanhã' : `faltam ${left} dias`, 'estudo'); });
+  const late = agendaItems(S).filter(i => !i.done && i.date && i.date < date && i.kind !== 'habit').slice(0, 2);
+  late.forEach(i => push_(take(45), `Resolver: ${i.title}`, '⏰', 'está atrasada', 'tarefa'));
+  agendaItems(S).filter(i => !i.done && i.date === date && !i.time && i.kind !== 'habit').slice(0, 3).forEach(i => push_(take(30), i.title, i.kind === 'work' ? '💼' : '✅', 'para hoje, sem horário', 'tarefa'));
+  out.sort((a, b) => a.time.localeCompare(b.time));
+  return { blocks: out, busy: busy.filter(b => b[2] !== 'Google' || true), gnote, isWork };
+}
+SCREENS.rotina = {
+  label: 'Rotina',
+  render(params) {
+    const date = (params && params.d) || todayISO(), saved = (S.routine || []).filter(r => r.date === date).sort((a, b) => a.time.localeCompare(b.time)), draft = ui.rdraft && ui.rdraft.date === date ? ui.rdraft : null;
+    const list = draft ? draft.blocks : saved, g = gs(), dl = date === todayISO() ? 'Hoje' : date === addDaysISO(1, todayISO()) ? 'Amanhã' : date.split('-').reverse().slice(0, 2).join('/');
+    const fixed = agendaItems(S).filter(i => i.date === date && i.time && !i.done).map(i => ({ time: i.time, title: i.title, icon: i.kind === 'study' ? '📚' : i.kind === 'work' ? '💼' : '•', fixed: true }));
+    const all = [...list.map(x => ({ ...x })), ...fixed].sort((a, b) => a.time.localeCompare(b.time));
+    const tl = all.length ? `<div class="tl">${all.map(x => `<div class="tl-i ${x.fixed ? 'fixed' : ''}"><time>${x.time}</time><span class="tl-dot">${x.icon}</span><div class="tl-b"><b>${esc(x.title)}</b><span>${x.fixed ? 'já estava na agenda' : `${x.mins} min · ${esc(x.why || '')}`}</span></div>${x.fixed ? '' : `<button type="button" class="nbtn" data-act="rotDel" data-id="${x.id}" aria-label="Tirar">${ico('x')}</button>`}</div>`).join('')}</div>` : `<div class="nempty">${ico('sparkle')}<b>Nada montado ainda</b><span>O app encaixa treino, estudo e pendências nos seus horários livres.</span></div>`;
+    const R = S.routinePrefs || {};
+    return { title: 'Rotina inteligente', sub: dl + (draft ? ' · prévia' : saved.length ? ' · salva' : ''), body: `
+      ${seg('rotDay', [[todayISO(), 'Hoje'], [addDaysISO(1, todayISO()), 'Amanhã']], date)}
+      <div class="btns"><button type="button" class="btn btn-primary" data-act="rotBuild" data-d="${date}">${ico('sparkle')} ${draft || saved.length ? 'Montar de novo' : 'Montar meu dia'}</button>${draft ? `<button type="button" class="btn btn-tint" data-act="rotSave" data-d="${date}">Salvar${g.on ? ' e mandar pra agenda' : ''}</button>` : ''}</div>
+      ${draft && draft.gnote ? `<p class="phint">Montado ${esc(draft.gnote)}.</p>` : ''}
+      ${tl}
+      ${grp('Preferências', `<div class="row"><div class="row-main"><span class="row-t">Acordo</span></div><input type="time" class="tin" data-live="rp" data-k="wake" value="${R.wake || '06:30'}"></div><div class="row"><div class="row-main"><span class="row-t">Durmo</span></div><input type="time" class="tin" data-live="rp" data-k="sleep" value="${R.sleep || '23:00'}"></div><div class="row"><div class="row-main"><span class="row-t">Trabalho (seg a sex)</span></div><input type="time" class="tin" data-live="rp" data-k="workStart" value="${R.workStart || '08:00'}"><span class="muted">às</span><input type="time" class="tin" data-live="rp" data-k="workEnd" value="${R.workEnd || '17:30'}"></div>`, g.on ? 'Os horários ocupados da sua Google Agenda também são respeitados.' : 'Conecte a Google Agenda em Ajustes → Integrações para respeitar seus compromissos de lá.')}` };
+  }
+};
+LIVE.rp = el => { S.routinePrefs = S.routinePrefs || {}; S.routinePrefs[el.dataset.k] = el.value; save(); };
+A.rotBuild = async el => { const d = el.dataset.d; el.disabled = true; const g = gs(); const r = await buildRoutine(d, g.on && GOOGLE_ORIGIN_OK); ui.rdraft = { date: d, ...r }; render(); };
+A.rotSave = el => { const d = el.dataset.d, dr = ui.rdraft; if (!dr) return; S.routine = (S.routine || []).filter(r => r.date !== d && r.date >= isoBack(7)).concat(dr.blocks.map(({ id, date, time, mins, title, icon, why, kind }) => ({ id, date, time, mins, title, icon, why, kind }))); ui.rdraft = null; commit(); toast(gs().on ? 'Rotina salva. Indo para a Google Agenda…' : 'Rotina salva'); if (gs().on && GOOGLE_ORIGIN_OK) gSync(true); };
+A.rotDel = el => { const id = Number(el.dataset.id); if (ui.rdraft) ui.rdraft.blocks = ui.rdraft.blocks.filter(b => b.id !== id); else S.routine = (S.routine || []).filter(b => b.id !== id); commit(); };
 
 /* ============================ NOTAS: dados, lista (hub), menus e exportação ============================ */
 Object.assign(ICONS, {
@@ -4112,7 +4297,8 @@ const GOOGLE_ORIGIN_OK = /^https:\/\/sergiomoraisbezerra-beep\.github\.io$/.test
 const GSCOPES = 'https://www.googleapis.com/auth/calendar.app.created https://www.googleapis.com/auth/calendar.freebusy';
 const GCAL = 'https://www.googleapis.com/calendar/v3';
 const Gx = { token: null, exp: 0, client: null, busy: false };
-const gs = () => S.gsync || (S.gsync = { on: false, calId: '', map: {}, last: 0, err: '' });
+const GKINDS = [['study', 'Provas e entregas'], ['work', 'Demandas de trabalho'], ['bill', 'Contas a pagar'], ['rot', 'Rotina inteligente'], ['habit', 'Hábitos do dia']];
+const gs = () => { const g = S.gsync || (S.gsync = { on: false, calId: '', map: {}, last: 0, err: '' }); if (!g.kinds) g.kinds = { study: true, work: true, bill: true, rot: true, habit: false }; return g; };
 function loadGis() {
   return new Promise((res, rej) => {
     if (window.google && google.accounts && google.accounts.oauth2) return res();
@@ -4149,28 +4335,28 @@ function gEvents() { // o que vai para a agenda
     else { ev.start = { date }; ev.end = { date: addDaysISO(1, date) }; }
     out.push([key, ev]);
   };
-  const from = addDaysISO(-1, todayISO());
+  const from = addDaysISO(-1, todayISO()), K = gs().kinds;
   agendaItems(S).forEach(it => {
-    if (it.done || !it.date || it.date < from) return;
+    if (it.done || !it.date || it.date < from || !K[it.kind]) return;
     if (it.kind === 'study') add(`study:${it.id}`, `📚 ${it.title}${it.tag && it.tag !== 'Faculdade' ? ' · ' + it.tag : ''}`, it.date, it.time, 90, '3', it.time ? [1440, 60] : [900, 2340], 'Faculdade');
     else if (it.kind === 'work') add(`work:${it.id}`, `💼 ${it.title}`, it.date, it.time, 60, '9', it.time ? [15] : [540], 'Trabalho');
     else add(`habit:${it.id}`, it.title, it.date, it.time, 30, '2', it.time ? [10] : [480]);
   });
   const now = new Date();
-  (S.finance.decemberBills || []).forEach(b => { if (b.paid) return; const day = clamp(Number(b.dueDay) || 10, 1, 28), date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(day)}`; if (date < from) return; add(`bill:${b.id}`, `💸 Pagar ${b.name} · ${brl(b.amount)}`, date, '', 0, '11', [900], 'Conta a pagar'); });
-  (S.routine || []).forEach(r => { if (r.date >= from) add(`rot:${r.id}`, `${r.icon || '⏱'} ${r.title}`, r.date, r.time, r.mins, '5', [5], 'Rotina inteligente'); });
+  (K.bill ? S.finance.decemberBills || [] : []).forEach(b => { if (b.paid) return; const day = clamp(Number(b.dueDay) || 10, 1, 28), date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(day)}`; if (date < from) return; add(`bill:${b.id}`, `💸 Pagar ${b.name} · ${brl(b.amount)}`, date, '', 0, '11', [900], 'Conta a pagar'); });
+  (K.rot ? S.routine || [] : []).forEach(r => { if (r.date >= from) add(`rot:${r.id}`, `${r.icon || '⏱'} ${r.title}`, r.date, r.time, r.mins, '5', [5], 'Rotina inteligente'); });
   return out;
 }
-async function gEnsureCal() {
+async function gEnsureCal(interactive) {
   const g = gs();
-  if (g.calId) { try { await gApi(`/calendars/${encodeURIComponent(g.calId)}`); return g.calId; } catch (e) { if (e.status !== 404 && e.status !== 403) throw e; g.calId = ''; g.map = {}; } }
+  if (g.calId) { try { await gApi(`/calendars/${encodeURIComponent(g.calId)}`); return g.calId; } catch (e) { if (e.status !== 404 && e.status !== 403 && e.status !== 410) throw e; g.calId = ''; g.map = {}; if (!interactive) { g.on = false; save(); throw new Error('A agenda Sérgio OS foi apagada no Google. Sincronização pausada.'); } } }
   const c = await gApi('/calendars', { method: 'POST', body: JSON.stringify({ summary: 'Sérgio OS', description: 'Provas, entregas, contas, treinos e rotina — criados pelo app Sérgio OS.', timeZone: TZ }) });
   g.calId = c.id; g.map = {}; save(); return c.id;
 }
-async function gSync(quiet) {
+async function gSync(quiet, interactive) {
   if (Gx.busy) return; Gx.busy = true; const g = gs();
   try {
-    const cal = await gEnsureCal(), want = gEvents(), keys = new Set(want.map(x => x[0])); let made = 0, upd = 0, del = 0;
+    const cal = await gEnsureCal(interactive), want = gEvents(), keys = new Set(want.map(x => x[0])); let made = 0, upd = 0, del = 0;
     for (const [key, ev] of want) {
       const h = hashOf(ev), cur = g.map[key];
       if (cur && cur.h === h) continue;
@@ -4190,9 +4376,10 @@ async function gFreeBusy(dateISO) { // horários ocupados no Google (agenda prin
 }
 A.gConnect = async () => {
   if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; }
-  try { await gToken(true); gs().on = true; save(); toast('Google conectado'); await gSync(false); } catch (e) { toast(e.message); }
+  try { await gToken(true); gs().on = true; save(); toast('Google conectado'); await gSync(false, true); } catch (e) { toast(e.message); }
 };
-A.gSyncNow = () => { if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; } gSync(false); render(); };
+A.gSyncNow = () => { if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; } gSync(false, true); render(); };
+A.gKind = el => { const g = gs(); g.kinds[el.dataset.k] = !g.kinds[el.dataset.k]; save(); render(); if (g.on && GOOGLE_ORIGIN_OK) gSync(false); };
 A.gDisconnect = () => { const g = gs(); g.on = false; Gx.token = null; save(); try { google.accounts.oauth2.revoke && Gx.token && google.accounts.oauth2.revoke(Gx.token); } catch (e) {} toast('Google desconectado. A agenda "Sérgio OS" continua na sua conta.'); render(); };
 const SITE_URL = 'https://sergiomoraisbezerra-beep.github.io/sergio-os/';
 const gWhereSheet = () => `<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Google Agenda"><div class="grab"></div><div class="sh-h"><span></span><h2>Google Agenda</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">OK</button></div><p class="phint" style="font-size:15px">A conexão com o Google funciona no seu app instalado pelo site:</p><a class="btn btn-tint btn-block" href="${SITE_URL}" target="_blank" rel="noopener">Abrir sergiomoraisbezerra-beep.github.io/sergio-os</a><p class="phint">Lá, vá em Ajustes → Integrações e toque em Conectar Google.</p></div>`;
@@ -4215,7 +4402,8 @@ SCREENS.integracoes = {
     const google = card(`<div class="intg-h"><span class="intg-ic gcal">31</span><div><b>Google Agenda</b><span>${g.on ? (g.err ? `<i class="bad">Erro: ${esc(g.err)}</i>` : `Conectado · ${n} ${n === 1 ? 'evento' : 'eventos'}${when ? ` · ${pad(when.getHours())}:${pad(when.getMinutes())}` : ''}`) : 'Não conectado'}</span></div></div>
       <p class="intg-p">Provas, entregas, demandas, contas e a rotina do dia vão para a agenda <b>Sérgio OS</b> na sua conta Google, com lembrete. Como o Google já está no seu iPhone e no tablet, tudo aparece no app Calendário e avisa como notificação normal.</p>
       ${g.on ? `<div class="btns"><button type="button" class="btn btn-primary" data-act="gSyncNow">${Gx.busy ? 'Sincronizando…' : 'Sincronizar agora'}</button><button type="button" class="btn btn-glass" data-act="gDisconnect">Desconectar</button></div>` : `<button type="button" class="btn btn-primary btn-block" data-act="gConnect">Conectar Google</button>`}
-      <p class="intg-s">Se a agenda não aparecer no iPhone: Ajustes do iPhone → Calendário → Contas → Gmail → ative Calendários. No app Calendário, toque em Calendários e marque "Sérgio OS".</p>`);
+      <p class="intg-h2">O que vai para a agenda</p><div class="glass-flat list inset">${GKINDS.map(([k, l]) => `<button type="button" class="ptoggle intg-t" data-act="gKind" data-k="${k}" aria-pressed="${!!g.kinds[k]}"><span><b>${l}</b></span><i></i></button>`).join('')}</div>
+      <p class="intg-s">Desmarcar um tipo tira esses eventos da agenda na próxima sincronização. Se a agenda não aparecer no iPhone: Ajustes do iPhone → Calendário → Contas → Gmail → ative Calendários. No app Calendário, toque em Calendários e marque "Sérgio OS".</p>`);
     const icloud = card(`<div class="intg-h"><span class="intg-ic rem">${ico('ckl')}</span><div><b>Lembretes do iPhone (iCloud)</b><span>Pelo app Atalhos</span></div></div>
       <p class="intg-p">Cada prova, entrega ou tarefa ganha o botão <b>Lembretes</b>. Ele cria o lembrete com data e alerta no app Lembretes, que sincroniza com o iPad e o Mac pelo iCloud.</p>
       <details class="intg-d"><summary>Configurar uma vez (2 minutos)</summary><ol>
