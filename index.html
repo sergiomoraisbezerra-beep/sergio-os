@@ -922,6 +922,34 @@ a.xmedia{color:#fff;text-decoration:none}
 .frow.whenf input:not([type=checkbox]):not([type=range]),.frow.whenf select{background-color:var(--fill);text-align:left;text-align-last:left;padding:0 10px;min-height:42px;border-radius:10px;flex:none;width:100%;min-width:0}
 .frow.whenf .wrep select{padding-right:30px}
 .frow.whenf{padding-top:12px;padding-bottom:12px}
+/* bloqueio por PIN */
+html.locked #app,html.locked #sheets{visibility:hidden}
+.lockv{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));
+  background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 60%),var(--bg);color:var(--label);animation:lkIn .25s ease-out}
+.lockv.setup{background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.lockv.out{opacity:0;transform:scale(1.04);transition:opacity .25s,transform .25s}
+@keyframes lkIn{from{opacity:0}}
+.lk-in{width:min(320px,100%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.lk-ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:var(--fill);color:var(--accent)}.lk-ic .ic{width:28px;height:28px}
+.lk-in h2{margin:6px 0 0;font-family:var(--round);font-size:24px}
+.lk-s{margin:0;min-height:40px;font-size:15px;color:var(--label2);line-height:1.35}
+.lk-dots{display:flex;gap:14px;margin:6px 0 18px;min-height:16px}
+.lk-dots i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.6px var(--label2);transition:background .12s}
+.lk-dots i.on{background:var(--label);box-shadow:none}
+.lk-dots.shake{animation:lkShake .4s}
+@keyframes lkShake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.lk-pad{display:grid;grid-template-columns:repeat(3,76px);gap:16px 24px;justify-content:center}
+.lk-k{width:76px;height:76px;border-radius:50%;background:var(--fill);font-size:30px;font-weight:500;color:var(--label);display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.lk-k:active{background:var(--fill-strong)}.lk-k:disabled{opacity:.35}
+.lk-k.fn{background:transparent}.lk-k.fn .ic{width:30px;height:30px}
+.lk-foot{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px;min-height:44px}
+.lk-link{color:var(--accent);font-weight:600;font-size:15px;min-height:44px;padding:0 12px}
+.lk-ok{min-height:46px;padding:0 20px;border-radius:23px;background:var(--accent);color:var(--on-accent);font-weight:700}
+.lk-ok.danger{background:var(--red);color:#fff}
+.lk-conf{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--label2);width:100%;margin-top:6px}
+.lk-conf input{min-height:46px;border-radius:12px;border:0;background:var(--fill);color:var(--label);font:inherit;font-size:17px;text-align:center;letter-spacing:.1em}
+.lk-conf input.bad{box-shadow:0 0 0 2px var(--red)}
+@media (max-height:640px){.lk-pad{grid-template-columns:repeat(3,64px);gap:10px 20px}.lk-k{width:64px;height:64px;font-size:26px}.lk-ic{display:none}}
 
 </style>
 </head>
@@ -1963,7 +1991,8 @@ const whenVals = (form) => { const e = form.elements; return { date: e.date.valu
 
 /* ============================ Hoje, Ajustes e folhas de itens ============================ */
 const MOODS = ['🔥 Focado', '⚡ Pilhado', '😊 Bem', '😴 Cansado'];
-const gearBtn = `<button type="button" class="nbtn glass" data-act="push" data-to="ajustes" aria-label="Ajustes">${ico('sliders')}</button>`;
+const gearBtnBase = `<button type="button" class="nbtn glass" data-act="push" data-to="ajustes" aria-label="Ajustes">${ico('sliders')}</button>`;
+Object.defineProperty(globalThis, 'gearBtn', { get: () => (S.settings.lock ? `<div class="navbtns"><button type="button" class="nbtn glass" data-act="lockNow" aria-label="Bloquear">${ico('lock')}</button>${gearBtnBase}</div>` : gearBtnBase) });
 const plusBtn = (act, label, data) => `<button type="button" class="nbtn glass accent" data-act="${act}"${dattr(data)} aria-label="${esc(label)}">${ico('plus')}</button>`;
 
 /* ---------- ações de saúde (usadas em Hoje e Pessoal) ---------- */
@@ -2222,6 +2251,7 @@ SCREENS.ajustes = {
     const standalone = window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
     return {
       title: 'Ajustes', navTitle: 'Ajustes', body: `
+      ${lockSettingsHTML()}
       ${grp('Você', row({ title: 'Nome', trail: esc(S.settings.name || 'Sem nome'), act: 'editName', chev: true }))}
       ${grp('Integrações', row({ lead: `<span class="row-ic" style="background:#4285f4">${ico('calendar')}</span>`, title: 'Google Agenda e Lembretes do iPhone', sub: (S.gsync && S.gsync.on) ? 'Google conectado' : 'Avisos no seu celular', act: 'integracoes', chev: true }))}${grp('Aparência', `<div class="row">${seg('theme', [['dark', 'Preto'], ['auto', 'Automático'], ['light', 'Claro']].map(([v, l]) => [v === 'auto' ? 'auto' : v, l]), S.settings.theme || 'dark')}</div>`, 'Preto de verdade, ideal para tela OLED do iPhone. No automático, segue o tema do aparelho.')}
       ${IS_ARTIFACT ? grp('Sincronização', `<div id="syncRow">${syncRowHTML()}</div>`, 'Seus dados ficam numa área privada da sua conta. Só você lê.') : ''}
@@ -4604,6 +4634,145 @@ SCREENS.integracoes = {
   }
 };
 A.integracoes = () => push('integracoes');
+
+/* ============================ SEGURANÇA: PIN (e Face ID no app instalado) ============================
+   O PIN nunca é guardado: só um hash PBKDF2-SHA256 com sal. Erros seguidos travam por um tempo crescente.
+   Bloqueia ao abrir e quando o app volta do fundo depois do tempo escolhido. */
+Object.assign(ICONS, {
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  faceid: '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5c1.4 1.2 3.6 1.2 5 0"/>',
+  backspace: '<path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/>'
+});
+const LOCK_DEV = 'sergio_os_lock_device'; // por aparelho: tentativas e Face ID
+const lockCfg = () => S.settings.lock || null;
+const devGet = () => { try { return JSON.parse(localStorage.getItem(LOCK_DEV) || '{}'); } catch (e) { return {}; } };
+const devSet = o => { try { localStorage.setItem(LOCK_DEV, JSON.stringify({ ...devGet(), ...o })); } catch (e) {} };
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function pinHash(pin, saltB64, iter) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+  return b64(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: unb64(saltB64), iterations: iter }, k, 256));
+}
+const canHash = () => !!(window.crypto && crypto.subtle);
+const L = { locked: false, buf: '', mode: 'unlock', first: '', busy: false, hiddenAt: 0, after: null };
+
+/* ---------- tela de bloqueio ---------- */
+function lockShow(mode = 'unlock', after) {
+  L.mode = mode; L.buf = ''; L.first = ''; L.after = after || null; L.locked = mode === 'unlock';
+  if (L.locked) document.documentElement.classList.add('locked');
+  let el = document.getElementById('lock'); if (!el) { el = document.createElement('div'); el.id = 'lock'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); }
+  lockPaint();
+  if (L.locked && devGet().fid && !lockWait()) setTimeout(() => lockFace(true), 350);
+}
+function lockWait() { const u = devGet().until || 0; return u > Date.now() ? Math.ceil((u - Date.now()) / 1000) : 0; }
+function lockTitle() {
+  if (L.mode === 'set1') return ['Crie um PIN', 'De 4 a 6 números. Ele vai ser pedido sempre que o app abrir.'];
+  if (L.mode === 'set2') return ['Confirme o PIN', 'Digite os mesmos números de novo.'];
+  if (L.mode === 'check') return ['PIN atual', 'Para mudar a segurança, confirme o PIN.'];
+  return [`Olá${S.settings.name ? ', ' + esc(S.settings.name) : ''}`, 'Digite seu PIN para entrar'];
+}
+function lockPaint(msg, shake) {
+  const el = document.getElementById('lock'); if (!el) return;
+  const [t, s] = lockTitle(), w = lockWait(), len = L.mode === 'set1' || L.mode === 'set2' ? 6 : ((lockCfg() || {}).len || 6), fid = L.mode === 'unlock' && devGet().fid;
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', fid ? 'face' : '', '0', 'del'];
+  el.className = 'lockv' + (L.mode === 'unlock' ? '' : ' setup');
+  el.innerHTML = `<div class="lk-in"><div class="lk-ic">${ico('lock')}</div><h2>${t}</h2><p class="lk-s">${w ? `Muitas tentativas. Tente de novo em <b id="lkw">${w}</b> s.` : esc(msg || s)}</p>
+    <div class="lk-dots${shake ? ' shake' : ''}" aria-label="${L.buf.length} números digitados">${Array.from({ length: L.mode === 'set1' ? Math.max(4, L.buf.length) : len }, (_, i) => `<i class="${i < L.buf.length ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="lk-pad">${keys.map(k => k === '' ? '<span></span>' : k === 'del' ? `<button type="button" class="lk-k fn" data-lk="del" aria-label="Apagar">${ico('backspace')}</button>` : k === 'face' ? `<button type="button" class="lk-k fn" data-lk="face" aria-label="Entrar com Face ID">${ico('faceid')}</button>` : `<button type="button" class="lk-k" data-lk="${k}"${w ? ' disabled' : ''}>${k}</button>`).join('')}</div>
+    <div class="lk-foot">${L.mode === 'set1' && L.buf.length >= 4 ? `<button type="button" class="lk-ok" data-lk="ok">Usar estes ${L.buf.length} números</button>` : ''}${L.mode === 'unlock' ? `<button type="button" class="lk-link" data-lk="forgot">Esqueci o PIN</button>` : `<button type="button" class="lk-link" data-lk="cancel">Cancelar</button>`}</div></div>`;
+  if (w) { clearTimeout(L.wt); L.wt = setTimeout(() => lockPaint(), 1000); }
+}
+async function lockKey(k) {
+  if (L.busy || lockWait()) return;
+  if (k === 'del') { L.buf = L.buf.slice(0, -1); return lockPaint(); }
+  if (k === 'face') return lockFace(false);
+  if (k === 'forgot') return lockForgot();
+  if (k === 'cancel') return lockClose();
+  if (k === 'ok') { if (L.mode === 'set1' && L.buf.length >= 4) { L.first = L.buf; L.buf = ''; L.mode = 'set2'; lockPaint(); } return; }
+  if (!/^\d$/.test(k) || L.buf.length >= 6) return;
+  L.buf += k; if (navigator.vibrate) navigator.vibrate(5); lockPaint();
+  if (L.mode === 'set1') { if (L.buf.length === 6) { L.first = L.buf; L.buf = ''; L.mode = 'set2'; setTimeout(lockPaint, 150); } return; }
+  if (L.mode === 'set2') { if (L.buf.length === L.first.length) { if (L.buf === L.first) await lockSave(L.first); else { L.buf = ''; L.first = ''; L.mode = 'set1'; lockPaint('Os números não bateram. Comece de novo.', true); } } return; }
+  const cfg = lockCfg(); if (!cfg || L.buf.length < cfg.len) return;
+  L.busy = true; const ok = (await pinHash(L.buf, cfg.salt, cfg.iter)) === cfg.hash; L.busy = false;
+  if (ok) { devSet({ fails: 0, until: 0 }); if (L.mode === 'check') { const f = L.after; lockClose(); f && f(); } else lockOpen(); return; }
+  const d = devGet(), fails = (d.fails || 0) + 1, until = fails >= 5 ? Date.now() + 30000 * Math.pow(2, Math.floor(fails / 5) - 1) : 0;
+  devSet({ fails, until }); L.buf = ''; lockPaint(fails >= 5 ? '' : `PIN errado${fails >= 3 ? ` · ${5 - fails} ${5 - fails === 1 ? 'tentativa' : 'tentativas'} antes de travar` : ''}`, true);
+  if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+}
+function lockOpen() { L.locked = false; document.documentElement.classList.remove('locked'); const el = document.getElementById('lock'); if (el) { el.classList.add('out'); setTimeout(() => el.remove(), 260); } }
+function lockClose() { const el = document.getElementById('lock'); if (el) el.remove(); L.mode = 'unlock'; }
+async function lockSave(pin) {
+  const salt = b64(crypto.getRandomValues(new Uint8Array(16))), iter = 150000;
+  S.settings.lock = { hash: await pinHash(pin, salt, iter), salt, iter, len: pin.length, auto: (lockCfg() || {}).auto ?? 1, v: 1 };
+  devSet({ fails: 0, until: 0 }); save(); lockClose(); render(); toast('PIN criado. O app vai pedir ao abrir.');
+}
+function lockForgot() {
+  const el = document.getElementById('lock'); if (!el) return;
+  el.querySelector('.lk-in').innerHTML = `<div class="lk-ic">${ico('lock')}</div><h2>Esqueceu o PIN?</h2>
+    <p class="lk-s" style="max-width:320px">Por segurança, não dá para ver nem trocar o PIN sem ele. A saída é apagar os dados deste aparelho e voltar a usar o app do zero${IS_ARTIFACT ? ' (os dados sincronizados na sua conta também têm o PIN, então ele volta junto)' : ', recuperando depois pelo backup exportado, se você tiver um'}.</p>
+    <label class="lk-conf">Para confirmar, digite <b>APAGAR</b><input type="text" id="lkErase" autocomplete="off" autocapitalize="characters"></label>
+    <div class="lk-foot"><button type="button" class="lk-ok danger" data-lk="erase">Apagar dados deste aparelho</button><button type="button" class="lk-link" data-lk="back">Voltar</button></div>`;
+}
+async function lockErase() {
+  const v = (document.getElementById('lkErase') || {}).value || ''; if (v.trim().toUpperCase() !== 'APAGAR') { const i = document.getElementById('lkErase'); if (i) { i.classList.add('bad'); i.focus(); } return; }
+  try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LOCK_DEV); } catch (e) {}
+  try { indexedDB.deleteDatabase('sergio_os_files'); } catch (e) {}
+  location.reload();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-lk]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const k = b.dataset.lk; if (k === 'erase') return lockErase(); if (k === 'back') return lockPaint(); lockKey(k);
+}, true);
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lock') || e.target.id === 'lkErase') return;
+  if (/^\d$/.test(e.key)) { e.preventDefault(); lockKey(e.key); } else if (e.key === 'Backspace') { e.preventDefault(); lockKey('del'); } else if (e.key === 'Enter' && L.mode === 'set1') lockKey('ok'); else if (e.key === 'Escape' && L.mode !== 'unlock') lockClose();
+}, true);
+/* bloqueia de novo quando volta do fundo depois do tempo escolhido */
+document.addEventListener('visibilitychange', () => {
+  const c = lockCfg(); if (!c) return;
+  if (document.hidden) { L.hiddenAt = Date.now(); if (!c.auto) document.documentElement.classList.add('locked'); return; }
+  if (!L.locked && L.hiddenAt && Date.now() - L.hiddenAt >= (c.auto || 0) * 60000) { closeSheet(true); lockShow('unlock'); }
+  else if (!L.locked) document.documentElement.classList.remove('locked');
+});
+
+/* ---------- Face ID / Touch ID (passkey do próprio aparelho, só no app instalado pelo site) ---------- */
+const faceOk = async () => { try { return !IS_ARTIFACT && window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch (e) { return false; } };
+async function lockFace(auto) {
+  const id = devGet().fid; if (!id) return;
+  try { await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: 'public-key', id: unb64(id) }], userVerification: 'required', timeout: 60000 } }); devSet({ fails: 0, until: 0 }); lockOpen(); }
+  catch (e) { if (!auto) lockPaint('Face ID não confirmou. Use o PIN.'); }
+}
+async function faceEnable() {
+  try {
+    const c = await navigator.credentials.create({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), rp: { name: 'Sérgio OS' }, user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'sergio-os', displayName: S.settings.name || 'Sérgio' }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000 } });
+    devSet({ fid: b64(c.rawId) }); toast('Face ID ativado neste aparelho'); render();
+  } catch (e) { toast('Face ID não foi ativado'); }
+}
+
+/* ---------- ajustes ---------- */
+const AUTO_OPTS = [[0, 'Assim que sair'], [1, 'Depois de 1 min'], [5, 'Depois de 5 min'], [15, 'Depois de 15 min'], [60, 'Depois de 1 hora']];
+function lockSettingsHTML() {
+  const c = lockCfg();
+  if (!c) return grp('Segurança', row({ lead: `<span class="row-ic" style="background:#30d158">${ico('lock')}</span>`, title: 'Proteger com PIN', sub: 'Pede um código de 4 a 6 números para abrir o app', act: 'pinSet', chev: true }), canHash() ? '' : 'Seu navegador não permite criar o PIN aqui. Use o app instalado pelo site.');
+  const fid = !!devGet().fid;
+  return grp('Segurança', row({ lead: `<span class="row-ic" style="background:#30d158">${ico('lock')}</span>`, title: 'PIN ativo', sub: `${c.len} números · bloqueia ${(AUTO_OPTS.find(o => o[0] === (c.auto || 0)) || AUTO_OPTS[0])[1].toLowerCase()} do app`, trail: `<button type="button" class="btn btn-tint btn-sm" data-act="lockNow">Bloquear</button>` })
+    + `<div class="row"><div class="row-main"><span class="row-t">Bloquear automaticamente</span></div><select class="tin" data-live="lockAuto" aria-label="Bloquear automaticamente">${AUTO_OPTS.map(([v, l]) => `<option value="${v}"${v === (c.auto || 0) ? ' selected' : ''}>${l.replace('Depois de ', '')}</option>`).join('')}</select></div>`
+    + `<div id="faceRow"></div>`
+    + row({ title: 'Trocar PIN', act: 'pinChange', chev: true }) + row({ title: '<span style="color:var(--red)">Desligar PIN</span>', act: 'pinOff' }),
+    `O PIN fica guardado só como código embaralhado (hash). Ele protege a tela do app; quem tiver acesso ao navegador desbloqueado do aparelho ainda pode ver os dados por ferramentas técnicas.${fid ? '' : ''}`);
+}
+hooks.afterRender.push(key => { if (key !== 'ajustes' || !lockCfg()) return; faceOk().then(ok => { const r = $('#faceRow'); if (!r || !ok) return; const on = !!devGet().fid; r.innerHTML = row({ lead: `<span class="row-ic" style="background:#0a84ff">${ico('faceid')}</span>`, title: 'Face ID neste aparelho', sub: on ? 'Ativado' : 'Entrar sem digitar o PIN', trail: `<button type="button" class="btn btn-tint btn-sm" data-act="${on ? 'faceOff' : 'faceOn'}">${on ? 'Desativar' : 'Ativar'}</button>` }); }); });
+A.pinSet = () => { if (!canHash()) return toast('Este navegador não permite criar o PIN.'); lockShow('set1'); };
+A.pinChange = () => lockShow('check', () => lockShow('set1'));
+A.pinOff = () => lockShow('check', () => { delete S.settings.lock; devSet({ fid: '' }); save(); render(); toast('PIN desligado'); });
+A.lockNow = () => { closeSheet(true); lockShow('unlock'); };
+A.faceOn = () => faceEnable();
+A.faceOff = () => { devSet({ fid: '' }); render(); toast('Face ID desativado'); };
+LIVE.lockAuto = el => { const c = lockCfg(); if (c) { c.auto = Number(el.value); save(); } };
+
+/* ao abrir o app: bloqueia antes de qualquer coisa aparecer */
+if (lockCfg()) { document.documentElement.classList.add('locked'); const go_ = () => lockShow('unlock'); if (document.body) go_(); else document.addEventListener('DOMContentLoaded', go_); }
 
 /* ============================ sincronização (somente quando aberto como artefato) ============================ */
 /* Usa a área privada da conta (db + user). Último a salvar vence; troca por "meta" + pedaços de texto (<256 KiB cada). */
