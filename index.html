@@ -1027,6 +1027,23 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 :root[data-theme="light"] .pm-credito{color:#8a2bc2}:root[data-theme="light"] .pm-debito{color:#0060c7}:root[data-theme="light"] .pm-pix{color:#14843a}:root[data-theme="light"] .pm-dinheiro{color:#8a6d00}
 .pm-conta{background:rgba(142,142,147,.24);color:var(--label)}
 
+.mnav{display:flex;align-items:center;gap:6px;margin:6px 0 12px}
+.mnav-a{flex:none;width:34px;height:34px;border-radius:12px;border:0;background:var(--fill,rgba(255,255,255,.08));color:var(--label);font-size:20px;line-height:1;cursor:pointer}
+.mnav-a:disabled{opacity:.3;cursor:default}
+.mnav-c{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;direction:rtl;padding:2px}
+.mnav-c::-webkit-scrollbar{display:none}
+.mchip{flex:none;direction:ltr;border:0;border-radius:999px;padding:8px 13px;font:600 13px/1 inherit;font-family:inherit;background:var(--fill,rgba(255,255,255,.08));color:var(--label2,rgba(255,255,255,.7));cursor:pointer;text-transform:capitalize}
+.mchip.on{background:var(--accent);color:#fff}
+
+.comp-d{background:none;border:0;padding:0;color:inherit;cursor:pointer;display:grid;justify-items:center;gap:4px;font:inherit}
+.comp-go{font-size:11px;font-weight:700;color:var(--accent)}
+.rep-k{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.rep-n{font-size:13px;color:var(--label2,rgba(255,255,255,.6))}
+.rep-lim{margin-top:14px;display:grid;gap:8px}
+.rep-lines{display:grid;gap:8px;margin-top:12px}
+.rep-lines>div{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.rep-lines span{color:var(--label2,rgba(255,255,255,.65))}
+
 </style>
 </head>
 <body>
@@ -2892,16 +2909,16 @@ function finBody() {
   const rows = row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('target')}</span>`, title: 'Plano Dez → Jan', sub: `Dezembro fecha em ${brlSigned(res.endingDec)}`, trail: `<span class="num ${res.janEnding < 0 ? 'neg' : 'pos'}">${brlSigned(res.janEnding)}</span>`, act: 'push', data: { to: 'plano' }, chev: true })
     + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('bank')}</span>`, title: 'Empréstimos e parcelas', sub: `Saldo devedor ${brl(clt.totalBalance)}`, trail: `<span class="num">${brl(clt.simulatedTotal)}/mês</span>`, act: 'push', data: { to: 'emprestimos' }, chev: true })
     + row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('cart')}</span>`, title: 'Casa e marmitas', sub: `Mercado ${brl(mk)} de ${brl(mkCap)}`, act: 'push', data: { to: 'casa' }, chev: true });
-  return `<div class="cards">${hero}${quick}</div>${typeof bankCardHTML === 'function' ? bankCardHTML() : ''}${typeof compHTML === 'function' ? compHTML() : ''}${tetos}${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em “Lançar” para registrar o primeiro.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}${grp('Planejamento', rows)}`;
+  return `<div class="cards">${hero}${quick}</div>${typeof bankCardHTML === 'function' ? bankCardHTML() : ''}${monthNavHTML()}${typeof compHTML === 'function' ? compHTML() : ''}${tetos}${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em “Lançar” para registrar o primeiro.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}${grp('Planejamento', rows)}`;
 }
 function tetoRow(c) {
-  const sp = spentIn(S, c.name), cap = envelopeCap(S, c.name), over = cap > 0 && sp > cap, pct = cap ? (sp / cap) * 100 : 0;
+  const sp = spentIn(S, c.name, finMonth()), cap = envelopeCap(S, c.name), over = cap > 0 && sp > cap, pct = cap ? (sp / cap) * 100 : 0;
   return `<div class="row"><span class="emoji">${esc(c.icon)}</span><button type="button" class="row-main" data-act="catOpen" data-name="${esc(c.name)}" aria-label="Ver lançamentos de ${esc(c.name)}"><span class="row-t">${esc(c.name)}</span><span class="row-s">${cap ? `${brl(sp)} de ${brl(cap)}${over ? ` · passou ${brl(sp - cap)}` : ` · resta ${brl(cap - sp)}`}` : `${brl(sp)} · sem meta`}</span>${cap ? bar(pct, over ? 'var(--red)' : pct > 80 ? 'var(--amber-f)' : 'var(--green)') : ''}</button><button type="button" class="icbtn catpen" data-act="catEdit" data-name="${esc(c.name)}" aria-label="Editar ${esc(c.name)} e a meta">${ico('pencil')}</button></div>`;
 }
 function finTetos(limit) { // categorias e tetos sempre abertos: as que mais gastaram primeiro
-  const cats = S.finance.categories.filter(c => isSpendCat(c.name)).map(c => ({ c, sp: spentIn(S, c.name), cap: envelopeCap(S, c.name) })).sort((a, b) => (b.cap ? b.sp / b.cap : 0) - (a.cap ? a.sp / a.cap : 0) || b.sp - a.sp);
+  const cats = S.finance.categories.filter(c => isSpendCat(c.name)).map(c => ({ c, sp: spentIn(S, c.name, finMonth()), cap: envelopeCap(S, c.name) })).sort((a, b) => (b.cap ? b.sp / b.cap : 0) - (a.cap ? a.sp / a.cap : 0) || b.sp - a.sp);
   const show = limit ? cats.slice(0, limit) : cats, tot = cats.reduce((a, x) => a + x.sp, 0), cap = cats.reduce((a, x) => a + x.cap, 0);
-  return grp(`Categorias e tetos · ${MONTHS[new Date().getMonth()]}`, show.map(x => tetoRow(x.c)).join(''), `${brl(tot)} de ${brl(cap)} no mês. Toque numa categoria para ajustar o teto.`, cats.length > show.length ? `<button type="button" class="more" data-act="push" data-to="tetos">Ver todas (${cats.length})</button>` : '');
+  return grp(`Categorias e tetos · ${monthTitle(finMonth()).toLowerCase()}`, show.map(x => tetoRow(x.c)).join(''), `${brl(tot)} de ${brl(cap)} no mês. Toque numa categoria para ver os lançamentos.`, cats.length > show.length ? `<button type="button" class="more" data-act="push" data-to="tetos">Ver todas (${cats.length})</button>` : '');
 }
 
 /* ============================ EXTRATO ============================ */
@@ -3169,18 +3186,28 @@ SCREENS.tetos = {
     const f = S.finance, spendCats = f.categories.filter(c => isSpendCat(c.name)), incCats = f.categories.filter(c => INCOME_CATS.includes(c.name));
     const rows = spendCats.map(tetoRow).join('');
     const inc = incCats.map(c => row({ lead: `<span class="emoji">${esc(c.icon)}</span>`, title: esc(c.name), trail: `<span class="num pos">${brl(earnedIn(S, c.name))}</span>` })).join('');
-    return { title: 'Categorias e tetos', navTitle: 'Tetos', sub: `Gastos de ${monthTitle(monthNow())}`, right: plusBtn('newCat', 'Nova categoria'), body: `${grp('Gastos', rows, 'Toque numa categoria para ver os lançamentos. O lápis muda a categoria e a meta.')}${grp('Entradas do mês', inc)}` };
+    return { title: 'Categorias e tetos', navTitle: 'Tetos', sub: `Gastos de ${monthTitle(finMonth())}`, right: plusBtn('newCat', 'Nova categoria'), body: `${monthNavHTML()}${grp('Gastos', rows, 'Toque numa categoria para ver os lançamentos. O lápis muda a categoria e a meta.')}${grp('Entradas do mês', inc)}` };
   }
 };
 
 /* ============================ composição dos gastos (rosca) e tela da categoria ============================ */
 const CAT_PAL = ['#30d158', '#0a84ff', '#ff9f0a', '#bf5af2', '#ff375f', '#64d2ff', '#ffd60a', '#5e5ce6', '#ac8e68', '#ff6961', '#66d4cf', '#8e8e93'];
 const catColor = name => { const i = S.finance.categories.findIndex(c => c.name === name); return CAT_PAL[(i < 0 ? 11 : i) % CAT_PAL.length]; };
+/* mês escolhido para as estatísticas (padrão: o atual) */
+const finMonth = () => ui.finMonth || todayISO().slice(0, 7);
+const shiftMonth = (ym, d) => { let [y, m] = ym.split('-').map(Number); m += d; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return `${y}-${pad(m)}`; };
+function monthNavHTML() {
+  const cur = finMonth(), now = todayISO().slice(0, 7), first = (S.transactions.map(t => t.dateISO || '').filter(Boolean).sort()[0] || now).slice(0, 7);
+  const chips = []; for (let k = now, i = 0; k >= first && i < 12; k = shiftMonth(k, -1), i++) chips.push(k);
+  return `<div class="mnav"><button type="button" class="mnav-a" data-act="finMonth" data-d="-1" aria-label="Mês anterior"${cur <= first ? ' disabled' : ''}>‹</button><div class="mnav-c">${chips.map(k => `<button type="button" class="mchip ${k === cur ? 'on' : ''}" data-act="finMonthSet" data-m="${k}">${MONTHS[Number(k.slice(5)) - 1].slice(0, 3)}${k.slice(0, 4) !== now.slice(0, 4) ? ` ${k.slice(2, 4)}` : ''}</button>`).join('')}</div><button type="button" class="mnav-a" data-act="finMonth" data-d="1" aria-label="Próximo mês"${cur >= now ? ' disabled' : ''}>›</button></div>`;
+}
+A.finMonth = el => { const now = todayISO().slice(0, 7), k = shiftMonth(finMonth(), Number(el.dataset.d)); ui.finMonth = k > now ? now : k; render(); };
+A.finMonthSet = el => { ui.finMonth = el.dataset.m; render(); };
 /* lançamentos de despesa do mês por meio de pagamento: crédito = compras no cartão; débito = conta, Pix e o resto */
-function monthSpend(month = todayISO().slice(0, 7)) {
+function monthSpend(month = finMonth()) {
   const ex = S.transactions.filter(t => t.type === 'expense' && (t.dateISO || '').startsWith(month) && !NON_FLOW.includes(t.category));
   const group = list => { const m = {}; list.forEach(t => { m[t.category] = (m[t.category] || 0) + (Number(t.amount) || 0); }); return Object.entries(m).map(([cat, v]) => ({ cat, v: r2(v) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v); };
-  const open = typeof cardOpen === 'function' ? cardOpen().list.filter(t => !NON_FLOW.includes(t.category)) : [];
+  const open = month === todayISO().slice(0, 7) && typeof cardOpen === 'function' ? cardOpen().list.filter(t => !NON_FLOW.includes(t.category)) : [];
   return { credito: group(open.length ? open : ex.filter(t => t.card)), debito: group(ex.filter(t => !t.card)) };
 }
 function donutSVG(parts, total, label) {
@@ -3189,23 +3216,23 @@ function donutSVG(parts, total, label) {
     : `<circle r="${R}" cx="60" cy="60" fill="none" stroke="var(--fill-strong,rgba(255,255,255,.12))" stroke-width="16"/>`;
   return `<svg viewBox="0 0 120 120" class="donut" role="img" aria-label="${esc(label)}: ${brl(total)}">${arcs}<text x="60" y="56" text-anchor="middle" class="d-l">${esc(label)}</text><text x="60" y="73" text-anchor="middle" class="d-v">${brl(total).replace(/,\d\d$/, '')}</text></svg>`;
 }
-function compBlock(title, parts) {
+function compBlock(title, parts, kind) {
   const total = r2(parts.reduce((s, p) => s + p.v, 0));
   const legend = parts.length ? parts.slice(0, 6).map(p => `<button type="button" class="lg" data-act="catOpen" data-name="${esc(p.cat)}"><i style="background:${catColor(p.cat)}"></i><span class="lg-n">${esc(p.cat)}</span><span class="lg-v num">${brl(p.v)}</span><span class="lg-p">${Math.round(p.v / total * 100)}%</span></button>`).join('') + (parts.length > 6 ? `<span class="lg-more">+ ${parts.length - 6} categorias</span>` : '')
-    : `<span class="lg-empty">Nada no ${title.toLowerCase()} este mês.</span>`;
-  return `<div class="comp"><div class="comp-d">${donutSVG(parts, total, title)}</div><div class="comp-l">${legend}</div></div>`;
+    : `<span class="lg-empty">Nada no ${title.toLowerCase()} neste mês.</span>`;
+  return `<div class="comp"><button type="button" class="comp-d" data-act="finReport" data-k="${kind}" aria-label="Abrir relatório do ${title.toLowerCase()}">${donutSVG(parts, total, title)}<span class="comp-go">Relatório ›</span></button><div class="comp-l">${legend}</div></div>`;
 }
 function compHTML() {
   const m = monthSpend();
-  if (!m.credito.length && !m.debito.length) return '';
-  return grp(`Composição dos gastos · ${MONTHS[new Date().getMonth()].toLowerCase()}`, `<div class="comps">${compBlock('Crédito', m.credito)}${compBlock('Débito', m.debito)}</div>`, 'Crédito = compras que estão usando o limite do cartão agora. Débito = conta, Pix e o que você lançou à mão neste mês. Toque numa categoria para ver os lançamentos.');
+  if (!m.credito.length && !m.debito.length) return grp(`Composição dos gastos · ${monthTitle(finMonth()).toLowerCase()}`, empty('Sem gastos neste mês', 'Escolha outro mês acima.'));
+  return grp(`Composição dos gastos · ${monthTitle(finMonth()).toLowerCase()}`, `<div class="comps">${compBlock('Crédito', m.credito, 'credito')}${compBlock('Débito', m.debito, 'debito')}</div>`, finMonth() === todayISO().slice(0, 7) ? 'Crédito = compras que estão usando o limite do cartão agora. Débito = conta, Pix e o que você lançou à mão no mês. Toque no círculo para o relatório completo.' : 'Crédito = compras no cartão feitas neste mês. Débito = conta, Pix e o que você lançou à mão. Toque no círculo para o relatório completo.');
 }
 A.catOpen = el => push('categoria', { name: el.dataset.name });
 SCREENS.categoria = {
   label: 'Categoria',
   render(params) {
     const name = params && params.name, c = S.finance.categories.find(x => x.name === name);
-    const mNow = todayISO().slice(0, 7), sp = spentIn(S, name), cap = c ? envelopeCap(S, name) : 0, over = cap > 0 && sp > cap;
+    const mNow = finMonth(), sp = spentIn(S, name, mNow), cap = c ? envelopeCap(S, name) : 0, over = cap > 0 && sp > cap;
     const all = S.transactions.filter(t => t.category === name).sort((a, b) => (b.dateISO || '').localeCompare(a.dateISO || '') || b.id - a.id);
     const now = all.filter(t => (t.dateISO || '').startsWith(mNow)), cred = r2(now.filter(t => t.card && t.type === 'expense').reduce((s, t) => s + t.amount, 0));
     const head = card(`<div class="cat-h"><span class="cat-ic" style="background:${catColor(name)}">${esc(c ? c.icon : '🏷️')}</span><div><span class="muted">Gasto em ${monthTitle(mNow).toLowerCase()}</span><div class="num big ${over ? 'neg' : ''}">${brl(sp)}</div></div></div>
@@ -3213,9 +3240,40 @@ SCREENS.categoria = {
       ${cred ? `<div class="muted" style="margin-top:4px">No crédito: ${brl(cred)} · no débito: ${brl(r2(sp - cred))}</div>` : ''}
       ${c ? `<div class="btns" style="margin-top:12px">${btn(`${ico('pencil')} Editar categoria e meta`, 'catEdit', { name }, 'btn-glass')}</div>` : ''}`);
     const by = {}; all.forEach(t => { const k = (t.dateISO || '—').slice(0, 7); (by[k] = by[k] || []).push(t); });
-    const months = Object.keys(by).sort().reverse().slice(0, 6);
-    const lists = months.length ? months.map(k => grp(k === mNow ? 'Este mês' : (k === '—' ? 'Sem data' : monthTitle(k)), by[k].map(txRow).join(''), `${by[k].length} ${by[k].length === 1 ? 'lançamento' : 'lançamentos'} · ${brl(r2(by[k].reduce((s, t) => s + (t.type === 'expense' ? t.amount : 0), 0)))}`)).join('') : empty('Nenhum lançamento', 'Nada nesta categoria ainda.');
+    const months = Object.keys(by).sort().reverse().filter(k => k <= mNow).slice(0, 6);
+    const lists = months.length ? months.map(k => grp(k === todayISO().slice(0, 7) ? 'Este mês' : (k === '—' ? 'Sem data' : monthTitle(k)), by[k].map(txRow).join(''), `${by[k].length} ${by[k].length === 1 ? 'lançamento' : 'lançamentos'} · ${brl(r2(by[k].reduce((s, t) => s + (t.type === 'expense' ? t.amount : 0), 0)))}`)).join('') : empty('Nenhum lançamento', 'Nada nesta categoria ainda.');
     return { title: name || 'Categoria', navTitle: name || 'Categoria', body: `<div class="cards">${head}</div>${lists}` };
+  }
+};
+
+/* relatório do cartão (crédito) ou da conta (débito) no mês escolhido */
+A.finReport = el => push('relatorio', { k: el.dataset.k });
+SCREENS.relatorio = {
+  label: 'Relatório',
+  render(params) {
+    const k = (params && params.k) || 'debito', month = finMonth(), now = todayISO().slice(0, 7), isCard = k === 'credito';
+    const inMonth = S.transactions.filter(t => (t.dateISO || '').startsWith(month));
+    const list = (isCard ? inMonth.filter(t => t.card) : inMonth.filter(t => !t.card)).sort((a, b) => (b.dateISO || '').localeCompare(a.dateISO || '') || b.id - a.id);
+    const out = list.filter(t => t.type === 'expense'), inc = list.filter(t => t.type === 'income');
+    const spend = out.filter(t => !NON_FLOW.includes(t.category)), sum = a => r2(a.reduce((x, t) => x + (Number(t.amount) || 0), 0));
+    const parts = monthSpend(month)[k];
+    const byPay = {}; out.filter(t => !NON_FLOW.includes(t.category)).forEach(t => { const p = payOf(t) || 'outro'; byPay[p] = (byPay[p] || 0) + t.amount; });
+    let head;
+    if (isCard) {
+      const o = month === now ? cardOpen() : null, pct = o && o.limit ? Math.min(100, o.used / o.limit * 100) : 0;
+      head = card(`<div class="rep-k"><div><span class="muted">Compras no cartão em ${monthTitle(month).toLowerCase()}</span><div class="num big">${brl(sum(spend))}</div></div><span class="rep-n">${spend.length} ${spend.length === 1 ? 'compra' : 'compras'}</span></div>
+        ${o ? `<div class="rep-lim"><div class="bk-v"><span class="muted">Limite usado agora</span><b class="num ${pct >= 99 ? 'neg' : ''}">${brl(o.used)}</b></div>${o.limit ? bar(pct, pct >= 90 ? 'var(--red)' : pct > 70 ? 'var(--amber-f)' : 'var(--green)') : ''}<div class="bk-s">${o.limit ? `Limite ${brl(o.limit)} · livre ${brl(o.free || 0)} · ` : ''}${o.list.length} compras em aberto</div></div>` : ''}
+        ${spend.length ? `<div class="bk-s">Maior compra: ${esc(spend.slice().sort((a, b) => b.amount - a.amount)[0].desc)} (${brl(spend.slice().sort((a, b) => b.amount - a.amount)[0].amount)}) · média ${brl(sum(spend) / spend.length)}</div>` : ''}`);
+    } else {
+      const fat = sum(out.filter(t => t.category === 'Fatura do cartão')), trIn = sum(inc.filter(t => t.category === 'Transferências')), trOut = sum(out.filter(t => t.category === 'Transferências'));
+      const conta = ((bk().accounts || []).find(a => a.type === 'BANK') || {});
+      head = card(`<div class="kpis"><div class="kpi"><span class="k">Entradas</span><span class="v num pos">${brl(sum(inc.filter(t => !NON_FLOW.includes(t.category))))}</span></div><div class="kpi"><span class="k">Gastos</span><span class="v num">${brl(sum(spend))}</span></div></div>
+        <div class="rep-lines">${trIn || trOut ? `<div><span>Transferências entre contas suas</span><b class="num">+${brl(trIn)} / −${brl(trOut)}</b></div>` : ''}${fat ? `<div><span>Fatura do cartão paga</span><b class="num">−${brl(fat)}</b></div>` : ''}${Object.keys(byPay).filter(p => p !== 'credito').map(p => `<div><span>${p === 'outro' ? 'Lançado à mão, sem forma' : 'Pago com ' + PAY_LABEL[p]}</span><b class="num">${brl(r2(byPay[p]))}</b></div>`).join('')}${month === now && conta.balance != null ? `<div><span>Saldo da conta agora</span><b class="num ${conta.balance < 0 ? 'neg' : ''}">${brl(conta.balance)}</b></div>` : ''}</div>`);
+    }
+    const cats = parts.length ? grp('Por categoria', `<div class="comp" style="padding:12px 14px">${'<div class="comp-d">' + donutSVG(parts, r2(parts.reduce((x, p) => x + p.v, 0)), isCard ? 'Crédito' : 'Débito') + '</div>'}<div class="comp-l">${parts.map(p => `<button type="button" class="lg" data-act="catOpen" data-name="${esc(p.cat)}"><i style="background:${catColor(p.cat)}"></i><span class="lg-n">${esc(p.cat)}</span><span class="lg-v num">${brl(p.v)}</span><span class="lg-p">${Math.round(p.v / parts.reduce((x, q) => x + q.v, 0) * 100)}%</span></button>`).join('')}</div></div>`) : '';
+    const rows = list.length ? grp(isCard ? 'Compras e lançamentos' : 'Movimentações', list.map(txRow).join(''), `${list.length} ${list.length === 1 ? 'lançamento' : 'lançamentos'}`) : empty('Nada neste mês', 'Escolha outro mês acima.');
+    const title = isCard ? 'Cartão de crédito' : 'Conta e Pix';
+    return { title, navTitle: title, sub: monthTitle(month), body: `${monthNavHTML()}<div class="cards">${head}</div>${cats}${rows}` };
   }
 };
 
