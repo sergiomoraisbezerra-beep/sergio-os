@@ -1000,6 +1000,33 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .bk-s{font-size:13px;color:var(--label2,rgba(255,255,255,.6))}
 .apay.bkt{background:var(--fill-strong,rgba(255,255,255,.16));color:var(--label)}
 
+/* ---- composição dos gastos ---- */
+.comps{display:grid;gap:4px;padding:8px 0}
+.comp{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;padding:8px 14px}
+.comp+.comp{border-top:.5px solid var(--sep,rgba(255,255,255,.12))}
+.donut{width:118px;height:118px;display:block}
+.donut .d-l{font-size:10px;fill:var(--label2,rgba(255,255,255,.6));font-weight:600;letter-spacing:.02em}
+.donut .d-v{font-size:14px;fill:var(--label);font-weight:700}
+.comp-l{display:grid;gap:2px;min-width:0}
+.lg{display:grid;grid-template-columns:10px 1fr auto 34px;gap:8px;align-items:center;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:5px 0;cursor:pointer;min-width:0}
+.lg i{width:10px;height:10px;border-radius:3px}
+.lg-n{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-v{font-size:13px;font-weight:600}
+.lg-p{font-size:12px;color:var(--label2,rgba(255,255,255,.55));text-align:right}
+.lg-more,.lg-empty{font-size:12px;color:var(--label2,rgba(255,255,255,.55))}
+.catpen{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;border:0;background:var(--fill,rgba(255,255,255,.08));color:var(--label2,rgba(255,255,255,.7));cursor:pointer;margin-left:6px}
+.catpen .ic{width:18px;height:18px}
+.cat-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.cat-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px}
+
+.pm{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:3px 6px;border-radius:6px;margin-right:6px;vertical-align:1px}
+.pm-credito{background:rgba(191,90,242,.22);color:#d9a6ff}
+.pm-debito{background:rgba(10,132,255,.22);color:#8cc3ff}
+.pm-pix{background:rgba(48,209,88,.2);color:#7ee6a0}
+.pm-dinheiro{background:rgba(255,214,10,.2);color:#ffe27a}
+:root[data-theme="light"] .pm-credito{color:#8a2bc2}:root[data-theme="light"] .pm-debito{color:#0060c7}:root[data-theme="light"] .pm-pix{color:#14843a}:root[data-theme="light"] .pm-dinheiro{color:#8a6d00}
+.pm-conta{background:rgba(142,142,147,.24);color:var(--label)}
+
 </style>
 </head>
 <body>
@@ -2797,11 +2824,12 @@ function editTx(id, preset) {
       { name: 'amount', label: 'Valor (R$)', type: 'number', required: true, min: 0.01, value: t ? t.amount : (preset && preset.amount) || '' },
       { name: 'type', label: 'Tipo', type: 'seg', options: [['expense', 'Despesa'], ['income', 'Receita']], value: t ? t.type : (preset && preset.type) || 'expense' },
       { name: 'category', label: 'Categoria', type: 'select', options: cats, value: t ? t.category : (preset && preset.category) || 'Mercado & Casa' },
+      { name: 'pay', label: 'Pagou com', type: 'seg', options: [['debito', 'Débito'], ['credito', 'Crédito'], ['pix', 'Pix'], ['dinheiro', 'Dinheiro']], value: t ? (payOf(t) || 'debito') : (preset && preset.pay) || 'pix' },
       { name: 'dateISO', label: 'Data', type: 'date', required: true, value: t ? t.dateISO : todayISO() },
       { name: 'paid', label: 'Já pago ou recebido', type: 'switch', value: t ? t.paid : true }
     ],
     onSubmit: v => {
-      const d = { desc: v.desc, amount: r2(v.amount), type: v.type || 'expense', category: v.category, dateISO: v.dateISO, date: shortDate(v.dateISO), paid: v.paid };
+      const d = { desc: v.desc, amount: r2(v.amount), type: v.type || 'expense', category: v.category, dateISO: v.dateISO, date: shortDate(v.dateISO), paid: v.paid, pay: v.pay || undefined, card: v.pay === 'credito' || undefined };
       if (t) Object.assign(t, d); else S.transactions.unshift({ id: uid(), account: 'checking', recurring: false, ...d });
     },
     onDelete: t ? () => withUndo('Lançamento excluído', () => { S.transactions = S.transactions.filter(x => x.id !== id); }) : null,
@@ -2836,9 +2864,18 @@ function editQuick(id) {
 }
 A.quickEdit = el => editQuick(Number(el.dataset.id) || null);
 A.quickManage = () => openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Atalhos de gasto"><div class="grab"></div><div class="sh-h"><span></span><h2>Atalhos de gasto</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">OK</button></div><div class="glass-flat list inset">${quickList().map(q => row({ lead: `<span class="emoji">${esc(q.icon)}</span>`, title: esc(q.label), sub: `${esc(q.cat)} · ${q.amount ? brl(q.amount) + ' fixo' : 'pergunta o valor'}`, act: 'quickEdit', data: { id: q.id }, chev: true })).join('')}${row({ lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, title: '<span style="color:var(--accent)">Novo atalho</span>', act: 'quickEdit', data: { id: 0 } })}</div></div>`);
+/* forma de pagamento: débito, crédito ou Pix (os do banco vêm sozinhos; os lançados à mão você escolhe) */
+const PAY_LABEL = { debito: 'Débito', credito: 'Crédito', pix: 'Pix', dinheiro: 'Dinheiro', conta: 'Conta' };
+function payOf(t) {
+  if (t.pay) return t.pay;
+  if (t.card) return 'credito';
+  if (t.via === 'bank') return t.category === 'Transferências' || /^Pix\b/i.test(t.desc) ? 'pix' : t.type === 'income' ? 'conta' : 'debito';
+  return '';
+}
 function txRow(t) {
-  const sub = [shortDate(t.dateISO), esc(t.category), t.paid ? '' : 'pendente'].filter(Boolean).join(' · ');
-  return row({ lead: `<span class="emoji">${esc(catIcon(S, t.category))}</span>`, title: esc(t.desc) + (t.via === 'applepay' ? ' <span class="apay">Pay</span>' : '') + (t.via === 'bank' ? ` <span class="apay bkt">${t.card ? 'Crédito' : t.category === 'Transferências' || /^Pix/.test(t.desc) ? 'Pix' : 'Débito'}</span>` : ''), sub, act: 'txEdit', data: { id: t.id }, trail: `<span class="num ${t.type === 'income' ? 'pos' : ''}">${t.type === 'income' ? '+' : '−'}${brl(t.amount)}</span>` });
+  const pm = payOf(t), pmTag = pm ? `<span class="pm pm-${pm}">${PAY_LABEL[pm]}</span>` : '';
+  const sub = pmTag + [shortDate(t.dateISO), esc(t.category), t.paid ? '' : (t.card ? 'na fatura' : 'pendente')].filter(Boolean).join(' · ');
+  return row({ lead: `<span class="emoji">${esc(catIcon(S, t.category))}</span>`, title: esc(t.desc) + (t.via === 'applepay' ? ' <span class="apay">Pay</span>' : ''), sub, act: 'txEdit', data: { id: t.id }, trail: `<span class="num ${t.type === 'income' ? 'pos' : ''}">${t.type === 'income' ? '+' : '−'}${brl(t.amount)}</span>` });
 }
 
 /* ---------- resumo de finanças (aba Pessoal › Finanças) ---------- */
@@ -2855,11 +2892,11 @@ function finBody() {
   const rows = row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('target')}</span>`, title: 'Plano Dez → Jan', sub: `Dezembro fecha em ${brlSigned(res.endingDec)}`, trail: `<span class="num ${res.janEnding < 0 ? 'neg' : 'pos'}">${brlSigned(res.janEnding)}</span>`, act: 'push', data: { to: 'plano' }, chev: true })
     + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('bank')}</span>`, title: 'Empréstimos e parcelas', sub: `Saldo devedor ${brl(clt.totalBalance)}`, trail: `<span class="num">${brl(clt.simulatedTotal)}/mês</span>`, act: 'push', data: { to: 'emprestimos' }, chev: true })
     + row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('cart')}</span>`, title: 'Casa e marmitas', sub: `Mercado ${brl(mk)} de ${brl(mkCap)}`, act: 'push', data: { to: 'casa' }, chev: true });
-  return `<div class="cards">${hero}${quick}</div>${typeof bankCardHTML === 'function' ? bankCardHTML() : ''}${tetos}${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em “Lançar” para registrar o primeiro.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}${grp('Planejamento', rows)}`;
+  return `<div class="cards">${hero}${quick}</div>${typeof bankCardHTML === 'function' ? bankCardHTML() : ''}${typeof compHTML === 'function' ? compHTML() : ''}${tetos}${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em “Lançar” para registrar o primeiro.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}${grp('Planejamento', rows)}`;
 }
 function tetoRow(c) {
   const sp = spentIn(S, c.name), cap = envelopeCap(S, c.name), over = cap > 0 && sp > cap, pct = cap ? (sp / cap) * 100 : 0;
-  return `<div class="row"><span class="emoji">${esc(c.icon)}</span><button type="button" class="row-main" data-act="catEdit" data-name="${esc(c.name)}"><span class="row-t">${esc(c.name)}</span><span class="row-s">${cap ? `${brl(sp)} de ${brl(cap)}${over ? ` · passou ${brl(sp - cap)}` : ` · resta ${brl(cap - sp)}`}` : `${brl(sp)} · sem teto`}</span>${cap ? bar(pct, over ? 'var(--red)' : pct > 80 ? 'var(--amber-f)' : 'var(--green)') : ''}</button></div>`;
+  return `<div class="row"><span class="emoji">${esc(c.icon)}</span><button type="button" class="row-main" data-act="catOpen" data-name="${esc(c.name)}" aria-label="Ver lançamentos de ${esc(c.name)}"><span class="row-t">${esc(c.name)}</span><span class="row-s">${cap ? `${brl(sp)} de ${brl(cap)}${over ? ` · passou ${brl(sp - cap)}` : ` · resta ${brl(cap - sp)}`}` : `${brl(sp)} · sem meta`}</span>${cap ? bar(pct, over ? 'var(--red)' : pct > 80 ? 'var(--amber-f)' : 'var(--green)') : ''}</button><button type="button" class="icbtn catpen" data-act="catEdit" data-name="${esc(c.name)}" aria-label="Editar ${esc(c.name)} e a meta">${ico('pencil')}</button></div>`;
 }
 function finTetos(limit) { // categorias e tetos sempre abertos: as que mais gastaram primeiro
   const cats = S.finance.categories.filter(c => isSpendCat(c.name)).map(c => ({ c, sp: spentIn(S, c.name), cap: envelopeCap(S, c.name) })).sort((a, b) => (b.cap ? b.sp / b.cap : 0) - (a.cap ? a.sp / a.cap : 0) || b.sp - a.sp);
@@ -3103,15 +3140,24 @@ SCREENS.casa = {
 function editCategory(name) {
   const c = name ? S.finance.categories.find(x => x.name === name) : null;
   openForm({
-    title: c ? c.name : 'Nova categoria', autofocus: !c,
+    title: c ? 'Editar categoria' : 'Nova categoria', autofocus: !c,
     fields: [
-      ...(c ? [] : [{ name: 'icon', label: 'Ícone (emoji)', type: 'text', value: '🏷️', maxlength: 4 }, { name: 'name', label: 'Nome', type: 'text', wide: true, required: true, placeholder: 'Nome da categoria' }]),
-      { name: 'cap', label: 'Teto mensal (R$)', type: 'number', min: 0, step: '10', value: c ? envelopeCap(S, c.name) : '' }
+      { name: 'icon', label: 'Ícone (emoji)', type: 'text', value: c ? c.icon : '🏷️', maxlength: 4 },
+      { name: 'name', label: 'Nome', type: 'text', wide: true, required: true, value: c ? c.name : '', placeholder: 'Nome da categoria' },
+      { name: 'cap', label: 'Meta / teto do mês (R$)', type: 'number', min: 0, step: '10', value: c ? envelopeCap(S, c.name) : '' }
     ],
     onSubmit: v => {
-      if (c) { c.budget = v.cap || 0; S.finance.budgets[c.name] = v.cap || 0; return; }
-      if (S.finance.categories.some(x => x.name.toLowerCase() === v.name.toLowerCase())) return 'Já existe uma categoria com esse nome.';
-      S.finance.categories.push({ name: v.name, icon: v.icon || '🏷️', budget: v.cap || 0 }); S.finance.budgets[v.name] = v.cap || 0;
+      const nm = String(v.name || '').trim(); if (!nm) return 'Dê um nome à categoria.';
+      if (S.finance.categories.some(x => x !== c && x.name.toLowerCase() === nm.toLowerCase())) return 'Já existe uma categoria com esse nome.';
+      if (!c) { S.finance.categories.push({ name: nm, icon: v.icon || '🏷️', budget: v.cap || 0 }); S.finance.budgets[nm] = v.cap || 0; return; }
+      const old = c.name;
+      if (nm !== old) { // renomeia em tudo: lançamentos, metas e atalhos
+        S.transactions.forEach(t => { if (t.category === old) t.category = nm; });
+        delete S.finance.budgets[old];
+        (S.finance.quick || []).forEach(q => { if (q.cat === old) q.cat = nm; if (q.category === old) q.category = nm; });
+        const top = ui.stack[ui.stack.length - 1]; if (top && top.name === 'categoria') top.params = { name: nm };
+      }
+      c.name = nm; c.icon = v.icon || c.icon; c.budget = v.cap || 0; S.finance.budgets[nm] = v.cap || 0;
     }
   });
 }
@@ -3123,7 +3169,52 @@ SCREENS.tetos = {
     const f = S.finance, spendCats = f.categories.filter(c => isSpendCat(c.name)), incCats = f.categories.filter(c => INCOME_CATS.includes(c.name));
     const rows = spendCats.map(tetoRow).join('');
     const inc = incCats.map(c => row({ lead: `<span class="emoji">${esc(c.icon)}</span>`, title: esc(c.name), trail: `<span class="num pos">${brl(earnedIn(S, c.name))}</span>` })).join('');
-    return { title: 'Categorias e tetos', navTitle: 'Tetos', sub: `Gastos de ${monthTitle(monthNow())}`, right: plusBtn('newCat', 'Nova categoria'), body: `${grp('Gastos', rows, 'Toque numa categoria para ajustar o teto do mês.')}${grp('Entradas do mês', inc)}` };
+    return { title: 'Categorias e tetos', navTitle: 'Tetos', sub: `Gastos de ${monthTitle(monthNow())}`, right: plusBtn('newCat', 'Nova categoria'), body: `${grp('Gastos', rows, 'Toque numa categoria para ver os lançamentos. O lápis muda a categoria e a meta.')}${grp('Entradas do mês', inc)}` };
+  }
+};
+
+/* ============================ composição dos gastos (rosca) e tela da categoria ============================ */
+const CAT_PAL = ['#30d158', '#0a84ff', '#ff9f0a', '#bf5af2', '#ff375f', '#64d2ff', '#ffd60a', '#5e5ce6', '#ac8e68', '#ff6961', '#66d4cf', '#8e8e93'];
+const catColor = name => { const i = S.finance.categories.findIndex(c => c.name === name); return CAT_PAL[(i < 0 ? 11 : i) % CAT_PAL.length]; };
+/* lançamentos de despesa do mês por meio de pagamento: crédito = compras no cartão; débito = conta, Pix e o resto */
+function monthSpend(month = todayISO().slice(0, 7)) {
+  const ex = S.transactions.filter(t => t.type === 'expense' && (t.dateISO || '').startsWith(month) && !NON_FLOW.includes(t.category));
+  const group = list => { const m = {}; list.forEach(t => { m[t.category] = (m[t.category] || 0) + (Number(t.amount) || 0); }); return Object.entries(m).map(([cat, v]) => ({ cat, v: r2(v) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v); };
+  return { credito: group(ex.filter(t => t.card)), debito: group(ex.filter(t => !t.card)) };
+}
+function donutSVG(parts, total, label) {
+  const R = 42, C = 2 * Math.PI * R; let off = 0;
+  const arcs = total > 0 ? parts.map(p => { const len = (p.v / total) * C, gap = parts.length > 1 ? Math.min(2.2, len * .25) : 0; const a = `<circle r="${R}" cx="60" cy="60" fill="none" stroke="${catColor(p.cat)}" stroke-width="16" stroke-dasharray="${Math.max(0, len - gap)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"><title>${esc(p.cat)}: ${brl(p.v)}</title></circle>`; off += len; return a; }).join('')
+    : `<circle r="${R}" cx="60" cy="60" fill="none" stroke="var(--fill-strong,rgba(255,255,255,.12))" stroke-width="16"/>`;
+  return `<svg viewBox="0 0 120 120" class="donut" role="img" aria-label="${esc(label)}: ${brl(total)}">${arcs}<text x="60" y="56" text-anchor="middle" class="d-l">${esc(label)}</text><text x="60" y="73" text-anchor="middle" class="d-v">${brl(total).replace(/,\d\d$/, '')}</text></svg>`;
+}
+function compBlock(title, parts) {
+  const total = r2(parts.reduce((s, p) => s + p.v, 0));
+  const legend = parts.length ? parts.slice(0, 6).map(p => `<button type="button" class="lg" data-act="catOpen" data-name="${esc(p.cat)}"><i style="background:${catColor(p.cat)}"></i><span class="lg-n">${esc(p.cat)}</span><span class="lg-v num">${brl(p.v)}</span><span class="lg-p">${Math.round(p.v / total * 100)}%</span></button>`).join('') + (parts.length > 6 ? `<span class="lg-more">+ ${parts.length - 6} categorias</span>` : '')
+    : `<span class="lg-empty">Nada no ${title.toLowerCase()} este mês.</span>`;
+  return `<div class="comp"><div class="comp-d">${donutSVG(parts, total, title)}</div><div class="comp-l">${legend}</div></div>`;
+}
+function compHTML() {
+  const m = monthSpend();
+  if (!m.credito.length && !m.debito.length) return '';
+  return grp(`Composição dos gastos · ${MONTHS[new Date().getMonth()].toLowerCase()}`, `<div class="comps">${compBlock('Crédito', m.credito)}${compBlock('Débito', m.debito)}</div>`, 'Crédito = compras no cartão. Débito = conta, Pix e o que você lançou à mão. Toque numa categoria para ver os lançamentos.');
+}
+A.catOpen = el => push('categoria', { name: el.dataset.name });
+SCREENS.categoria = {
+  label: 'Categoria',
+  render(params) {
+    const name = params && params.name, c = S.finance.categories.find(x => x.name === name);
+    const mNow = todayISO().slice(0, 7), sp = spentIn(S, name), cap = c ? envelopeCap(S, name) : 0, over = cap > 0 && sp > cap;
+    const all = S.transactions.filter(t => t.category === name).sort((a, b) => (b.dateISO || '').localeCompare(a.dateISO || '') || b.id - a.id);
+    const now = all.filter(t => (t.dateISO || '').startsWith(mNow)), cred = r2(now.filter(t => t.card && t.type === 'expense').reduce((s, t) => s + t.amount, 0));
+    const head = card(`<div class="cat-h"><span class="cat-ic" style="background:${catColor(name)}">${esc(c ? c.icon : '🏷️')}</span><div><span class="muted">Gasto em ${monthTitle(mNow).toLowerCase()}</span><div class="num big ${over ? 'neg' : ''}">${brl(sp)}</div></div></div>
+      ${cap ? `${bar(cap ? sp / cap * 100 : 0, over ? 'var(--red)' : sp / cap > .8 ? 'var(--amber-f)' : 'var(--green)')}<div class="muted" style="margin-top:6px">Meta ${brl(cap)} · ${over ? `passou ${brl(sp - cap)}` : `resta ${brl(cap - sp)}`}</div>` : '<div class="muted">Sem meta definida</div>'}
+      ${cred ? `<div class="muted" style="margin-top:4px">No crédito: ${brl(cred)} · no débito: ${brl(r2(sp - cred))}</div>` : ''}
+      ${c ? `<div class="btns" style="margin-top:12px">${btn(`${ico('pencil')} Editar categoria e meta`, 'catEdit', { name }, 'btn-glass')}</div>` : ''}`);
+    const by = {}; all.forEach(t => { const k = (t.dateISO || '—').slice(0, 7); (by[k] = by[k] || []).push(t); });
+    const months = Object.keys(by).sort().reverse().slice(0, 6);
+    const lists = months.length ? months.map(k => grp(k === mNow ? 'Este mês' : (k === '—' ? 'Sem data' : monthTitle(k)), by[k].map(txRow).join(''), `${by[k].length} ${by[k].length === 1 ? 'lançamento' : 'lançamentos'} · ${brl(r2(by[k].reduce((s, t) => s + (t.type === 'expense' ? t.amount : 0), 0)))}`)).join('') : empty('Nenhum lançamento', 'Nada nesta categoria ainda.');
+    return { title: name || 'Categoria', navTitle: name || 'Categoria', body: `<div class="cards">${head}</div>${lists}` };
   }
 };
 
