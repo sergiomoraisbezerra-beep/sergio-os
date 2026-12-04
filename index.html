@@ -5471,6 +5471,29 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
   Sync.init();
 })();
 
+/* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
+const BUILD = '1796414974';
+(() => {
+  if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
+  let last = 0;
+  const editing = () => { const a = document.activeElement; return !!(a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) || !!document.querySelector('.sheet') || !!document.getElementById('lock'); };
+  async function check(force) {
+    if (!force && Date.now() - last < 60000) return; last = Date.now();
+    try {
+      const txt = await fetch('./index.html?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '');
+      const m = txt.match(/const BUILD = '(\d+)'/); if (!m || m[1] === BUILD || Number(m[1]) < Number(BUILD)) return;
+      if (navigator.serviceWorker) { try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update())); } catch (e) {} }
+      if (window.caches) { try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) {} }
+      if (editing()) { toast('Tem versão nova do app. Ela entra quando você terminar.'); setTimeout(() => check(true), 30000); return; }
+      try { save(); } catch (e) {}
+      location.reload();
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  window.addEventListener('focus', () => check());
+  setTimeout(() => check(true), 5000);
+})();
+
 </script>
 </body>
 </html>
