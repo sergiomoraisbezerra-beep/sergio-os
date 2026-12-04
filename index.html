@@ -950,6 +950,12 @@ html.locked #app,html.locked #sheets{visibility:hidden}
 .lk-conf input{min-height:46px;border-radius:12px;border:0;background:var(--fill);color:var(--label);font:inherit;font-size:17px;text-align:center;letter-spacing:.1em}
 .lk-conf input.bad{box-shadow:0 0 0 2px var(--red)}
 @media (max-height:640px){.lk-pad{grid-template-columns:repeat(3,64px);gap:10px 20px}.lk-k{width:64px;height:64px;font-size:26px}.lk-ic{display:none}}
+/* campos pequenos dentro de linhas (Ajustes, Rotina): não podem espremer o texto */
+.row>.tin,.row>select.tin,.row>input.tin{flex:none;width:auto;max-width:48%;min-height:36px}
+.row>select.tin{padding-right:28px;text-align:left;text-align-last:left}
+.row>.row-main{flex:1 1 auto;min-width:96px}
+.row>.row-main .row-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row>select.tin{width:fit-content;max-width:52%}
 
 </style>
 </head>
@@ -4757,7 +4763,7 @@ function lockSettingsHTML() {
   if (!c) return grp('Segurança', row({ lead: `<span class="row-ic" style="background:#30d158">${ico('lock')}</span>`, title: 'Proteger com PIN', sub: 'Pede um código de 4 a 6 números para abrir o app', act: 'pinSet', chev: true }), canHash() ? '' : 'Seu navegador não permite criar o PIN aqui. Use o app instalado pelo site.');
   const fid = !!devGet().fid;
   return grp('Segurança', row({ lead: `<span class="row-ic" style="background:#30d158">${ico('lock')}</span>`, title: 'PIN ativo', sub: `${c.len} números · bloqueia ${(AUTO_OPTS.find(o => o[0] === (c.auto || 0)) || AUTO_OPTS[0])[1].toLowerCase()} do app`, trail: `<button type="button" class="btn btn-tint btn-sm" data-act="lockNow">Bloquear</button>` })
-    + `<div class="row"><div class="row-main"><span class="row-t">Bloquear automaticamente</span></div><select class="tin" data-live="lockAuto" aria-label="Bloquear automaticamente">${AUTO_OPTS.map(([v, l]) => `<option value="${v}"${v === (c.auto || 0) ? ' selected' : ''}>${l.replace('Depois de ', '')}</option>`).join('')}</select></div>`
+    + `<div class="row"><div class="row-main"><span class="row-t">Bloquear após</span></div><select class="tin" data-live="lockAuto" aria-label="Bloquear automaticamente">${AUTO_OPTS.map(([v, l]) => `<option value="${v}"${v === (c.auto || 0) ? ' selected' : ''}>${l.replace('Depois de ', '')}</option>`).join('')}</select></div>`
     + `<div id="faceRow"></div>`
     + row({ title: 'Trocar PIN', act: 'pinChange', chev: true }) + row({ title: '<span style="color:var(--red)">Desligar PIN</span>', act: 'pinOff' }),
     `O PIN fica guardado só como código embaralhado (hash). Ele protege a tela do app; quem tiver acesso ao navegador desbloqueado do aparelho ainda pode ver os dados por ferramentas técnicas.${fid ? '' : ''}`);
