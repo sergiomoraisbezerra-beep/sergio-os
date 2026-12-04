@@ -898,6 +898,30 @@ a.xmedia{color:#fff;text-decoration:none}
 .intg-ic.pay.sm{width:26px;height:26px;border-radius:8px}
 .paybtn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border-radius:14px;background:var(--fill);font-weight:650;font-size:14px;color:var(--label);margin-top:4px}
 .apay{display:inline-block;font-size:10px;font-weight:800;padding:1px 5px;border-radius:5px;background:var(--label);color:var(--bg);vertical-align:2px;margin-left:4px}
+/* campo Quando + repetição */
+.whenf{gap:10px;align-items:stretch}
+.wchips,.qdates{display:flex;gap:6px;flex-wrap:wrap}
+.wchip{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:18px;background:var(--fill);font-size:14px;font-weight:600;color:var(--label);position:relative}
+.wchip small{font-size:11.5px;color:var(--label2);font-weight:500}
+.wchip .ic{width:15px;height:15px}
+.wchip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}.wchip[aria-pressed="true"] small{color:inherit;opacity:.8}
+.wchip.sm{min-height:32px;font-size:13px;padding:0 10px}
+.qpick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.wrow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wrow2 label,.wrep,.wuntil{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--label2)}
+.wrow2 input,.wrep select,.wuntil input{min-height:40px;border-radius:10px;background:var(--fill);border:0;padding:0 10px;color:var(--label);font:inherit;font-size:15px;width:100%}
+.wrep span{display:flex;align-items:center;gap:5px}.wrep .ic{width:15px;height:15px}
+.wuntil[hidden]{display:none}.wuntil small{color:var(--label3)}
+.wsum{margin:0;font-size:13px;color:var(--accent);line-height:1.4}
+.repb{display:inline-flex;align-items:center;gap:3px}.repb .ic{width:12px;height:12px}
+.qwork{flex-direction:column;align-items:stretch;gap:6px}.qwork .qrow{display:flex;gap:8px;align-items:center}.qwork .qrow input{flex:1;min-width:0}
+.qdates{padding:0 2px 2px}
+.whenf .wrow2 input,.whenf .wrep select,.whenf .wuntil input{text-align:left;background:var(--fill);min-height:40px;padding:0 10px;border-radius:10px;-webkit-appearance:none;appearance:none}
+.whenf .wrep select{background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") right 8px center/18px no-repeat;padding-right:30px}
+.whenf>.fl{font-weight:600}
+.frow.whenf input:not([type=checkbox]):not([type=range]),.frow.whenf select{background-color:var(--fill);text-align:left;text-align-last:left;padding:0 10px;min-height:42px;border-radius:10px;flex:none;width:100%;min-width:0}
+.frow.whenf .wrep select{padding-right:30px}
+.frow.whenf{padding-top:12px;padding-bottom:12px}
 
 </style>
 </head>
@@ -1525,9 +1549,9 @@ const bmi = h => { const m = (Number(h.height) || 0) / 100; return m > 0 ? Numbe
 function agendaItems(st) {
   const disc = id => (st.disciplines.find(d => d.id === id) || {}).name || '';
   const out = [];
-  st.habits.forEach(h => out.push({ kind: 'habit', id: h.id, title: h.text, date: h.date, time: h.time, done: !!h.done, tag: 'Hábito' }));
-  st.workTasks.forEach(w => out.push({ kind: 'work', id: w.id, title: w.text, date: w.date, time: w.time, done: !!w.done, tag: 'Trabalho', priority: w.priority }));
-  st.studyItems.forEach(s => out.push({ kind: 'study', id: s.id, title: s.title, date: s.date, time: s.time, done: !!s.done, tag: disc(s.disciplineId) || 'Faculdade' }));
+  st.habits.forEach(h => out.push({ kind: 'habit', id: h.id, title: h.text, date: h.date, time: h.time, done: !!h.done, tag: 'Hábito', rep: h.rep }));
+  st.workTasks.forEach(w => out.push({ kind: 'work', id: w.id, title: w.text, date: w.date, time: w.time, done: !!w.done, tag: 'Trabalho', priority: w.priority, rep: w.rep }));
+  st.studyItems.forEach(s => out.push({ kind: 'study', id: s.id, title: s.title, date: s.date, time: s.time, done: !!s.done, tag: disc(s.disciplineId) || 'Faculdade', rep: s.rep }));
   return out;
 }
 
@@ -1781,6 +1805,7 @@ function fieldHTML(f) {
     case 'textarea': return `<label class="frow col"><span class="fl muted">${esc(f.label)}</span><textarea name="${f.name}" id="${id}" rows="${f.rows || 3}" placeholder="${esc(f.placeholder || '')}">${esc(v)}</textarea></label>`;
     case 'range': return `<label class="frow"><span class="fl">${esc(f.label)}</span><input type="range" name="${f.name}" id="${id}" min="${f.min ?? 0}" max="${f.max ?? 100}" step="${f.step ?? 5}" value="${esc(v)}" oninput="this.nextElementSibling.textContent=this.value+'%'"><output style="width:48px;text-align:right;font-variant-numeric:tabular-nums">${esc(v)}%</output></label>`;
     case 'number': return `<label class="frow"><span class="fl">${esc(f.label)}</span><input type="number" inputmode="decimal" name="${f.name}" id="${id}" step="${f.step ?? '0.01'}"${f.min !== undefined ? ` min="${f.min}"` : ''}${f.max !== undefined ? ` max="${f.max}"` : ''} value="${esc(v)}" placeholder="${esc(f.placeholder || '0')}"${req}></label>`;
+    case 'when': return whenFieldHTML(f);
     case 'date': case 'time': return `<label class="frow"><span class="fl">${esc(f.label)}</span><input type="${f.type}" name="${f.name}" id="${id}" value="${esc(v)}"></label>`;
     default: return `<label class="frow ${f.wide ? 'wide' : ''}">${f.wide ? `<span class="sr">${esc(f.label)}</span>` : `<span class="fl">${esc(f.label)}</span>`}<input type="${f.type === 'url' ? 'url' : 'text'}" name="${f.name}" id="${id}" value="${esc(v)}" placeholder="${esc(f.placeholder || (f.wide ? f.label : ''))}"${f.maxlength ? ` maxlength="${f.maxlength}"` : ''}${f.type === 'url' ? ' inputmode="url" autocapitalize="off" autocorrect="off"' : ''} autocomplete="off"${req}></label>`;
   }
@@ -1804,6 +1829,7 @@ function openForm(spec) {
 function collectForm(formEl, spec) {
   const vals = {};
   for (const f of spec.fields) {
+    if (f.type === 'when') { Object.assign(vals, whenVals(formEl)); continue; }
     const el = formEl.elements[f.name]; if (!el) continue;
     if (f.type === 'switch') vals[f.name] = !!el.checked;
     else if (f.type === 'number' || f.type === 'range') { const raw = String(el.value).trim(); vals[f.name] = raw === '' ? null : num(raw, NaN); }
@@ -1872,6 +1898,68 @@ function bindEvents() {
   });
   main.addEventListener('scroll', () => nav.classList.toggle('scrolled', main.scrollTop > 28), { passive: true });
 }
+
+/* ============================ REPETIÇÃO DE TAREFAS (diária, semanal, mensal, trimestral...) ============================ */
+const REPEATS = [['', 'Não repete'], ['daily', 'Todo dia'], ['weekdays', 'Dias úteis (seg a sex)'], ['weekly', 'Toda semana'], ['biweekly', 'A cada 2 semanas'], ['monthly', 'Todo mês'], ['bimonthly', 'A cada 2 meses'], ['quarterly', 'A cada 3 meses (trimestral)'], ['semiannual', 'A cada 6 meses (semestral)'], ['yearly', 'Todo ano']];
+const REP_SHORT = { daily: 'diária', weekdays: 'dias úteis', weekly: 'semanal', biweekly: 'quinzenal', monthly: 'mensal', bimonthly: 'bimestral', quarterly: 'trimestral', semiannual: 'semestral', yearly: 'anual' };
+const REP_MONTHS = { monthly: 1, bimonthly: 2, quarterly: 3, semiannual: 6, yearly: 12 };
+function addMonthsISO(iso, n, anchorDay) { // mantém o dia (31 vira o último dia do mês quando não existe)
+  const d = parseISO(iso), day = anchorDay || d.getDate(), t = new Date(d.getFullYear(), d.getMonth() + n, 1);
+  t.setDate(Math.min(day, new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate())); return isoOf(t);
+}
+function nextRepeat(iso, rep, anchorDay) {
+  if (!iso || !rep) return null;
+  if (rep === 'daily') return addDaysISO(1, iso);
+  if (rep === 'weekly') return addDaysISO(7, iso);
+  if (rep === 'biweekly') return addDaysISO(14, iso);
+  if (rep === 'weekdays') { let n = addDaysISO(1, iso); while ([0, 6].includes(parseISO(n).getDay())) n = addDaysISO(1, n); return n; }
+  if (REP_MONTHS[rep]) return addMonthsISO(iso, REP_MONTHS[rep], anchorDay);
+  return null;
+}
+/* ao concluir uma tarefa que se repete, nasce a próxima (como no app Lembretes); desmarcar desfaz */
+function recurToggle(list, it) {
+  if (!it.rep || !it.date) return null;
+  if (it.done && !it.nextId) {
+    let nd = nextRepeat(it.date, it.rep, it.repDay); const t = todayISO();
+    while (nd && nd <= t && it.rep !== 'yearly' && REP_MONTHS[it.rep] === undefined && it.date < t) nd = nextRepeat(nd, it.rep, it.repDay); // atrasada diária/semanal: pula para a próxima futura
+    if (!nd || (it.repUntil && nd > it.repUntil)) return 'fim';
+    const copy = { ...it, id: uid(), date: nd, done: false, gcalSynced: true }; delete copy.nextId;
+    S[list].push(copy); it.nextId = copy.id; return nd;
+  }
+  if (!it.done && it.nextId) { const c = S[list].find(x => x.id === it.nextId); if (c && !c.done) S[list] = S[list].filter(x => x !== c); delete it.nextId; }
+  return null;
+}
+/* campo "Quando": atalhos de data + data + hora + repetição */
+function whenChips(date, allowNone) {
+  const t = todayISO(), d1 = addDaysISO(1), dow = new Date().getDay(), mon = addDaysISO(((8 - dow) % 7) || 7), sat = addDaysISO(((6 - dow + 7) % 7) || 7);
+  const opts = [[t, 'Hoje'], [d1, 'Amanhã'], ...(sat !== d1 ? [[sat, 'Sábado']] : []), ...(mon !== d1 ? [[mon, 'Segunda']] : []), [addDaysISO(7), 'Daqui 1 semana']]; if (allowNone) opts.push(['', 'Sem data']);
+  return opts.map(([v, l]) => `<button type="button" class="wchip" data-act="whenPick" data-v="${v}" aria-pressed="${v === (date || '')}">${l}${v && l !== 'Hoje' && l !== 'Amanhã' ? `<small>${shortDate(v)}</small>` : ''}</button>`).join('');
+}
+function whenFieldHTML(f) {
+  const v = f.value || {}, date = v.date ?? todayISO(), rep = v.rep || '';
+  return `<div class="frow col whenf" data-none="${f.allowNone ? 1 : ''}"><span class="fl">${esc(f.label || 'Quando')}</span>
+    <div class="wchips">${whenChips(date, f.allowNone)}</div>
+    <div class="wrow2"><label><span>Data</span><input type="date" name="date" value="${esc(date)}" data-act-change="whenDate"></label><label><span>Hora</span><input type="time" name="time" value="${esc(v.time || '')}"></label></div>
+    <label class="wrep"><span>${ico('repeat')} Repetir</span><select name="rep">${REPEATS.map(([k, l]) => `<option value="${k}"${k === rep ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="wuntil"${rep ? '' : ' hidden'}><span>Repetir até</span><input type="date" name="repUntil" value="${esc(v.repUntil || '')}"><small>opcional</small></label>
+    <p class="wsum" aria-live="polite">${whenSummary(date, v.time, rep, v.repUntil)}</p></div>`;
+}
+function whenSummary(date, time, rep, until) {
+  if (!date) return rep ? 'Escolha uma data para a repetição começar.' : 'Sem data: fica na lista "Sem data".';
+  const d = parseISO(date); let s = `${dayLabel(date)}${dayLabel(date).includes(',') ? '' : `, ${d.getDate()} ${MON3[d.getMonth()]}`}${time ? ` às ${time}` : ''}`;
+  if (rep) { const n1 = nextRepeat(date, rep), n2 = n1 && nextRepeat(n1, rep, d.getDate()); s += ` · repete ${REP_SHORT[rep]}${until ? ` até ${shortDate(until)}` : ''}. Próximas: ${[n1, n2].filter(Boolean).map(shortDate).join(', ')}`; }
+  return s;
+}
+function whenRefresh(wrap) {
+  const f = wrap.closest('form'), date = f.elements.date.value, rep = f.elements.rep.value;
+  $$('.wchip', wrap).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === date)));
+  $('.wuntil', wrap).hidden = !rep;
+  $('.wsum', wrap).textContent = whenSummary(date, f.elements.time.value, rep, f.elements.repUntil.value);
+}
+A.whenPick = el => { const wrap = el.closest('.whenf'); wrap.closest('form').elements.date.value = el.dataset.v; whenRefresh(wrap); };
+document.addEventListener('input', e => { const w = e.target.closest && e.target.closest('.whenf'); if (w) whenRefresh(w); });
+document.addEventListener('change', e => { const w = e.target.closest && e.target.closest('.whenf'); if (w) whenRefresh(w); });
+const whenVals = (form) => { const e = form.elements; return { date: e.date.value, time: e.time.value, rep: e.rep.value, repUntil: e.rep.value ? e.repUntil.value : '' }; };
 
 /* ============================ Hoje, Ajustes e folhas de itens ============================ */
 const MOODS = ['🔥 Focado', '⚡ Pilhado', '😊 Bem', '😴 Cansado'];
@@ -1956,11 +2044,10 @@ function editHabit(id) {
     title: h ? 'Editar hábito' : 'Novo hábito', autofocus: !h,
     fields: [
       { name: 'text', label: 'Hábito', type: 'text', wide: true, required: true, value: h ? h.text : '', placeholder: 'Ex.: preparar marmitas' },
-      { name: 'date', label: 'Data', type: 'date', value: h ? h.date : todayISO() },
-      { name: 'time', label: 'Hora', type: 'time', value: h ? h.time : '18:00' },
+      { name: 'when', label: 'Quando', type: 'when', value: h ? { date: h.date, time: h.time, rep: h.rep, repUntil: h.repUntil } : { date: todayISO(), time: '' } },
       ...(h ? [{ name: 'done', label: 'Concluído', type: 'switch', value: h.done }] : [])
     ],
-    onSubmit: v => { if (h) Object.assign(h, { text: v.text, date: v.date, time: v.time, done: v.done }); else S.habits.push({ id: uid(), text: v.text, date: v.date, time: v.time, done: false, gcalSynced: true }); },
+    onSubmit: v => { const d = { text: v.text, date: v.date, time: v.time, rep: v.rep, repUntil: v.repUntil, repDay: v.date ? parseISO(v.date).getDate() : null }; if (h) { Object.assign(h, d); if (v.done !== h.done) { h.done = v.done; recurToggle('habits', h); } } else S.habits.push({ id: uid(), ...d, done: false, gcalSynced: true }); },
     onDelete: h ? () => withUndo('Hábito excluído', () => { S.habits = S.habits.filter(x => x.id !== id); }) : null
   });
 }
@@ -1971,11 +2058,10 @@ function editWork(id) {
     fields: [
       { name: 'text', label: 'Demanda', type: 'text', wide: true, required: true, value: w ? w.text : '', placeholder: 'O que precisa ser feito?' },
       { name: 'priority', label: 'Prioridade', type: 'seg', options: [['alta', 'Alta'], ['media', 'Média'], ['baixa', 'Baixa']], value: w ? w.priority : 'media' },
-      { name: 'date', label: 'Prazo', type: 'date', value: w ? w.date : '' },
-      { name: 'time', label: 'Hora', type: 'time', value: w ? w.time : '' },
+      { name: 'when', label: 'Prazo', type: 'when', allowNone: true, value: w ? { date: w.date, time: w.time, rep: w.rep, repUntil: w.repUntil } : { date: todayISO(), time: '' } },
       ...(w ? [{ name: 'done', label: 'Concluída', type: 'switch', value: w.done }] : [])
     ],
-    onSubmit: v => { const d = { text: v.text, priority: v.priority || 'media', date: v.date, time: v.time }; if (w) Object.assign(w, d, { done: v.done }); else S.workTasks.push({ id: uid(), ...d, done: false, gcalSynced: true }); },
+    onSubmit: v => { if (v.rep && !v.date) return 'Escolha a data em que a repetição começa.'; const d = { text: v.text, priority: v.priority || 'media', date: v.date, time: v.time, rep: v.rep, repUntil: v.repUntil, repDay: v.date ? parseISO(v.date).getDate() : null }; if (w) { Object.assign(w, d); if (v.done !== w.done) { w.done = v.done; recurToggle('workTasks', w); } } else S.workTasks.push({ id: uid(), ...d, done: false, gcalSynced: true }); },
     onDelete: w ? () => withUndo('Demanda excluída', () => { S.workTasks = S.workTasks.filter(x => x.id !== id); }) : null
   });
 }
@@ -1988,18 +2074,17 @@ function editStudy(id, discId) {
       { name: 'title', label: 'Título', type: 'text', wide: true, required: true, value: s ? s.title : '', placeholder: 'Ex.: Prova de Banco de Dados' },
       { name: 'kind', label: 'Tipo', type: 'seg', options: [['Prova', 'Prova'], ['Trabalho', 'Trabalho'], ['Entrega', 'Entrega']], value: s ? (s.kind || 'Entrega') : 'Entrega' },
       { name: 'disciplineId', label: 'Disciplina', type: 'select', options: S.disciplines.map(d => [d.id, d.name]), value: s ? s.disciplineId : (discId || S.disciplines[0].id) },
-      { name: 'date', label: 'Data', type: 'date', value: s ? s.date : addDaysISO(1) },
-      { name: 'time', label: 'Hora', type: 'time', value: s ? s.time : '19:00' },
+      { name: 'when', label: 'Quando', type: 'when', value: s ? { date: s.date, time: s.time, rep: s.rep, repUntil: s.repUntil } : { date: todayISO(), time: '' } },
       ...(s ? [{ name: 'done', label: 'Concluída', type: 'switch', value: s.done }] : [])
     ],
-    onSubmit: v => { const d = { title: v.title, kind: v.kind || 'Entrega', disciplineId: Number(v.disciplineId), date: v.date, time: v.time }; if (s) Object.assign(s, d, { done: v.done }); else S.studyItems.push({ id: uid(), ...d, done: false, gcalSynced: true }); },
+    onSubmit: v => { const d = { title: v.title, kind: v.kind || 'Entrega', disciplineId: Number(v.disciplineId), date: v.date, time: v.time, rep: v.rep, repUntil: v.repUntil, repDay: v.date ? parseISO(v.date).getDate() : null }; if (s) { Object.assign(s, d); if (v.done !== s.done) { s.done = v.done; recurToggle('studyItems', s); } } else S.studyItems.push({ id: uid(), ...d, done: false, gcalSynced: true }); },
     onDelete: s ? () => withUndo('Entrega excluída', () => { S.studyItems = S.studyItems.filter(x => x.id !== id); }) : null
   });
 }
 const EDITORS = { habit: editHabit, work: editWork, study: editStudy };
 const LISTS = { habit: 'habits', work: 'workTasks', study: 'studyItems' };
 A.itemEdit = el => EDITORS[el.dataset.kind](Number(el.dataset.id));
-A.itemToggle = el => { const it = S[LISTS[el.dataset.kind]].find(x => x.id === Number(el.dataset.id)); if (it) { it.done = !it.done; commit(); } };
+A.itemToggle = el => { const L = LISTS[el.dataset.kind], it = S[L].find(x => x.id === Number(el.dataset.id)); if (!it) return; it.done = !it.done; const r = recurToggle(L, it); commit(); if (r && r !== 'fim') toast(`Próxima: ${dayLabel(r)}${dayLabel(r).includes(',') ? '' : ' ' + shortDate(r)}`); else if (r === 'fim') toast('Última repetição concluída'); };
 A.newHabit = () => editHabit(null);
 A.newWork = () => editWork(null);
 A.newStudy = () => editStudy(null);
@@ -2010,6 +2095,7 @@ function itemRow(it, { showDay = false } = {}) {
   const bits = [];
   if (showDay && it.date) bits.push(dayLabel(it.date));
   if (it.time) bits.push(it.time);
+  if (it.rep) bits.push(`<span class="repb">${ico('repeat')}${REP_SHORT[it.rep] || ''}</span>`);
   bits.push(esc(it.tag));
   const sub = (over ? `<span class="neg">Atrasada · ${shortDate(it.date)}</span> · ` : '') + bits.join(' · ');
   const prio = it.priority === 'alta' && !it.done ? `<span class="tag red">Alta</span>` : '';
@@ -2953,7 +3039,7 @@ SCREENS.historico = {
 /* ============================ TRABALHO ============================ */
 F.quickWork = form => {
   const inp = form.elements.text, t = inp.value.trim(); if (!t) return;
-  S.workTasks.push({ id: uid(), text: t, priority: 'media', date: todayISO(), time: '', done: false, gcalSynced: true });
+  S.workTasks.push({ id: uid(), text: t, priority: 'media', date: ui.qwDate === undefined ? todayISO() : ui.qwDate, time: '', done: false, gcalSynced: true }); { const qd = ui.qwDate === undefined ? todayISO() : ui.qwDate; toast(qd ? `Demanda para ${dayLabel(qd).toLowerCase()}` : 'Demanda sem data'); }
   ui.refocus = '#qwText'; commit();
 };
 function editProject(id) {
@@ -2968,6 +3054,8 @@ function editProject(id) {
     onDelete: p ? () => withUndo('Projeto excluído', () => { S.workProjects = S.workProjects.filter(x => x.id !== id); }) : null
   });
 }
+A.qwDate = el => { ui.qwDate = el.dataset.v; ui.refocus = '#qwText'; render(); };
+LIVE.qwDateC = el => { if (el.value) { ui.qwDate = el.value; render(); } };
 A.newProject = () => editProject(null);
 A.projEdit = el => editProject(Number(el.dataset.id));
 A.projStep = el => { const p = S.workProjects.find(x => x.id === Number(el.dataset.id)); if (p) { p.progress = clamp((p.progress || 0) + Number(el.dataset.d), 0, 100); commit(); } };
@@ -2990,7 +3078,7 @@ const safeUrl = u => (/^https?:\/\//i.test(u) ? u : '#');
 SCREENS.trabalho = {
   label: 'Trabalho',
   render() {
-    const t = todayISO(), f = S.workFilter, all = S.workTasks.map(w => ({ kind: 'work', id: w.id, title: w.text, date: w.date, time: w.time, done: !!w.done, tag: 'Trabalho', priority: w.priority }));
+    const t = todayISO(), f = S.workFilter, all = S.workTasks.map(w => ({ kind: 'work', id: w.id, title: w.text, date: w.date, time: w.time, done: !!w.done, tag: 'Trabalho', priority: w.priority, rep: w.rep }));
     const open = all.filter(i => !i.done), done = all.filter(i => i.done);
     const late = open.filter(i => i.date && i.date < t).sort(byTime), today = open.filter(i => i.date === t).sort(byTime), next = open.filter(i => i.date && i.date > t).sort(byTime), nodate = open.filter(i => !i.date);
     const g = (title, list, showDay) => list.length ? grp(title, list.map(i => itemRow(i, { showDay })).join('')) : '';
@@ -2998,7 +3086,9 @@ SCREENS.trabalho = {
       ? g('Atrasadas', late, true) + g('Hoje', today) + g('Próximas', next, true) + g('Sem data', nodate) + g('Concluídas', done.sort(byTime).reverse(), true)
       : g('Atrasadas', late, true) + g('Hoje', today) + g('Próximas', next, true) + g('Sem data', nodate);
     const nothing = !(late.length + today.length + next.length + nodate.length) && (f !== 'all' || !done.length);
-    const quick = `<form class="glass list quick" data-form="quickWork" autocomplete="off"><input type="text" id="qwText" name="text" placeholder="Nova demanda para hoje" aria-label="Nova demanda"><button type="submit" class="btn btn-primary btn-sm">Adicionar</button></form>`;
+    const qd = ui.qwDate === undefined ? t : ui.qwDate, qopts = [[t, 'Hoje'], [addDaysISO(1), 'Amanhã'], ['', 'Sem data']], qcustom = qd && !qopts.some(o => o[0] === qd);
+    const quick = `<form class="glass list quick qwork" data-form="quickWork" autocomplete="off"><div class="qrow"><input type="text" id="qwText" name="text" placeholder="Nova demanda" aria-label="Nova demanda"><button type="submit" class="btn btn-primary btn-sm">Adicionar</button></div>
+      <div class="qdates">${qopts.map(([v, l]) => `<button type="button" class="wchip sm" data-act="qwDate" data-v="${v}" aria-pressed="${v === qd}">${l}</button>`).join('')}<label class="wchip sm qpick" aria-pressed="${qcustom}">${ico('calendar')}<span>${qcustom ? dayLabel(qd) : 'Outra data'}</span><input type="date" data-live="qwDateC" value="${qcustom ? qd : ''}" aria-label="Escolher data"></label><button type="button" class="wchip sm" data-act="newWork">${ico('repeat')}Repetir…</button></div></form>`;
     const projects = grp('Projetos', S.workProjects.map(p => `<div class="row" style="flex-wrap:wrap"><button type="button" class="row-main" data-act="projEdit" data-id="${p.id}"><span class="row-t">${esc(p.name)}</span><span class="row-s">${p.progress}% concluído</span>${bar(p.progress, 'var(--indigo-f)')}</button><div class="stepper"><button type="button" data-act="projStep" data-id="${p.id}" data-d="-5" aria-label="Menos 5%">−</button><output>${p.progress}%</output><button type="button" data-act="projStep" data-id="${p.id}" data-d="5" aria-label="Mais 5%">+</button></div></div>`).join('') + row({ lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, title: '<span style="color:var(--accent)">Novo projeto</span>', act: 'newProject' }));
     const wn = sortNotes(S.notes.filter(n => !n.trashed && n.ctx === 'trabalho'));
     const wnotes = `<section class="grp"><h2 class="grp-h"><span>Notas de trabalho</span>${wn.length > 3 ? `<button type="button" class="linkish" data-act="notesAll" data-ctx="trabalho">Ver todas (${wn.length})</button>` : ''}</h2>${notesList(wn, { newCtx: 'trabalho', limit: 3 })}</section>`;
@@ -3029,7 +3119,7 @@ SCREENS.faculdade = {
   label: 'Faculdade',
   render() {
     const t = todayISO(), st = ui.seg.fstatus || 'open', discName = id => (S.disciplines.find(d => d.id === id) || {}).name || 'Faculdade';
-    const items = S.studyItems.map(s => ({ kind: 'study', id: s.id, title: s.title, date: s.date, time: s.time, done: !!s.done, tag: `${s.kind || 'Entrega'} · ${discName(s.disciplineId)}` }));
+    const items = S.studyItems.map(s => ({ kind: 'study', id: s.id, title: s.title, date: s.date, time: s.time, done: !!s.done, tag: `${s.kind || 'Entrega'} · ${discName(s.disciplineId)}`, rep: s.rep }));
     const open = items.filter(i => !i.done).sort(byTime), done = items.filter(i => i.done).sort(byTime).reverse();
     const late = open.filter(i => i.date && i.date < t), soon = open.filter(i => !i.date || i.date >= t);
     const g = (title, list) => list.length ? grp(title, list.map(i => itemRow(i, { showDay: true })).join('')) : '';
@@ -4288,7 +4378,7 @@ SCREENS.materia = {
     const t = todayISO(), notes = sortNotes(liveNotes().filter(n => n.ctx === 'faculdade' && n.discId === d.id));
     const srcs = S.sources.filter(s => s.discId === d.id).sort((a, b) => b.added - a.added);
     ensureUrls(srcs);
-    const items = S.studyItems.filter(s => s.disciplineId === d.id).map(s => ({ kind: 'study', id: s.id, title: s.title, date: s.date, time: s.time, done: !!s.done, tag: s.kind || 'Entrega' }));
+    const items = S.studyItems.filter(s => s.disciplineId === d.id).map(s => ({ kind: 'study', id: s.id, title: s.title, date: s.date, time: s.time, done: !!s.done, tag: s.kind || 'Entrega', rep: s.rep }));
     const open = items.filter(i => !i.done).sort(byTime), late = open.filter(i => i.date && i.date < t).length;
     const pdfN = srcs.filter(s => s.kind === 'pdf').length;
     const hero = `<div class="glass card mhero" style="--mt:${discTint(d)}"><div class="mhero-ic">${ico('book')}</div><div class="mhero-txt"><b>${esc(d.name)}</b><span>${esc(d.prof || 'Sem professor(a) cadastrado')}</span></div>
