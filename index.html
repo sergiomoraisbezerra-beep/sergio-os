@@ -1972,7 +1972,7 @@ function fieldHTML(f) {
     case 'number': return `<label class="frow"><span class="fl">${esc(f.label)}</span><input type="number" inputmode="decimal" name="${f.name}" id="${id}" step="${f.step ?? '0.01'}"${f.min !== undefined ? ` min="${f.min}"` : ''}${f.max !== undefined ? ` max="${f.max}"` : ''} value="${esc(v)}" placeholder="${esc(f.placeholder || '0')}"${req}></label>`;
     case 'when': return whenFieldHTML(f);
     case 'date': case 'time': return `<label class="frow"><span class="fl">${esc(f.label)}</span><input type="${f.type}" name="${f.name}" id="${id}" value="${esc(v)}"></label>`;
-    default: return `<label class="frow ${f.wide ? 'wide' : ''}">${f.wide ? `<span class="sr">${esc(f.label)}</span>` : `<span class="fl">${esc(f.label)}</span>`}<input type="${f.type === 'url' ? 'url' : 'text'}" name="${f.name}" id="${id}" value="${esc(v)}" placeholder="${esc(f.placeholder || (f.wide ? f.label : ''))}"${f.maxlength ? ` maxlength="${f.maxlength}"` : ''}${f.type === 'url' ? ' inputmode="url" autocapitalize="off" autocorrect="off"' : ''} autocomplete="off"${req}></label>`;
+    default: return `<label class="frow ${f.wide ? 'wide' : ''}">${f.wide ? `<span class="sr">${esc(f.label)}</span>` : `<span class="fl">${esc(f.label)}</span>`}<input type="${['url', 'email', 'password'].includes(f.type) ? f.type : 'text'}" name="${f.name}" id="${id}" value="${esc(v)}" placeholder="${esc(f.placeholder || (f.wide ? f.label : ''))}"${f.maxlength ? ` maxlength="${f.maxlength}"` : ''}${['url', 'email', 'password'].includes(f.type) ? ' autocapitalize="off" autocorrect="off" spellcheck="false"' : ''}${f.type === 'url' ? ' inputmode="url"' : ''} autocomplete="${f.ac || 'off'}"${req}></label>`;
   }
 }
 function openForm(spec) {
@@ -2378,7 +2378,7 @@ A.resetAll = () => {
 };
 function syncRowHTML() {
   const sy = window.Sync ? Sync.info() : { state: 'off' };
-  const map = { off: ['Só neste aparelho', 'Abra pelo link do Claude, logado, para sincronizar entre aparelhos.'], connecting: ['Conectando…', 'Procurando sua conta.'], ok: ['Sincronizado entre seus aparelhos', sy.when ? `Última troca às ${sy.when}` : 'Tudo em dia'], error: ['Sem sincronizar agora', esc(sy.msg || 'Tentando de novo em instantes.')] };
+  const map = { off: ['Só neste aparelho', IS_ARTIFACT ? 'Abra pelo link do Claude, logado, para sincronizar entre aparelhos.' : 'Entre na conta para sincronizar.'], connecting: ['Conectando…', 'Procurando sua conta.'], ok: ['Sincronizado entre seus aparelhos', sy.when ? `Última troca às ${sy.when}` : 'Tudo em dia'], error: ['Sem sincronizar agora', esc(sy.msg || 'Tentando de novo em instantes.')] };
   const [t, s] = map[sy.state] || map.off;
   return row({ lead: `<span class="row-ic" style="background:var(--sky-f)">${ico('cloud')}</span>`, title: t, sub: s });
 }
@@ -2391,7 +2391,7 @@ SCREENS.ajustes = {
       ${lockSettingsHTML()}
       ${grp('Você', row({ title: 'Nome', trail: esc(S.settings.name || 'Sem nome'), act: 'editName', chev: true }))}
       ${grp('Integrações', row({ lead: `<span class="row-ic" style="background:#4285f4">${ico('calendar')}</span>`, title: 'Google Agenda e Lembretes do iPhone', sub: (S.gsync && S.gsync.on) ? 'Google conectado' : 'Avisos no seu celular', act: 'integracoes', chev: true }))}${grp('Aparência', `<div class="row">${seg('theme', [['dark', 'Preto'], ['auto', 'Automático'], ['light', 'Claro']].map(([v, l]) => [v === 'auto' ? 'auto' : v, l]), S.settings.theme || 'dark')}</div>`, 'Preto de verdade, ideal para tela OLED do iPhone. No automático, segue o tema do aparelho.')}
-      ${IS_ARTIFACT ? grp('Sincronização', `<div id="syncRow">${syncRowHTML()}</div>`, 'Seus dados ficam numa área privada da sua conta. Só você lê. Muda na hora nos outros aparelhos abertos pelo mesmo link do Claude.') : grp('Sincronização', row({ lead: `<span class="row-ic" style="background:var(--fill-strong)">${ico('cloud')}</span>`, title: 'Esta versão não sincroniza', sub: 'Abra pelo link do Claude, logado, em todos os aparelhos.' }), 'A versão do GitHub guarda os dados só neste aparelho.')}
+      ${IS_ARTIFACT ? grp('Sincronização', `<div id="syncRow">${syncRowHTML()}</div>`, 'Seus dados ficam numa área privada da sua conta. Só você lê. Muda na hora nos outros aparelhos abertos pelo mesmo link do Claude.') : cloudSettingsHTML()}
       ${!IS_ARTIFACT ? grp('Calendário', row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('calendar')}</span>`, title: 'Enviar ao Calendário do iPhone', sub: 'Hábitos, demandas, provas e contas com data', act: 'exportIcs', chev: true }), 'Cada vez que exportar, apague os eventos antigos do Sérgio OS no Calendário para não duplicar.') : ''}
       ${grp('Seus dados', row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('share')}</span>`, title: 'Exportar backup', sub: 'Arquivo .json com tudo', act: 'exportBackup', chev: true }) + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('doc')}</span>`, title: 'Importar backup', sub: 'Do app antigo ou de outro aparelho', act: 'importBackup', chev: true }) + row({ title: '<span class="neg">Apagar tudo</span>', act: 'resetAll' }))}
       ${!standalone ? grp('Instalar como app', row({ lead: `<span class="row-ic" style="background:var(--accent-f)">${ico('plus')}</span>`, title: 'Tela de Início do iPhone', sub: 'No Safari: toque em Compartilhar, depois em “Adicionar à Tela de Início”.' })) : ''}
@@ -4989,7 +4989,7 @@ function lockAfterSync() {
 }
 /* no link do Claude, a tela só aparece depois de conferir a conta (o PIN pode ter sido criado em outro aparelho) */
 function lockSyncDone() { if (!L.syncWait) return; L.syncWait = false; lockAfterSync(); if (!L.locked && !document.getElementById('lock')) document.documentElement.classList.remove('locked'); }
-if (IS_ARTIFACT && !lockCfg()) { L.syncWait = true; document.documentElement.classList.add('locked'); setTimeout(lockSyncDone, 6000); }
+if ((IS_ARTIFACT || store.get('sergio_os_cloud')) && !lockCfg()) { L.syncWait = true; document.documentElement.classList.add('locked'); setTimeout(lockSyncDone, 6000); }
 
 /* ============================ sincronização (somente quando aberto como artefato) ============================ */
 /* Área privada da conta (db + user). "meta" avisa em tempo real (onSnapshot) que há versão nova; o estado vai em pedaços
@@ -5051,29 +5051,128 @@ const Sync = (() => {
   }
   async function init() { try { await init2(); } finally { lockSyncDone(); } }
   async function init2() {
-    if (!IS_ARTIFACT) return;
-    set('connecting');
-    try {
-      const [d, u] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
-      if (!d || !u) { set('off'); return; }
-      db = d; const id = await u.id(); if (!id) { db = null; set('off'); return; }
-      base = `data/users/${id}`;
-      const dk = Number(store.get(DK)) || 0; if (dk) { dirty = true; localAt = dk; }  // mudanças feitas sem conexão
-      await check();
-      hooks.afterSave.push(() => { dirty = true; localAt = Date.now(); store.set(DK, String(localAt)); clearTimeout(pushT); pushT = setTimeout(push, 700); });
+    if (IS_ARTIFACT) {
+      set('connecting');
+      try {
+        const [d, u] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+        if (!d || !u) { set('off'); return; }
+        const id = await u.id(); if (!id) { set('off'); return; }
+        await start(d, `data/users/${id}`);
+      } catch (e) { db = null; set('off'); }
+      return;
+    }
+    if (window.Cloud) await Cloud.boot();  // versão do site: Firebase, se você entrou na conta
+  }
+  let wired = false;
+  async function start(d, b, firstChoice) {
+    db = d; base = b; lastRemote = ''; set('connecting');
+    const dk = Number(store.get(DK)) || 0; if (dk) { dirty = true; localAt = dk; }  // mudanças feitas sem conexão
+    if (firstChoice) { const m = await readMeta(); if (m && m.dev !== DEVICE) { const pick = await firstChoice(m); if (pick === 'local') { dirty = true; localAt = Date.now(); await push(); } } }
+    await check();
+    if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
+    try { unsub = doc('meta').onSnapshot(s => { if (s && s.metadata && s.metadata.hasPendingWrites) return; onMeta(s && s.exists ? val(s) : null).catch(() => {}); }, () => { unsub = null; }); } catch (e) { unsub = null; }
+    if (!wired) {
+      wired = true;
+      hooks.afterSave.push(() => { if (!db) return; dirty = true; localAt = Date.now(); store.set(DK, String(localAt)); clearTimeout(pushT); pushT = setTimeout(push, 700); });
       const flush = () => { if (dirty) push(); };
       document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); else check(); });
       window.addEventListener('pagehide', flush);
       window.addEventListener('focus', check);
       document.addEventListener('focusout', () => setTimeout(() => { if (pending && !editing()) onMeta(pending); }, 300));
-      try { unsub = doc('meta').onSnapshot(s => { if (s && s.metadata && s.metadata.hasPendingWrites) return; onMeta(s && s.exists ? val(s) : null).catch(() => {}); }, () => { unsub = null; }); } catch (e) { unsub = null; }
-      timer = setInterval(() => { if (pending && !editing()) onMeta(pending); else if (!document.hidden) check(); }, unsub ? 15000 : 5000);
-      if (state === 'connecting') set('ok', hhmm());
-    } catch (e) { db = null; set('off'); }
+      timer = setInterval(() => { if (pending && !editing()) onMeta(pending); else if (!document.hidden) check(); }, 15000);
+    }
+    if (state === 'connecting') set('ok', hhmm());
   }
-  return { init, info, push, check };
+  function stop() { if (unsub) { try { unsub(); } catch (e) {} unsub = null; } db = null; set('off'); }
+  return { init, info, push, check, start, stop };
 })();
 window.Sync = Sync;
+
+/* ============================ NUVEM da versão do site (GitHub): Firebase ============================
+   Conta com e-mail e senha (fica conectada no aparelho). Os dados vão para o Firestore em users/<uid>/s/…,
+   e as regras do banco só deixam cada conta ler e escrever o que é seu. Tempo real pelo onSnapshot. */
+const FB_CFG = { apiKey: 'AIzaSyAPxFWXgDE-ePb83BGCux0Sc7FpQD5rJYw', authDomain: 'sergio-os-516615.firebaseapp.com', projectId: 'sergio-os-516615', appId: '1:475983625069:web:5843e4905b67d7a41e3864' };
+const FB_V = '10.12.2', FB_URL = m => `https://www.gstatic.com/firebasejs/${FB_V}/firebase-${m}.js`;
+const CLOUD_ON = 'sergio_os_cloud', CLOUD_SEEN = 'sergio_os_cloud_seen';
+const Cloud = (() => {
+  let fb = null, auth = null, fs = null, user = null, ready = null;
+  const ok = () => !IS_ARTIFACT && !!FB_CFG.apiKey;
+  async function load() {
+    if (ready) return ready;
+    ready = (async () => {
+      const [app, a, f] = await Promise.all([import(FB_URL('app')), import(FB_URL('auth')), import(FB_URL('firestore'))]);
+      const inst = app.initializeApp(FB_CFG);
+      auth = a.getAuth(inst); fs = f.initializeFirestore(inst, { localCache: f.memoryLocalCache() });
+      fb = { a, f };
+      await new Promise(res => { const off = a.onAuthStateChanged(auth, u => { user = u; off(); res(); }); });
+    })();
+    return ready;
+  }
+  /* mesmo formato que o Sync usa: doc(path).get/set/onSnapshot */
+  const wrap = () => ({
+    doc: path => {
+      const ref = fb.f.doc(fs, path);
+      const snap = s => ({ exists: s.exists(), data: () => s.data(), metadata: s.metadata });
+      return {
+        get: async () => snap(await fb.f.getDoc(ref)),
+        set: v => fb.f.setDoc(ref, v),
+        onSnapshot: (next, err) => fb.f.onSnapshot(ref, { includeMetadataChanges: false }, s => next(snap(s)), err)
+      };
+    }
+  });
+  const choose = m => new Promise(res => {
+    const quando = m.at ? ` (salvos em ${esc(String(m.at).slice(0, 16).replace('T', ' às '))})` : '';
+    openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Qual versão usar"><div class="grab"></div>
+      <div class="sh-h"><span></span><h2>Qual versão usar?</h2><span></span></div>
+      <p class="phint" style="font-size:15px">Sua conta já tem dados de outro aparelho${quando}. Este aparelho também tem dados.</p>
+      <button type="button" class="btn btn-primary btn-block" data-act="cloudPick" data-v="cloud">Usar os da nuvem (recomendado)</button>
+      <button type="button" class="btn btn-glass btn-block" data-act="cloudPick" data-v="local" style="margin-top:10px">Substituir a nuvem pelos deste aparelho</button>
+      <p class="phint">Os outros aparelhos recebem a versão escolhida.</p></div>`);
+    Cloud._pick = v => { Cloud._pick = null; closeSheet(true); res(v); };
+  });
+  async function startSync() {
+    const seen = store.get(CLOUD_SEEN) === user.uid, hasLocal = (S.rev || 0) > 3;
+    store.set(CLOUD_ON, '1');
+    await Sync.start(wrap(), `users/${user.uid}/s`, !seen && hasLocal ? choose : null);
+    store.set(CLOUD_SEEN, user.uid);
+  }
+  async function boot() {
+    if (!ok() || !store.get(CLOUD_ON)) return;
+    try { await load(); if (user) await startSync(); else store.set(CLOUD_ON, ''); } catch (e) { /* sem internet: segue local e tenta ao voltar */ }
+  }
+  const msg = e => {
+    const c = (e && e.code) || '';
+    return { 'auth/invalid-email': 'E-mail inválido.', 'auth/missing-password': 'Digite a senha.', 'auth/weak-password': 'Senha fraca: use pelo menos 6 caracteres.', 'auth/email-already-in-use': 'Esse e-mail já tem conta. Use "Entrar".', 'auth/invalid-credential': 'E-mail ou senha errados.', 'auth/wrong-password': 'E-mail ou senha errados.', 'auth/user-not-found': 'Não achei essa conta. Use "Criar conta".', 'auth/too-many-requests': 'Muitas tentativas. Espere um pouco.', 'auth/network-request-failed': 'Sem internet agora.' }[c] || 'Não deu certo. Tente de novo.';
+  };
+  async function login(mode, email, pass) {
+    await load();
+    const r = mode === 'criar' ? await fb.a.createUserWithEmailAndPassword(auth, email, pass) : await fb.a.signInWithEmailAndPassword(auth, email, pass);
+    user = r.user; await startSync(); render(); toast('Sincronização ligada');
+  }
+  async function logout() { try { await load(); await fb.a.signOut(auth); } catch (e) {} user = null; store.set(CLOUD_ON, ''); Sync.stop(); render(); toast('Você saiu. Os dados continuam neste aparelho.'); }
+  async function reset(email) { await load(); await fb.a.sendPasswordResetEmail(auth, email); }
+  return { ok, boot, login, logout, reset, msg, email: () => user && user.email, _pick: null };
+})();
+window.Cloud = Cloud;
+A.cloudPick = el => Cloud._pick && Cloud._pick(el.dataset.v);
+A.cloudLogin = () => openForm({
+  title: 'Sincronizar', submit: 'Continuar', noFocus: true,
+  intro: 'Use o mesmo e-mail e senha no PC, iPhone e tablet. Comece pelo aparelho que tem os dados mais completos: ele envia tudo para a nuvem.',
+  fields: [
+    { name: 'mode', label: 'Conta', type: 'seg', options: [['criar', 'Criar conta'], ['entrar', 'Entrar']], value: Cloud.email() ? 'entrar' : 'criar' },
+    { name: 'email', label: 'E-mail', type: 'email', ac: 'username', required: true, value: '' },
+    { name: 'pass', label: 'Senha', type: 'password', ac: 'current-password', required: true, value: '' }
+  ],
+  onSubmit: v => { Cloud.login(v.mode, String(v.email).trim(), v.pass).catch(e => toast(Cloud.msg(e))); }
+});
+A.cloudLogout = () => Cloud.logout();
+A.cloudReset = () => openForm({ title: 'Esqueci a senha', submit: 'Enviar', fields: [{ name: 'email', label: 'E-mail', type: 'email', ac: 'username', required: true }], onSubmit: v => { Cloud.reset(String(v.email).trim()).then(() => toast('Enviei um link para trocar a senha')).catch(e => toast(Cloud.msg(e))); } });
+function cloudSettingsHTML() {
+  if (!Cloud.ok()) return grp('Sincronização', row({ lead: `<span class="row-ic" style="background:var(--fill-strong)">${ico('cloud')}</span>`, title: 'Esta versão não sincroniza', sub: 'Os dados ficam só neste aparelho.' }));
+  const em = Cloud.email();
+  if (!em) return grp('Sincronização', row({ lead: `<span class="row-ic" style="background:var(--sky-f)">${ico('cloud')}</span>`, title: 'Sincronizar PC, iPhone e tablet', sub: 'Entre com e-mail e senha. Atualiza na hora nos outros aparelhos.', act: 'cloudLogin', chev: true }) + row({ title: '<span style="color:var(--accent)">Esqueci a senha</span>', act: 'cloudReset' }), 'Seus dados ficam no Firebase (Google) e só a sua conta lê.');
+  return grp('Sincronização', `<div id="syncRow">${syncRowHTML()}</div>` + row({ title: esc(em), sub: 'Conta conectada neste aparelho' }) + row({ title: '<span class="neg">Sair da conta</span>', act: 'cloudLogout' }), 'Seus dados ficam no Firebase (Google) e só a sua conta lê. Muda na hora nos outros aparelhos.');
+}
 
 /* ============================ início ============================ */
 (function start() {
