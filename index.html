@@ -5317,6 +5317,7 @@ function bankName(raw) {
   if (d.includes('|')) d = d.split('|').slice(1).join(' ');
   d = d.replace(/^(PAGAMENTO\s+|TRANSF\w*\s+)?PIX\s*(ENVIADO|RECEBIDO|TRANSF\w*|AGENDADO)?\s*[-:]?\s*/i, '');
   if (/^\s*99\s*\*|^99\b/i.test(d)) return '99'; if (/uber/i.test(d) && !/eats/i.test(d)) return 'Uber'; if (/ifood|^ifd\*/i.test(d)) return 'iFood';
+  if (/^TRA-\d{5,}/i.test(d)) return 'Lançamento do cartão (sem nome no banco)';
   d = d.replace(/\*\s*PENDING\b/i, '');
   { const m = d.match(/^([^*]+?)\s*\*\s*(.*)$/); if (m) { const a = m[1].trim(), z = m[2].trim(); d = a.length > 4 && !/^[A-Z]{2,3}$/.test(a) ? a : (z || a); } }
   d = d.replace(/^\s*[\d.\-\/]{6,}\s*/, '').replace(/\s-\s?BR$/i, '').replace(/\b(LTDA|S\.?\/?A|EIRELI|ME|EPP)\.?$/i, '').replace(/\b(TECNOLOGIA|DO BRASIL|PAGAMENTOS?|SERVICOS|SERVIÇOS|COMERCIO|COMÉRCIO)\b/gi, '').replace(/\s+/g, ' ').trim();
@@ -5365,7 +5366,7 @@ async function bankSync(quiet) {
       S.transactions.unshift({ id: uid() + n, desc, amount, type, category, account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, via: 'bank', bankId: t.id, card: card || undefined });
       n++;
     }
-    S.transactions.forEach(x => { if (x.via === 'bank' && (x.desc.includes('|') || x.desc === x.desc.toUpperCase() || /\b(ltda|s\.a\.?|tecnologia|agencia)\b/i.test(x.desc))) x.desc = bankName(x.desc); if (x.via === 'bank' && x.category === 'Outros') x.category = bankCat({ desc: x.desc }); });
+    S.transactions.forEach(x => { if (x.via === 'bank' && (x.desc.includes('|') || x.desc === x.desc.toUpperCase() || /\b(ltda|s\.a\.?|tecnologia|agencia)\b/i.test(x.desc) || /^Tra-\d{5,}/i.test(x.desc))) x.desc = bankName(x.desc); if (x.via === 'bank' && x.category === 'Outros') x.category = bankCat({ desc: x.desc }); });
     const cut = addDaysISO(-120, todayISO()); for (const k in b.seen) if (b.seen[k] < cut) delete b.seen[k];
     b.accounts = j.accounts; b.last = Date.now(); b.err = ''; b.hist = true; save(); render();
     if (n || !quiet) toast(n ? `${n} ${n === 1 ? 'gasto do banco lançado' : 'gastos do banco lançados'} em Finanças` : 'Banco em dia, nada novo');
