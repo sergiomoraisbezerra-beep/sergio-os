@@ -5356,7 +5356,7 @@ async function bankSync(quiet) {
       const type = out ? 'expense' : 'income';
       const twin = S.transactions.find(x => x.type === type && x.via !== 'bank' && !x.bankId && Math.abs(x.amount - amount) < 0.01 && Math.abs((new Date(x.dateISO) - new Date(d)) / 864e5) <= 2);
       if (twin) { twin.bankId = t.id; continue; }                                   // já lançado à mão ou pelo Apple Pay
-      let desc = t.merchant ? tc(t.merchant).slice(0, 48) : bankName(t.desc), category;
+      let desc = bankName(t.desc || t.merchant), category;
       if (fatura) { category = 'Fatura do cartão'; desc = 'Pagamento da fatura do cartão'; }
       else if (self) { category = 'Transferências'; desc = out ? 'Pix para você mesmo' : 'Pix de você mesmo'; }
       else if (out) category = bankCat(t);
@@ -5365,7 +5365,7 @@ async function bankSync(quiet) {
       S.transactions.unshift({ id: uid() + n, desc, amount, type, category, account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, via: 'bank', bankId: t.id, card: card || undefined });
       n++;
     }
-    S.transactions.forEach(x => { if (x.via === 'bank' && (x.desc.includes('|') || x.desc === x.desc.toUpperCase())) x.desc = bankName(x.desc); if (x.via === 'bank' && x.category === 'Outros') x.category = bankCat({ desc: x.desc }); });
+    S.transactions.forEach(x => { if (x.via === 'bank' && (x.desc.includes('|') || x.desc === x.desc.toUpperCase() || /\b(ltda|s\.a\.?|tecnologia|agencia)\b/i.test(x.desc))) x.desc = bankName(x.desc); if (x.via === 'bank' && x.category === 'Outros') x.category = bankCat({ desc: x.desc }); });
     const cut = addDaysISO(-120, todayISO()); for (const k in b.seen) if (b.seen[k] < cut) delete b.seen[k];
     b.accounts = j.accounts; b.last = Date.now(); b.err = ''; b.hist = true; save(); render();
     if (n || !quiet) toast(n ? `${n} ${n === 1 ? 'gasto do banco lançado' : 'gastos do banco lançados'} em Finanças` : 'Banco em dia, nada novo');
