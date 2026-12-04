@@ -4861,7 +4861,7 @@ async function pinHash(pin, saltB64, iter) {
   return b64(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: unb64(saltB64), iterations: iter }, k, 256));
 }
 const canHash = () => !!(window.crypto && crypto.subtle);
-const L = { locked: false, buf: '', mode: 'unlock', first: '', busy: false, hiddenAt: 0, after: null };
+const L = { locked: false, buf: '', mode: 'unlock', first: '', busy: false, hiddenAt: 0, after: null, passed: false, syncWait: false };
 
 /* ---------- tela de bloqueio ---------- */
 function lockShow(mode = 'unlock', after) {
@@ -4902,17 +4902,17 @@ async function lockKey(k) {
   if (L.mode === 'set2') { if (L.buf.length === L.first.length) { if (L.buf === L.first) await lockSave(L.first); else { L.buf = ''; L.first = ''; L.mode = 'set1'; lockPaint('Os números não bateram. Comece de novo.', true); } } return; }
   const cfg = lockCfg(); if (!cfg || L.buf.length < cfg.len) return;
   L.busy = true; const ok = (await pinHash(L.buf, cfg.salt, cfg.iter)) === cfg.hash; L.busy = false;
-  if (ok) { devSet({ fails: 0, until: 0 }); if (L.mode === 'check') { const f = L.after; lockClose(); f && f(); } else lockOpen(); return; }
+  if (ok) { devSet({ fails: 0, until: 0 }); if (L.mode === 'check') { L.passed = true; const f = L.after; lockClose(); f && f(); } else lockOpen(); return; }
   const d = devGet(), fails = (d.fails || 0) + 1, until = fails >= 5 ? Date.now() + 30000 * Math.pow(2, Math.floor(fails / 5) - 1) : 0;
   devSet({ fails, until }); L.buf = ''; lockPaint(fails >= 5 ? '' : `PIN errado${fails >= 3 ? ` · ${5 - fails} ${5 - fails === 1 ? 'tentativa' : 'tentativas'} antes de travar` : ''}`, true);
   if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
 }
-function lockOpen() { L.locked = false; document.documentElement.classList.remove('locked'); const el = document.getElementById('lock'); if (el) { el.classList.add('out'); setTimeout(() => el.remove(), 260); } }
+function lockOpen() { L.locked = false; L.passed = true; document.documentElement.classList.remove('locked'); const el = document.getElementById('lock'); if (el) { el.classList.add('out'); setTimeout(() => el.remove(), 260); } }
 function lockClose() { const el = document.getElementById('lock'); if (el) el.remove(); L.mode = 'unlock'; }
 async function lockSave(pin) {
   const salt = b64(crypto.getRandomValues(new Uint8Array(16))), iter = 150000;
   S.settings.lock = { hash: await pinHash(pin, salt, iter), salt, iter, len: pin.length, auto: (lockCfg() || {}).auto ?? 1, v: 1 };
-  devSet({ fails: 0, until: 0 }); save(); lockClose(); render(); toast('PIN criado. O app vai pedir ao abrir.');
+  L.passed = true; devSet({ fails: 0, until: 0 }); save(); lockClose(); render(); toast('PIN criado. O app vai pedir ao abrir.');
 }
 function lockForgot() {
   const el = document.getElementById('lock'); if (!el) return;
@@ -4940,7 +4940,7 @@ document.addEventListener('visibilitychange', () => {
   const c = lockCfg(); if (!c) return;
   if (document.hidden) { L.hiddenAt = Date.now(); if (!c.auto) document.documentElement.classList.add('locked'); return; }
   if (!L.locked && L.hiddenAt && Date.now() - L.hiddenAt >= (c.auto || 0) * 60000) { closeSheet(true); lockShow('unlock'); }
-  else if (!L.locked) document.documentElement.classList.remove('locked');
+  else if (!L.locked && !L.syncWait) document.documentElement.classList.remove('locked');
 });
 
 /* ---------- Face ID / Touch ID (passkey do próprio aparelho, só no app instalado pelo site) ---------- */
@@ -4981,6 +4981,16 @@ LIVE.lockAuto = el => { const c = lockCfg(); if (c) { c.auto = Number(el.value);
 /* ao abrir o app: bloqueia antes de qualquer coisa aparecer */
 if (lockCfg()) { document.documentElement.classList.add('locked'); const go_ = () => lockShow('unlock'); if (document.body) go_(); else document.addEventListener('DOMContentLoaded', go_); }
 
+/* PIN criado em outro aparelho: chega pela sincronização e bloqueia na hora quem ainda não digitou o PIN aqui */
+function lockAfterSync() {
+  const c = lockCfg();
+  if (c && !L.passed && !L.locked && !document.getElementById('lock')) { closeSheet(true); lockShow('unlock'); }
+  else if (!c && L.locked) lockOpen();
+}
+/* no link do Claude, a tela só aparece depois de conferir a conta (o PIN pode ter sido criado em outro aparelho) */
+function lockSyncDone() { if (!L.syncWait) return; L.syncWait = false; lockAfterSync(); if (!L.locked && !document.getElementById('lock')) document.documentElement.classList.remove('locked'); }
+if (IS_ARTIFACT && !lockCfg()) { L.syncWait = true; document.documentElement.classList.add('locked'); setTimeout(lockSyncDone, 6000); }
+
 /* ============================ sincronização (somente quando aberto como artefato) ============================ */
 /* Área privada da conta (db + user). "meta" avisa em tempo real (onSnapshot) que há versão nova; o estado vai em pedaços
    de texto (<256 KiB cada), cada um marcado com o carimbo da versão. Vence a alteração mais recente (pelo relógio). */
@@ -5006,7 +5016,7 @@ const Sync = (() => {
       txt += c.t;
     }
     const st = normalizeState(JSON.parse(txt));
-    S = st; lastRemote = m.stamp; dirty = false; store.set(DK, ''); writeNow(); render();
+    S = st; lastRemote = m.stamp; dirty = false; store.set(DK, ''); writeNow(); render(); lockAfterSync();
   }
   async function push() {
     if (!db) return;
@@ -5039,7 +5049,8 @@ const Sync = (() => {
     if (!db || busy) return;
     try { await onMeta(await readMeta()); } catch (e) { set('error'); }
   }
-  async function init() {
+  async function init() { try { await init2(); } finally { lockSyncDone(); } }
+  async function init2() {
     if (!IS_ARTIFACT) return;
     set('connecting');
     try {
