@@ -1047,6 +1047,41 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .cashsync.ok{color:var(--green)}
 .cashsync .ic{width:14px;height:14px}
 
+/* ---- painel de finanças / hoje: gráficos e blocos tocáveis ---- */
+.hero-bal{display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.tapline{width:100%;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.kpis.k3{grid-template-columns:repeat(3,1fr)}
+.kpi.tap{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:transform .15s}
+.kpi.tap:active{transform:scale(.97)}
+.kpis.k3 .v{font-size:17px}
+.spark{display:grid;gap:4px;margin:4px 0 2px}
+.spark svg{width:100%;height:54px;display:block;overflow:visible}
+.spark path{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.spark path.pos{stroke:var(--green)}.spark path.neg{stroke:var(--red)}
+.spark .zero{stroke:var(--sep,rgba(255,255,255,.15));stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.spark .muted{font-size:12.5px}
+.chartbox{padding:14px 14px 10px;display:grid;gap:8px}
+.dchart,.mchart{width:100%;height:auto;display:block}
+.dchart rect.b{fill:var(--accent);opacity:.75;cursor:pointer}
+.dchart rect.hi{fill:var(--orange,#ff9f0a);cursor:pointer}
+.dchart rect.fut{fill:var(--fill-strong,rgba(255,255,255,.1))}
+.dchart rect:hover{opacity:1}
+.dchart .avg{stroke:var(--label2,rgba(255,255,255,.5));stroke-dasharray:4 4;stroke-width:1}
+.dchart text,.mchart text{font-size:10px;fill:var(--label2,rgba(255,255,255,.55));font-family:inherit}
+.mchart .hit{fill:transparent;cursor:pointer}
+.mchart .sel .hit{fill:var(--fill,rgba(255,255,255,.06))}
+.mchart .sel text{fill:var(--label);font-weight:700}
+.mchart .inc{fill:var(--green)}.mchart .out{fill:var(--accent)}
+.mchart g{cursor:pointer}
+.chartleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--label2,rgba(255,255,255,.6))}
+.chartleg .hl{color:var(--orange,#ff9f0a)}
+.chartleg .sw{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chartleg .sw.inc{background:var(--green)}.chartleg .sw.out{background:var(--accent)}
+.card.money{display:grid;gap:12px}
+.card.money .list.inset{margin:0}
+.spark path.area{stroke:none;opacity:.18}.spark path.area.pos{fill:var(--green)}.spark path.area.neg{fill:var(--red)}
+.mchart .out,.chartleg .sw.out{fill:#ff6b8a;background:#ff6b8a}
+
 </style>
 </head>
 <body>
@@ -1832,7 +1867,7 @@ function buildICS(st, o = {}) {
 let S = loadState();
 const DEVICE = (() => { let d = store.get('sergio_os_device'); if (!d) { d = 'd' + Math.random().toString(36).slice(2, 9); store.set('sergio_os_device', d); } return d; })();
 const IS_ARTIFACT = typeof window !== 'undefined' && !!(window.claude && typeof window.claude.use === 'function');
-const ui = { tab: S.activeTab, stack: [], seg: { pessoal: 'saude', trabalho: S.workFilter, fin: 'resumo' }, calOffset: 0, moodOff: 0, nbMode: 'texto', pen: { tool: 'pen', color: '#58c4ff' }, scroll: {}, refocus: null };
+const ui = { tab: S.activeTab, stack: [], seg: { pessoal: 'financas', trabalho: S.workFilter, fin: 'resumo' }, calOffset: 0, moodOff: 0, nbMode: 'texto', pen: { tool: 'pen', color: '#58c4ff' }, scroll: {}, refocus: null };
 const A = {};      // ações de clique:   data-act="nome"
 const F = {};      // formulários:       data-form="nome"
 const LIVE = {};   // campos que atualizam números sem redesenhar:  data-live="nome"
@@ -2229,10 +2264,12 @@ A.waterGoal = () => openForm({
 });
 const MOOD_COLOR = { '🔥 Focado': '#6366f1', '⚡ Pilhado': '#f59e0b', '😊 Bem': '#10b981', '😴 Cansado': '#94a3b8' };
 /* bolinhas do mês: uma por dia; colorida quando o treino foi feito (ou conforme o humor do dia) */
-function monthDots(kind) {
+function monthDots(kind, weekOnly) {
   const now = new Date(), y = now.getFullYear(), m = now.getMonth(), dim = new Date(y, m + 1, 0).getDate(), t = todayISO(), set = new Set(S.workoutDates);
   let n = 0, out = '';
+  const wd = (now.getDay() + 6) % 7, d0 = weekOnly ? Math.max(1, now.getDate() - wd) : 1, d1 = weekOnly ? Math.min(dim, now.getDate() - wd + 6) : dim;
   for (let d = 1; d <= dim; d++) {
+    if (d < d0 || d > d1) { if (kind === 'treino' ? set.has(`${y}-${pad(m + 1)}-${pad(d)}`) : S.moodLog[`${y}-${pad(m + 1)}-${pad(d)}`]) n++; continue; }
     const iso = `${y}-${pad(m + 1)}-${pad(d)}`, future = iso > t;
     if (kind === 'treino') {
       const on = set.has(iso); if (on) n++;
@@ -2245,11 +2282,12 @@ function monthDots(kind) {
   return { html: `<div class="dots">${out}</div>`, n };
 }
 function monthCard() {
-  const tr = monthDots('treino'), hu = monthDots('humor');
+  const tr = monthDots('treino', !ui.monthOpen), hu = monthDots('humor', !ui.monthOpen);
   const legend = MOODS.map(x => `<span class="lg"><i style="background:${MOOD_COLOR[x]}"></i>${esc(x.split(' ').slice(1).join(' '))}</span>`).join('');
   return card(`<div class="card-h"><h3>${MONTHS[new Date().getMonth()]}</h3><span class="pill on">${tr.n} ${tr.n === 1 ? 'treino' : 'treinos'}</span></div>
     <div><span class="k muted">Treino · toque na bolinha para marcar</span>${tr.html}</div>
-    <div><span class="k muted">Humor do mês</span>${hu.html}<div class="legend">${legend}</div></div>`, '', 'treinos');
+    <div><span class="k muted">Humor do mês</span>${hu.html}<div class="legend">${legend}</div></div>
+    <button type="button" class="linkish" data-act="monthOpen" style="justify-self:start">${ui.monthOpen ? 'Mostrar só esta semana' : 'Ver o mês inteiro'}</button>`, '', 'treinos');
 }
 
 /* ---------- prioridades do dia ---------- */
@@ -2368,13 +2406,18 @@ SCREENS.hoje = {
 
     const focus = grp('Foco do dia', pr.length ? pr.map(p => row({ lead: check(p.done, 'prioToggle', { id: p.id }, 'var(--violet)'), title: esc(p.text), act: 'prioEdit', data: { id: p.id }, cls: p.done ? 'done' : '' })).join('') : empty('Defina o que importa hoje', 'Até três metas deixam o dia mais leve.'));
 
-    const dinheiro = `<button type="button" class="glass card" data-act="openFin" style="text-align:left;width:100%">
-      <div class="card-h"><h3>Dinheiro</h3><span class="pill">${ico('wallet')} Ver finanças</span></div>
-      <div><span class="muted">Saldo em caixa</span><div class="num big ${led.balance < 0 ? 'neg' : ''}">${brl(led.balance)}</div></div>
-      <div class="kpis"><div class="kpi"><span class="k">Dezembro fecha em</span><span class="v num ${res.endingDec < 0 ? 'neg' : 'pos'}">${brlSigned(res.endingDec)}</span></div>
-      <div class="kpi"><span class="k">Janeiro sobra</span><span class="v num ${res.janEnding < 0 ? 'neg' : 'pos'}">${brlSigned(res.janEnding)}</span></div></div></button>`;
-
-    return { title: `${greet}${name ? ', ' + esc(name) : ''}`, navTitle: 'Hoje', sub, right: gearBtn, body: `${hero}${vidaCard()}${workoutCard()}${monthCard()}${agenda}${focus}${dinheiro}` };
+    const bs = typeof billsSummary === 'function' ? billsSummary() : null, ym = todayISO().slice(0, 7);
+    const gastoHoje = r2(S.transactions.filter(x => x.dateISO === t && x.type === 'expense' && !NON_FLOW.includes(x.category)).reduce((a, x) => a + x.amount, 0));
+    const gastoMes = r2(S.transactions.filter(x => (x.dateISO || '').startsWith(ym) && x.type === 'expense' && !NON_FLOW.includes(x.category)).reduce((a, x) => a + x.amount, 0));
+    const soon = bs ? bs.open.filter(b => Number(b.dueDay) - now.getDate() <= 3) : [];
+    const dinheiro = `<div class="glass card money">
+      <button type="button" class="card-h tapline" data-act="openFin"><h3>Dinheiro</h3><span class="pill">${ico('wallet')} Finanças ›</span></button>
+      <button type="button" class="hero-bal" data-act="openFin"><span class="muted">Saldo em caixa</span><div class="num big ${led.balance < 0 ? 'neg' : ''}">${brl(led.balance)}</div></button>
+      ${typeof balanceSpark === 'function' ? balanceSpark(ym) : ''}
+      <div class="kpis k3"><button type="button" class="kpi tap" data-act="openFin"><span class="k">Gastou hoje</span><span class="v num">${brl(gastoHoje)}</span></button><button type="button" class="kpi tap" data-act="openFin"><span class="k">No mês</span><span class="v num">${shortBrl(gastoMes)}</span></button><button type="button" class="kpi tap" data-act="push" data-to="plano"><span class="k">Contas</span><span class="v num ${bs && bs.late.length ? 'neg' : ''}">${bs ? `${bs.paid}/${bs.total}` : '—'}</span></button></div>
+      ${soon.length ? `<div class="list inset">${soon.slice(0, 3).map(b => row({ lead: check(false, 'billPaid', { id: b.id }, 'var(--green)'), title: esc(b.name), sub: Number(b.dueDay) < now.getDate() ? `<span class="neg">Venceu dia ${pad(Number(b.dueDay))}</span>` : Number(b.dueDay) === now.getDate() ? '<b>Vence hoje</b>' : `Vence dia ${pad(Number(b.dueDay))}`, trail: `<span class="num">${brl(b.amount)}</span>` })).join('')}</div>` : ''}
+    </div>`;
+    return { title: `${greet}${name ? ', ' + esc(name) : ''}`, navTitle: 'Hoje', sub, right: gearBtn, body: `${hero}${agenda}${dinheiro}${workoutCard()}${focus}${vidaCard()}${monthCard()}` };
   }
 };
 A.openFin = () => { ui.seg.pessoal = 'financas'; go('pessoal', { force: true }); };
@@ -2463,6 +2506,8 @@ SCREENS.ajustes = {
   }
 };
 
+A.monthOpen = () => { ui.monthOpen = !ui.monthOpen; render(); };
+
 /* ============================ PESSOAL: saúde, hábitos e treinos ============================ */
 
 /* ---------- cronômetros (descanso e pomodoro) ---------- */
@@ -2516,7 +2561,7 @@ SCREENS.pessoal = {
     const right = s === 'financas' ? plusBtn('newTx', 'Novo lançamento') : s === 'habitos' ? plusBtn('newHabit', 'Novo hábito') : gearBtn;
     const sub = s === 'saude' ? 'Água, treino, corpo e bem-estar' : s === 'financas' ? 'Caixa, plano e dívidas' : 'Rotina com data e hora';
     const body = s === 'saude' ? saudeBody() : s === 'financas' ? finBody() : habitosBody();
-    return { title: 'Pessoal', sub, right, body: seg('pessoal', [['saude', 'Saúde'], ['financas', 'Finanças'], ['habitos', 'Hábitos']], s) + body };
+    return { title: 'Pessoal', sub, right, body: seg('pessoal', [['financas', 'Finanças'], ['saude', 'Saúde'], ['habitos', 'Hábitos']], s) + body };
   }
 };
 
@@ -2904,20 +2949,25 @@ function finBody() {
   const led = ledgerSummary(S), res = rescueSummary(S), clt = cltSummary(S);
   const recent = S.transactions.slice().sort((a, b) => b.id - a.id).slice(0, 6); // o último lançado aparece primeiro
   const mk = spentIn(S, 'Mercado & Casa'), mkCap = envelopeCap(S, 'Mercado & Casa');
+  const ym = finMonth(), isNow = ym === todayISO().slice(0, 7);
+  const mtx = S.transactions.filter(t => (t.dateISO || '').startsWith(ym));
+  const mIn = r2(mtx.filter(t => t.type === 'income' && !NON_FLOW.includes(t.category)).reduce((a, t) => a + t.amount, 0)), mOut = r2(mtx.filter(t => t.type === 'expense' && !NON_FLOW.includes(t.category)).reduce((a, t) => a + t.amount, 0));
+  const co = typeof cardOpen === 'function' ? cardOpen() : null;
   const hero = card(`
-    <div><span class="muted">Saldo em caixa</span><div class="num big ${led.balance < 0 ? 'neg' : ''}">${brl(led.balance)}</div>${typeof bankCashLine === 'function' ? bankCashLine(led.balance) : ''}</div>
-    <div class="kpis"><div class="kpi"><span class="k">Entradas de ${MONTHS[new Date().getMonth()]}</span><span class="v num pos">${brl(led.monthIncome)}</span></div><div class="kpi"><span class="k">Saídas do mês</span><span class="v num">${brl(led.monthExpense)}</span></div></div>
+    <button type="button" class="hero-bal" data-act="push" data-to="extrato"><span class="muted">Saldo em caixa</span><div class="num big ${led.balance < 0 ? 'neg' : ''}">${brl(led.balance)}</div>${typeof bankCashLine === 'function' ? bankCashLine(led.balance) : ''}</button>
+    ${typeof balanceSpark === 'function' ? balanceSpark(ym) : ''}
+    <div class="kpis k3"><button type="button" class="kpi tap" data-act="finReport" data-k="debito"><span class="k">Entrou</span><span class="v num pos">${shortBrl(mIn)}</span></button><button type="button" class="kpi tap" data-act="finReport" data-k="debito"><span class="k">Gastou</span><span class="v num">${shortBrl(mOut)}</span></button>${co && co.limit ? `<button type="button" class="kpi tap" data-act="finReport" data-k="credito"><span class="k">Cartão usado</span><span class="v num ${co.used >= co.limit * .9 ? 'neg' : ''}">${Math.round(co.used / co.limit * 100)}%</span></button>` : `<button type="button" class="kpi tap" data-act="finReport" data-k="credito"><span class="k">No crédito</span><span class="v num">${shortBrl(r2(mtx.filter(t => t.card && t.type === 'expense').reduce((a, t) => a + t.amount, 0)))}</span></button>`}</div>
     <div class="btns">${btn(`${ico('plus')} Lançar`, 'newTx', {}, 'btn-primary')}${btn('Extrato', 'push', { to: 'extrato' }, 'btn-glass')}</div>${S.gsync && S.gsync.on ? `<button type="button" class="paybtn" data-act="payPull"><span class="intg-ic pay sm"></span>Buscar compras do Apple Pay</button>` : `<button type="button" class="paybtn" data-act="integracoes"><span class="intg-ic pay sm"></span>Lançar compras do Apple Pay sozinho</button>`}`);
   const quick = card(`<div class="card-h"><h3>Lançar rápido</h3><button type="button" class="linkish" data-act="quickManage">Editar</button></div><div class="qchips">${quickList().map(q => `<button type="button" class="qchip" data-act="quickTx" data-id="${q.id}"><span>${esc(q.icon)}</span><b>${esc(q.label)}</b><small>${q.amount ? brl(q.amount) : 'valor'}</small></button>`).join('')}</div>`);
   const tetos = finTetos(5);
   const rows = row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('target')}</span>`, title: 'Plano Dez → Jan', sub: `Dezembro fecha em ${brlSigned(res.endingDec)}`, trail: `<span class="num ${res.janEnding < 0 ? 'neg' : 'pos'}">${brlSigned(res.janEnding)}</span>`, act: 'push', data: { to: 'plano' }, chev: true })
     + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('bank')}</span>`, title: 'Empréstimos e parcelas', sub: `Saldo devedor ${brl(clt.totalBalance)}`, trail: `<span class="num">${brl(clt.simulatedTotal)}/mês</span>`, act: 'push', data: { to: 'emprestimos' }, chev: true })
     + row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('cart')}</span>`, title: 'Casa e marmitas', sub: `Mercado ${brl(mk)} de ${brl(mkCap)}`, act: 'push', data: { to: 'casa' }, chev: true });
-  return `<div class="cards">${hero}${quick}</div>${typeof bankCardHTML === 'function' ? bankCardHTML() : ''}${typeof billsCardHTML === 'function' ? billsCardHTML() : ''}${monthNavHTML()}${typeof compHTML === 'function' ? compHTML() : ''}${tetos}${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em “Lançar” para registrar o primeiro.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}${grp('Planejamento', rows)}`;
+  return `${monthNavHTML()}<div class="cards">${hero}</div>${typeof billsCardHTML === 'function' ? billsCardHTML() : ''}${typeof compHTML === 'function' ? compHTML() : ''}${typeof dailyChartHTML === 'function' ? dailyChartHTML(finMonth()) : ''}${typeof monthsChartHTML === 'function' ? monthsChartHTML() : ''}${tetos}${typeof bankCardHTML === 'function' ? bankCardHTML() : ''}<div class="cards">${quick}</div>${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em Lançar para começar.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}${grp('Planejamento', rows)}`;
 }
 function tetoRow(c) {
   const sp = spentIn(S, c.name, finMonth()), cap = envelopeCap(S, c.name), over = cap > 0 && sp > cap, pct = cap ? (sp / cap) * 100 : 0;
-  return `<div class="row"><span class="emoji">${esc(c.icon)}</span><button type="button" class="row-main" data-act="catOpen" data-name="${esc(c.name)}" aria-label="Ver lançamentos de ${esc(c.name)}"><span class="row-t">${esc(c.name)}</span><span class="row-s">${cap ? `${brl(sp)} de ${brl(cap)}${over ? ` · passou ${brl(sp - cap)}` : ` · resta ${brl(cap - sp)}`}` : `${brl(sp)} · sem meta`}</span>${cap ? bar(pct, over ? 'var(--red)' : pct > 80 ? 'var(--amber-f)' : 'var(--green)') : ''}</button><button type="button" class="icbtn catpen" data-act="catEdit" data-name="${esc(c.name)}" aria-label="Editar ${esc(c.name)} e a meta">${ico('pencil')}</button></div>`;
+  return `<div class="row"><span class="emoji">${esc(c.icon)}</span><button type="button" class="row-main" data-act="catOpen" data-name="${esc(c.name)}" aria-label="Ver lançamentos de ${esc(c.name)}"><span class="row-t">${esc(c.name)}</span><span class="row-s">${cap ? `${brl(sp)} de ${brl(cap)} · <b class="${over ? 'neg' : ''}">${over ? 'passou ' + shortBrl(sp - cap) : Math.round(pct) + '%'}</b>` : `${brl(sp)} · sem meta`}</span>${cap ? bar(pct, over ? 'var(--red)' : pct > 80 ? 'var(--amber-f)' : 'var(--green)') : ''}</button><button type="button" class="icbtn catpen" data-act="catEdit" data-name="${esc(c.name)}" aria-label="Editar ${esc(c.name)} e a meta">${ico('pencil')}</button></div>`;
 }
 function finTetos(limit) { // categorias e tetos sempre abertos: as que mais gastaram primeiro
   const cats = S.finance.categories.filter(c => isSpendCat(c.name)).map(c => ({ c, sp: spentIn(S, c.name, finMonth()), cap: envelopeCap(S, c.name) })).sort((a, b) => (b.cap ? b.sp / b.cap : 0) - (a.cap ? a.sp / a.cap : 0) || b.sp - a.sp);
@@ -3353,6 +3403,53 @@ function billsCardHTML() {
   const rows = s.open.slice(0, 4).map(b => row({ lead: check(false, 'billPaid', { id: b.id }, 'var(--green)'), title: esc(b.name), sub: `${Number(b.dueDay) < dayOf(todayISO()) ? '<span class="neg">Venceu dia ' + pad(Number(b.dueDay)) + '</span>' : 'Vence dia ' + pad(Number(b.dueDay))}`, trail: `<span class="num">${brl(b.amount)}</span>` })).join('');
   return grp(`Contas do mês · ${s.paid} de ${s.total} pagas`, (rows || row({ title: 'Tudo pago este mês', sub: 'Bom trabalho', lead: `<span class="row-ic" style="background:var(--green)">${ico('check')}</span>` })), s.open.length ? `Falta ${brl(s.owe)}${s.late.length ? ` · ${s.late.length} ${s.late.length === 1 ? 'atrasada' : 'atrasadas'}` : ''}. Pagou pelo banco? Ela marca sozinha quando o pagamento chegar.` : '', `<button type="button" class="more" data-act="push" data-to="plano">Ver todas</button>`);
 }
+
+/* ============================ gráficos de Finanças (SVG próprio, tocáveis) ============================ */
+const shortBrl = v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + (a >= 1000 ? `R$ ${nfmt(a / 1000, 1)} mil` : `R$ ${Math.round(a)}`); };
+const monthDays = ym => new Date(Number(ym.slice(0, 4)), Number(ym.slice(5)), 0).getDate();
+const isSpend = t => t.type === 'expense' && !NON_FLOW.includes(t.category);
+const isIncome = t => t.type === 'income' && !NON_FLOW.includes(t.category);
+/* gasto por dia do mês: barras, toque abre os lançamentos do dia */
+function dailyChartHTML(ym) {
+  const n = monthDays(ym), today = todayISO(), byDay = Array(n + 1).fill(0);
+  S.transactions.forEach(t => { if ((t.dateISO || '').startsWith(ym) && isSpend(t)) byDay[dayOf(t.dateISO)] += Number(t.amount) || 0; });
+  const max = Math.max(1, ...byDay), W = 340, H = 120, bw = W / n, total = byDay.reduce((a, b) => a + b, 0);
+  const lastDay = ym === today.slice(0, 7) ? dayOf(today) : n, media = total / Math.max(1, lastDay);
+  const bars = byDay.slice(1).map((v, i) => { const d = i + 1, h = v ? Math.max(3, v / max * (H - 18)) : 2, iso = `${ym}-${pad(d)}`, fut = iso > today;
+    return `<rect x="${(i * bw + 1.2).toFixed(1)}" y="${(H - 14 - h).toFixed(1)}" width="${(bw - 2.4).toFixed(1)}" height="${h.toFixed(1)}" rx="2" class="${fut ? 'fut' : v > media * 1.8 && v > 0 ? 'hi' : 'b'}" data-act="finDay" data-iso="${iso}"><title>${pad(d)}: ${brl(v)}</title></rect>`; }).join('');
+  const ticks = [1, 8, 15, 22, n].map(d => `<text x="${((d - .5) * bw).toFixed(1)}" y="${H - 2}" text-anchor="middle">${d}</text>`).join('');
+  const avgY = H - 14 - media / max * (H - 18);
+  return grp(`Gasto por dia · ${monthTitle(ym).toLowerCase()}`, `<div class="chartbox"><svg viewBox="0 0 ${W} ${H}" class="dchart" role="img" aria-label="Gasto por dia">${bars}${media ? `<line x1="0" x2="${W}" y1="${avgY.toFixed(1)}" y2="${avgY.toFixed(1)}" class="avg"/>` : ''}${ticks}</svg><div class="chartleg"><span>Total ${brl(total)}</span><span>Média ${brl(media)}/dia</span><span class="hl">■ dias acima do normal</span></div></div>`, 'Toque numa barra para ver os gastos daquele dia.');
+}
+/* últimos 6 meses: entradas x gastos; toque escolhe o mês */
+function monthsChartHTML() {
+  const now = todayISO().slice(0, 7), ms = []; for (let k = shiftMonth(now, -5); k <= now; k = shiftMonth(k, 1)) ms.push(k);
+  const data = ms.map(k => { const tx = S.transactions.filter(t => (t.dateISO || '').startsWith(k)); return { k, inc: tx.filter(isIncome).reduce((a, t) => a + t.amount, 0), out: tx.filter(isSpend).reduce((a, t) => a + t.amount, 0) }; });
+  if (!data.some(d => d.inc || d.out)) return '';
+  const max = Math.max(1, ...data.map(d => Math.max(d.inc, d.out))), W = 340, H = 150, gw = W / ms.length, sel = finMonth();
+  const g = data.map((d, i) => { const x = i * gw, hi = d.inc / max * (H - 34), ho = d.out / max * (H - 34);
+    return `<g class="mgrp ${d.k === sel ? 'sel' : ''}" data-act="finMonthSet" data-m="${d.k}"><rect x="${x + 2}" y="0" width="${gw - 4}" height="${H}" class="hit" rx="10"/><rect x="${(x + gw / 2 - 17).toFixed(1)}" y="${(H - 20 - hi).toFixed(1)}" width="15" height="${Math.max(2, hi).toFixed(1)}" rx="3" class="inc"/><rect x="${(x + gw / 2 + 2).toFixed(1)}" y="${(H - 20 - ho).toFixed(1)}" width="15" height="${Math.max(2, ho).toFixed(1)}" rx="3" class="out"/><text x="${(x + gw / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle">${MONTHS[Number(d.k.slice(5)) - 1].slice(0, 3)}</text><title>${monthTitle(d.k)}: entrou ${brl(d.inc)}, gastou ${brl(d.out)}</title></g>`; }).join('');
+  const cur = data.find(d => d.k === sel) || data[data.length - 1], prev = data[data.indexOf(cur) - 1];
+  const diff = prev && prev.out ? Math.round((cur.out - prev.out) / prev.out * 100) : null;
+  return grp('Últimos 6 meses', `<div class="chartbox"><svg viewBox="0 0 ${W} ${H}" class="mchart" role="img" aria-label="Entradas e gastos por mês">${g}</svg><div class="chartleg"><span><i class="sw inc"></i>Entradas</span><span><i class="sw out"></i>Gastos</span>${diff != null ? `<span class="${diff > 0 ? 'neg' : 'pos'}">${monthTitle(cur.k).split(' ')[0]}: ${diff > 0 ? '+' : ''}${diff}% de gasto vs mês anterior</span>` : ''}</div></div>`, 'Toque num mês para ver as estatísticas dele.');
+}
+/* saldo ao longo do mês (linha) */
+function balanceSpark(ym) {
+  const n = monthDays(ym), today = todayISO(), last = ym === today.slice(0, 7) ? dayOf(today) : n; let acc = 0; const pts = [];
+  const byDay = Array(n + 1).fill(0);
+  S.transactions.forEach(t => { if ((t.dateISO || '').startsWith(ym) && t.paid !== false && !t.card) byDay[dayOf(t.dateISO)] += t.type === 'income' ? t.amount : -t.amount; });
+  for (let d = 1; d <= last; d++) { acc += byDay[d]; pts.push(acc); }
+  if (pts.length < 2) return '';
+  const mn = Math.min(0, ...pts), mx = Math.max(0, ...pts), W = 300, H = 54, sx = W / Math.max(6, pts.length - 1), sy = v => H - 4 - (v - mn) / Math.max(1, mx - mn) * (H - 8);
+  const path = pts.map((v, i) => `${i ? 'L' : 'M'}${(i * sx).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+  return `<div class="spark"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${sy(0).toFixed(1)}" y2="${sy(0).toFixed(1)}" class="zero"/><path d="${path} L${((pts.length - 1) * sx).toFixed(1)},${sy(0).toFixed(1)} L0,${sy(0).toFixed(1)} Z" class="area ${acc < 0 ? 'neg' : 'pos'}"/><path d="${path}" class="${acc < 0 ? 'neg' : 'pos'}"/></svg><span class="muted">Sobra do mês até hoje: <b class="num ${acc < 0 ? 'neg' : 'pos'}">${brlSigned(acc)}</b></span></div>`;
+}
+A.finDay = el => {
+  const iso = el.dataset.iso, list = S.transactions.filter(t => t.dateISO === iso).sort((a, b) => b.id - a.id);
+  openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Lançamentos do dia"><div class="grab"></div>
+    <div class="sh-h"><span></span><h2>${esc(longDate(new Date(iso + 'T12:00:00')))}</h2><button type="button" class="linkish" data-act="closeSheet">OK</button></div>
+    ${list.length ? `<div class="list inset">${list.map(txRow).join('')}</div><p class="phint">Gastos do dia: ${brl(r2(list.filter(isSpend).reduce((a, t) => a + t.amount, 0)))}</p>` : '<p class="phint" style="text-align:center;padding:24px 0">Nenhum lançamento neste dia.</p>'}</div>`);
+};
 
 /* ============================ Detalhes de saúde: hidratação, corpo, bem-estar e histórico de treinos ============================ */
 const WD1 = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
@@ -5565,7 +5662,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1796426417';
+const BUILD = '1796427286';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
