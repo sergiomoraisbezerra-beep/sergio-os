@@ -5224,8 +5224,8 @@ async function bankSync(quiet) {
       if (t.type !== 'DEBIT' || !(Math.abs(t.amount) > 0)) continue;                          // só saídas
       if (hasCard && t.accType === 'BANK' && /fatura|pgto\s*cart|pagamento\s*cart/i.test(t.desc || '')) continue; // a fatura já vem item por item
       const amount = Math.round(Math.abs(t.amount) * 100) / 100, d = t.date;
-      const twin = S.transactions.find(x => x.via === 'applepay' && Math.abs(x.amount - amount) < 0.01 && Math.abs((new Date(x.dateISO) - new Date(d)) / 864e5) <= 2 && !x.bankId);
-      if (twin) { twin.bankId = t.id; continue; }                                                // já lançado pelo Apple Pay
+      const twin = S.transactions.find(x => x.type === 'expense' && x.via !== 'bank' && Math.abs(x.amount - amount) < 0.01 && Math.abs((new Date(x.dateISO) - new Date(d)) / 864e5) <= 2 && !x.bankId);
+      if (twin) { twin.bankId = t.id; continue; }                                                // já lançado à mão ou pelo Apple Pay
       const desc = (t.merchant || t.desc || 'Banco').replace(/\s+/g, ' ').trim().slice(0, 60);
       S.transactions.unshift({ id: uid() + n, desc, amount, type: 'expense', category: bankCat(t), account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, via: 'bank', bankId: t.id });
       n++;
@@ -5240,9 +5240,9 @@ A.bankSync = () => bankSync(false);
 function bankCardHTML() {
   if (!bankOk()) return '';
   const b = bk(), acc = b.accounts || [];
-  const rows = acc.map(a => row({ lead: `<span class="row-ic" style="background:${a.type === 'CREDIT' ? 'var(--indigo-f)' : 'var(--emerald-f)'}">${ico(a.type === 'CREDIT' ? 'card' : 'wallet')}</span>`, title: esc(`${a.bank ? a.bank + ' · ' : ''}${a.name || (a.type === 'CREDIT' ? 'Cartão' : 'Conta')}`), sub: a.type === 'CREDIT' ? `Fatura atual${a.limit != null ? ` · limite livre ${brl(a.limit)}` : ''}` : 'Saldo', trail: money(a.type === 'CREDIT' ? -Math.abs(a.balance || 0) : (a.balance || 0)) })).join('');
+  const rows = acc.map(a => row({ lead: `<span class="row-ic" style="background:${a.type === 'CREDIT' ? 'var(--indigo-f)' : 'var(--emerald-f)'}">${ico(a.type === 'CREDIT' ? 'card' : 'wallet')}</span>`, title: esc(`${a.bank && !/meu\s*pluggy/i.test(a.bank) ? a.bank + ' · ' : ''}${a.name || (a.type === 'CREDIT' ? 'Cartão' : 'Conta')}`), sub: a.type === 'CREDIT' ? `Fatura atual${a.limit != null ? ` · limite livre ${brl(a.limit)}` : ''}` : 'Saldo', trail: money(a.type === 'CREDIT' ? -Math.abs(a.balance || 0) : (a.balance || 0)) })).join('');
   const when = b.last ? `Atualizado ${new Date(b.last).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : 'Ainda não buscou';
-  return grp('Banco (Open Finance)', (rows || row({ title: 'Conectar ao banco', sub: 'Busca saldos e gastos pelo Meu Pluggy', act: 'bankSync', chev: true })) + (rows ? row({ title: `<span style="color:var(--accent)">${ico('refresh')} Atualizar agora</span>`, sub: b.err ? `<span class="neg">${esc(b.err)}</span>` : when, act: 'bankSync' }) : ''), 'O banco manda os dados para o Meu Pluggy uma vez por dia. Gastos que já entraram pelo Apple Pay não são repetidos.');
+  return grp('Banco (Open Finance)', (rows || row({ title: 'Conectar ao banco', sub: 'Busca saldos e gastos pelo Meu Pluggy', act: 'bankSync', chev: true })) + (rows ? row({ title: `<span style="color:var(--accent)">${ico('refresh')} Atualizar agora</span>`, sub: b.err ? `<span class="neg">${esc(b.err)}</span>` : when, act: 'bankSync' }) : ''), 'O banco manda os dados para o Meu Pluggy uma vez por dia. Gastos que você já lançou (à mão ou pelo Apple Pay) não são repetidos.');
 }
 /* busca sozinho ao abrir, no máximo a cada 3 horas */
 setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { const t = setInterval(() => { if (Cloud.email()) { clearInterval(t); bankSync(true); } }, 2000); setTimeout(() => clearInterval(t), 30000); } }, 3000);
