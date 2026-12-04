@@ -1043,6 +1043,9 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .rep-lines{display:grid;gap:8px;margin-top:12px}
 .rep-lines>div{display:flex;justify-content:space-between;gap:10px;font-size:14px}
 .rep-lines span{color:var(--label2,rgba(255,255,255,.65))}
+.cashsync{font-size:12.5px;color:var(--label2,rgba(255,255,255,.6));margin-top:4px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.cashsync.ok{color:var(--green)}
+.cashsync .ic{width:14px;height:14px}
 
 </style>
 </head>
@@ -1733,7 +1736,7 @@ function ledgerSummary(st, month = todayISO().slice(0, 7)) {
   const paidOut = tx.filter(t => t.type === 'expense' && t.paid && !t.card).reduce((s, t) => s + (Number(t.amount) || 0), 0);
   const inM = tx.filter(t => (t.dateISO || '').startsWith(month));
   return {
-    balance: r2(paidIn - paidOut),
+    balance: r2(paidIn - paidOut + (Number(st.finance.cashAdjust) || 0)), // ajuste para bater com o saldo real do banco
     monthIncome: r2(inM.filter(t => t.type === 'income' && !NON_FLOW.includes(t.category)).reduce((s, t) => s + (Number(t.amount) || 0), 0)),
     monthExpense: r2(inM.filter(t => t.type === 'expense' && !NON_FLOW.includes(t.category)).reduce((s, t) => s + (Number(t.amount) || 0), 0)),
     pendingIn: r2(tx.filter(t => t.type === 'income' && !t.paid).reduce((s, t) => s + (Number(t.amount) || 0), 0)),
@@ -2901,7 +2904,7 @@ function finBody() {
   const recent = S.transactions.slice().sort((a, b) => b.id - a.id).slice(0, 6); // o último lançado aparece primeiro
   const mk = spentIn(S, 'Mercado & Casa'), mkCap = envelopeCap(S, 'Mercado & Casa');
   const hero = card(`
-    <div><span class="muted">Saldo em caixa</span><div class="num big ${led.balance < 0 ? 'neg' : ''}">${brl(led.balance)}</div></div>
+    <div><span class="muted">Saldo em caixa</span><div class="num big ${led.balance < 0 ? 'neg' : ''}">${brl(led.balance)}</div>${typeof bankCashLine === 'function' ? bankCashLine(led.balance) : ''}</div>
     <div class="kpis"><div class="kpi"><span class="k">Entradas de ${MONTHS[new Date().getMonth()]}</span><span class="v num pos">${brl(led.monthIncome)}</span></div><div class="kpi"><span class="k">Saídas do mês</span><span class="v num">${brl(led.monthExpense)}</span></div></div>
     <div class="btns">${btn(`${ico('plus')} Lançar`, 'newTx', {}, 'btn-primary')}${btn('Extrato', 'push', { to: 'extrato' }, 'btn-glass')}</div>${S.gsync && S.gsync.on ? `<button type="button" class="paybtn" data-act="payPull"><span class="intg-ic pay sm"></span>Buscar compras do Apple Pay</button>` : `<button type="button" class="paybtn" data-act="integracoes"><span class="intg-ic pay sm"></span>Lançar compras do Apple Pay sozinho</button>`}`);
   const quick = card(`<div class="card-h"><h3>Lançar rápido</h3><button type="button" class="linkish" data-act="quickManage">Editar</button></div><div class="qchips">${quickList().map(q => `<button type="button" class="qchip" data-act="quickTx" data-id="${q.id}"><span>${esc(q.icon)}</span><b>${esc(q.label)}</b><small>${q.amount ? brl(q.amount) : 'valor'}</small></button>`).join('')}</div>`);
@@ -5426,12 +5429,27 @@ async function bankSync(quiet) {
     }
     S.transactions.forEach(x => { if (x.via === 'bank' && (x.desc.includes('|') || x.desc === x.desc.toUpperCase() || /\b(ltda|s\.a\.?|tecnologia|agencia)\b/i.test(x.desc) || /^Tra-\d{5,}/i.test(x.desc))) x.desc = bankName(x.desc); if (x.via === 'bank' && x.category === 'Outros') x.category = bankCat({ desc: x.desc }); });
     const cut = addDaysISO(-120, todayISO()); for (const k in b.seen) if (b.seen[k] < cut) delete b.seen[k];
-    b.accounts = j.accounts; b.last = Date.now(); b.err = ''; b.hist = true; save(); render();
+    b.accounts = j.accounts; b.last = Date.now(); b.err = ''; b.hist = true;
+    bankReconcile(); save(); render();
     if (n || !quiet) toast(n ? `${n} ${n === 1 ? 'gasto do banco lançado' : 'gastos do banco lançados'} em Finanças` : 'Banco em dia, nada novo');
   } catch (e) { b.err = String(e.message || e); save(); if (!quiet) toast(b.err.startsWith('Failed') ? 'Sem internet agora' : b.err); }
   finally { bankBusy = false; }
 }
 A.bankSync = () => bankSync(false);
+/* o saldo em caixa passa a ser o saldo real da conta: guarda a diferença entre o que o app calcula e o que o banco diz */
+function bankReconcile() {
+  const conta = (bk().accounts || []).find(a => a.type === 'BANK'); if (!conta || conta.balance == null || S.finance.cashAuto === false) return;
+  const base = ledgerSummary(S).balance - (Number(S.finance.cashAdjust) || 0);
+  S.finance.cashAdjust = r2(conta.balance - base); S.finance.cashAt = Date.now(); S.finance.cashBank = conta.balance;
+}
+function bankCashLine(bal) {
+  const conta = (bk().accounts || []).find(a => a.type === 'BANK'); if (!bankOk() || !conta || S.finance.cashAuto === false) return '';
+  const hora = S.finance.cashAt ? new Date(S.finance.cashAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+  const diff = r2(bal - (conta.balance || 0));
+  return Math.abs(diff) < 0.01
+    ? `<div class="cashsync ok">${ico('check')} Igual ao saldo do ${esc(conta.name || 'banco')}${hora ? ` · ${hora}` : ''}</div>`
+    : `<div class="cashsync">No ${esc(conta.name || 'banco')}: ${brl(conta.balance)} · ${diff < 0 ? '−' : '+'}${brl(Math.abs(diff))} de lançamentos feitos depois da última busca. Bate de novo quando o banco atualizar.</div>`;
+}
 /* compras do cartão que formam o limite usado: das mais novas para trás até somar o saldo devedor */
 function cardOpen() {
   const cred = (bk().accounts || []).find(a => a.type === 'CREDIT'); if (!cred) return { list: [], used: 0, limit: 0 };
@@ -5472,7 +5490,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1796414974';
+const BUILD = '1796426202';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
