@@ -988,6 +988,11 @@ button.row.tapr:active{background:var(--fill)}
 button.row.tapr .row-trail{color:var(--label3,rgba(255,255,255,.35))}
 button.row.tapr .row-trail .chev{width:16px;height:16px}
 
+.gbtn-wrap{padding:12px 16px}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:50px;border-radius:14px;border:0;background:#fff;color:#1f1f1f;font:600 16px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.gbtn:active{transform:scale(.98)}
+.gbtn svg{width:22px;height:22px}
+
 </style>
 </head>
 <body>
@@ -2388,10 +2393,10 @@ SCREENS.ajustes = {
     const standalone = window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
     return {
       title: 'Ajustes', navTitle: 'Ajustes', body: `
+      ${IS_ARTIFACT ? grp('Sincronização', `<div id="syncRow">${syncRowHTML()}</div>`, 'Seus dados ficam numa área privada da sua conta. Só você lê. Muda na hora nos outros aparelhos abertos pelo mesmo link do Claude.') : cloudSettingsHTML()}
       ${lockSettingsHTML()}
       ${grp('Você', row({ title: 'Nome', trail: esc(S.settings.name || 'Sem nome'), act: 'editName', chev: true }))}
       ${grp('Integrações', row({ lead: `<span class="row-ic" style="background:#4285f4">${ico('calendar')}</span>`, title: 'Google Agenda e Lembretes do iPhone', sub: (S.gsync && S.gsync.on) ? 'Google conectado' : 'Avisos no seu celular', act: 'integracoes', chev: true }))}${grp('Aparência', `<div class="row">${seg('theme', [['dark', 'Preto'], ['auto', 'Automático'], ['light', 'Claro']].map(([v, l]) => [v === 'auto' ? 'auto' : v, l]), S.settings.theme || 'dark')}</div>`, 'Preto de verdade, ideal para tela OLED do iPhone. No automático, segue o tema do aparelho.')}
-      ${IS_ARTIFACT ? grp('Sincronização', `<div id="syncRow">${syncRowHTML()}</div>`, 'Seus dados ficam numa área privada da sua conta. Só você lê. Muda na hora nos outros aparelhos abertos pelo mesmo link do Claude.') : cloudSettingsHTML()}
       ${!IS_ARTIFACT ? grp('Calendário', row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('calendar')}</span>`, title: 'Enviar ao Calendário do iPhone', sub: 'Hábitos, demandas, provas e contas com data', act: 'exportIcs', chev: true }), 'Cada vez que exportar, apague os eventos antigos do Sérgio OS no Calendário para não duplicar.') : ''}
       ${grp('Seus dados', row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('share')}</span>`, title: 'Exportar backup', sub: 'Arquivo .json com tudo', act: 'exportBackup', chev: true }) + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('doc')}</span>`, title: 'Importar backup', sub: 'Do app antigo ou de outro aparelho', act: 'importBackup', chev: true }) + row({ title: '<span class="neg">Apagar tudo</span>', act: 'resetAll' }))}
       ${!standalone ? grp('Instalar como app', row({ lead: `<span class="row-ic" style="background:var(--accent-f)">${ico('plus')}</span>`, title: 'Tela de Início do iPhone', sub: 'No Safari: toque em Compartilhar, depois em “Adicionar à Tela de Início”.' })) : ''}
@@ -5104,6 +5109,7 @@ const Cloud = (() => {
       const inst = app.initializeApp(FB_CFG);
       auth = a.getAuth(inst); fs = f.initializeFirestore(inst, { localCache: f.memoryLocalCache() });
       fb = { a, f };
+      try { await a.getRedirectResult(auth); } catch (e) {}
       await new Promise(res => { const off = a.onAuthStateChanged(auth, u => { user = u; off(); res(); }); });
     })();
     return ready;
@@ -5142,16 +5148,27 @@ const Cloud = (() => {
   }
   const msg = e => {
     const c = (e && e.code) || '';
-    return { 'auth/invalid-email': 'E-mail inválido.', 'auth/missing-password': 'Digite a senha.', 'auth/weak-password': 'Senha fraca: use pelo menos 6 caracteres.', 'auth/email-already-in-use': 'Esse e-mail já tem conta. Use "Entrar".', 'auth/invalid-credential': 'E-mail ou senha errados.', 'auth/wrong-password': 'E-mail ou senha errados.', 'auth/user-not-found': 'Não achei essa conta. Use "Criar conta".', 'auth/too-many-requests': 'Muitas tentativas. Espere um pouco.', 'auth/network-request-failed': 'Sem internet agora.' }[c] || 'Não deu certo. Tente de novo.';
+    return { 'auth/invalid-email': 'E-mail inválido.', 'auth/missing-password': 'Digite a senha.', 'auth/weak-password': 'Senha fraca: use pelo menos 6 caracteres.', 'auth/email-already-in-use': 'Esse e-mail já tem conta. Use "Entrar".', 'auth/invalid-credential': 'E-mail ou senha errados.', 'auth/wrong-password': 'E-mail ou senha errados.', 'auth/user-not-found': 'Não achei essa conta. Use "Criar conta".', 'auth/too-many-requests': 'Muitas tentativas. Espere um pouco.', 'auth/network-request-failed': 'Sem internet agora.', 'auth/popup-closed-by-user': 'Janela do Google fechada.', 'auth/unauthorized-domain': 'Este endereço não está liberado no Firebase.', 'auth/account-exists-with-different-credential': 'Esse e-mail já entra por senha. Use "Entrar com e-mail".' }[c] || 'Não deu certo. Tente de novo.';
   };
   async function login(mode, email, pass) {
     await load();
     const r = mode === 'criar' ? await fb.a.createUserWithEmailAndPassword(auth, email, pass) : await fb.a.signInWithEmailAndPassword(auth, email, pass);
     user = r.user; await startSync(); render(); toast('Sincronização ligada');
   }
+  async function google() {
+    if (!fb) await load();  // normalmente já carregado ao abrir Ajustes, para a janela do Google abrir direto no toque
+    const prov = new fb.a.GoogleAuthProvider(); prov.setCustomParameters({ prompt: 'select_account' });
+    let r;
+    try { r = await fb.a.signInWithPopup(auth, prov); }
+    catch (e) {
+      if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/cancelled-popup-request'].includes(e && e.code)) { store.set(CLOUD_ON, '1'); await fb.a.signInWithRedirect(auth, prov); return; }
+      throw e;
+    }
+    user = r.user; await startSync(); render(); toast('Sincronização ligada');
+  }
   async function logout() { try { await load(); await fb.a.signOut(auth); } catch (e) {} user = null; store.set(CLOUD_ON, ''); Sync.stop(); render(); toast('Você saiu. Os dados continuam neste aparelho.'); }
   async function reset(email) { await load(); await fb.a.sendPasswordResetEmail(auth, email); }
-  return { ok, boot, login, logout, reset, msg, email: () => user && user.email, _pick: null };
+  return { ok, boot, login, google, preload: () => load().catch(() => {}), logout, reset, msg, email: () => user && user.email, _pick: null };
 })();
 window.Cloud = Cloud;
 A.cloudPick = el => Cloud._pick && Cloud._pick(el.dataset.v);
@@ -5166,13 +5183,16 @@ A.cloudLogin = () => openForm({
   onSubmit: v => { Cloud.login(v.mode, String(v.email).trim(), v.pass).catch(e => toast(Cloud.msg(e))); }
 });
 A.cloudLogout = () => Cloud.logout();
+A.cloudGoogle = () => { Cloud.google().catch(e => toast(Cloud.msg(e))); };
 A.cloudReset = () => openForm({ title: 'Esqueci a senha', submit: 'Enviar', fields: [{ name: 'email', label: 'E-mail', type: 'email', ac: 'username', required: true }], onSubmit: v => { Cloud.reset(String(v.email).trim()).then(() => toast('Enviei um link para trocar a senha')).catch(e => toast(Cloud.msg(e))); } });
 function cloudSettingsHTML() {
   if (!Cloud.ok()) return grp('Sincronização', row({ lead: `<span class="row-ic" style="background:var(--fill-strong)">${ico('cloud')}</span>`, title: 'Esta versão não sincroniza', sub: 'Os dados ficam só neste aparelho.' }));
   const em = Cloud.email();
-  if (!em) return grp('Sincronização', row({ lead: `<span class="row-ic" style="background:var(--sky-f)">${ico('cloud')}</span>`, title: 'Sincronizar PC, iPhone e tablet', sub: 'Entre com e-mail e senha. Atualiza na hora nos outros aparelhos.', act: 'cloudLogin', chev: true }) + row({ title: '<span style="color:var(--accent)">Esqueci a senha</span>', act: 'cloudReset' }), 'Seus dados ficam no Firebase (Google) e só a sua conta lê.');
+  if (!em) return grp('Sincronização', `<div class="gbtn-wrap"><button type="button" class="gbtn" data-act="cloudGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Entrar com o Google</span></button></div>` + row({ title: 'Entrar com e-mail e senha', act: 'cloudLogin', chev: true }), 'Use a mesma conta no PC, iPhone e tablet. Comece pelo aparelho com os dados mais completos. Seus dados ficam no Firebase (Google) e só a sua conta lê.');
   return grp('Sincronização', `<div id="syncRow">${syncRowHTML()}</div>` + row({ title: esc(em), sub: 'Conta conectada neste aparelho' }) + row({ title: '<span class="neg">Sair da conta</span>', act: 'cloudLogout' }), 'Seus dados ficam no Firebase (Google) e só a sua conta lê. Muda na hora nos outros aparelhos.');
 }
+
+hooks.afterRender.push(key => { if (key === 'ajustes' && Cloud.ok() && !Cloud.email()) Cloud.preload(); });
 
 /* ============================ início ============================ */
 (function start() {
