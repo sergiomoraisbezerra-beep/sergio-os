@@ -1713,14 +1713,14 @@ const isSpendCat = n => !INCOME_CATS.includes(n) && !NON_FLOW.includes(n);
 function ledgerSummary(st, month = todayISO().slice(0, 7)) {
   const tx = st.transactions;
   const paidIn = tx.filter(t => t.type === 'income' && t.paid).reduce((s, t) => s + (Number(t.amount) || 0), 0);
-  const paidOut = tx.filter(t => t.type === 'expense' && t.paid).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+  const paidOut = tx.filter(t => t.type === 'expense' && t.paid && !t.card).reduce((s, t) => s + (Number(t.amount) || 0), 0);
   const inM = tx.filter(t => (t.dateISO || '').startsWith(month));
   return {
     balance: r2(paidIn - paidOut),
     monthIncome: r2(inM.filter(t => t.type === 'income' && !NON_FLOW.includes(t.category)).reduce((s, t) => s + (Number(t.amount) || 0), 0)),
     monthExpense: r2(inM.filter(t => t.type === 'expense' && !NON_FLOW.includes(t.category)).reduce((s, t) => s + (Number(t.amount) || 0), 0)),
     pendingIn: r2(tx.filter(t => t.type === 'income' && !t.paid).reduce((s, t) => s + (Number(t.amount) || 0), 0)),
-    pendingOut: r2(tx.filter(t => t.type === 'expense' && !t.paid).reduce((s, t) => s + (Number(t.amount) || 0), 0))
+    pendingOut: r2(tx.filter(t => t.type === 'expense' && !t.paid && !t.card).reduce((s, t) => s + (Number(t.amount) || 0), 0))
   };
 }
 function spentIn(st, cat, month = todayISO().slice(0, 7)) {
@@ -2874,7 +2874,7 @@ function payOf(t) {
 }
 function txRow(t) {
   const pm = payOf(t), pmTag = pm ? `<span class="pm pm-${pm}">${PAY_LABEL[pm]}</span>` : '';
-  const sub = pmTag + [shortDate(t.dateISO), esc(t.category), t.paid ? '' : (t.card ? 'na fatura' : 'pendente')].filter(Boolean).join(' · ');
+  const sub = pmTag + [shortDate(t.dateISO), esc(t.category), t.paid ? '' : 'pendente'].filter(Boolean).join(' · ');
   return row({ lead: `<span class="emoji">${esc(catIcon(S, t.category))}</span>`, title: esc(t.desc) + (t.via === 'applepay' ? ' <span class="apay">Pay</span>' : ''), sub, act: 'txEdit', data: { id: t.id }, trail: `<span class="num ${t.type === 'income' ? 'pos' : ''}">${t.type === 'income' ? '+' : '−'}${brl(t.amount)}</span>` });
 }
 
@@ -3180,7 +3180,8 @@ const catColor = name => { const i = S.finance.categories.findIndex(c => c.name 
 function monthSpend(month = todayISO().slice(0, 7)) {
   const ex = S.transactions.filter(t => t.type === 'expense' && (t.dateISO || '').startsWith(month) && !NON_FLOW.includes(t.category));
   const group = list => { const m = {}; list.forEach(t => { m[t.category] = (m[t.category] || 0) + (Number(t.amount) || 0); }); return Object.entries(m).map(([cat, v]) => ({ cat, v: r2(v) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v); };
-  return { credito: group(ex.filter(t => t.card)), debito: group(ex.filter(t => !t.card)) };
+  const open = typeof cardOpen === 'function' ? cardOpen().list.filter(t => !NON_FLOW.includes(t.category)) : [];
+  return { credito: group(open.length ? open : ex.filter(t => t.card)), debito: group(ex.filter(t => !t.card)) };
 }
 function donutSVG(parts, total, label) {
   const R = 42, C = 2 * Math.PI * R; let off = 0;
@@ -3197,7 +3198,7 @@ function compBlock(title, parts) {
 function compHTML() {
   const m = monthSpend();
   if (!m.credito.length && !m.debito.length) return '';
-  return grp(`Composição dos gastos · ${MONTHS[new Date().getMonth()].toLowerCase()}`, `<div class="comps">${compBlock('Crédito', m.credito)}${compBlock('Débito', m.debito)}</div>`, 'Crédito = compras no cartão. Débito = conta, Pix e o que você lançou à mão. Toque numa categoria para ver os lançamentos.');
+  return grp(`Composição dos gastos · ${MONTHS[new Date().getMonth()].toLowerCase()}`, `<div class="comps">${compBlock('Crédito', m.credito)}${compBlock('Débito', m.debito)}</div>`, 'Crédito = compras que estão usando o limite do cartão agora. Débito = conta, Pix e o que você lançou à mão neste mês. Toque numa categoria para ver os lançamentos.');
 }
 A.catOpen = el => push('categoria', { name: el.dataset.name });
 SCREENS.categoria = {
@@ -5301,7 +5302,7 @@ Object.assign(ICONS, { card: ICONS.card || '<rect x="3" y="6" width="18" height=
    O site (público) nunca vê a chave da Pluggy: pede os dados a uma ponte no Google Apps Script da conta do Sérgio,
    que só responde ao token do Firebase da conta Google dele. Importa só saídas (compras, Pix, boletos), sem repetir. */
 const BANK_URL = 'https://script.google.com/macros/s/AKfycbxlD4cy6stUqnclF-OpeHZzCLlDhbajplaOyRD1Ric93No4v5WQLaQssAdpu1ylRkkXIQ/exec';
-const BANK_CATS = [[/tarifa|juros|iof|cheque especial|anuidade/i, 'Moradia & Contas'], [/transport|taxi|ride|fuel|gas station|parking|toll|uber|99/i, 'Transporte'], [/groceries|supermarket|mercad|atacad|assa[ií]|carrefour|padaria|bakery/i, 'Mercado & Casa'], [/food|restaurant|delivery|ifood|lanch|bar\b|caf[eé]/i, 'Comida Fora / Delivery']];
+const BANK_CATS = [[/wellhub|gympass|academia|smart\s?fit|totalpass/i, 'Saúde & Treino'], [/cerveja|conveni|bar\b|choperia|adega/i, 'Comida Fora / Delivery'], [/tarifa|juros|iof|cheque especial|anuidade/i, 'Moradia & Contas'], [/transport|taxi|ride|fuel|gas station|parking|toll|uber|99/i, 'Transporte'], [/groceries|supermarket|mercad|atacad|assa[ií]|carrefour|padaria|bakery/i, 'Mercado & Casa'], [/food|restaurant|delivery|ifood|lanch|bar\b|caf[eé]/i, 'Comida Fora / Delivery']];
 const bk = () => S.bank || (S.bank = { seen: {}, accounts: [], last: 0, err: '', since: '' });
 function bankCat(t) {
   const txt = `${t.desc || ''} ${t.merchant || ''}`, cats = S.finance.categories.map(c => c.name);
@@ -5315,7 +5316,10 @@ function bankName(raw) {
   const pix = /\bPIX\b/i.test(d), deb = /CART[AÃ]O\s*D[EÉ]BITO/i.test(d);
   if (d.includes('|')) d = d.split('|').slice(1).join(' ');
   d = d.replace(/^(PAGAMENTO\s+|TRANSF\w*\s+)?PIX\s*(ENVIADO|RECEBIDO|TRANSF\w*|AGENDADO)?\s*[-:]?\s*/i, '');
-  d = d.replace(/^\s*[\d.\-\/]{6,}\s*/, '').replace(/^[A-Z0-9]{2,4}\*\s*/i, '').replace(/\s-\s?BR$/i, '').replace(/\b(LTDA|S\.?\/?A|EIRELI|ME|EPP)\.?$/i, '').replace(/\b(TECNOLOGIA|DO BRASIL|PAGAMENTOS?|SERVICOS|SERVIÇOS|COMERCIO|COMÉRCIO)\b/gi, '').replace(/\s+/g, ' ').trim();
+  if (/^\s*99\s*\*|^99\b/i.test(d)) return '99'; if (/uber/i.test(d) && !/eats/i.test(d)) return 'Uber'; if (/ifood|^ifd\*/i.test(d)) return 'iFood';
+  d = d.replace(/\*\s*PENDING\b/i, '');
+  { const m = d.match(/^([^*]+?)\s*\*\s*(.*)$/); if (m) { const a = m[1].trim(), z = m[2].trim(); d = a.length > 4 && !/^[A-Z]{2,3}$/.test(a) ? a : (z || a); } }
+  d = d.replace(/^\s*[\d.\-\/]{6,}\s*/, '').replace(/\s-\s?BR$/i, '').replace(/\b(LTDA|S\.?\/?A|EIRELI|ME|EPP)\.?$/i, '').replace(/\b(TECNOLOGIA|DO BRASIL|PAGAMENTOS?|SERVICOS|SERVIÇOS|COMERCIO|COMÉRCIO)\b/gi, '').replace(/\s+/g, ' ').trim();
   if (/^uber\b/i.test(d)) return 'Uber'; if (/^99\b/.test(d)) return '99'; if (/^ifood/i.test(d)) return 'iFood';
   if (/cheque especial.*juros/i.test(raw)) return 'Juros do cheque especial'; if (/cheque especial.*iof/i.test(raw)) return 'IOF do cheque especial';
   d = tc(d || raw).slice(0, 48);
@@ -5335,14 +5339,16 @@ async function bankSync(quiet) {
   bankBusy = true; const b = bk(); if (!quiet) toast('Buscando no banco…');
   try {
     bankCatsEnsure();
-    if ((b.v || 1) < 2) { const keep = new Set(S.transactions.map(x => x.bankId).filter(Boolean)); for (const k in b.seen) if (!keep.has(k)) delete b.seen[k]; b.last = 0; b.v = 2; } // agora entra tudo: entradas, fatura e transferências
-    const first = !b.last, from = first ? todayISO().slice(0, 8) + '01' : addDaysISO(-5, todayISO());
+    if ((b.v || 1) < 3) { const keep = new Set(S.transactions.map(x => x.bankId).filter(Boolean)); for (const k in b.seen) if (!keep.has(k)) delete b.seen[k]; b.hist = false; b.v = 3; } // entra tudo, e o histórico do cartão
+    const monthStart = todayISO().slice(0, 8) + '01', from = !b.hist ? addDaysISO(-95, todayISO()) : addDaysISO(-10, todayISO());
     const r = await fetch(BANK_URL, { method: 'POST', body: JSON.stringify({ idToken: await Cloud.idToken(), from }) });
     const j = await r.json();
     if (j.error) throw new Error(j.error === 'nao autorizado' ? 'Conta não autorizada para ver o banco.' : j.error);
     let n = 0;
     for (const t of j.tx.sort((x, y) => x.date < y.date ? -1 : 1)) {
-      if (b.seen[t.id]) continue; b.seen[t.id] = t.date;
+      if (b.seen[t.id]) continue;
+      if (t.accType !== 'CREDIT' && t.date < monthStart && !b.hist) continue;          // conta: só do mês atual em diante
+      b.seen[t.id] = t.date;
       const amount = Math.round(Math.abs(t.amount) * 100) / 100, d = t.date; if (!(amount > 0)) continue;
       const card = t.accType === 'CREDIT', out = t.type === 'DEBIT', raw = `${t.desc || ''} ${t.merchant || ''}`;
       if (card && !out) continue;                                                   // pagamento/estorno dentro do cartão: a fatura já entra pela conta
@@ -5356,17 +5362,24 @@ async function bankSync(quiet) {
       else if (out) category = bankCat(t);
       else category = /sal[aá]rio|folha|proventos|pagto\s*sal/i.test(raw) ? 'Salário / Renda' : 'Pix recebido';
       // compra no cartão: conta como gasto da categoria, mas o dinheiro só sai do caixa quando a fatura é paga
-      S.transactions.unshift({ id: uid() + n, desc, amount, type, category, account: 'checking', dateISO: d, date: shortDate(d), paid: !card, recurring: false, via: 'bank', bankId: t.id, card: card || undefined });
+      S.transactions.unshift({ id: uid() + n, desc, amount, type, category, account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, via: 'bank', bankId: t.id, card: card || undefined });
       n++;
     }
     S.transactions.forEach(x => { if (x.via === 'bank' && (x.desc.includes('|') || x.desc === x.desc.toUpperCase())) x.desc = bankName(x.desc); if (x.via === 'bank' && x.category === 'Outros') x.category = bankCat({ desc: x.desc }); });
     const cut = addDaysISO(-120, todayISO()); for (const k in b.seen) if (b.seen[k] < cut) delete b.seen[k];
-    b.accounts = j.accounts; b.last = Date.now(); b.err = ''; save(); render();
+    b.accounts = j.accounts; b.last = Date.now(); b.err = ''; b.hist = true; save(); render();
     if (n || !quiet) toast(n ? `${n} ${n === 1 ? 'gasto do banco lançado' : 'gastos do banco lançados'} em Finanças` : 'Banco em dia, nada novo');
   } catch (e) { b.err = String(e.message || e); save(); if (!quiet) toast(b.err.startsWith('Failed') ? 'Sem internet agora' : b.err); }
   finally { bankBusy = false; }
 }
 A.bankSync = () => bankSync(false);
+/* compras do cartão que formam o limite usado: das mais novas para trás até somar o saldo devedor */
+function cardOpen() {
+  const cred = (bk().accounts || []).find(a => a.type === 'CREDIT'); if (!cred) return { list: [], used: 0, limit: 0 };
+  const used = Math.abs(cred.balance || 0), all = S.transactions.filter(t => t.card && t.type === 'expense').sort((a, b) => (b.dateISO || '').localeCompare(a.dateISO || '') || b.id - a.id);
+  const list = []; let s = 0; for (const t of all) { if (s >= used - 0.009) break; list.push(t); s += t.amount; }
+  return { list, used, limit: cred.creditLimit || (used + (cred.limit || 0)), free: cred.limit, due: cred.dueDate };
+}
 function bankCardHTML() {
   if (!bankOk()) return '';
   const b = bk(), acc = b.accounts || [];
@@ -5381,7 +5394,7 @@ function bankCardHTML() {
   const month = todayISO().slice(0, 7), mine = S.transactions.filter(t => t.via === 'bank' && (t.dateISO || '').startsWith(month) && (mode === 'credito' ? t.card : !t.card));
   const gasto = mine.filter(t => t.type === 'expense' && !NON_FLOW.includes(t.category)).reduce((x, t) => x + t.amount, 0);
   const body = mode === 'credito' && cred
-    ? `<div class="bk-v"><span class="muted">Fatura atual</span><b class="num">${brl(Math.abs(cred.balance || 0))}</b></div><div class="bk-s">${cred.limit != null ? `Limite livre ${brl(cred.limit)} · ` : ''}compras no crédito este mês ${brl(gasto)}</div>`
+    ? (() => { const o = cardOpen(), pct = o.limit ? Math.min(100, o.used / o.limit * 100) : 0; return `<div class="bk-v"><span class="muted">Limite usado</span><b class="num ${pct >= 99 ? 'neg' : ''}">${brl(o.used)}</b></div>${o.limit ? bar(pct, pct >= 90 ? 'var(--red)' : pct > 70 ? 'var(--amber-f)' : 'var(--green)') : ''}<div class="bk-s">${o.limit ? `Limite ${brl(o.limit)} · livre ${brl(o.free || 0)}` : ''}${o.list.length ? ` · ${o.list.length} compras em aberto` : ''}</div>`; })()
     : `<div class="bk-v"><span class="muted">Saldo da conta</span><b class="num ${(conta && conta.balance) < 0 ? 'neg' : ''}">${brl(conta ? conta.balance || 0 : 0)}</b></div><div class="bk-s">Saídas no débito e Pix este mês ${brl(gasto)}</div>`;
   const opts = [conta && ['debito', 'Débito'], cred && ['credito', 'Crédito']].filter(Boolean);
   return grp('Banco (Open Finance)', `<div class="bk"><div class="bk-h"><span class="row-ic" style="background:var(--indigo-f)">${ico('card')}</span><b>${esc(nome)}</b></div>${opts.length > 1 ? seg('bankmode', opts, mode) : ''}${body}</div>` + upd, 'Fatura e transferências entre contas suas não contam como gasto. O banco atualiza uma vez por dia.');
