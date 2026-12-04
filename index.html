@@ -957,6 +957,32 @@ html.locked #app,html.locked #sheets{visibility:hidden}
 .row>.row-main .row-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row>select.tin{width:fit-content;max-width:52%}
 
+/* ---- exercícios: foto animada, painel e arrastar ---- */
+.xph{position:absolute;inset:0;z-index:2;background:#fff}
+.xph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xph .f2{animation:exf 1.8s linear infinite}
+@keyframes exf{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+.xdemo{position:relative;border-radius:18px;overflow:hidden;background:#fff;margin-bottom:12px}
+.xdemo .xph.big{position:relative;display:block;aspect-ratio:3/2}
+.xdemo>img{display:block;width:100%;max-height:340px;object-fit:contain;background:#000}
+.xdemo-c{position:absolute;left:10px;bottom:8px;z-index:3;font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff}
+.exi{position:relative;background:transparent;transition:background .2s}
+.exi+.exi::before{content:"";position:absolute;top:0;left:80px;right:0;height:.5px;background:var(--sep,rgba(255,255,255,.12))}
+.exi>.row{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.exi .row-lead{background:none;border:0;padding:0;color:inherit;cursor:pointer}
+.exi .row-trail{display:flex;align-items:center;gap:10px;color:var(--label3,rgba(255,255,255,.35))}
+.exi .row-trail .chev{width:16px;height:16px;transition:transform .2s}.exi .row-trail .chev.down{transform:rotate(90deg)}
+.exi .grip .ic{width:20px;height:20px}
+.exi.open{background:rgba(255,255,255,.04)}
+.exp{padding:4px 16px 16px;display:grid;gap:12px;animation:expin .22s ease-out}
+.exp .xdemo{margin:0}.exp .btns{display:flex;flex-wrap:wrap;gap:8px}
+.exp-chips{display:flex;flex-wrap:wrap;gap:6px}
+@keyframes expin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.exi.drag{z-index:20;background:var(--bg2,#1c1c1e);box-shadow:0 14px 40px rgba(0,0,0,.55);border-radius:16px;transition:none;transform-origin:center}
+.exi.drag>.row{transform:scale(1.02)}
+html.exdrag,html.exdrag body{overscroll-behavior:none}
+html.exdrag #exList{touch-action:none}
+
 </style>
 </head>
 <body>
@@ -1076,8 +1102,58 @@ const EXERCISE_LIBRARY = [
     { id: 53, name: 'Step-up no Banco', muscle: 'Glúteos', sets: '3x10 cada', rest: '60s' },
     { id: 54, name: 'Afundo com Passada', muscle: 'Glúteos', sets: '3x10 cada', rest: '60s' },
     { id: 55, name: 'Crossover Alto para Baixo', muscle: 'Peito', sets: '3x12', rest: '60s' },
-    { id: 56, name: 'Abdominal Bicicleta', muscle: 'Core & Cardio', sets: '3x15 cada', rest: '45s' }
+    { id: 56, name: 'Abdominal Bicicleta', muscle: 'Core & Cardio', sets: '3x15 cada', rest: '45s' },
+    { id: 57, name: 'Supino com Halteres', muscle: 'Peito', sets: '4x10', rest: '90s' },
+    { id: 58, name: 'Crucifixo com Halteres', muscle: 'Peito', sets: '3x12', rest: '60s' },
+    { id: 59, name: 'Crucifixo Inclinado com Halteres', muscle: 'Peito', sets: '3x12', rest: '60s' },
+    { id: 60, name: 'Flexão Inclinada (mãos no banco)', muscle: 'Peito', sets: '3x15', rest: '45s' },
+    { id: 61, name: 'Flexão Declinada (pés no banco)', muscle: 'Peito', sets: '3x12', rest: '60s' },
+    { id: 62, name: 'Supino na Polia em Pé', muscle: 'Peito', sets: '3x12', rest: '60s' },
+    { id: 63, name: 'Crossover de Baixo para Cima', muscle: 'Peito', sets: '3x12', rest: '60s' },
+    { id: 64, name: 'Puxada Pegada Fechada', muscle: 'Costas', sets: '3x10-12', rest: '75s' },
+    { id: 65, name: 'Barra Fixa Supinada', muscle: 'Costas', sets: '4x6-10', rest: '90s' },
+    { id: 66, name: 'Remada Curvada Supinada', muscle: 'Costas', sets: '4x10', rest: '90s' },
+    { id: 67, name: 'Remada Invertida', muscle: 'Costas', sets: '3x10', rest: '60s' },
+    { id: 68, name: 'Levantamento Terra', muscle: 'Costas', sets: '4x6', rest: '120s' },
+    { id: 69, name: 'Face Pull na Polia', muscle: 'Ombros', sets: '3x15', rest: '60s' },
+    { id: 70, name: 'Desenvolvimento Arnold', muscle: 'Ombros', sets: '3x10', rest: '75s' },
+    { id: 72, name: 'Agachamento Goblet', muscle: 'Pernas', sets: '3x12', rest: '75s' },
+    { id: 73, name: 'Agachamento Hack', muscle: 'Pernas', sets: '4x10', rest: '90s' },
+    { id: 74, name: 'Agachamento no Smith', muscle: 'Pernas', sets: '4x10', rest: '90s' },
+    { id: 75, name: 'Cadeira Flexora', muscle: 'Pernas', sets: '3x12', rest: '60s' },
+    { id: 76, name: 'Cadeira Adutora', muscle: 'Pernas', sets: '3x15', rest: '45s' },
+    { id: 77, name: 'Panturrilha Sentado', muscle: 'Pernas', sets: '4x15', rest: '45s' },
+    { id: 78, name: 'Stiff Romeno', muscle: 'Pernas', sets: '4x10', rest: '90s' },
+    { id: 79, name: 'Good Morning (Bom Dia)', muscle: 'Pernas', sets: '3x10', rest: '75s' },
+    { id: 80, name: 'Agachamento com Halteres', muscle: 'Pernas', sets: '3x12', rest: '75s' },
+    { id: 81, name: 'Agachamento Livre (sem peso)', muscle: 'Pernas', sets: '3x20', rest: '45s' },
+    { id: 82, name: 'Ponte de Glúteo no Chão', muscle: 'Glúteos', sets: '3x15', rest: '45s' },
+    { id: 83, name: 'Coice de Glúteo no Chão (4 apoios)', muscle: 'Glúteos', sets: '3x15 cada', rest: '45s' },
+    { id: 84, name: 'Swing com Kettlebell', muscle: 'Glúteos', sets: '3x15', rest: '60s' },
+    { id: 85, name: 'Afundo Reverso com Halteres', muscle: 'Glúteos', sets: '3x10 cada', rest: '60s' },
+    { id: 86, name: 'Rosca Direta com Barra', muscle: 'Bíceps & Tríceps', sets: '3x10', rest: '60s' },
+    { id: 87, name: 'Rosca Concentrada', muscle: 'Bíceps & Tríceps', sets: '3x12 cada', rest: '45s' },
+    { id: 88, name: 'Rosca Martelo na Polia (Corda)', muscle: 'Bíceps & Tríceps', sets: '3x12', rest: '60s' },
+    { id: 89, name: 'Supino Fechado', muscle: 'Bíceps & Tríceps', sets: '4x8-10', rest: '90s' },
+    { id: 90, name: 'Tríceps Francês na Polia (Corda)', muscle: 'Bíceps & Tríceps', sets: '3x12', rest: '60s' },
+    { id: 91, name: 'Tríceps Coice com Halter', muscle: 'Bíceps & Tríceps', sets: '3x12 cada', rest: '45s' },
+    { id: 92, name: 'Abdominal Tradicional', muscle: 'Core & Cardio', sets: '3x20', rest: '45s' },
+    { id: 93, name: 'Escalador (Mountain Climber)', muscle: 'Core & Cardio', sets: '3x40s', rest: '30s' },
+    { id: 94, name: 'Prancha Lateral', muscle: 'Core & Cardio', sets: '3x30s cada', rest: '30s' },
+    { id: 95, name: 'Dead Bug', muscle: 'Core & Cardio', sets: '3x10 cada', rest: '45s' },
+    { id: 96, name: 'Abdominal Oblíquo', muscle: 'Core & Cardio', sets: '3x15 cada', rest: '45s' },
+    { id: 97, name: 'Tesoura (Flutter Kicks)', muscle: 'Core & Cardio', sets: '3x30s', rest: '30s' },
+    { id: 98, name: 'Pallof Press', muscle: 'Core & Cardio', sets: '3x10 cada', rest: '45s' },
+    { id: 99, name: 'Remo Ergômetro', muscle: 'Core & Cardio', sets: '15 min', rest: '—' },
+    { id: 100, name: 'Elíptico', muscle: 'Core & Cardio', sets: '20 min', rest: '—' },
+    { id: 101, name: 'Corda de Pular', muscle: 'Core & Cardio', sets: '5x1 min', rest: '30s' },
+    { id: 102, name: 'Escada (Stairmaster)', muscle: 'Core & Cardio', sets: '15 min', rest: '—' },
+    { id: 103, name: 'Superman (Lombar no Chão)', muscle: 'Costas', sets: '3x15', rest: '45s' },
+    { id: 104, name: 'Toque no Calcanhar', muscle: 'Core & Cardio', sets: '3x20', rest: '30s' }
 ];
+
+/* fotos reais de execução (free-exercise-db, domínio público): ex/<id>-0.jpg e -1.jpg, alternadas como GIF */
+const EX_PHOTO = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104]);
 
 /* ============================ animações de movimento (miniaturas que "passam" ao lado do nome) ============================ */
 /* Cada movimento tem duas poses; o boneco vai e volta em laço. Pontos: h cabeça, s ombro, hp quadril, k joelho, a tornozelo, e cotovelo, w punho. */
@@ -1185,7 +1261,54 @@ const EX_TIPS = {
   53: 'Suba no banco com o pé todo apoiado. Empurre pelo calcanhar da perna de cima, sem dar impulso com a de baixo, e desça devagar.',
   54: 'Passos firmes, tronco ereto. Desça com o joelho da frente seguindo a direção do pé e suba empurrando pelo calcanhar.',
   55: 'Polias no alto, cotovelos levemente flexionados. Cruze os braços para baixo à frente do peito, contraindo o peito, e volte controlando.',
-  56: 'Lombar no chão, mãos atrás da cabeça sem puxar o pescoço. Leve o cotovelo em direção ao joelho oposto, girando o tronco, e alterne devagar.'
+  56: 'Lombar no chão, mãos atrás da cabeça sem puxar o pescoço. Leve o cotovelo em direção ao joelho oposto, girando o tronco, e alterne devagar.',
+  57: 'Pés firmes no chão, escápulas juntas. Desça os halteres até a linha do peito com cotovelos a uns 45° do corpo e empurre de volta sem bater um no outro.',
+  58: 'Cotovelos levemente dobrados e fixos. Abra os braços até sentir o peito alongar e feche como se abraçasse uma árvore, sem descer além do ombro.',
+  59: 'Banco a 30°, cotovelos levemente dobrados. Abra em arco até a altura do peito e suba contraindo a parte de cima do peito.',
+  60: 'Mãos no banco na largura dos ombros, corpo em linha reta. Desça o peito até o banco e empurre sem deixar o quadril cair.',
+  61: 'Pés no banco, abdômen firme. Desça controlando até o peito quase tocar o chão e suba empurrando forte, sem arquear a lombar.',
+  62: 'Um pé à frente, tronco levemente inclinado. Empurre as pegadas para frente até quase estender os braços e volte devagar, sem deixar o peso puxar.',
+  63: 'Polias embaixo, cotovelos levemente dobrados. Leve as mãos para cima e para o centro na altura do peito, contraindo a parte superior do peito.',
+  64: 'Peito estufado, leve inclinação para trás. Puxe a barra até a parte de cima do peito levando os cotovelos para baixo e volte controlando.',
+  65: 'Palmas viradas para você, ombros longe das orelhas. Suba até o queixo passar a barra e desça até quase estender, sem balançar.',
+  66: 'Tronco inclinado, coluna neutra, palmas para cima. Puxe a barra até o umbigo com os cotovelos colados e desça devagar.',
+  67: 'Corpo reto embaixo da barra, calcanhar no chão. Puxe o peito até a barra juntando as escápulas e desça controlando.',
+  68: 'Barra colada na canela, coluna neutra, peito aberto. Empurre o chão com as pernas e estenda o quadril junto, mantendo a barra rente ao corpo.',
+  69: 'Polia na altura do rosto, corda nas mãos. Puxe em direção à testa abrindo os cotovelos para fora e girando as mãos para trás no fim.',
+  70: 'Comece com as palmas viradas para você na altura do queixo. Suba girando as mãos para frente até estender e volte girando no caminho inverso.',
+  72: 'Halter colado no peito, pés na largura dos ombros. Desça sentando entre os calcanhares com o tronco alto e suba empurrando o chão.',
+  73: 'Costas apoiadas, pés no meio da plataforma. Desça até a coxa passar da paralela sem tirar o calcanhar e suba sem travar os joelhos.',
+  74: 'Pés um pouco à frente da barra. Desça com o quadril para trás e o peito aberto e suba empurrando pelos calcanhares.',
+  75: 'Joelho alinhado ao eixo da máquina, quadril firme no banco. Dobre os joelhos puxando o apoio para baixo e volte devagar.',
+  76: 'Costas apoiadas, pernas abertas no apoio. Feche as pernas contraindo a parte de dentro da coxa e abra controlando, sem soltar o peso.',
+  77: 'Ponta dos pés na plataforma, joelhos sob o apoio. Desça o calcanhar o máximo que der e suba o mais alto possível, segurando 1 segundo.',
+  78: 'Joelhos levemente dobrados e fixos. Leve o quadril para trás descendo a barra rente às coxas até sentir o posterior alongar e volte contraindo o glúteo.',
+  79: 'Barra nas costas, joelhos levemente dobrados. Incline o tronco à frente levando o quadril para trás, coluna reta, e volte estendendo o quadril.',
+  80: 'Halteres ao lado do corpo, peito aberto. Desça como se fosse sentar numa cadeira e suba empurrando pelos calcanhares.',
+  81: 'Pés na largura dos ombros, braços à frente. Desça com o quadril para trás e os joelhos na direção dos pés e suba sem tirar o calcanhar do chão.',
+  82: 'Deitado, pés perto do quadril. Suba o quadril até alinhar com os joelhos contraindo o glúteo, segure 1 segundo e desça devagar.',
+  83: 'Em 4 apoios, abdômen firme. Empurre o calcanhar para trás e para cima contraindo o glúteo, sem arquear a lombar nem girar o quadril.',
+  84: 'O movimento vem do quadril, não dos braços. Leve o quadril para trás e projete à frente com força, deixando o kettlebell subir até o peito.',
+  85: 'Dê um passo para trás e desça até os dois joelhos ficarem a 90°. Volte empurrando pelo calcanhar da perna da frente.',
+  86: 'Cotovelos colados ao corpo, sem balançar o tronco. Suba a barra contraindo o bíceps e desça devagar até quase estender.',
+  87: 'Sentado, cotovelo apoiado na parte de dentro da coxa. Suba o halter girando o punho para fora e desça controlando.',
+  88: 'Palmas viradas uma para a outra, cotovelos fixos. Suba a corda até o peito e desça devagar.',
+  89: 'Mãos na largura dos ombros, cotovelos perto do corpo. Desça a barra até a parte de baixo do peito e empurre usando o tríceps.',
+  90: 'De costas para a polia, cotovelos apontados para frente e parados. Estenda os braços à frente da cabeça e volte devagar.',
+  91: 'Tronco inclinado, braço colado ao corpo. Estenda o cotovelo levando o halter para trás e volte sem mexer o braço.',
+  92: 'Lombar no chão, mãos atrás da cabeça sem puxar o pescoço. Suba só até tirar as escápulas do chão, soltando o ar.',
+  93: 'Posição de prancha alta, ombros em cima das mãos. Traga os joelhos em direção ao peito alternando rápido, sem subir o quadril.',
+  94: 'Cotovelo embaixo do ombro, corpo em linha reta. Mantenha o quadril alto sem deixar cair, respirando normalmente.',
+  95: 'Deitado, lombar colada no chão. Estenda o braço e a perna opostos devagar sem tirar a lombar do chão e volte.',
+  96: 'Deitado de lado ou com as pernas inclinadas. Suba o tronco em diagonal contraindo a lateral da barriga.',
+  97: 'Lombar colada no chão, pernas estendidas pouco acima do chão. Alterne pequenas batidas de perna para cima e para baixo.',
+  98: 'De lado para a polia, pegada no peito. Estenda os braços à frente sem deixar o tronco girar e volte devagar.',
+  99: 'Empurre primeiro com as pernas, depois incline o tronco e por último puxe com os braços. Volte na ordem inversa.',
+  100: 'Postura ereta, use braços e pernas juntos. Mantenha um ritmo em que ainda dá para conversar com esforço.',
+  101: 'Pule baixo na ponta dos pés, cotovelos perto do corpo. Gire a corda com os punhos, não com os braços.',
+  102: 'Postura ereta, sem se apoiar com força nas barras. Pise o pé inteiro em cada degrau.',
+  103: 'Deitado de barriga para baixo. Tire braços, peito e pernas do chão ao mesmo tempo, segure 2 segundos e desça devagar.',
+  104: 'Deitado com joelhos dobrados, ombros um pouco fora do chão. Incline o tronco para os lados tocando um calcanhar de cada vez.'
 };
 
 function getDefaultWorkoutPlans() {
@@ -1658,6 +1781,7 @@ const ICONS = {
   sliders: '<path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   chev: '<path d="M9 5l7 7-7 7"/>',
+  grip: '<path d="M5 8h14M5 12h14M5 16h14"/>',
   back: '<path d="M15 5l-7 7 7 7"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   drop: '<path d="M12 3.5s6 6.2 6 10.3A6 6 0 0 1 6 13.8C6 9.7 12 3.5 12 3.5z"/>',
@@ -2397,6 +2521,55 @@ const lib = { muscle: 'all', q: '' };
 const activePlan = () => S.workoutPlans.find(p => p.id === S.activeWorkoutPlanId) || S.workoutPlans[0];
 const restSecs = r => { const n = parseInt(r, 10); return Number.isFinite(n) ? n : 0; };
 A.planSel = el => { S.activeWorkoutPlanId = Number(el.dataset.id); commit(); };
+function exItem(e, open) {
+  const rs = restSecs(e.rest), m = S.exMedia[e.id], hasMedia = !!(m && m.url);
+  const panel = open ? `<div class="exp">
+      ${exDemo(e)}
+      <div class="exp-chips"><span class="pill">${esc(e.muscle)}</span><span class="pill">${esc(e.sets)}</span><span class="pill">descanso ${esc(e.rest)}</span></div>
+      <div class="tip"><b>Como fazer certo</b><p>${esc(EX_TIPS[e.id] || 'Movimento controlado, sem impulso, amplitude completa e respiração constante.')}</p></div>
+      ${rs ? `<button type="button" class="btn btn-primary btn-block" data-act="exRest" data-s="${rs}">${ico('play')} Iniciar descanso de ${esc(e.rest)}</button>` : ''}
+      <div class="btns"><a class="btn btn-tint btn-sm" href="${esc(videoUrl(e))}" target="_blank" rel="noopener noreferrer">${ico('play')} Ver vídeo</a><button type="button" class="btn btn-glass btn-sm" data-act="exMedia" data-id="${e.id}">${hasMedia ? 'Trocar mídia' : 'Minha mídia'}</button><button type="button" class="btn btn-glass btn-sm" data-act="exRemove" data-id="${e.id}" style="color:var(--red)">Remover</button></div>
+    </div>` : '';
+  return `<div class="exi ${open ? 'open' : ''}" data-exid="${e.id}"><div class="row"><button type="button" class="row-lead" data-act="exOpen" data-id="${e.id}" tabindex="-1" aria-hidden="true">${exThumb(e)}</button><button type="button" class="row-main" data-act="exOpen" data-id="${e.id}" aria-expanded="${open}"><span class="row-t">${esc(e.name)}</span><span class="row-s">${esc(e.muscle)} · ${esc(e.sets)} · descanso ${esc(e.rest)}</span></button><div class="row-trail">${ico('chev', open ? 'chev down' : 'chev')}<span class="grip" aria-hidden="true">${ico('grip')}</span></div></div>${panel}</div>`;
+}
+A.exOpen = el => { const id = Number(el.dataset.id); ui.exOpen = ui.exOpen === id ? null : id; render(); };
+/* segurar e arrastar para reordenar a ficha */
+(() => {
+  let lp = null, dg = null, swallow = 0;
+  const end = () => {
+    if (lp) { clearTimeout(lp.t); lp = null; }
+    if (!dg) return;
+    const list = dg.it.parentNode, order = [...list.querySelectorAll('.exi')].map(x => Number(x.dataset.exid)), p = activePlan();
+    dg.it.classList.remove('drag'); dg.it.style.transform = ''; document.documentElement.classList.remove('exdrag'); dg = null; swallow = Date.now();
+    const rest = p.exerciseIds.filter(id => !order.includes(id));
+    if (order.join() !== p.exerciseIds.filter(id => order.includes(id)).join()) { p.exerciseIds = [...order, ...rest]; save(); toast('Ordem da ficha salva'); }
+    render();
+  };
+  document.addEventListener('pointerdown', ev => {
+    const it = ev.target.closest('#exList .exi');
+    if (!it || ev.target.closest('.exp') || ev.button > 0 || $$('#exList .exi').length < 2) return;
+    lp = { sx: ev.clientX, sy: ev.clientY, t: setTimeout(() => {
+      lp = null; dg = { it, y0: ev.clientY, base: 0 };
+      it.classList.add('drag'); document.documentElement.classList.add('exdrag');
+      try { navigator.vibrate && navigator.vibrate(15); } catch (_) {}
+    }, 380) };
+  });
+  document.addEventListener('pointermove', ev => {
+    if (lp && Math.hypot(ev.clientX - lp.sx, ev.clientY - lp.sy) > 8) { clearTimeout(lp.t); lp = null; }
+    if (!dg) return;
+    ev.preventDefault();
+    const it = dg.it; let dy = ev.clientY - dg.y0 - dg.base;
+    const nx = it.nextElementSibling, pv = it.previousElementSibling;
+    if (nx && dy > nx.offsetHeight / 2) { const h = nx.offsetHeight; it.parentNode.insertBefore(nx, it); dg.base += h; dy -= h; try { navigator.vibrate && navigator.vibrate(6); } catch (_) {} }
+    else if (pv && dy < -pv.offsetHeight / 2) { const h = pv.offsetHeight; it.parentNode.insertBefore(it, pv); dg.base -= h; dy += h; try { navigator.vibrate && navigator.vibrate(6); } catch (_) {} }
+    it.style.transform = `translateY(${dy}px)`;
+    if (ev.clientY < 70) window.scrollBy(0, -10); else if (ev.clientY > innerHeight - 90) window.scrollBy(0, 10);
+  }, { passive: false });
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+  document.addEventListener('touchmove', ev => { if (dg) ev.preventDefault(); }, { passive: false });
+  document.addEventListener('contextmenu', ev => { if (ev.target.closest('#exList .exi')) ev.preventDefault(); });
+  document.addEventListener('click', ev => { if (Date.now() - swallow < 450 && ev.target.closest('#exList')) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+})();
 A.exRest = el => { const s = Number(el.dataset.s); if (s) { restT.start(s); toast(`Descanso de ${s}s iniciado`); } };
 A.exRemove = el => { const p = activePlan(), id = Number(el.dataset.id); withUndo('Exercício removido', () => { p.exerciseIds = p.exerciseIds.filter(x => x !== id); }); };
 A.newPlan = () => openForm({ title: 'Nova ficha', fields: [{ name: 'name', label: 'Nome', type: 'text', wide: true, required: true, placeholder: 'Ex.: Treino D · Full body' }], onSubmit: v => { const p = { id: uid(), name: v.name, exerciseIds: [] }; S.workoutPlans.push(p); S.activeWorkoutPlanId = p.id; } });
@@ -2419,14 +2592,14 @@ A.openLib = () => {
     <div class="sh-h"><span></span><h2>Biblioteca (${EXERCISE_LIBRARY.length})</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">Pronto</button></div>
     <input type="search" placeholder="Buscar exercício" data-live="libq" aria-label="Buscar exercício" value="${esc(lib.q)}">
     <div class="nbs">${muscles.map(m => `<button type="button" class="chip" data-act="libMuscle" data-m="${esc(m)}" aria-pressed="${lib.muscle === m}">${m === 'all' ? 'Todos' : esc(m)}</button>`).join('')}</div>
-    <div class="list inset" id="libList">${libListHTML()}</div></div>`);
+    <div class="list inset" id="libList">${libListHTML()}</div><p class="grp-f">Fotos de execução: free-exercise-db (domínio público).</p></div>`);
 };
 SCREENS.treinos = {
   label: 'Treinos',
   render() {
     const p = activePlan(), cyc = cycleCount(S), total = S.workoutGoal.totalSessionsCompleted || 0, trained = S.workoutDates.includes(todayISO());
     const ex = p.exerciseIds.map(id => EXERCISE_LIBRARY.find(e => e.id === id)).filter(Boolean);
-    const exRows = ex.length ? ex.map(e => row({ lead: exThumb(e), title: esc(e.name), sub: `${esc(e.muscle)} · ${esc(e.sets)} · descanso ${esc(e.rest)}`, act: restSecs(e.rest) ? 'exRest' : '', data: { s: restSecs(e.rest) }, trail: `<button type="button" class="nbtn" data-act="exRemove" data-id="${e.id}" aria-label="Remover ${esc(e.name)}">${ico('x')}</button>` })).join('') : empty('Ficha vazia', 'Adicione exercícios da biblioteca.');
+    const exRows = ex.length ? `<div id="exList">${ex.map(e => exItem(e, ui.exOpen === e.id)).join('')}</div>` : empty('Ficha vazia', 'Adicione exercícios da biblioteca.');
     return {
       title: 'Treinos', navTitle: 'Treinos', sub: `Ciclo de 45 sessões e ${EXERCISE_LIBRARY.length} exercícios`, right: '', body: `
       <div class="cards">
@@ -2437,7 +2610,7 @@ SCREENS.treinos = {
       </div>
       <section class="grp"><h2 class="grp-h"><span>Fichas</span><button type="button" class="more" data-act="newPlan">+ Nova ficha</button></h2>
         <div class="nbs">${S.workoutPlans.map(pl => `<button type="button" class="chip" data-act="planSel" data-id="${pl.id}" aria-pressed="${pl.id === p.id}">${esc(pl.name)}</button>`).join('')}</div></section>
-      ${grp(esc(p.name), exRows + row({ title: `<span style="color:var(--accent)">Adicionar exercício</span>`, lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, act: 'openLib' }), 'Toque num exercício para iniciar o descanso dele.', `<button type="button" class="more" data-act="renamePlan">Editar ficha</button>`)}`
+      ${grp(esc(p.name), exRows + row({ title: `<span style="color:var(--accent)">Adicionar exercício</span>`, lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, act: 'openLib' }), ex.length > 1 ? 'Toque para ver a execução. Segure e arraste para mudar a ordem.' : 'Toque para ver a execução.', `<button type="button" class="more" data-act="renamePlan">Editar ficha</button>`)}`
     };
   }
 };
@@ -2456,10 +2629,18 @@ function parseSets(e) {
   const s = String(e.sets || ''), x = s.match(/^(\d+)\s*x\s*(.+)$/i);
   return x ? { n: clamp(parseInt(x[1], 10), 1, 12), reps: x[2].trim() } : { n: 1, reps: s };
 }
+/* foto real em dois quadros (início e fim do movimento) alternando como GIF */
+const exPhoto = (e, big) => EX_PHOTO.has(e.id) ? `<span class="xph ${big ? 'big' : ''}"><img src="ex/${e.id}-0.jpg" alt="${esc(e.name)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"><img class="f2" src="ex/${e.id}-1.jpg" alt="" loading="lazy" decoding="async"></span>` : '';
 function exThumb(e, big) {
-  const [c1, c2, ic] = MUSCLE_STYLE[e.muscle] || MUSCLE_STYLE['Peito'], m = S.exMedia[e.id], u = m && m.url, yid = ytId(u);
+  const [c1, c2] = MUSCLE_STYLE[e.muscle] || MUSCLE_STYLE['Peito'], m = S.exMedia[e.id], u = m && m.url, yid = ytId(u);
   const src = isImgUrl(u) ? u : yid ? `https://i.ytimg.com/vi/${yid}/hqdefault.jpg` : '';
-  return `<span class="xthumb ${big ? 'big' : ''}" style="--c1:${c1};--c2:${c2}">${motionSVG(e.id)}${big ? `<b>${esc(e.muscle)}</b>` : ''}${src ? `<img src="${esc(src)}" alt="${esc(e.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${yid ? `<i class="playmark">${ico('play')}</i>` : ''}</span>`;
+  return `<span class="xthumb ${big ? 'big' : ''}" style="--c1:${c1};--c2:${c2}">${motionSVG(e.id)}${big ? `<b>${esc(e.muscle)}</b>` : ''}${src ? `<img src="${esc(src)}" alt="${esc(e.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : exPhoto(e)}${yid ? `<i class="playmark">${ico('play')}</i>` : ''}</span>`;
+}
+/* demonstração grande: mídia do usuário (imagem) ou a foto animada */
+function exDemo(e) {
+  const m = S.exMedia[e.id], u = m && m.url;
+  if (isImgUrl(u)) return `<div class="xdemo"><img src="${esc(u)}" alt="${esc(e.name)}" loading="lazy" referrerpolicy="no-referrer"></div>`;
+  return EX_PHOTO.has(e.id) ? `<div class="xdemo">${exPhoto(e, true)}<span class="xdemo-c">início ⇄ fim do movimento</span></div>` : '';
 }
 const sessNow = () => S.session && S.session.planId ? S.session : null;
 const planExs = id => { const p = S.workoutPlans.find(x => x.id === id) || activePlan(); return p.exerciseIds.map(exById).filter(Boolean); };
@@ -2563,6 +2744,7 @@ SCREENS.sessao = {
       const hasMedia = !!(S.exMedia[e.id] && S.exMedia[e.id].url);
       return `<section class="glass exc open ${done ? 'done' : ''}">${head}
         <div class="exc-b">
+          ${exDemo(e)}
           <div class="tip"><b>Como fazer certo</b><p>${esc(EX_TIPS[e.id] || 'Movimento controlado, sem impulso, amplitude completa e respiração constante.')}</p></div>
           ${last && (last.kg !== '' || last.reps) ? `<p class="muted">Última vez: ${last.kg !== '' ? esc(last.kg) + ' kg' : ''}${last.kg !== '' && last.reps ? ' × ' : ''}${last.reps ? esc(last.reps) + (timed ? '' : ' reps') : ''}</p>` : ''}
           <div class="setgrid">${rows}</div>
