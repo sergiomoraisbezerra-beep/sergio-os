@@ -2851,6 +2851,7 @@ function editTx(id, preset) {
     onSubmit: v => {
       const d = { desc: v.desc, amount: r2(v.amount), type: v.type || 'expense', category: v.category, dateISO: v.dateISO, date: shortDate(v.dateISO), paid: v.paid, pay: v.pay || undefined, card: v.pay === 'credito' || undefined };
       if (t) Object.assign(t, d); else S.transactions.unshift({ id: uid(), account: 'checking', recurring: false, ...d });
+      if (typeof linkAll === 'function') setTimeout(() => { linkAll(); save(); render(); }, 0);
     },
     onDelete: t ? () => withUndo('Lançamento excluído', () => { S.transactions = S.transactions.filter(x => x.id !== id); }) : null,
     extra: t ? `<button type="button" class="btn btn-glass btn-block" data-act="txDup" data-id="${t.id}">${ico('copy')} Duplicar para hoje</button>` : ''
@@ -2912,7 +2913,7 @@ function finBody() {
   const rows = row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('target')}</span>`, title: 'Plano Dez → Jan', sub: `Dezembro fecha em ${brlSigned(res.endingDec)}`, trail: `<span class="num ${res.janEnding < 0 ? 'neg' : 'pos'}">${brlSigned(res.janEnding)}</span>`, act: 'push', data: { to: 'plano' }, chev: true })
     + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('bank')}</span>`, title: 'Empréstimos e parcelas', sub: `Saldo devedor ${brl(clt.totalBalance)}`, trail: `<span class="num">${brl(clt.simulatedTotal)}/mês</span>`, act: 'push', data: { to: 'emprestimos' }, chev: true })
     + row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('cart')}</span>`, title: 'Casa e marmitas', sub: `Mercado ${brl(mk)} de ${brl(mkCap)}`, act: 'push', data: { to: 'casa' }, chev: true });
-  return `<div class="cards">${hero}${quick}</div>${typeof bankCardHTML === 'function' ? bankCardHTML() : ''}${monthNavHTML()}${typeof compHTML === 'function' ? compHTML() : ''}${tetos}${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em “Lançar” para registrar o primeiro.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}${grp('Planejamento', rows)}`;
+  return `<div class="cards">${hero}${quick}</div>${typeof bankCardHTML === 'function' ? bankCardHTML() : ''}${typeof billsCardHTML === 'function' ? billsCardHTML() : ''}${monthNavHTML()}${typeof compHTML === 'function' ? compHTML() : ''}${tetos}${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em “Lançar” para registrar o primeiro.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}${grp('Planejamento', rows)}`;
 }
 function tetoRow(c) {
   const sp = spentIn(S, c.name, finMonth()), cap = envelopeCap(S, c.name), over = cap > 0 && sp > cap, pct = cap ? (sp / cap) * 100 : 0;
@@ -2965,7 +2966,7 @@ function editBill(id) {
 }
 A.newBill = () => editBill(null);
 A.billEdit = el => editBill(Number(el.dataset.id));
-A.billPaid = el => { const b = S.finance.decemberBills.find(x => x.id === Number(el.dataset.id)); if (b) { b.paid = !b.paid; commit(); } };
+
 A.editIncome = el => {
   const i = S.finance.planIncomes.find(x => x.id === Number(el.dataset.id)); if (!i) return;
   openForm({ title: 'Entrada do plano', fields: [
@@ -2974,16 +2975,7 @@ A.editIncome = el => {
     { name: 'day', label: 'Cai no dia', type: 'number', step: '1', min: 1, max: 31, required: true, value: i.day }],
     onSubmit: v => { Object.assign(i, { label: v.label, amount: r2(v.amount), day: clamp(Math.round(v.day), 1, 31) }); } });
 };
-A.billsToLedger = () => {
-  const cm = monthNow(); let added = 0;
-  S.finance.decemberBills.forEach(b => {
-    if (S.transactions.some(t => (t.dateISO || '').startsWith(cm) && t.desc === b.name)) return;
-    const d = `${cm}-${String(b.dueDay || '10').padStart(2, '0')}`;
-    S.transactions.unshift({ id: uid(), desc: b.name, amount: Number(b.amount) || 0, type: 'expense', category: /marmita|casa/i.test(b.name) ? 'Mercado & Casa' : /transporte|uber|[oô]nibus|moto/i.test(b.name) ? 'Transporte' : 'Moradia & Contas', account: 'checking', dateISO: d, date: shortDate(d), paid: !!b.paid, recurring: !b.onlyDec });
-    added++;
-  });
-  commit(); toast(added ? `${added} ${added === 1 ? 'conta lançada' : 'contas lançadas'} no extrato` : 'As contas já estão no extrato');
-};
+
 A.bestBorrow = () => { const v = optimalFriendBorrow(S); S.finance.friendNewBorrowDec = v; commit(); toast(`Reforço ideal: ${brl(v)}`); };
 A.applyTransport = () => {
   const v = S.finance.busRecharge == null ? 220 : S.finance.busRecharge, label = 'Recarga do cartão do ônibus';
@@ -3035,13 +3027,13 @@ SCREENS.plano = {
       <p class="muted" data-out="res.janNote"></p>`;
     const hero = card(`<div class="card-h"><h3>Resumo do plano</h3><span class="pill">dez 2026 → jan 2027</span></div>${kpis}${controls}`);
     const timeline = grp('Dia a dia de dezembro', `<div class="tl" data-out="res.timeline"></div>`, 'O saldo do plano parte de zero no dia 1 e soma entradas e saídas de cada dia. A seta marca o menor saldo.');
-    const incomes = grp('Entradas de dezembro', f.planIncomes.map(i => row({ title: esc(i.label), sub: `Cai no dia ${pad(i.day)}`, trail: `<span class="num pos">${brl(i.amount)}</span>`, act: 'editIncome', data: { id: i.id }, chev: true })).join(''));
-    const friend = grp('Parcelas do amigo (juros de 20%)', f.friendInstallments.map(x => `<div class="row"><div class="row-main"><span class="row-t">${esc(x.label)}</span><span class="row-s">Vence ${brl(x.dueAmount)} · quanto pagar em dezembro:</span></div><div class="loan-in"><input type="number" inputmode="decimal" step="10" min="0" max="${x.dueAmount}" value="${x.payDec}" data-live="friendPay" data-id="${x.id}" aria-label="Pagar em dezembro: ${esc(x.label)}"></div></div>`).join('') + `<div class="row"><div class="row-main"><span class="row-t">Quitação em janeiro</span><span class="row-s" data-out="res.payoff"></span></div></div>`, 'Se pagar menos que o valor da parcela, a diferença vira dívida e entra na quitação de janeiro.');
+    const incomes = grp('Entradas de dezembro', f.planIncomes.map(i => row({ title: esc(i.label), sub: `Cai no dia ${pad(i.day)}${i.gotIn && i.gotIn[monthKey()] && txById(i.gotIn[monthKey()]) ? ' · <span class="pos">já caiu</span>' : ''}`, trail: `<span class="num pos">${brl(i.amount)}</span>`, act: 'editIncome', data: { id: i.id }, chev: true })).join(''));
+    const friend = grp('Parcelas do amigo (juros de 20%)', f.friendInstallments.map(x => `<div class="row"><div class="row-main"><span class="row-t">${esc(x.label)}</span><span class="row-s">Vence ${brl(x.dueAmount)}${x.txId && txById(x.txId) ? ` · <span class="pos">paga ${shortDate(txById(x.txId).dateISO)}${txById(x.txId).via === 'bank' ? ' pelo banco' : ''}</span>` : ''} · quanto pagar em dezembro:</span></div><div class="loan-in"><input type="number" inputmode="decimal" step="10" min="0" max="${x.dueAmount}" value="${x.payDec}" data-live="friendPay" data-id="${x.id}" aria-label="Pagar em dezembro: ${esc(x.label)}"></div></div>`).join('') + `<div class="row"><div class="row-main"><span class="row-t">Quitação em janeiro</span><span class="row-s" data-out="res.payoff"></span></div></div>`, 'Se pagar menos que o valor da parcela, a diferença vira dívida e entra na quitação de janeiro.');
     const food = grp('Dívida de comida', `<div class="row" style="flex-direction:column;align-items:stretch;padding:0"><div class="frow"><span class="fl">Valor total</span><input type="number" inputmode="decimal" step="10" min="0" value="${f.foodDebtTotal}" id="foodTotal" data-live="food"><span class="suffix">R$</span></div>
       <div class="frow"><span class="fl">Parcelas</span><select id="foodParts" data-live="food" style="flex:none;width:auto">${[1, 2, 3, 4].map(n => `<option value="${n}"${Number(f.foodDebtParts) === n ? ' selected' : ''}>${n === 1 ? '1x (à vista)' : `${n}x`}</option>`).join('')}</select></div></div>
       <div class="row"><div class="row-main"><span class="row-t" data-out="res.foodBadge"></span><span class="row-s" data-out="res.foodNote"></span></div></div>`);
-    const bills = grp('Contas de dezembro', f.decemberBills.slice().sort((a, b) => Number(a.dueDay) - Number(b.dueDay)).map(b => row({ lead: check(b.paid, 'billPaid', { id: b.id }, 'var(--green)'), title: esc(b.name), sub: `Dia ${pad(Number(b.dueDay))} · ${b.onlyDec ? 'só dezembro' : 'todo mês'}`, trail: `<span class="num">${brl(b.amount)}</span>`, act: 'billEdit', data: { id: b.id }, cls: b.paid ? 'done' : '' })).join('') + row({ lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, title: `<span style="color:var(--accent)">Nova conta</span>`, act: 'newBill' }), `Total do mês: ${brl(r.billsTotalDec)}.`);
-    const billsBtn = btn(`${ico('doc')} Lançar contas no extrato`, 'billsToLedger', {}, 'btn-glass btn-block');
+    billSyncFlags(); const bills = grp(`Contas de ${MONTHS[new Date().getMonth()].toLowerCase()}`, f.decemberBills.filter(billActive).slice().sort((a, b) => Number(a.dueDay) - Number(b.dueDay)).map(b => row({ lead: check(b.paid, 'billPaid', { id: b.id }, 'var(--green)'), title: esc(b.name), sub: `Dia ${pad(Number(b.dueDay))} · ${b.onlyDec ? 'só dezembro' : 'todo mês'}${(() => { const id = (b.paidIn || {})[monthKey()], t = typeof id === 'number' ? txById(id) : null; return t ? ` · <span class="pos">paga ${shortDate(t.dateISO)}${t.via === 'bank' ? ' pelo banco' : ''}</span>` : ''; })()}`, trail: `<span class="num">${brl(b.amount)}</span>`, act: 'billEdit', data: { id: b.id }, cls: b.paid ? 'done' : '' })).join('') + row({ lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, title: `<span style="color:var(--accent)">Nova conta</span>`, act: 'newBill' }), `Total do mês: ${brl(r.billsTotalDec)}.`);
+    const billsBtn = btn(`${ico('refresh')} Conferir com os lançamentos`, 'billsToLedger', {}, 'btn-glass btn-block');
     const transport = card(`<div class="card-h"><h3>Recarga do ônibus</h3></div><p class="muted">Valor que você coloca no cartão por mês. Corridas de moto (Uber, 99) entram como gasto normal, pelo atalho "Uber / 99" em Finanças.</p>
       <div class="list inset">${numField('Recarga por mês', `<input type="number" inputmode="decimal" step="1" min="0" value="${f.busRecharge == null ? 220 : f.busRecharge}" data-live="busRecharge" aria-label="Recarga por mês">`, 'R$')}</div>${btn('Colocar nas contas do mês', 'applyTransport', {}, 'btn-tint btn-block')}`);
     return { title: 'Plano Dez → Jan', navTitle: 'Plano Dez → Jan', sub: 'Quitar o amigo em janeiro sem faltar caixa em dezembro', right: '', body: `${hero}${timeline}${incomes}${friend}${food}${bills}${billsBtn}${transport}` };
@@ -3107,6 +3099,7 @@ SCREENS.emprestimos = {
     const contracts = grp('Contratos consignados', f.cltLoans.map(l => `<div class="row" style="flex-wrap:wrap"><div class="row-main" style="min-width:150px"><span class="row-t">${esc(l.bank)}</span><span class="row-s"><span class="mono">${esc(l.contract)}</span> · juros ${esc(l.rate)} ao mês</span><span class="row-s">Pagas ${esc(l.paidCount)} · termina ${esc(l.end)} · saldo ${brl(l.balance)}</span></div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><span class="row-s">Parcela ${brl(l.installment)}</span><div class="loan-in"><input type="number" inputmode="decimal" step="0.01" min="0" max="${l.installment}" value="${cs().hasTarget(l) ? l.targetInstallment : ''}" placeholder="Nova parcela" data-live="loanTarget" data-id="${l.id}" aria-label="Nova parcela de ${esc(l.bank)}"></div><span class="row-s pos" data-out="clt.diff" data-id="${l.id}"></span></div></div>`).join(''), 'Digite a parcela que você quer pagar (0 para quitar o contrato) e veja o efeito no salário na hora.', `<button type="button" class="more" data-act="loanReset">Limpar simulação</button>`);
     const friend = grp('Empréstimo com o amigo', `<div class="row"><div class="row-main"><span class="row-t">Parcelas antigas pagas em dezembro</span></div><div class="row-trail num">${brl(r.friendPayDec)} / ${brl(r.friendDueTotal)}</div></div>
+      <div class="row"><div class="row-main"><span class="row-t">Já pago de verdade</span><span class="row-s">Pix e lançamentos ligados às parcelas</span></div><div class="row-trail num pos">${brl(r2((f.friendInstallments || []).reduce((x, i) => x + (i.txId && txById(i.txId) ? txById(i.txId).amount : 0), 0)))}</div></div>
       <div class="row"><div class="row-main"><span class="row-t">Reforço novo em dezembro</span></div><div class="row-trail num">+${brl(r.newBorrowDec)}</div></div>
       <div class="row"><div class="row-main"><span class="row-t">Quitação em janeiro (+20%)</span></div><div class="row-trail num neg">${brl(r.janFriendPayoff)}</div></div>`, '', `<button type="button" class="more" data-act="push" data-to="plano">Ver datas</button>`);
     const pl = f.personalLoans, rec = pl.filter(x => !x.settled && x.direction === 'receivable').reduce((s, x) => s + x.amount, 0), pay = pl.filter(x => !x.settled && x.direction === 'payable').reduce((s, x) => s + x.amount, 0);
@@ -3279,6 +3272,87 @@ SCREENS.relatorio = {
     return { title, navTitle: title, sub: monthTitle(month), body: `${monthNavHTML()}<div class="cards">${head}</div>${cats}${rows}` };
   }
 };
+
+/* ============================ PLANO ⇄ FINANÇAS: contas, amigo e entradas ligadas aos lançamentos ============================
+   Contas do mês, parcelas do amigo e entradas previstas se ligam sozinhas ao lançamento que as pagou (do banco ou à mão),
+   pelo valor e pela data. Marcar "paga" à mão cria o lançamento; desmarcar tira. */
+const monthKey = () => todayISO().slice(0, 7);
+const dayOf = iso => Number(String(iso || '').slice(8, 10)) || 0;
+const nearDay = (iso, day, tol) => Math.abs(dayOf(iso) - Number(day)) <= tol;
+const sameAmt = (a, b) => Math.abs(Number(a) - Number(b)) <= Math.max(0.5, Number(b) * 0.01);
+const billActive = b => !b.onlyDec || monthKey().endsWith('-12');
+const billCat = b => /marmita|casa|mercado/i.test(b.name) ? 'Mercado & Casa' : /transporte|uber|[oô]nibus|moto|recarga/i.test(b.name) ? 'Transporte' : /pai|m[aã]e|irm[aã]|parcela|cons[oó]rcio/i.test(b.name) ? 'Amortização / Dívidas' : 'Moradia & Contas';
+const txById = id => S.transactions.find(t => t.id === id);
+const words = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(w => w.length > 2);
+const nameHit = (a, b) => { const A = words(a); return words(b).some(w => A.includes(w)); };
+/* mantém b.paid = paga no mês atual (o resto do app e a agenda usam esse campo) */
+function billSyncFlags() {
+  const m = monthKey();
+  S.finance.decemberBills.forEach(b => {
+    b.paidIn = b.paidIn || {};
+    if (b.paid && !b.paidIn[m] && !b._mig) b.paidIn[m] = 'manual';
+    b._mig = true;
+    const id = b.paidIn[m]; if (typeof id === 'number' && !txById(id)) delete b.paidIn[m];
+    b.paid = !!b.paidIn[m];
+  });
+}
+function linkAll() {
+  const f = S.finance, m = monthKey(); billSyncFlags();
+  const free = S.transactions.filter(t => (t.dateISO || '').startsWith(m) && !t.billId && !t.friendId && !t.incomeId && !t.card && !NON_FLOW.includes(t.category));
+  // contas: valor igual e perto do vencimento (±10 dias); nome parecido ganha prioridade
+  f.decemberBills.filter(b => billActive(b) && !b.paidIn[m]).forEach(b => {
+    const cand = free.filter(t => t.type === 'expense' && !t.billId && sameAmt(t.amount, b.amount) && nearDay(t.dateISO, b.dueDay, 10));
+    const t = cand.find(x => nameHit(x.desc, b.name)) || cand[0]; if (!t) return;
+    b.paidIn[m] = t.id; b.paid = true; t.billId = b.id; if (!t.fromBill && (t.category === 'Outros' || !t.category)) t.category = billCat(b);
+  });
+  // parcelas do amigo (dezembro): valor da parcela, ±5 dias
+  if (m.endsWith('-12')) (f.friendInstallments || []).filter(x => !x.txId || !txById(x.txId)).forEach(x => {
+    const val = Number(x.payDec) || Number(x.dueAmount); if (!val) return;
+    const t = free.find(t => t.type === 'expense' && !t.billId && !t.friendId && sameAmt(t.amount, val) && nearDay(t.dateISO, x.day, 5)); if (!t) return;
+    x.txId = t.id; t.friendId = x.id; if (t.category === 'Outros' || !t.category) t.category = 'Amortização / Dívidas';
+  });
+  // entradas previstas: valor ±1%, ±4 dias
+  (f.planIncomes || []).forEach(i => {
+    i.gotIn = i.gotIn || {}; if (i.gotIn[m] && txById(i.gotIn[m])) return;
+    const t = S.transactions.find(t => t.type === 'income' && (t.dateISO || '').startsWith(m) && !t.incomeId && !NON_FLOW.includes(t.category) && sameAmt(t.amount, i.amount) && nearDay(t.dateISO, i.day, 4));
+    if (t) { i.gotIn[m] = t.id; t.incomeId = i.id; }
+  });
+  // um lançamento criado pela conta e o mesmo pagamento vindo do banco: fica o do banco
+  S.transactions.filter(t => t.via === 'bank' && t.billId).forEach(bt => {
+    const k = (bt.dateISO || '').slice(0, 7), b = f.decemberBills.find(x => x.id === bt.billId);
+    S.transactions = S.transactions.filter(x => !(x.fromBill && x.billId === bt.billId && x.id !== bt.id && (x.dateISO || '').slice(0, 7) === k));
+    if (b) { b.paidIn = b.paidIn || {}; b.paidIn[k] = bt.id; }
+  });
+  billSyncFlags();
+}
+/* marcar/desmarcar conta paga à mão */
+A.billPaid = el => {
+  const b = S.finance.decemberBills.find(x => x.id === Number(el.dataset.id)); if (!b) return;
+  billSyncFlags(); const m = monthKey(), cur = b.paidIn[m];
+  if (cur) {
+    const t = typeof cur === 'number' ? txById(cur) : null;
+    if (t && t.fromBill) S.transactions = S.transactions.filter(x => x !== t); else if (t) delete t.billId;
+    delete b.paidIn[m]; b.paid = false; commit(); toast(`${b.name}: marcada como não paga`); return;
+  }
+  const d = todayISO(), t = { id: uid(), desc: b.name, amount: Number(b.amount) || 0, type: 'expense', category: billCat(b), account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, pay: 'pix', billId: b.id, fromBill: true };
+  S.transactions.unshift(t); b.paidIn[m] = t.id; b.paid = true; commit();
+  toast(`${b.name} paga · lançada em Finanças`, () => { S.transactions = S.transactions.filter(x => x !== t); delete b.paidIn[m]; b.paid = false; commit(); });
+};
+A.billsToLedger = () => { linkAll(); commit(); toast('Contas conferidas com os lançamentos'); };
+/* resumo das contas do mês para a tela de Finanças */
+function billsSummary() {
+  billSyncFlags(); const m = monthKey(), today = dayOf(todayISO());
+  const list = S.finance.decemberBills.filter(billActive);
+  const open = list.filter(b => !b.paidIn[m]).sort((a, b) => Number(a.dueDay) - Number(b.dueDay));
+  const late = open.filter(b => Number(b.dueDay) < today);
+  return { total: list.length, paid: list.length - open.length, open, late, owe: r2(open.reduce((s, b) => s + (Number(b.amount) || 0), 0)) };
+}
+function billsCardHTML() {
+  const s = billsSummary(); if (!s.total) return '';
+  const next = s.open[0];
+  const rows = s.open.slice(0, 4).map(b => row({ lead: check(false, 'billPaid', { id: b.id }, 'var(--green)'), title: esc(b.name), sub: `${Number(b.dueDay) < dayOf(todayISO()) ? '<span class="neg">Venceu dia ' + pad(Number(b.dueDay)) + '</span>' : 'Vence dia ' + pad(Number(b.dueDay))}`, trail: `<span class="num">${brl(b.amount)}</span>` })).join('');
+  return grp(`Contas do mês · ${s.paid} de ${s.total} pagas`, (rows || row({ title: 'Tudo pago este mês', sub: 'Bom trabalho', lead: `<span class="row-ic" style="background:var(--green)">${ico('check')}</span>` })), s.open.length ? `Falta ${brl(s.owe)}${s.late.length ? ` · ${s.late.length} ${s.late.length === 1 ? 'atrasada' : 'atrasadas'}` : ''}. Pagou pelo banco? Ela marca sozinha quando o pagamento chegar.` : '', `<button type="button" class="more" data-act="push" data-to="plano">Ver todas</button>`);
+}
 
 /* ============================ Detalhes de saúde: hidratação, corpo, bem-estar e histórico de treinos ============================ */
 const WD1 = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
@@ -5416,7 +5490,7 @@ async function bankSync(quiet) {
       if (card && !out) continue;                                                   // pagamento/estorno dentro do cartão: a fatura já entra pela conta
       const self = isMe(raw), fatura = !card && out && /fatura|pgto\s*cart|pagamento\s*(de\s*)?cart|cart[aã]o\s*de\s*cr[eé]dito/i.test(raw);
       const type = out ? 'expense' : 'income';
-      const twin = S.transactions.find(x => x.type === type && x.via !== 'bank' && !x.bankId && Math.abs(x.amount - amount) < 0.01 && Math.abs((new Date(x.dateISO) - new Date(d)) / 864e5) <= 2);
+      const twin = S.transactions.find(x => x.type === type && x.via !== 'bank' && !x.bankId && Math.abs(x.amount - amount) < 0.01 && Math.abs((new Date(x.dateISO) - new Date(d)) / 864e5) <= (x.fromBill ? 10 : 2));
       if (twin) { twin.bankId = t.id; continue; }                                   // já lançado à mão ou pelo Apple Pay
       let desc = bankName(t.desc || t.merchant), category;
       if (fatura) { category = 'Fatura do cartão'; desc = 'Pagamento da fatura do cartão'; }
@@ -5430,6 +5504,7 @@ async function bankSync(quiet) {
     S.transactions.forEach(x => { if (x.via === 'bank' && (x.desc.includes('|') || x.desc === x.desc.toUpperCase() || /\b(ltda|s\.a\.?|tecnologia|agencia)\b/i.test(x.desc) || /^Tra-\d{5,}/i.test(x.desc))) x.desc = bankName(x.desc); if (x.via === 'bank' && x.category === 'Outros') x.category = bankCat({ desc: x.desc }); });
     const cut = addDaysISO(-120, todayISO()); for (const k in b.seen) if (b.seen[k] < cut) delete b.seen[k];
     b.accounts = j.accounts; b.last = Date.now(); b.err = ''; b.hist = true;
+    if (typeof linkAll === 'function') linkAll();
     bankReconcile(); save(); render();
     if (n || !quiet) toast(n ? `${n} ${n === 1 ? 'gasto do banco lançado' : 'gastos do banco lançados'} em Finanças` : 'Banco em dia, nada novo');
   } catch (e) { b.err = String(e.message || e); save(); if (!quiet) toast(b.err.startsWith('Failed') ? 'Sem internet agora' : b.err); }
@@ -5490,7 +5565,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1796426202';
+const BUILD = '1796426417';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
