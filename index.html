@@ -1318,13 +1318,13 @@ const EX_TIPS = {
 
 function getDefaultWorkoutPlans() {
     return [
-        { id: 904, name: 'Segunda • Peito & Abdômen', exerciseIds: [1, 2, 3, 58, 41, 48] },
-        { id: 905, name: 'Terça • Glúteos & Abdômen', exerciseIds: [49, 17, 22, 24, 42, 43] },
-        { id: 906, name: 'Quarta • Costas & Ombros', exerciseIds: [9, 10, 11, 25, 26, 69] },
-        { id: 907, name: 'Quinta • Peito & Abdômen', exerciseIds: [2, 57, 59, 55, 43, 44] },
-        { id: 908, name: 'Sexta • Glúteos & Posterior & Abdômen', exerciseIds: [21, 49, 50, 51, 20, 56] },
-        { id: 909, name: 'Sábado • Costas, Ombros & Abdômen', exerciseIds: [64, 12, 15, 70, 28, 47] },
-        { id: 910, name: 'Domingo • Recuperação Ativa & Abdômen Leve', exerciseIds: [45, 42, 44] }
+        { id: 904, name: 'Segunda • Peito, Tríceps & Abdômen', exerciseIds: [1, 2, 58, 3, 37, 38, 41, 48] },
+        { id: 905, name: 'Terça • Glúteos, Quadríceps & Abdômen', exerciseIds: [49, 17, 18, 22, 19, 24, 23, 43] },
+        { id: 906, name: 'Quarta • Costas, Ombros & Bíceps', exerciseIds: [9, 10, 11, 25, 26, 69, 33, 35] },
+        { id: 907, name: 'Quinta • Peito & Abdômen', exerciseIds: [57, 6, 59, 55, 40, 44, 47, 42] },
+        { id: 908, name: 'Sexta • Glúteos, Posterior & Abdômen', exerciseIds: [21, 49, 85, 50, 20, 76, 56, 94] },
+        { id: 909, name: 'Sábado • Quadríceps, Costas & Ombros', exerciseIds: [73, 72, 77, 64, 12, 70, 28, 95] },
+        { id: 910, name: 'Domingo • Recuperação Ativa & Abdômen Leve', exerciseIds: [45, 42, 92] }
     ];
 }
 
@@ -1519,8 +1519,8 @@ function normalizeState(raw) {
   if (!st.workoutPlans.length) st.workoutPlans = getDefaultWorkoutPlans();
   st.workoutPlans = st.workoutPlans.filter(p => ![901, 902, 903].includes(p.id));
   getDefaultWorkoutPlans().forEach(dp => { if (!st.workoutPlans.some(p => p.id === dp.id)) st.workoutPlans.push(dp); });
-  /* semana nova (dez/2026): costas e ombros entram, foco em peito, glúteo e abdômen. Troca uma vez só as fichas padrão 904-910 */
-  if ((st.planRev || 0) < 2) { const nd = getDefaultWorkoutPlans(); st.workoutPlans = st.workoutPlans.map(p => nd.find(d => d.id === p.id) ? { ...nd.find(d => d.id === p.id) } : p); st.planRev = 2; }
+  /* semana nova (dez/2026): corpo todo, com foco em peito, glúteo e abdômen. Troca uma vez só as fichas padrão 904-910 */
+  if ((st.planRev || 0) < 3) { const nd = getDefaultWorkoutPlans(); st.workoutPlans = st.workoutPlans.map(p => nd.find(d => d.id === p.id) ? { ...nd.find(d => d.id === p.id) } : p); st.planRev = 3; }
   if (!st.workoutPlans.some(p => p.id === st.activeWorkoutPlanId)) st.activeWorkoutPlanId = 904;
   if (!Array.isArray(st.notebooks) || !st.notebooks.length) st.notebooks = def.notebooks;
   st.notebooks.forEach(n => { if (!Array.isArray(n.strokes)) n.strokes = []; if (!Array.isArray(n.checklist)) n.checklist = []; n.typedNotes = n.typedNotes || ''; n.context = n.context || 'geral'; });
@@ -2391,7 +2391,7 @@ SCREENS.ajustes = {
       ${lockSettingsHTML()}
       ${grp('Você', row({ title: 'Nome', trail: esc(S.settings.name || 'Sem nome'), act: 'editName', chev: true }))}
       ${grp('Integrações', row({ lead: `<span class="row-ic" style="background:#4285f4">${ico('calendar')}</span>`, title: 'Google Agenda e Lembretes do iPhone', sub: (S.gsync && S.gsync.on) ? 'Google conectado' : 'Avisos no seu celular', act: 'integracoes', chev: true }))}${grp('Aparência', `<div class="row">${seg('theme', [['dark', 'Preto'], ['auto', 'Automático'], ['light', 'Claro']].map(([v, l]) => [v === 'auto' ? 'auto' : v, l]), S.settings.theme || 'dark')}</div>`, 'Preto de verdade, ideal para tela OLED do iPhone. No automático, segue o tema do aparelho.')}
-      ${IS_ARTIFACT ? grp('Sincronização', `<div id="syncRow">${syncRowHTML()}</div>`, 'Seus dados ficam numa área privada da sua conta. Só você lê.') : ''}
+      ${IS_ARTIFACT ? grp('Sincronização', `<div id="syncRow">${syncRowHTML()}</div>`, 'Seus dados ficam numa área privada da sua conta. Só você lê. Muda na hora nos outros aparelhos abertos pelo mesmo link do Claude.') : grp('Sincronização', row({ lead: `<span class="row-ic" style="background:var(--fill-strong)">${ico('cloud')}</span>`, title: 'Esta versão não sincroniza', sub: 'Abra pelo link do Claude, logado, em todos os aparelhos.' }), 'A versão do GitHub guarda os dados só neste aparelho.')}
       ${!IS_ARTIFACT ? grp('Calendário', row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('calendar')}</span>`, title: 'Enviar ao Calendário do iPhone', sub: 'Hábitos, demandas, provas e contas com data', act: 'exportIcs', chev: true }), 'Cada vez que exportar, apague os eventos antigos do Sérgio OS no Calendário para não duplicar.') : ''}
       ${grp('Seus dados', row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('share')}</span>`, title: 'Exportar backup', sub: 'Arquivo .json com tudo', act: 'exportBackup', chev: true }) + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('doc')}</span>`, title: 'Importar backup', sub: 'Do app antigo ou de outro aparelho', act: 'importBackup', chev: true }) + row({ title: '<span class="neg">Apagar tudo</span>', act: 'resetAll' }))}
       ${!standalone ? grp('Instalar como app', row({ lead: `<span class="row-ic" style="background:var(--accent-f)">${ico('plus')}</span>`, title: 'Tela de Início do iPhone', sub: 'No Safari: toque em Compartilhar, depois em “Adicionar à Tela de Início”.' })) : ''}
@@ -4982,43 +4982,62 @@ LIVE.lockAuto = el => { const c = lockCfg(); if (c) { c.auto = Number(el.value);
 if (lockCfg()) { document.documentElement.classList.add('locked'); const go_ = () => lockShow('unlock'); if (document.body) go_(); else document.addEventListener('DOMContentLoaded', go_); }
 
 /* ============================ sincronização (somente quando aberto como artefato) ============================ */
-/* Usa a área privada da conta (db + user). Último a salvar vence; troca por "meta" + pedaços de texto (<256 KiB cada). */
+/* Área privada da conta (db + user). "meta" avisa em tempo real (onSnapshot) que há versão nova; o estado vai em pedaços
+   de texto (<256 KiB cada), cada um marcado com o carimbo da versão. Vence a alteração mais recente (pelo relógio). */
 const Sync = (() => {
   const CH = 180000;
-  let db = null, base = null, state = 'off', when = '', pushT = null, busy = false, lastRemote = '', timer = null;
+  let db = null, base = null, state = 'off', when = '', pushT = null, busy = false, lastRemote = '', timer = null, unsub = null;
+  const DK = 'sergio_os_sync_dirty';
+  let dirty = false, localAt = 0, pending = null, pullRetry = null;
   const info = () => ({ state, when });
   const hhmm = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
   const paint = () => { const el = $('#syncRow'); if (el) el.innerHTML = syncRowHTML(); };
   const set = (s, w) => { state = s; if (w) when = w; paint(); };
   const val = r => (r && typeof r.data === 'function' ? r.data() : r && r.data !== undefined && typeof r.data !== 'function' ? r.data : r) || null;
   const doc = k => db.doc(`${base}/${k}`);
-  async function readMeta() { const m = val(await doc('meta').get()); return m && typeof m.rev === 'number' ? m : null; }
+  const editing = () => { const a = document.activeElement; return !!(a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) && !$('#lock')); };
+  async function readMeta() { const m = val(await doc('meta').get()); return m && typeof m.stamp === 'string' ? m : null; }
   async function pull(m) {
     let txt = '';
-    for (let i = 0; i < m.n; i++) { const c = val(await doc('c' + i).get()); if (!c || typeof c.t !== 'string') throw new Error('pedaço ausente'); txt += c.t; }
+    for (let i = 0; i < m.n; i++) {
+      const c = val(await doc('c' + i).get());
+      if (!c || typeof c.t !== 'string') throw new Error('pedaço ausente');
+      if (c.s && c.s !== m.stamp) throw new Error('pedaço de outra versão');
+      txt += c.t;
+    }
     const st = normalizeState(JSON.parse(txt));
-    S = st; ui.tab = S.activeTab || ui.tab; lastRemote = m.stamp; writeNow(); render();
+    S = st; lastRemote = m.stamp; dirty = false; store.set(DK, ''); writeNow(); render();
   }
   async function push() {
-    if (!db || busy) return; busy = true;
+    if (!db) return;
+    if (busy) { clearTimeout(pushT); pushT = setTimeout(push, 600); return; }
+    busy = true; clearTimeout(pushT);
     try {
-      const txt = JSON.stringify(S), n = Math.max(1, Math.ceil(txt.length / CH)), stamp = `${DEVICE}:${Date.now()}`;
-      for (let i = 0; i < n; i++) await doc('c' + i).set({ t: txt.slice(i * CH, (i + 1) * CH) });
-      await doc('meta').set({ rev: S.rev || 0, n, stamp, dev: DEVICE, at: nowStamp() });
-      lastRemote = stamp; set('ok', hhmm());
-    } catch (e) { set('error'); } finally { busy = false; }
+      const txt = JSON.stringify(S), n = Math.max(1, Math.ceil(txt.length / CH)), ts = Date.now(), stamp = `${DEVICE}:${ts}`, at = localAt || ts;
+      for (let i = 0; i < n; i++) await doc('c' + i).set({ t: txt.slice(i * CH, (i + 1) * CH), s: stamp });
+      lastRemote = stamp;
+      await doc('meta').set({ rev: S.rev || 0, n, stamp, dev: DEVICE, ts: at, at: nowStamp() });
+      if (localAt <= at) { dirty = false; store.set(DK, ''); }
+      set('ok', hhmm());
+    } catch (e) { set('error'); clearTimeout(pushT); pushT = setTimeout(push, 4000); } finally { busy = false; }
+  }
+  /* chegou uma versão (pelo aviso em tempo real ou pela checagem) */
+  async function onMeta(m) {
+    if (!db) return;
+    if (!m) { await push(); return; }
+    if (m.stamp === lastRemote) { if (state !== 'ok') set('ok', hhmm()); return; }
+    if (m.dev === DEVICE) { lastRemote = m.stamp; return; }
+    if (busy) { pending = m; return; }
+    if (dirty && localAt > (m.ts || 0)) { await push(); return; }  // o que está aqui é mais novo
+    if (editing()) { pending = m; return; }                          // espera terminar de digitar
+    pending = null; busy = true;
+    try { await pull(m); set('ok', hhmm()); toast('Atualizado com o outro aparelho'); }
+    catch (e) { clearTimeout(pullRetry); pullRetry = setTimeout(check, 1500); }
+    finally { busy = false; }
   }
   async function check() {
-    if (!db || busy || document.hidden) return;
-    try {
-      const m = await readMeta();
-      if (!m) { await push(); return; }
-      if (m.stamp === lastRemote) { if (state !== 'ok') set('ok', hhmm()); return; }
-      if (m.dev === DEVICE) { lastRemote = m.stamp; return; }
-      if (saveTimer) writeNow();
-      if ((m.rev || 0) >= (S.rev || 0)) { await pull(m); set('ok', hhmm()); toast('Dados atualizados de outro aparelho'); }
-      else { await push(); }
-    } catch (e) { set('error'); }
+    if (!db || busy) return;
+    try { await onMeta(await readMeta()); } catch (e) { set('error'); }
   }
   async function init() {
     if (!IS_ARTIFACT) return;
@@ -5026,12 +5045,18 @@ const Sync = (() => {
     try {
       const [d, u] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
       if (!d || !u) { set('off'); return; }
-      db = d; const id = await u.id(); base = `data/users/${id}`;
+      db = d; const id = await u.id(); if (!id) { db = null; set('off'); return; }
+      base = `data/users/${id}`;
+      const dk = Number(store.get(DK)) || 0; if (dk) { dirty = true; localAt = dk; }  // mudanças feitas sem conexão
       await check();
-      hooks.afterSave.push(() => { clearTimeout(pushT); pushT = setTimeout(push, 1800); });
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+      hooks.afterSave.push(() => { dirty = true; localAt = Date.now(); store.set(DK, String(localAt)); clearTimeout(pushT); pushT = setTimeout(push, 700); });
+      const flush = () => { if (dirty) push(); };
+      document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); else check(); });
+      window.addEventListener('pagehide', flush);
       window.addEventListener('focus', check);
-      timer = setInterval(check, 25000);
+      document.addEventListener('focusout', () => setTimeout(() => { if (pending && !editing()) onMeta(pending); }, 300));
+      try { unsub = doc('meta').onSnapshot(s => { if (s && s.metadata && s.metadata.hasPendingWrites) return; onMeta(s && s.exists ? val(s) : null).catch(() => {}); }, () => { unsub = null; }); } catch (e) { unsub = null; }
+      timer = setInterval(() => { if (pending && !editing()) onMeta(pending); else if (!document.hidden) check(); }, unsub ? 15000 : 5000);
       if (state === 'connecting') set('ok', hhmm());
     } catch (e) { db = null; set('off'); }
   }
