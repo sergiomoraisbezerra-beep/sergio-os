@@ -983,6 +983,11 @@ html.locked #app,html.locked #sheets{visibility:hidden}
 html.exdrag,html.exdrag body{overscroll-behavior:none}
 html.exdrag #exList{touch-action:none}
 
+button.row.tapr{background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.row.tapr:active{background:var(--fill)}
+button.row.tapr .row-trail{color:var(--label3,rgba(255,255,255,.35))}
+button.row.tapr .row-trail .chev{width:16px;height:16px}
+
 </style>
 </head>
 <body>
@@ -1313,12 +1318,12 @@ const EX_TIPS = {
 
 function getDefaultWorkoutPlans() {
     return [
-        { id: 904, name: 'Segunda • Peito & Abdômen', exerciseIds: [1, 2, 3, 7, 41, 48] },
+        { id: 904, name: 'Segunda • Peito & Abdômen', exerciseIds: [1, 2, 3, 58, 41, 48] },
         { id: 905, name: 'Terça • Glúteos & Abdômen', exerciseIds: [49, 17, 22, 24, 42, 43] },
-        { id: 906, name: 'Quarta • Glúteos & Posterior & Abdômen', exerciseIds: [21, 50, 51, 20, 56, 42] },
-        { id: 907, name: 'Quinta • Peito & Abdômen', exerciseIds: [2, 1, 55, 40, 43, 44] },
-        { id: 908, name: 'Sexta • Glúteos & Abdômen', exerciseIds: [49, 52, 53, 50, 42, 48] },
-        { id: 909, name: 'Sábado • Peito & Glúteo Leve & Abdômen', exerciseIds: [1, 3, 54, 24, 41, 43] },
+        { id: 906, name: 'Quarta • Costas & Ombros', exerciseIds: [9, 10, 11, 25, 26, 69] },
+        { id: 907, name: 'Quinta • Peito & Abdômen', exerciseIds: [2, 57, 59, 55, 43, 44] },
+        { id: 908, name: 'Sexta • Glúteos & Posterior & Abdômen', exerciseIds: [21, 49, 50, 51, 20, 56] },
+        { id: 909, name: 'Sábado • Costas, Ombros & Abdômen', exerciseIds: [64, 12, 15, 70, 28, 47] },
         { id: 910, name: 'Domingo • Recuperação Ativa & Abdômen Leve', exerciseIds: [45, 42, 44] }
     ];
 }
@@ -1514,6 +1519,8 @@ function normalizeState(raw) {
   if (!st.workoutPlans.length) st.workoutPlans = getDefaultWorkoutPlans();
   st.workoutPlans = st.workoutPlans.filter(p => ![901, 902, 903].includes(p.id));
   getDefaultWorkoutPlans().forEach(dp => { if (!st.workoutPlans.some(p => p.id === dp.id)) st.workoutPlans.push(dp); });
+  /* semana nova (dez/2026): costas e ombros entram, foco em peito, glúteo e abdômen. Troca uma vez só as fichas padrão 904-910 */
+  if ((st.planRev || 0) < 2) { const nd = getDefaultWorkoutPlans(); st.workoutPlans = st.workoutPlans.map(p => nd.find(d => d.id === p.id) ? { ...nd.find(d => d.id === p.id) } : p); st.planRev = 2; }
   if (!st.workoutPlans.some(p => p.id === st.activeWorkoutPlanId)) st.activeWorkoutPlanId = 904;
   if (!Array.isArray(st.notebooks) || !st.notebooks.length) st.notebooks = def.notebooks;
   st.notebooks.forEach(n => { if (!Array.isArray(n.strokes)) n.strokes = []; if (!Array.isArray(n.checklist)) n.checklist = []; n.typedNotes = n.typedNotes || ''; n.context = n.context || 'geral'; });
@@ -3397,16 +3404,28 @@ function lifeScore(endISO = todayISO()) {
 }
 const scoreLabel = v => v >= 85 ? 'Excelente' : v >= 70 ? 'Muito bom' : v >= 55 ? 'No caminho' : v >= 40 ? 'Atenção' : 'Hora de ajustar';
 const scoreColor = v => v >= 70 ? '#30d158' : v >= 50 ? '#ffd60a' : '#ff453a';
+function overdueWhere() {
+  const od = agendaItems(S).filter(i => !i.done && i.date && i.date < todayISO() && i.kind !== 'habit');
+  return od.filter(i => i.kind === 'study').length >= od.filter(i => i.kind === 'work').length ? 'faculdade' : 'trabalho';
+}
 function scoreTips(r) {
   const tips = [], a = Object.fromEntries(r.areas.map(x => [x.k, x]));
-  if (a.treino.v < .75) tips.push(['dumbbell', `Faltam ${Math.max(1, 4 - r.s.treinos)} treino${4 - r.s.treinos > 1 ? 's' : ''} para fechar a meta da semana.`]);
-  if (r.s.aguaMedia < (S.health.waterGoalMl || 2500) * .8) tips.push(['drop', 'Sua água está abaixo da meta. Deixe uma garrafa à vista e use os botões rápidos.']);
-  if (r.s.sono != null && r.s.sono < 6.5) tips.push(['moon', 'Você está dormindo pouco. Tente adiantar o horário de dormir em 30 minutos.']);
-  if (r.s.atrasadas) tips.push(['cap', `${r.s.atrasadas} entrega${r.s.atrasadas > 1 ? 's' : ''} atrasada${r.s.atrasadas > 1 ? 's' : ''}. Monte a rotina de hoje para encaixar um horário para ela${r.s.atrasadas > 1 ? 's' : ''}.`]);
-  if (a.dinheiro.v < .6) tips.push(['wallet', 'Os gastos da semana passaram do ritmo do orçamento. Confira as categorias em Finanças.']);
-  if (!r.s.humorDias) tips.push(['heart', 'Registre seu humor na tela Hoje. Ele entra no score.']);
+  if (a.treino.v < .75) tips.push(['dumbbell', `Faltam ${Math.max(1, 4 - r.s.treinos)} treino${4 - r.s.treinos > 1 ? 's' : ''} para fechar a meta da semana.`, 'treinos', 'Abrir Treinos']);
+  if (r.s.aguaMedia < (S.health.waterGoalMl || 2500) * .8) tips.push(['drop', 'Sua água está abaixo da meta. Deixe uma garrafa à vista e use os botões rápidos.', 'agua', 'Registrar água']);
+  if (r.s.sono != null && r.s.sono < 6.5) tips.push(['moon', 'Você está dormindo pouco. Tente adiantar o horário de dormir em 30 minutos.', 'bemestar', 'Ver sono']);
+  if (r.s.atrasadas) { const w = overdueWhere(); tips.push(['cap', `${r.s.atrasadas} entrega${r.s.atrasadas > 1 ? 's' : ''} atrasada${r.s.atrasadas > 1 ? 's' : ''}. Resolva ou reagende para tirar do atraso.`, w, w === 'faculdade' ? 'Abrir Faculdade' : 'Abrir Trabalho']); }
+  if (a.dinheiro.v < .6) tips.push(['wallet', 'Os gastos da semana passaram do ritmo do orçamento. Confira as categorias e os tetos.', 'tetos', 'Ver tetos']);
+  if (!r.s.humorDias) tips.push(['heart', 'Registre seu humor. Ele entra no score.', 'bemestar', 'Registrar humor']);
   return tips.slice(0, 4);
 }
+/* leva para o lugar onde dá para melhorar a nota */
+const SCORE_AREA_GO = { treino: 'treinos', saude: 'agua', dinheiro: 'tetos', humor: 'bemestar' };
+A.scoreGo = el => {
+  let to = el.dataset.to;
+  if (to === 'tarefas') to = overdueWhere();
+  if (to === 'faculdade' || to === 'trabalho') { go(to, { force: true }); return; }
+  if (SCREENS[to]) push(to);
+};
 function scoreRing(v, size = 132) { return `<div class="sring" style="--sz:${size}px;--sc:${scoreColor(v)}">${ring(v / 100, { size, stroke: 9, color: scoreColor(v), center: `<b>${v}</b><small>de 100</small>` })}</div>`; }
 function vidaCard() {
   const r = lifeScore(), prev = lifeScore(isoBack(7)).score, diff = r.score - prev, rt = (S.routine || []).filter(x => x.date === todayISO());
@@ -3423,8 +3442,8 @@ SCREENS.score = {
     const tips = scoreTips(r);
     return { title: 'Score de vida', sub: 'Últimos 7 dias', body: `
       <div class="glass card sbig">${scoreRing(r.score, 150)}<b class="sbig-l">${scoreLabel(r.score)}</b><span class="muted">Junta treino, água e sono, dinheiro, faculdade e trabalho, e humor.</span></div>
-      ${grp('Áreas', r.areas.map(a => `<div class="row sarea"><div class="row-lead"><span class="row-ic" style="background:${a.c}">${ico(a.ic)}</span></div><div class="row-main"><span class="row-t">${a.l}<b>${Math.round(a.v * 100)}</b></span>${bar(Math.round(a.v * 100), a.c)}<span class="row-s">${esc(a.d)}</span></div></div>`).join(''))}
-      ${tips.length ? grp('O que melhora sua nota', tips.map(([ic, t]) => `<div class="row"><div class="row-lead"><span class="row-ic" style="background:var(--fill-strong);color:var(--label)">${ico(ic)}</span></div><div class="row-main"><span class="row-t" style="white-space:normal;font-weight:500">${esc(t)}</span></div></div>`).join('')) : ''}
+      ${grp('Áreas', r.areas.map(a => `<button type="button" class="row sarea tapr" data-act="scoreGo" data-to="${SCORE_AREA_GO[a.k] || a.k}" aria-label="${esc(a.l)}: ${Math.round(a.v * 100)}. Abrir"><div class="row-lead"><span class="row-ic" style="background:${a.c}">${ico(a.ic)}</span></div><div class="row-main"><span class="row-t">${a.l}<b>${Math.round(a.v * 100)}</b></span>${bar(Math.round(a.v * 100), a.c)}<span class="row-s">${esc(a.d)}</span></div><div class="row-trail">${ico('chev', 'chev')}</div></button>`).join(''), 'Toque numa área para ir até ela.')}
+      ${tips.length ? grp('O que melhora sua nota', tips.map(([ic, t, to, cta]) => `<button type="button" class="row tapr" data-act="scoreGo" data-to="${to}"><div class="row-lead"><span class="row-ic" style="background:var(--fill-strong);color:var(--label)">${ico(ic)}</span></div><div class="row-main"><span class="row-t" style="white-space:normal;font-weight:500">${esc(t)}</span><span class="row-s" style="color:var(--accent);font-weight:600">${cta}</span></div><div class="row-trail">${ico('chev', 'chev')}</div></button>`).join('')) : ''}
       ${card(`<div class="card-h"><h3>Evolução</h3></div>${barChart(hist.map((h, i) => ({ label: h.l, v: h.v, today: i === 5 })), 70, 'var(--accent)', v => v)}`)}` };
   }
 };
