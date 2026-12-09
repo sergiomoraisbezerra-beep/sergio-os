@@ -4242,7 +4242,8 @@ Object.assign(ICONS, {
 });
 const penWidth = (tool, size) => (1 + size * 1.5) * ({ pen: 1, fountain: 1.25, calli: 1.7, brush: 2.1, pencil: .8, marker: 2, highlighter: 4.2, eraser: 5 }[tool] || 1);
 let ncv = null, nctx = null, nlive = null, nlctx = null, nscale = 1, ndraw = false, ncur = null, ndel = null, holdT = 0, liveRaf = 0;
-const isPenBtn = e => e.pointerType === 'pen' && (e.buttons & 2 || e.buttons & 32);
+/* botão lateral da caneta (S Pen, Surface, Apple Pencil não tem) ou ponta de borracha: apaga */
+const isPenBtn = e => (e.pointerType === 'pen' || e.pointerType === 'mouse' && ui.penSeen) && (e.buttons & 2 || e.buttons & 32 || e.button === 2 || e.button === 5);
 
 /* ---------- geometria ---------- */
 function outline(st) {
@@ -4489,7 +4490,10 @@ function bindInk() {
     n.strokes.push(ncur);
     if (P.tool === 'eraser') drawStroke(nctx, ncur, nscale); else scheduleLive();
   };
+  nlive.oncontextmenu = e => e.preventDefault(); // o botão da S Pen não abre menu por cima do desenho
   nlive.onpointermove = e => {
+    /* apertou o botão da caneta no meio do traço: termina o traço e passa a apagar */
+    if (ndraw && ncur && !ncur.tool.includes('raser') && isPenBtn(e)) { end(e); nlive.onpointerdown(e); return; }
     if (e.pointerType === 'touch' && touches.has(e.pointerId)) touches.set(e.pointerId, [e.clientX, e.clientY]);
     if (pinch && touches.size >= 2) {
       e.preventDefault(); const [a, b] = [...touches.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), z = Math.max(1, Math.min(3, pinch.z * d / pinch.d));
@@ -5662,7 +5666,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1796427286';
+const BUILD = '1796827958';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
