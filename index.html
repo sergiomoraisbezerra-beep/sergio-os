@@ -1089,6 +1089,38 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 @media(min-width:700px){.nhead,.note-body{padding-left:clamp(8px,3vw,40px);padding-right:clamp(8px,3vw,40px)}}
 #app[data-screen="nota"] .screen{max-width:none}
 
+/* ---- Caderno da Faculdade: páginas, PDF por baixo, barra de páginas ---- */
+.nsheet.book{background:none!important;overflow:visible}
+.nsheet.book .note-body,.nsheet.book .nstart{display:none}
+.bpages{position:absolute;inset:0;z-index:0;pointer-events:none}
+.bpg{position:absolute;left:0;right:0;background:var(--solid);border-radius:4px;box-shadow:0 0 0 1px var(--sep),0 1px 3px rgba(0,0,0,.08);overflow:hidden}
+.bpg+.bpg{border-top:6px solid var(--bg)}
+.bpg.haspdf{background:#fff}
+.bpg.paper-lines{background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),var(--nline) calc(var(--lh) - 1px) var(--lh));background-position:0 calc(var(--lh) * 2)}
+.bpg.paper-grid{background-image:linear-gradient(var(--nline) 1px,transparent 1px),linear-gradient(90deg,var(--nline) 1px,transparent 1px);background-size:var(--lh) var(--lh)}
+.bpg.paper-dots{background-image:radial-gradient(color-mix(in srgb,var(--label) 24%,transparent) 1.2px,transparent 1.5px);background-size:var(--lh) var(--lh)}
+.bpg.haspdf{background-image:none}
+.bpg-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.bpg-h{position:absolute;left:4%;top:calc(var(--lh) * .45);font-size:13px;font-weight:650;color:var(--label3);max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpg.haspdf .bpg-h,.bpg.haspdf .bpg-n{color:#6b7280}
+.bpg-n{position:absolute;right:3%;bottom:10px;font-size:12px;font-weight:600;color:var(--label3)}
+.bpg-err{position:absolute;inset:auto 8% 45% 8%;text-align:center;color:#b91c1c;font-size:14px;font-weight:600}
+.bpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:0;border-radius:24px;padding:2px}
+.bpbar .nbtn{width:40px;height:40px}
+.bpbar .ic{width:18px;height:18px}
+.bpnum{min-width:64px;height:40px;border:0;background:none;color:var(--label);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.bpacts{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.bplist{max-height:46vh;overflow:auto}
+.bprow{display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid var(--sep)}
+.bprow:last-child{border-bottom:0}
+.bprow.cur{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.bprow-main{flex:1;display:flex;align-items:center;gap:12px;border:0;background:none;color:inherit;text-align:left;padding:2px;min-width:0}
+.bpthumb{width:42px;height:59px;border-radius:4px;box-shadow:0 0 0 1px var(--sep);flex:none;background:#fff}
+.bprow-t{display:grid;min-width:0}.bprow-t b{font-size:15px}.bprow-t small{color:var(--label2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bprow-acts{display:flex;flex:none}.bprow-acts .nbtn{width:34px;height:36px;font-size:16px}.bprow-acts .nbtn[disabled]{opacity:.3}
+.bpstar{color:#f59e0b}
+@media(max-width:480px){.bprow-acts .nbtn{width:30px}}
+
 </style>
 </head>
 <body>
@@ -2090,8 +2122,8 @@ function openForm(spec) {
     <p class="ferr" id="ferr" hidden></p>
     ${spec.onDelete ? `<button type="button" class="btn btn-danger btn-block" data-act="sheetDelete">${esc(spec.deleteLabel || 'Excluir')}</button>` : ''}
   </form>`;
-  sheetSpec = spec;
   const el = openSheet(html);
+  sheetSpec = spec; // depois de abrir: openSheet fecha a janela anterior e zeraria o formulário
   if (spec.autofocus !== false && !spec.noFocus) setTimeout(() => { const i = $('input[type=text],input[type=number],input[type=url]', el); if (i && !i.value) i.focus(); }, 380);
   return el;
 }
@@ -3932,7 +3964,7 @@ function inkColor(c) {
 }
 function themeIsDark() { const t = S.settings.theme; return t === 'dark' || (t !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
 function inkThumb(n) {
-  const st = n.strokes.filter(s => s.tool !== 'eraser'); if (!st.length) return '';
+  const st = n.strokes.filter(s => s.tool !== 'eraser' && (!n.book || stPage(s) === 0)); if (!st.length) return '';
   let mnx = 1e9, mny = 1e9, mxx = -1e9, mxy = -1e9, total = 0;
   st.forEach(s => (s.pts || []).forEach(p => { mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); mny = Math.min(mny, p[1]); mxy = Math.max(mxy, p[1]); total++; }));
   const k = Math.max(1, Math.ceil(total / 700)), pad2 = 20;
@@ -4030,7 +4062,7 @@ function noteCardG(n) {
 /* capas de caderno (estilo GoodNotes) para as matérias */
 function coverCard(n, tint) {
   const txt = noteText(n);
-  return `<button type="button" class="ncover" data-act="noteOpen" data-id="${n.id}" data-hold="noteMenu" style="--cv:${n.color || tint}"><span class="ncover-art"><span class="ncover-sheet">${n.strokes.length ? inkThumb(n) : `<span>${esc(txt.slice(0, 90))}</span>`}</span></span><b>${esc(n.title || 'Sem título')}</b><span class="ncover-s">${noteWhen(n.updated)} · ${n.pages} ${n.pages === 1 ? 'pág.' : 'págs.'}</span></button>`;
+  return `<button type="button" class="ncover" data-act="noteOpen" data-id="${n.id}" data-hold="noteMenu" style="--cv:${n.color || tint}"><span class="ncover-art"><span class="ncover-sheet">${n.strokes.length ? inkThumb(n) : `<span>${esc(txt.slice(0, 90))}</span>`}</span></span><b>${esc(n.title || 'Sem título')}</b><span class="ncover-s">${noteWhen(n.updated)} · ${n.book ? n.book.pages.length : n.pages} ${(n.book ? n.book.pages.length : n.pages) === 1 ? 'pág.' : 'págs.'}</span></button>`;
 }
 const liveNotes = () => S.notes.filter(n => !n.trashed);
 const FOLDERS = { all: ['Todas', 'notesAll', '#0a84ff'], pinned: ['Fixadas', 'pin', '#ff9f0a'], tasks: ['Com tarefas', 'tasks', '#30d158'], draw: ['Desenhos', 'penb', '#ff375f'], pessoal: ['Pessoal', 'user', 'var(--sky-f)'], trabalho: ['Trabalho', 'briefcase', 'var(--indigo-f)'], faculdade: ['Faculdade', 'cap', 'var(--violet-f)'], trash: ['Apagadas', 'trash', '#8e8e93'] };
@@ -4229,7 +4261,9 @@ function inkToPNG(n) {
    Seleção por laço (mover, redimensionar, cor, espessura, duplicar, excluir), formas que se ajustam ao segurar a caneta parada,
    borracha por área / traço / só marca-texto, botão da S Pen = borracha, só a caneta desenha (dedo rola), pinça para zoom. */
 const NB_W = 1000, PAGE_RATIO = 1.4, INK_REF = 760;
-const inkK = W => Math.min(W, INK_REF) / NB_W; // px de tela por unidade de tinta
+const inkK = W => (isBook() ? W : Math.min(W, INK_REF)) / NB_W; // px de tela por unidade de tinta (no caderno a página ocupa a largura toda)
+const isBook = () => { const n = typeof curNote === 'function' && curNote(); return !!(n && n.book); };
+let nwinY = 0; // o canvas cobre só a parte visível da folha (cadernos longos não estouram a memória)
 const SWATCH = ['auto', '#6b7280', '#ef4444', '#f97316', '#eab308', '#22c55e', '#14b8a6', '#0ea5e9', '#2563eb', '#7c3aed', '#db2777', '#92400e'];
 const PEN_TYPES = [['pen', 'Caneta', 'penb'], ['fountain', 'Tinteiro', 'fountain'], ['calli', 'Caligrafia', 'calli'], ['brush', 'Pincel', 'brush'], ['pencil', 'Lápis', 'pencil2'], ['marker', 'Marcador', 'marker']];
 const SHAPES = [['line', 'Linha', 'lineIc'], ['arrow', 'Seta', 'arrowIc'], ['rect', 'Retângulo', 'rectIc'], ['ellipse', 'Elipse', 'ellIc'], ['tri', 'Triângulo', 'triIc']];
@@ -4328,6 +4362,7 @@ const zoomOf = () => ui.nzoom || 1;
 function sizeNoteSheet() {
   const sheet = $('#nsheet'), body = $('#nbody'), n = curNote(); if (!sheet || !n) return;
   const W = sheet.clientWidth; if (!W) return;
+  if (n.book) { bookLayout(sheet, W); applyZoom(); sizeCanvas(); redrawInk(); return; }
   const ph = W * PAGE_RATIO; sheet.style.setProperty('--ph', ph + 'px');
   const need = body ? body.offsetTop + body.scrollHeight + 30 : 0, inkBottom = n.strokes.length ? bboxOf(n.strokes.filter(s => s.tool !== 'eraser')).y1 * inkK(W) + 80 : 0;
   const pages = Math.max(n.pages || 1, Math.ceil(Math.max(need, inkBottom) / ph));
@@ -4338,17 +4373,19 @@ function sizeNoteSheet() {
 }
 function sizeCanvas() {
   const sheet = $('#nsheet'); ncv = $('#nink'); nlive = $('#nlive'); if (!ncv || !sheet) return false;
-  const cssW = sheet.clientWidth, cssH = sheet.clientHeight, dpr = Math.min((window.devicePixelRatio || 1) * zoomOf(), 4); nscale = inkK(cssW);
-  [ncv, nlive].forEach(c => { if (!c) return; if (c.width !== Math.round(cssW * dpr) || c.height !== Math.round(cssH * dpr)) { c.width = Math.round(cssW * dpr); c.height = Math.round(cssH * dpr); } c.style.width = cssW + 'px'; c.style.height = cssH + 'px'; });
-  nctx = ncv.getContext('2d'); nctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  if (nlive) { nlctx = nlive.getContext('2d'); nlctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  const cssW = sheet.clientWidth, cssH = sheet.clientHeight, z = zoomOf(), vh = window.innerHeight || 800; nscale = inkK(cssW);
+  const top = sheet.getBoundingClientRect().top, y0 = Math.max(0, Math.floor(((-top) / z - vh) / 64) * 64), y1 = Math.min(cssH, Math.max(y0 + 1, (vh - top) / z + vh)), h = Math.max(1, Math.ceil(y1 - y0));
+  const dpr = Math.min((window.devicePixelRatio || 1) * z, 4, Math.sqrt(14e6 / Math.max(1, cssW * h))); nwinY = y0;
+  [ncv, nlive].forEach(c => { if (!c) return; const w = Math.round(cssW * dpr), hh = Math.round(h * dpr); if (c.width !== w || c.height !== hh) { c.width = w; c.height = hh; } c.style.width = cssW + 'px'; c.style.height = h + 'px'; c.style.top = y0 + 'px'; });
+  nctx = ncv.getContext('2d'); nctx.setTransform(dpr, 0, 0, dpr, 0, -y0 * dpr);
+  if (nlive) { nlctx = nlive.getContext('2d'); nlctx.setTransform(dpr, 0, 0, dpr, 0, -y0 * dpr); }
   return true;
 }
 const clearCtx = c => { if (!c) return; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); c.restore(); };
-function redrawInk() { if (!nctx || !ncv) return; clearCtx(nctx); const n = curNote(); if (n) n.strokes.forEach(st => drawStroke(nctx, st, nscale)); drawLive(); }
+function redrawInk() { if (!nctx || !ncv) return; clearCtx(nctx); const n = curNote(); if (n) n.strokes.forEach(st => drawStroke(nctx, st, nscale, n.book && bookLight(st))); drawLive(); }
 function drawLive() {
   if (!nlctx) return; clearCtx(nlctx);
-  if (ncur && ncur.tool !== 'eraser') drawStroke(nlctx, ncur, nscale);
+  if (ncur && ncur.tool !== 'eraser') drawStroke(nlctx, ncur, nscale, bookLight(ncur));
   if (ui.lasso && ui.lasso.length > 1) { const c = nlctx; c.save(); c.setLineDash([6, 5]); c.lineWidth = 1.5; c.strokeStyle = getComputedStyle(document.body).getPropertyValue('--accent') || '#0a84ff'; c.beginPath(); ui.lasso.forEach((q, i) => i ? c.lineTo(q[0] * nscale, q[1] * nscale) : c.moveTo(q[0] * nscale, q[1] * nscale)); c.stroke(); c.restore(); }
   const sel = ui.sel; if (sel && sel.list.length) {
     const b = bboxOf(sel.list), c = nlctx, s = nscale, pad = 8; c.save(); c.strokeStyle = '#0a84ff'; c.lineWidth = 1.5; c.setLineDash([6, 4]);
@@ -4458,7 +4495,7 @@ function bindInk() {
   if (!nlive) return;
   const touches = new Map(); let pinch = null, panT = null, mode = null, selStart = null;
   const pos = (e, prev) => {
-    const r = nlive.getBoundingClientRect(), k = inkK(r.width / zoomOf()) * zoomOf(), x = Math.round((e.clientX - r.left) / k * 10) / 10, y = Math.round((e.clientY - r.top) / k * 10) / 10;
+    const r = nlive.getBoundingClientRect(), k = inkK(r.width / zoomOf()) * zoomOf(), x = Math.round((e.clientX - r.left) / k * 10) / 10, y = Math.round(((e.clientY - r.top) / k + nwinY / nscale) * 10) / 10;
     let p;
     if (e.pointerType === 'pen' && e.pressure > 0 && e.pressure !== .5) p = e.pressure;
     else if (prev) { const dt = Math.max(1, (e.timeStamp || 0) - (prev.t || 0)), v = Math.hypot(x - prev[0], y - prev[1]) / dt, target = Math.max(.28, Math.min(1, 1.1 - v * .55)); p = (prev[2] == null ? .6 : prev[2]) * .72 + target * .28; }
@@ -4638,7 +4675,7 @@ const PANEL_OF = { pen: 'pen', highlighter: 'highlighter', eraser: 'eraser', sha
 function setTool(t) {
   slashClose();
   if (t !== 'lasso') selClear();
-  if (t === 'text') { ui.nmode = 'texto'; ui.npanel = null; applyMode(); refreshTools(); return; }
+  if (t === 'text') { if (isBook()) { toast('O caderno é para escrever à mão. Para digitar, use uma nota de texto.'); return; } ui.nmode = 'texto'; ui.npanel = null; applyMode(); refreshTools(); return; }
   const wasDraw = ui.nmode === 'caneta';
   if (wasDraw && ui.ntool === t) ui.npanel = ui.npanel === PANEL_OF[t] ? null : PANEL_OF[t];
   else { ui.ntool = t; ui.npanel = t === 'shape' ? 'shape' : null; }
@@ -4676,7 +4713,7 @@ A.redoAny = () => ui.nmode === 'caneta' ? inkRedo() : A.docRedo();
 A.fmt = el => { ensureText(); const b = bodyEl(); b.focus(); try { exec('styleWithCSS', true); } catch (e) {} exec(el.dataset.cmd, el.dataset.val || null); onBodyInput(); updateFmtState(); };
 A.fmtSize = el => { const b = bodyEl(); b.focus(); let cur = 3; try { cur = parseInt(document.queryCommandValue('fontSize'), 10) || 3; } catch (e) {} exec('styleWithCSS', false); exec('fontSize', String(clamp(cur + Number(el.dataset.d), 1, 7))); onBodyInput(); };
 A.fmtColor = el => { const b = bodyEl(); b.focus(); exec('styleWithCSS', true); const c = el.dataset.c || (themeIsDark() ? '#f5f7ff' : '#0b1226'); exec(el.dataset.k === 'hcolor' ? 'hiliteColor' : 'foreColor', c); onBodyInput(); };
-const ensureText = () => { if (ui.nmode !== 'texto') { ui.nmode = 'texto'; ui.npanel = null; applyMode(); refreshTools(); } };
+const ensureText = () => { if (isBook()) return; if (ui.nmode !== 'texto') { ui.nmode = 'texto'; ui.npanel = null; applyMode(); refreshTools(); } };
 const closestIn = (node, test) => { const b = bodyEl(); while (node && node !== b) { if (node.nodeType === 1 && test(node)) return node; node = node.parentNode; } return null; };
 function makeChecklist() {
   const sel = getSelection(), ul = closestIn(sel.anchorNode, n => n.tagName === 'UL');
@@ -4897,7 +4934,7 @@ SCREENS.nota = {
     const empty = !htmlToText(n.html).trim() && !n.strokes.length && !/<(img|table|li)\b/.test(n.html);
     return { title: '', navTitle: '', right: `<div class="navbtns"><div class="nbgrp glass"><button type="button" class="nbtn" data-act="undoAny" aria-label="Desfazer">${ico('undo')}</button><button type="button" class="nbtn" data-act="redoAny" aria-label="Refazer">${ico('redo')}</button></div><button type="button" class="nbtn glass" data-act="noteMenu" data-id="${n.id}" aria-label="Opções da nota">${ico('more')}</button></div>`,
       body: `<article class="note-wrap" style="--nc:${n.color || 'transparent'}">
-        <div id="nzoom" class="nzoom"><div id="nzoomin"><div id="nsheet" class="nsheet paper-${n.paper}" data-mode="${ui.nmode}"><div class="nhead"><button type="button" class="nfold" data-act="noteMenu" data-id="${n.id}">${ico('folder')} ${esc(noteFolder(n))}</button>        <input class="note-title" data-live="noteTitle" placeholder="Título" value="${esc(n.title)}" aria-label="Título da nota" maxlength="120" enterkeyhint="next">        <div id="nmeta" class="note-meta"></div></div><div id="nbody" class="note-body" contenteditable="true" spellcheck="true" data-ph="Comece a escrever, ou digite / para inserir blocos" role="textbox" aria-multiline="true" aria-label="Texto da nota">${sanitizeHTML(n.html)}</div><canvas id="nink" aria-hidden="true"></canvas><canvas id="nlive" aria-label="Área de desenho"></canvas><div id="nselbar" class="nselbar glass glass-strong" hidden></div>
+        ${n.book ? `<div class="nhead"><button type="button" class="nfold" data-act="noteMenu" data-id="${n.id}">${ico('folder')} ${esc(noteFolder(n))}</button>        <input class="note-title" data-live="noteTitle" placeholder="Título" value="${esc(n.title)}" aria-label="Título da nota" maxlength="120" enterkeyhint="next">        <div id="nmeta" class="note-meta"></div></div>` : ''}<div id="nzoom" class="nzoom"><div id="nzoomin"><div id="nsheet" class="nsheet paper-${n.book ? 'blank book' : n.paper}" data-mode="${ui.nmode}">${n.book ? '<div id="bpages" class="bpages"></div>' : `<div class="nhead"><button type="button" class="nfold" data-act="noteMenu" data-id="${n.id}">${ico('folder')} ${esc(noteFolder(n))}</button>        <input class="note-title" data-live="noteTitle" placeholder="Título" value="${esc(n.title)}" aria-label="Título da nota" maxlength="120" enterkeyhint="next">        <div id="nmeta" class="note-meta"></div></div>`}<div id="nbody" class="note-body" contenteditable="true" spellcheck="true" data-ph="Comece a escrever, ou digite / para inserir blocos" role="textbox" aria-multiline="true" aria-label="Texto da nota">${sanitizeHTML(n.html)}</div><canvas id="nink" aria-hidden="true"></canvas><canvas id="nlive" aria-label="Área de desenho"></canvas><div id="nselbar" class="nselbar glass glass-strong" hidden></div>
           <div class="nstart"${empty ? '' : ' hidden'}><span>Começar com</span><div>${Object.entries(TEMPLATES).map(([k, t]) => `<button type="button" class="nst" data-act="tplApply" data-t="${k}">${ico(t.ic)} ${t.l}</button>`).join('')}<button type="button" class="nst" data-act="ntool" data-t="pen">${ico('penb')} Desenho</button></div></div></div></div></div><button type="button" id="nzpill" class="nzpill glass" data-act="zoomReset" hidden>100%</button>
         <input type="file" id="nimg" accept="image/*" hidden></article>
         <div id="ntools" class="ntools glass glass-strong" data-mode="${ui.nmode}" role="toolbar" aria-label="Ferramentas da nota">${toolsHTML()}</div>` };
@@ -4970,7 +5007,7 @@ SCREENS.materia = {
     const pdfN = srcs.filter(s => s.kind === 'pdf').length;
     const hero = `<div class="glass card mhero" style="--mt:${discTint(d)}"><div class="mhero-ic">${ico('book')}</div><div class="mhero-txt"><b>${esc(d.name)}</b><span>${esc(d.prof || 'Sem professor(a) cadastrado')}</span></div>
       <div class="mstats"><div><b>${notes.length}</b><span>${notes.length === 1 ? 'caderno' : 'cadernos'}</span></div><div><b>${srcs.length}</b><span>${srcs.length === 1 ? 'fonte' : 'fontes'}</span></div><div><b${late ? ' style="color:var(--red)"' : ''}>${open.length}</b><span>${open.length === 1 ? 'entrega' : 'entregas'}</span></div></div></div>`;
-    const cad = `<section class="grp"><h2 class="grp-h"><span>Cadernos</span></h2><div class="covers">${notes.map(n => coverCard(n, discTint(d))).join('')}<button type="button" class="ncover add" data-act="noteNew" data-ctx="faculdade" data-disc="${d.id}" data-kind="lines"><span class="ncover-art">${ico('plus')}</span><b>Novo caderno</b><span class="ncover-s">Papel pautado</span></button></div></section>`;
+    const cad = `<section class="grp"><h2 class="grp-h"><span>Cadernos</span></h2><div class="covers">${notes.map(n => coverCard(n, discTint(d))).join('')}<button type="button" class="ncover add" data-act="matNew" data-disc="${d.id}"><span class="ncover-art">${ico('plus')}</span><b>Novo caderno</b><span class="ncover-s">Papel pautado</span></button></div></section>`;
     const fontes = grp(`Fontes${pdfN ? ` · ${pdfN} PDF${pdfN > 1 ? 's' : ''}` : ''}`, srcs.map(srcRow).join('') + `<div class="row srcadd"><button type="button" class="btn btn-tint btn-sm" data-act="srcAdd" data-id="${d.id}">${ico('plus')} Adicionar PDF</button><button type="button" class="btn btn-glass btn-sm" data-act="srcLink" data-id="${d.id}">${ico('link')} Link</button></div>`, IS_ARTIFACT ? 'PDFs de até 20 MB ficam na nuvem do app e abrem em qualquer aparelho. Toque para abrir.' : 'Nesta versão instalada, os PDFs ficam guardados só neste aparelho.');
     const ent = grp('Provas e entregas', (open.length ? open.map(i => itemRow(i, { showDay: true })).join('') : '') + row({ lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, title: '<span style="color:var(--accent)">Nova prova ou entrega</span>', act: 'studyFor', data: { id: d.id } }));
     return { title: '', navTitle: d.name, right: `<button type="button" class="nbtn glass" data-act="discEdit" data-id="${d.id}" aria-label="Editar matéria">${ico('sliders')}</button>`,
@@ -5018,6 +5055,283 @@ A.srcDel = el => {
   const t = setTimeout(() => { if (!S.sources.some(x => x.id === id) && s.kind === 'pdf') { PdfDB.del(id).catch(() => {}); if (srcUrls[id]) URL.revokeObjectURL(srcUrls[id]); delete srcUrls[id]; if (s.assetId) getAssets().then(a => a && a.delete(s.assetId)).catch(() => {}); } }, 6000);
   toast('Fonte removida', () => { clearTimeout(t); S.sources.push(s); commit(); });
 };
+
+/* ============================ CADERNO (Faculdade): páginas, aulas, PDF por baixo da caneta, exportar ============================
+   Um caderno é uma nota com n.book = { pages: [{ id, aula, date, mark, paper, bg: { src, p } }] }.
+   A tinta continua num espaço só: a página i ocupa y de i*PHU até (i+1)*PHU (unidades de tinta, largura NB_W).
+   Mover/apagar página = deslocar os traços daquela faixa. O texto digitado não entra no caderno (é só caneta). */
+const PHU = NB_W * PAGE_RATIO;
+const bookNote = () => { const n = curNote(); return n && n.book ? n : null; };
+const newPage = (o = {}) => ({ id: uid(), aula: '', date: '', mark: false, paper: '', bg: null, ...o });
+const stPage = st => { const p = st.pts || []; if (!p.length) return 0; let y = 0; p.forEach(q => { y += q[1]; }); return Math.max(0, Math.floor(y / p.length / PHU)); };
+const shiftSt = (st, dy) => { st.pts = st.pts.map(q => [q[0], q[1] + dy, q[2]]); };
+const pagePaper = (n, pg) => pg.paper || n.paper || 'lines';
+/* tinta "auto" fica escura em cima de PDF (fundo branco), mesmo no tema escuro */
+function bookLight(st) { const n = bookNote(); if (!n || !st || st.tool === 'eraser') return false; const pg = n.book.pages[stPage(st)]; return !!(pg && pg.bg); }
+function bookResetUndo() { ui.ink = { undo: [], redo: [] }; }
+
+/* ---------- desenho das páginas (por baixo do canvas) ---------- */
+let bookSig = '';
+function bookLayout(sheet, W) {
+  const n = bookNote(); if (!n) return;
+  if (!n.book.pages.length) n.book.pages.push(newPage());
+  const ph = W * PAGE_RATIO, pages = n.book.pages;
+  sheet.style.minHeight = sheet.style.height = (pages.length * ph) + 'px';
+  const box = $('#bpages'); if (!box) return;
+  box.style.setProperty('--lh', (W / 26).toFixed(2) + 'px');
+  const sig = W + '|' + pages.map(p => [p.id, p.aula, p.date, p.mark ? 1 : 0, pagePaper(n, p), p.bg ? p.bg.src + ':' + p.bg.p : ''].join(',')).join(';');
+  if (sig !== bookSig || !box.children.length) {
+    bookSig = sig;
+    box.innerHTML = pages.map((p, i) => `<div class="bpg paper-${pagePaper(n, p)}${p.bg ? ' haspdf' : ''}" data-i="${i}" style="top:${(i * ph).toFixed(1)}px;height:${ph.toFixed(1)}px">${p.bg ? `<img class="bpg-bg" alt="" data-k="${p.bg.src}|${p.bg.p}">` : ''}${p.aula || p.date ? `<div class="bpg-h">${p.mark ? '★ ' : ''}${esc(p.aula || 'Aula')}${p.date ? ' · ' + esc(dmy(new Date(p.date + 'T12:00:00'))) : ''}</div>` : p.mark ? '<div class="bpg-h">★</div>' : ''}<div class="bpg-n">${i + 1}</div></div>`).join('');
+  }
+  bookBar(); bookFillBgs();
+}
+const bookPh = () => { const sh = $('#nsheet'); return sh ? sh.clientWidth * PAGE_RATIO : 1; };
+function bookCurPage() {
+  const sh = $('#nsheet'), n = bookNote(); if (!sh || !n) return 0;
+  const r = sh.getBoundingClientRect(), mid = ((window.innerHeight || 800) * .45 - r.top) / zoomOf();
+  return Math.max(0, Math.min(n.book.pages.length - 1, Math.floor(mid / bookPh())));
+}
+function bookGo(i) {
+  const sh = $('#nsheet'), main = $('#main'), n = bookNote(); if (!sh || !main || !n) return;
+  i = Math.max(0, Math.min(n.book.pages.length - 1, i));
+  const r = sh.getBoundingClientRect(), mr = main.getBoundingClientRect();
+  main.scrollTo({ top: main.scrollTop + (r.top - mr.top) + i * bookPh() * zoomOf() - 70, behavior: 'smooth' });
+}
+function bookBar() {
+  const n = bookNote(), wrap = $('.note-wrap'); if (!n || !wrap) return;
+  let bar = $('#bpbar');
+  if (!bar) { wrap.insertAdjacentHTML('beforeend', `<div id="bpbar" class="bpbar glass glass-strong" role="toolbar" aria-label="Páginas do caderno"><button type="button" class="nbtn" data-act="bookPrev" aria-label="Página anterior">${ico('back')}</button><button type="button" class="bpnum" data-act="bookPages" id="bpnum" aria-label="Ver páginas"></button><button type="button" class="nbtn" data-act="bookNext" aria-label="Próxima página">${ico('chev')}</button><button type="button" class="nbtn" data-act="bookAddHere" aria-label="Nova página depois desta">${ico('plus')}</button></div>`); bar = $('#bpbar'); }
+  const num = $('#bpnum'); if (num) num.textContent = `${bookCurPage() + 1} / ${n.book.pages.length}`;
+}
+A.bookPrev = () => bookGo(bookCurPage() - 1);
+A.bookNext = () => bookGo(bookCurPage() + 1);
+
+/* ---------- operações de página (a tinta acompanha) ---------- */
+function bookInsert(at, list) {
+  const n = bookNote(); if (!n) return;
+  n.strokes.forEach(st => { if (stPage(st) >= at) shiftSt(st, list.length * PHU); });
+  n.book.pages.splice(at, 0, ...list); bookResetUndo(); touch(n); sizeNoteSheet();
+}
+function bookDelete(i) {
+  const n = bookNote(); if (!n) return;
+  n.strokes = n.strokes.filter(st => stPage(st) !== i);
+  n.strokes.forEach(st => { if (stPage(st) > i) shiftSt(st, -PHU); });
+  n.book.pages.splice(i, 1); if (!n.book.pages.length) n.book.pages.push(newPage());
+  bookResetUndo(); touch(n); sizeNoteSheet();
+}
+function bookSwap(i) { // troca a página i com a i+1
+  const n = bookNote(); if (!n || i < 0 || i >= n.book.pages.length - 1) return;
+  const a = n.strokes.filter(st => stPage(st) === i), b = n.strokes.filter(st => stPage(st) === i + 1);
+  a.forEach(st => shiftSt(st, PHU)); b.forEach(st => shiftSt(st, -PHU));
+  const P = n.book.pages; [P[i], P[i + 1]] = [P[i + 1], P[i]]; bookResetUndo(); touch(n); sizeNoteSheet();
+}
+A.bookAddHere = () => { const i = bookCurPage(), n = bookNote(); if (!n) return; bookInsert(i + 1, [newPage({ paper: n.book.pages[i] ? n.book.pages[i].paper : '' })]); setTimeout(() => bookGo(i + 1), 60); toast(`Página ${i + 2} criada`); };
+
+/* ---------- painel de páginas: lista, aulas (sumário), marcadas, busca ---------- */
+function bookPanelHTML() {
+  const n = bookNote(); if (!n) return '';
+  const tab = ui.bookTab || 'pages', q = (ui.bookQ || '').toLowerCase(), cur = bookCurPage(), P = n.book.pages;
+  let idx = P.map((p, i) => i);
+  if (tab === 'aulas') idx = idx.filter(i => P[i].aula || P[i].date);
+  if (tab === 'marks') idx = idx.filter(i => P[i].mark);
+  if (q) idx = idx.filter(i => (P[i].aula || '').toLowerCase().includes(q) || String(i + 1) === q);
+  const tabs = [['pages', `Páginas (${P.length})`], ['aulas', 'Aulas'], ['marks', 'Marcadas']].map(([k, l]) => `<button type="button" class="mchip${tab === k ? ' on' : ''}" data-act="bookTab" data-t="${k}">${l}</button>`).join('');
+  const rows = idx.map(i => { const p = P[i];
+    const sub = tab === 'aulas' ? `Página ${i + 1}` : [p.aula ? esc(p.aula) : '', p.date ? dmy(new Date(p.date + 'T12:00:00')) : '', p.bg ? 'PDF' : ''].filter(Boolean).join(' · ') || 'Sem aula';
+    return `<div class="bprow${i === cur ? ' cur' : ''}"><button type="button" class="bprow-main" data-act="bookJump" data-i="${i}"><canvas class="bpthumb" data-i="${i}" width="60" height="84" aria-hidden="true"></canvas><span class="bprow-t"><b>${tab === 'aulas' ? esc(p.aula || 'Aula sem nome') : 'Página ' + (i + 1)}${p.mark ? ' <span class="bpstar">★</span>' : ''}</b><small>${sub}</small></span></button>
+      <span class="bprow-acts"><button type="button" class="nbtn" data-act="bookMark" data-i="${i}" aria-label="${p.mark ? 'Desmarcar' : 'Marcar'} página ${i + 1}" aria-pressed="${!!p.mark}">${p.mark ? '★' : '☆'}</button><button type="button" class="nbtn" data-act="bookAula" data-i="${i}" aria-label="Aula da página ${i + 1}">${ico('pencil')}</button><button type="button" class="nbtn" data-act="bookUp" data-i="${i}" aria-label="Subir página ${i + 1}"${i === 0 ? ' disabled' : ''}>↑</button><button type="button" class="nbtn" data-act="bookDown" data-i="${i}" aria-label="Descer página ${i + 1}"${i === P.length - 1 ? ' disabled' : ''}>↓</button><button type="button" class="nbtn" data-act="bookDelAsk" data-i="${i}" aria-label="Apagar página ${i + 1}" style="color:var(--red)">${ico('trash')}</button></span></div>`; }).join('');
+  const papers = PAPERS.map(([k, l]) => `<button type="button" class="paperbtn" data-act="bookPaper" data-p="${k}" aria-pressed="${pagePaper(n, P[cur]) === k}"><span class="pp paper-${k}"></span>${l}</button>`).join('');
+  return `<div class="sheet glass glass-strong bpsheet" role="dialog" aria-modal="true" aria-label="Páginas do caderno"><div class="grab"></div>
+    <div class="sh-h"><span></span><h2>${esc(n.title || 'Caderno')}</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">Pronto</button></div>
+    <div class="bpacts"><button type="button" class="btn btn-tint btn-sm" data-act="bookAddEnd">${ico('plus')} Página</button><button type="button" class="btn btn-tint btn-sm" data-act="bookNewAula">${ico('book')} Nova aula</button><button type="button" class="btn btn-tint btn-sm" data-act="bookPdf">PDF por baixo</button><button type="button" class="btn btn-tint btn-sm" data-act="bookExport">Exportar PDF</button></div>
+    <div class="mnav" style="margin:6px 0">${tabs}</div>
+    <label class="nsearch">${ico('search')}<input type="search" id="bpq" placeholder="Buscar aula ou nº da página" value="${esc(ui.bookQ || '')}" aria-label="Buscar no caderno"></label>
+    <div class="list inset bplist">${rows || `<p class="phint" style="text-align:center;padding:20px">${tab === 'marks' ? 'Nenhuma página marcada. Toque na ☆ de uma página.' : tab === 'aulas' ? 'Nenhuma aula ainda. Use “Nova aula” ou o lápis de uma página.' : 'Nada encontrado.'}</p>`}</div>
+    <h3 class="phint" style="margin:14px 4px 6px">Papel da página ${cur + 1}</h3><div class="papers">${papers}</div>
+    <button type="button" class="linkish" data-act="bookPaperAll" style="margin-top:8px">Usar esse papel em todas as páginas</button></div>`;
+}
+function bookPanel(keepScroll) {
+  const old = $('.bpsheet .bplist'), st = keepScroll && old ? old.scrollTop : 0;
+  const el = $('.bpsheet');
+  if (el) { const t = document.createElement('div'); t.innerHTML = bookPanelHTML(); el.innerHTML = t.firstElementChild.innerHTML; } else openSheet(bookPanelHTML());
+  const q = $('#bpq'); if (q) q.oninput = () => { ui.bookQ = q.value; const pos = q.selectionStart; bookPanel(); const q2 = $('#bpq'); if (q2) { q2.focus(); try { q2.setSelectionRange(pos, pos); } catch (e) {} } };
+  const nl = $('.bpsheet .bplist'); if (nl) nl.scrollTop = st;
+  requestAnimationFrame(bookThumbs);
+}
+A.bookPages = () => { ui.bookQ = ''; bookPanel(); };
+A.bookTab = el => { ui.bookTab = el.dataset.t; bookPanel(); };
+A.bookJump = el => { closeSheet(); setTimeout(() => bookGo(Number(el.dataset.i)), 200); };
+A.bookMark = el => { const n = bookNote(), p = n && n.book.pages[Number(el.dataset.i)]; if (!p) return; p.mark = !p.mark; touch(n); sizeNoteSheet(); bookPanel(true); };
+A.bookUp = el => { bookSwap(Number(el.dataset.i) - 1); bookPanel(true); };
+A.bookDown = el => { bookSwap(Number(el.dataset.i)); bookPanel(true); };
+A.bookDelAsk = el => {
+  const i = Number(el.dataset.i), n = bookNote(); if (!n) return; const ink = n.strokes.filter(st => stPage(st) === i).length;
+  openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Apagar página"><div class="grab"></div><div class="sh-h"><button type="button" class="cancel" data-act="bookPages">Voltar</button><h2>Apagar página ${i + 1}?</h2><span></span></div>
+    <p class="phint" style="padding:0 6px 14px">${ink ? `Ela tem ${ink} ${ink === 1 ? 'traço' : 'traços'} escritos. ` : ''}Isso não dá para desfazer.</p>
+    <button type="button" class="btn btn-danger btn-block" data-act="bookDel" data-i="${i}">Apagar página</button></div>`);
+};
+A.bookDel = el => { bookDelete(Number(el.dataset.i)); toast('Página apagada'); bookPanel(); };
+A.bookAula = el => {
+  const n = bookNote(), i = Number(el.dataset.i), p = n && n.book.pages[i]; if (!p) return;
+  openForm({ title: `Aula · página ${i + 1}`, fields: [{ name: 'aula', label: 'Assunto da aula', type: 'text', value: p.aula, placeholder: 'Ex.: Política monetária' }, { name: 'date', label: 'Data', type: 'date', value: p.date || todayISO() }],
+    onSubmit: v => { p.aula = v.aula; p.date = v.date; touch(n); setTimeout(() => sizeNoteSheet(), 0); } });
+};
+A.bookNewAula = () => {
+  const n = bookNote(); if (!n) return;
+  openForm({ title: 'Nova aula', submit: 'Criar', fields: [{ name: 'aula', label: 'Assunto da aula', type: 'text', placeholder: 'Ex.: Política monetária' }, { name: 'date', label: 'Data', type: 'date', value: todayISO() }],
+    onSubmit: v => { const P = n.book.pages, last = P[P.length - 1], blankLast = last && !last.aula && !last.bg && !n.strokes.some(st => stPage(st) === P.length - 1);
+      let at; if (blankLast) { Object.assign(last, { aula: v.aula, date: v.date }); at = P.length - 1; touch(n); } else { at = P.length; bookInsert(at, [newPage({ aula: v.aula, date: v.date, paper: last ? last.paper : '' })]); }
+      setTimeout(() => { sizeNoteSheet(); bookGo(at); }, 250); } });
+};
+A.bookAddEnd = () => { const n = bookNote(); if (!n) return; const at = n.book.pages.length; bookInsert(at, [newPage({ paper: n.book.pages[at - 1] ? n.book.pages[at - 1].paper : '' })]); bookPanel(true); toast(`Página ${at + 1} criada`); };
+A.bookPaper = el => { const n = bookNote(); if (!n) return; n.book.pages[bookCurPage()].paper = el.dataset.p; touch(n); sizeNoteSheet(); bookPanel(true); };
+A.bookPaperAll = () => { const n = bookNote(); if (!n) return; const p = pagePaper(n, n.book.pages[bookCurPage()]); n.paper = p; n.book.pages.forEach(x => { x.paper = ''; }); touch(n); sizeNoteSheet(); bookPanel(true); toast('Papel aplicado em todas as páginas'); };
+
+/* miniaturas: fundo + tinta da página, sempre como papel claro */
+function drawPageTo(ctx, n, i, W, img) {
+  const H = W * PAGE_RATIO, k = W / NB_W, p = n.book.pages[i];
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+  if (img) { try { const r = Math.min(W / img.width, H / img.height), w = img.width * r, h = img.height * r; ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h); } catch (e) {} }
+  else { const pp = pagePaper(n, p), lh = W / 26; ctx.strokeStyle = 'rgba(90,120,170,.28)'; ctx.fillStyle = 'rgba(90,100,120,.35)'; ctx.lineWidth = Math.max(.5, W / 900);
+    if (pp === 'lines') for (let y = lh * 2; y < H; y += lh) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    if (pp === 'grid') { for (let y = lh; y < H; y += lh) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); } for (let x = lh; x < W; x += lh) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); } }
+    if (pp === 'dots') for (let y = lh; y < H; y += lh) for (let x = lh; x < W; x += lh) { ctx.beginPath(); ctx.arc(x, y, Math.max(.6, W / 700), 0, 7); ctx.fill(); } }
+  /* a tinta vai numa camada separada: a borracha de pixel apaga só a tinta, nunca o papel ou o PDF */
+  const ink = document.createElement('canvas'); ink.width = ctx.canvas.width; ink.height = ctx.canvas.height;
+  const ix = ink.getContext('2d'); ix.setTransform(ctx.getTransform()); ix.translate(0, -i * PHU * k);
+  n.strokes.forEach(st => { if (stPage(st) === i) drawStroke(ix, st, k, st.tool !== 'eraser'); });
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(ink, 0, 0); ctx.restore();
+}
+async function bookThumbs() {
+  const n = bookNote(); if (!n) return;
+  for (const c of $$('.bpthumb')) {
+    const i = Number(c.dataset.i), p = n.book.pages[i]; if (!p) continue;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2); c.width = 60 * dpr; c.height = 84 * dpr; const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let img = null; if (p.bg) img = await pdfPageImg(p.bg.src, p.bg.p, 240).catch(() => null);
+    if (!c.isConnected) return; drawPageTo(x, n, i, 60, img);
+  }
+}
+
+/* ---------- PDF: abrir com pdf.js e desenhar a página por baixo da tinta ---------- */
+const PDFJS_BASE = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/';
+let pdfjsP = null;
+const loadPdfJs = () => pdfjsP || (pdfjsP = Promise.all([import(PDFJS_BASE + 'pdf.min.mjs'), import(PDFJS_BASE + 'pdf.worker.min.mjs')]).then(([lib, wk]) => { globalThis.pdfjsWorker = wk; return lib; }).catch(e => { pdfjsP = null; throw e; }));
+const pdfDocs = new Map(), pdfImgs = new Map();
+async function pdfDoc(srcId) {
+  if (pdfDocs.has(srcId)) return pdfDocs.get(srcId);
+  const pr = (async () => {
+    const s = S.sources.find(x => x.id === srcId); if (!s) throw new Error('PDF não encontrado');
+    await ensureUrls([s]); const url = srcHref(s); if (!url) throw new Error('Esse PDF não está neste aparelho');
+    const [lib, buf] = await Promise.all([loadPdfJs(), fetch(url).then(r => { if (!r.ok) throw new Error('não abriu'); return r.arrayBuffer(); })]);
+    return lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;
+  })();
+  pdfDocs.set(srcId, pr); pr.catch(() => pdfDocs.delete(srcId)); return pr;
+}
+/* imagem de uma página do PDF (cache por largura; guarda no máximo 40) */
+function pdfPageImg(srcId, p, width) {
+  const key = `${srcId}|${p}|${width}`; if (pdfImgs.has(key)) return pdfImgs.get(key);
+  const pr = (async () => {
+    const doc = await pdfDoc(srcId), page = await doc.getPage(p), v1 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: width / v1.width });
+    const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvasContext: ctx, canvas: c, viewport: vp }).promise;
+    return c;
+  })();
+  pdfImgs.set(key, pr); pr.catch(() => pdfImgs.delete(key));
+  if (pdfImgs.size > 40) { const first = pdfImgs.keys().next().value; pdfImgs.delete(first); }
+  return pr;
+}
+/* preenche o fundo das páginas visíveis (as outras ficam para quando rolar) */
+let bgBusy = false;
+async function bookFillBgs() {
+  const n = bookNote(), sh = $('#nsheet'); if (!n || !sh || bgBusy) return; bgBusy = true;
+  try {
+    const cur = bookCurPage(), W = Math.min(1600, Math.round(sh.clientWidth * Math.min(window.devicePixelRatio || 1, 2)));
+    for (const img of $$('.bpg-bg')) {
+      const i = Number(img.closest('.bpg').dataset.i); if (Math.abs(i - cur) > 2) { if (img.dataset.on) { img.removeAttribute('src'); delete img.dataset.on; } continue; }
+      if (img.dataset.on === String(W)) continue;
+      const [src, p] = img.dataset.k.split('|');
+      try { const c = await pdfPageImg(Number(src), Number(p), W); if (img.isConnected) { img.src = c.toDataURL('image/jpeg', .88); img.dataset.on = String(W); } }
+      catch (e) { if (img.isConnected && !img.dataset.err) { img.dataset.err = 1; img.closest('.bpg').insertAdjacentHTML('beforeend', `<div class="bpg-err">${esc(e.message || 'Não deu para abrir o PDF')}</div>`); } }
+    }
+  } finally { bgBusy = false; }
+}
+A.bookPdf = () => {
+  const n = bookNote(); if (!n) return;
+  const pdfs = S.sources.filter(s => s.kind === 'pdf' && s.discId === n.discId).sort((a, b) => b.added - a.added);
+  openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="PDF por baixo da caneta"><div class="grab"></div><div class="sh-h"><button type="button" class="cancel" data-act="bookPages">Voltar</button><h2>Escrever em cima de PDF</h2><span></span></div>
+    <p class="phint" style="padding:0 6px 10px">Cada página do PDF vira uma página do caderno, logo depois da página ${bookCurPage() + 1}. Você escreve por cima com a caneta.</p>
+    <div class="list inset">${pdfs.map(s => row({ lead: '<span class="row-ic" style="background:#e5484d"><b style="font-size:10px">PDF</b></span>', title: esc(s.name), sub: fmtSize(s.size || 0), act: 'bookPdfUse', data: { id: s.id } })).join('') || '<p class="phint" style="padding:14px;text-align:center">Essa matéria ainda não tem PDF nas fontes.</p>'}</div>
+    <button type="button" class="btn btn-primary btn-block" data-act="bookPdfNew" style="margin-top:12px">${ico('plus')} Enviar PDF novo</button>
+    <input type="file" id="bookPdfFile" accept="application/pdf,.pdf" hidden></div>`);
+};
+A.bookPdfNew = () => { const f = $('#bookPdfFile'); if (!f) return; f.onchange = async () => { const file = f.files && f.files[0]; f.value = ''; if (!file) return; const n = bookNote(); if (!n) return;
+  ui.srcDisc = n.discId; ui.srcReplace = null; const before = new Set(S.sources.map(s => s.id)); toast('Guardando o PDF…');
+  await addPdfFiles([file]); const s = S.sources.find(x => !before.has(x.id)); if (s) bookPdfInsert(s.id); }; f.click(); };
+A.bookPdfUse = el => bookPdfInsert(Number(el.dataset.id));
+async function bookPdfInsert(srcId) {
+  const n = bookNote(); if (!n) return; closeSheet(); toast('Abrindo o PDF…');
+  try {
+    const doc = await pdfDoc(srcId), N = doc.numPages, at = bookCurPage() + 1, first = n.book.pages[at - 1];
+    const fresh = first && !first.bg && !first.aula && !n.strokes.some(st => stPage(st) === at - 1) && n.book.pages.length === 1;
+    const list = []; for (let p = 1; p <= N; p++) list.push(newPage({ bg: { src: srcId, p } }));
+    if (fresh) { n.book.pages = []; bookInsert(0, list); } else bookInsert(at, list);
+    toast(`${N} ${N === 1 ? 'página do PDF entrou' : 'páginas do PDF entraram'} no caderno`); setTimeout(() => bookGo(fresh ? 0 : at), 150);
+  } catch (e) { toast(e && e.message && /aparelho|encontrado/.test(e.message) ? e.message : 'Não consegui abrir o PDF. Confira a internet e tente de novo.'); }
+}
+
+/* ---------- exportar o caderno inteiro em PDF (para estudar, mandar ou imprimir) ---------- */
+let pdfLibP = null;
+const loadPdfLib = () => pdfLibP || (pdfLibP = new Promise((res, rej) => { if (window.PDFLib) return res(window.PDFLib); const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'; s.onload = () => window.PDFLib ? res(window.PDFLib) : rej(new Error('pdf-lib')); s.onerror = () => { pdfLibP = null; rej(new Error('pdf-lib')); }; document.head.appendChild(s); }));
+A.bookExport = async () => {
+  const n = bookNote(); if (!n || ui.bookExporting) return; ui.bookExporting = true; closeSheet();
+  try {
+    toast('Preparando o PDF…'); const lib = await loadPdfLib(), out = await lib.PDFDocument.create(), W = 1240, H = Math.round(W * PAGE_RATIO), P = n.book.pages;
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
+    for (let i = 0; i < P.length; i++) {
+      toast(`Gerando página ${i + 1} de ${P.length}…`);
+      const img = P[i].bg ? await pdfPageImg(P[i].bg.src, P[i].bg.p, W).catch(() => null) : null;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); drawPageTo(ctx, n, i, W, img);
+      if (P[i].aula || P[i].date) { ctx.fillStyle = '#6b7280'; ctx.font = '600 22px system-ui,sans-serif'; ctx.fillText(`${P[i].aula || 'Aula'}${P[i].date ? ' · ' + dmy(new Date(P[i].date + 'T12:00:00')) : ''}`, 48, 40); }
+      ctx.fillStyle = '#9ca3af'; ctx.font = '20px system-ui,sans-serif'; ctx.textAlign = 'right'; ctx.fillText(String(i + 1), W - 36, H - 24); ctx.textAlign = 'left';
+      const bytes = await new Promise(r => c.toBlob(b => b.arrayBuffer().then(x => r(new Uint8Array(x))), 'image/jpeg', .9));
+      const jpg = await out.embedJpg(bytes), pg = out.addPage([595.28, 595.28 * PAGE_RATIO]); pg.drawImage(jpg, { x: 0, y: 0, width: 595.28, height: 595.28 * PAGE_RATIO });
+    }
+    const data = await out.save(), name = `${(n.title || 'Caderno').replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'Caderno'}.pdf`;
+    const ok = await saveFile(name, new Blob([data], { type: 'application/pdf' }), 'application/pdf');
+    if (ok) toast('PDF do caderno pronto');
+  } catch (e) { toast('Não consegui gerar o PDF. Confira a internet e tente de novo.'); }
+  finally { ui.bookExporting = false; }
+};
+
+/* ---------- criar caderno / abrir já na caneta ---------- */
+A.bookNew = el => {
+  A.noteNew({ dataset: { kind: 'lines', ctx: 'faculdade', disc: el.dataset.disc } });
+  const n = S.notes[0]; n.book = { pages: [newPage({ date: todayISO() })] }; n.paper = 'lines'; n.title = n.title || 'Caderno';
+  ui.nmode = 'caneta'; ui.ntool = 'pen'; ui.nfocus = false; save(); render();
+};
+const _noteOpen = A.noteOpen;
+A.noteOpen = el => { _noteOpen(el); const n = noteById(Number(el.dataset.id) || el.dataset.id); if (n && n.book && ui.nmode !== 'caneta') { ui.nmode = 'caneta'; render(); } };
+
+/* ---------- o canvas acompanha a rolagem; a barra mostra a página atual ---------- */
+let bookScrollRaf = 0;
+document.addEventListener('scroll', () => {
+  if (bookScrollRaf || ui.lastKey !== 'nota') return;
+  bookScrollRaf = requestAnimationFrame(() => {
+    bookScrollRaf = 0; const sh = $('#nsheet'), c = $('#nink'); if (!sh || !c) return;
+    const z = zoomOf(), top = sh.getBoundingClientRect().top, vh = window.innerHeight || 800, a = (-top) / z, b = (vh - top) / z, h = parseFloat(c.style.height) || 0;
+    if (!ndraw && (a < nwinY - 4 && nwinY > 0 || b > nwinY + h + 4 && nwinY + h < sh.clientHeight - 2)) { sizeCanvas(); redrawInk(); }
+    if (bookNote()) { bookBar(); bookFillBgs(); }
+  });
+}, true);
+
+A.matNew = el => {
+  const d = el.dataset.disc;
+  openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Novo na matéria"><div class="grab"></div><div class="sh-h"><span></span><h2>Novo</h2><button type="button" class="linkish" data-act="closeSheet">Cancelar</button></div>
+    <div class="list inset">${row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('book')}</span>`, title: 'Caderno', sub: 'Páginas, caneta, aulas e PDF por baixo', act: 'bookNewGo', data: { disc: d } })}${row({ lead: `<span class="row-ic" style="background:var(--sky-f)">${ico('doc')}</span>`, title: 'Nota de texto', sub: 'Para digitar, com listas e tabelas', act: 'noteNew', data: { ctx: 'faculdade', disc: d, kind: 'lines' } })}</div></div>`);
+};
+A.bookNewGo = el => { closeSheet(true); A.bookNew(el); };
 
 /* ============================ INTEGRAÇÃO: Google Agenda (aparece no Calendário do iPhone com alerta) ============================
    Usa o Google Identity Services só no navegador (sem servidor). Escopos mínimos:
@@ -5672,7 +5986,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1796828202';
+const BUILD = '1796830745';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
