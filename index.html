@@ -1082,6 +1082,13 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .spark path.area{stroke:none;opacity:.18}.spark path.area.pos{fill:var(--green)}.spark path.area.neg{fill:var(--red)}
 .mchart .out,.chartleg .sw.out{fill:#ff6b8a;background:#ff6b8a}
 
+/* ---- Notas sem limite: folha na largura toda, título dentro da folha, cresce sem fim ---- */
+.note-wrap{max-width:none;padding-left:0;padding-right:0}
+.nhead{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px;padding:0 0 4px;background:var(--nhead-bg,transparent)}
+.nsheet.paper-lines .nhead,.nsheet.paper-grid .nhead,.nsheet.paper-dots .nhead{--nhead-bg:var(--bg)}
+@media(min-width:700px){.nhead,.note-body{padding-left:clamp(8px,3vw,40px);padding-right:clamp(8px,3vw,40px)}}
+#app[data-screen="nota"] .screen{max-width:none}
+
 </style>
 </head>
 <body>
@@ -4221,7 +4228,8 @@ function inkToPNG(n) {
    Canetas: caneta, tinteiro (traço varia com pressão/velocidade), caligrafia (bico chanfrado), pincel, lápis, marcador, marca-texto.
    Seleção por laço (mover, redimensionar, cor, espessura, duplicar, excluir), formas que se ajustam ao segurar a caneta parada,
    borracha por área / traço / só marca-texto, botão da S Pen = borracha, só a caneta desenha (dedo rola), pinça para zoom. */
-const NB_W = 1000, PAGE_RATIO = 1.4;
+const NB_W = 1000, PAGE_RATIO = 1.4, INK_REF = 760;
+const inkK = W => Math.min(W, INK_REF) / NB_W; // px de tela por unidade de tinta
 const SWATCH = ['auto', '#6b7280', '#ef4444', '#f97316', '#eab308', '#22c55e', '#14b8a6', '#0ea5e9', '#2563eb', '#7c3aed', '#db2777', '#92400e'];
 const PEN_TYPES = [['pen', 'Caneta', 'penb'], ['fountain', 'Tinteiro', 'fountain'], ['calli', 'Caligrafia', 'calli'], ['brush', 'Pincel', 'brush'], ['pencil', 'Lápis', 'pencil2'], ['marker', 'Marcador', 'marker']];
 const SHAPES = [['line', 'Linha', 'lineIc'], ['arrow', 'Seta', 'arrowIc'], ['rect', 'Retângulo', 'rectIc'], ['ellipse', 'Elipse', 'ellIc'], ['tri', 'Triângulo', 'triIc']];
@@ -4321,15 +4329,16 @@ function sizeNoteSheet() {
   const sheet = $('#nsheet'), body = $('#nbody'), n = curNote(); if (!sheet || !n) return;
   const W = sheet.clientWidth; if (!W) return;
   const ph = W * PAGE_RATIO; sheet.style.setProperty('--ph', ph + 'px');
-  const need = body ? body.scrollHeight + 30 : 0, inkBottom = n.strokes.length ? bboxOf(n.strokes.filter(s => s.tool !== 'eraser')).y1 * (W / NB_W) + 80 : 0;
+  const need = body ? body.offsetTop + body.scrollHeight + 30 : 0, inkBottom = n.strokes.length ? bboxOf(n.strokes.filter(s => s.tool !== 'eraser')).y1 * inkK(W) + 80 : 0;
   const pages = Math.max(n.pages || 1, Math.ceil(Math.max(need, inkBottom) / ph));
   if (pages !== n.pages) { n.pages = pages; save(); }
-  sheet.style.minHeight = (pages * ph) + 'px';
+  const room = Math.max(need, inkBottom) + Math.max(window.innerHeight * .8, 500); // espaço livre para continuar
+  sheet.style.minHeight = Math.max(room, window.innerHeight) + 'px';
   applyZoom(); sizeCanvas(); redrawInk();
 }
 function sizeCanvas() {
   const sheet = $('#nsheet'); ncv = $('#nink'); nlive = $('#nlive'); if (!ncv || !sheet) return false;
-  const cssW = sheet.clientWidth, cssH = sheet.clientHeight, dpr = Math.min((window.devicePixelRatio || 1) * zoomOf(), 4); nscale = cssW / NB_W;
+  const cssW = sheet.clientWidth, cssH = sheet.clientHeight, dpr = Math.min((window.devicePixelRatio || 1) * zoomOf(), 4); nscale = inkK(cssW);
   [ncv, nlive].forEach(c => { if (!c) return; if (c.width !== Math.round(cssW * dpr) || c.height !== Math.round(cssH * dpr)) { c.width = Math.round(cssW * dpr); c.height = Math.round(cssH * dpr); } c.style.width = cssW + 'px'; c.style.height = cssH + 'px'; });
   nctx = ncv.getContext('2d'); nctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (nlive) { nlctx = nlive.getContext('2d'); nlctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
@@ -4449,7 +4458,7 @@ function bindInk() {
   if (!nlive) return;
   const touches = new Map(); let pinch = null, panT = null, mode = null, selStart = null;
   const pos = (e, prev) => {
-    const r = nlive.getBoundingClientRect(), k = r.width / NB_W, x = Math.round((e.clientX - r.left) / k * 10) / 10, y = Math.round((e.clientY - r.top) / k * 10) / 10;
+    const r = nlive.getBoundingClientRect(), k = inkK(r.width / zoomOf()) * zoomOf(), x = Math.round((e.clientX - r.left) / k * 10) / 10, y = Math.round((e.clientY - r.top) / k * 10) / 10;
     let p;
     if (e.pointerType === 'pen' && e.pressure > 0 && e.pressure !== .5) p = e.pressure;
     else if (prev) { const dt = Math.max(1, (e.timeStamp || 0) - (prev.t || 0)), v = Math.hypot(x - prev[0], y - prev[1]) / dt, target = Math.max(.28, Math.min(1, 1.1 - v * .55)); p = (prev[2] == null ? .6 : prev[2]) * .72 + target * .28; }
@@ -4888,10 +4897,7 @@ SCREENS.nota = {
     const empty = !htmlToText(n.html).trim() && !n.strokes.length && !/<(img|table|li)\b/.test(n.html);
     return { title: '', navTitle: '', right: `<div class="navbtns"><div class="nbgrp glass"><button type="button" class="nbtn" data-act="undoAny" aria-label="Desfazer">${ico('undo')}</button><button type="button" class="nbtn" data-act="redoAny" aria-label="Refazer">${ico('redo')}</button></div><button type="button" class="nbtn glass" data-act="noteMenu" data-id="${n.id}" aria-label="Opções da nota">${ico('more')}</button></div>`,
       body: `<article class="note-wrap" style="--nc:${n.color || 'transparent'}">
-        <button type="button" class="nfold" data-act="noteMenu" data-id="${n.id}">${ico('folder')} ${esc(noteFolder(n))}</button>
-        <input class="note-title" data-live="noteTitle" placeholder="Título" value="${esc(n.title)}" aria-label="Título da nota" maxlength="120" enterkeyhint="next">
-        <div id="nmeta" class="note-meta"></div>
-        <div id="nzoom" class="nzoom"><div id="nzoomin"><div id="nsheet" class="nsheet paper-${n.paper}" data-mode="${ui.nmode}"><div id="nbody" class="note-body" contenteditable="true" spellcheck="true" data-ph="Comece a escrever, ou digite / para inserir blocos" role="textbox" aria-multiline="true" aria-label="Texto da nota">${sanitizeHTML(n.html)}</div><canvas id="nink" aria-hidden="true"></canvas><canvas id="nlive" aria-label="Área de desenho"></canvas><div id="nselbar" class="nselbar glass glass-strong" hidden></div>
+        <div id="nzoom" class="nzoom"><div id="nzoomin"><div id="nsheet" class="nsheet paper-${n.paper}" data-mode="${ui.nmode}"><div class="nhead"><button type="button" class="nfold" data-act="noteMenu" data-id="${n.id}">${ico('folder')} ${esc(noteFolder(n))}</button>        <input class="note-title" data-live="noteTitle" placeholder="Título" value="${esc(n.title)}" aria-label="Título da nota" maxlength="120" enterkeyhint="next">        <div id="nmeta" class="note-meta"></div></div><div id="nbody" class="note-body" contenteditable="true" spellcheck="true" data-ph="Comece a escrever, ou digite / para inserir blocos" role="textbox" aria-multiline="true" aria-label="Texto da nota">${sanitizeHTML(n.html)}</div><canvas id="nink" aria-hidden="true"></canvas><canvas id="nlive" aria-label="Área de desenho"></canvas><div id="nselbar" class="nselbar glass glass-strong" hidden></div>
           <div class="nstart"${empty ? '' : ' hidden'}><span>Começar com</span><div>${Object.entries(TEMPLATES).map(([k, t]) => `<button type="button" class="nst" data-act="tplApply" data-t="${k}">${ico(t.ic)} ${t.l}</button>`).join('')}<button type="button" class="nst" data-act="ntool" data-t="pen">${ico('penb')} Desenho</button></div></div></div></div></div><button type="button" id="nzpill" class="nzpill glass" data-act="zoomReset" hidden>100%</button>
         <input type="file" id="nimg" accept="image/*" hidden></article>
         <div id="ntools" class="ntools glass glass-strong" data-mode="${ui.nmode}" role="toolbar" aria-label="Ferramentas da nota">${toolsHTML()}</div>` };
@@ -5666,7 +5672,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1796827958';
+const BUILD = '1796828202';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
