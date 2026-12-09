@@ -461,7 +461,7 @@ a.xmedia{color:#fff;text-decoration:none}
   background:color-mix(in srgb,var(--nc,transparent) 16%,var(--solid));box-shadow:var(--shadow),inset 0 1px 0 var(--edge-top)}
 .nsheet::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--ph,1400px) - 2px),color-mix(in srgb,var(--label) 16%,transparent) calc(var(--ph,1400px) - 2px) var(--ph,1400px))}
-.nsheet.paper-lines{background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),color-mix(in srgb,var(--sky) 22%,transparent) calc(var(--lh) - 1px) var(--lh));background-position:0 17px}
+.nsheet.paper-lines{background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),var(--nline) calc(var(--lh) - 1px) var(--lh));background-position:0 17px}
 .nsheet.paper-grid{background-image:linear-gradient(color-mix(in srgb,var(--label) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--label) 9%,transparent) 1px,transparent 1px);background-size:var(--lh) var(--lh);background-position:0 17px}
 .nsheet.paper-dots{background-image:radial-gradient(color-mix(in srgb,var(--label) 22%,transparent) 1.2px,transparent 1.4px);background-size:var(--lh) var(--lh);background-position:0 2px}
 .note-body{position:relative;z-index:1;min-height:100%;padding:18px 18px 40px;font-size:17px;line-height:var(--lh);outline:0;color:var(--label);overflow-wrap:anywhere;caret-color:var(--accent)}
@@ -608,9 +608,9 @@ a.xmedia{color:#fff;text-decoration:none}
 .prow-in .swatch{width:26px;height:26px;margin:3px 2px}.sizeR{height:30px}
 
 /* =================== NOTAS v4 — visual limpo (Bear / Apple Notas / Craft) =================== */
-:root{--paper:#fcfcfd;--paper-2:#f2f3f7;--card:rgba(252,252,253,.92);--nline:rgba(10,132,255,.16)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#000;--paper-2:#1c1c1e;--card:rgba(28,28,30,.9);--nline:rgba(120,170,255,.16)}}
-:root[data-theme="dark"]{--paper:#000;--paper-2:#1c1c1e;--card:rgba(28,28,30,.9);--nline:rgba(120,170,255,.16)}
+:root{--paper:#fcfcfd;--paper-2:#f2f3f7;--card:rgba(252,252,253,.92);--nline:rgba(60,60,67,.17);--nline2:rgba(60,60,67,.4);--nline0:rgba(60,60,67,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#000;--paper-2:#1c1c1e;--card:rgba(28,28,30,.9);--nline:rgba(235,235,245,.13);--nline2:rgba(235,235,245,.32);--nline0:rgba(235,235,245,.06)}}
+:root[data-theme="dark"]{--paper:#000;--paper-2:#1c1c1e;--card:rgba(28,28,30,.9);--nline:rgba(235,235,245,.13);--nline2:rgba(235,235,245,.32);--nline0:rgba(235,235,245,.06)}
 #bg{transition:opacity .4s}
 #app[data-zone="notes"] #bg{opacity:.4}
 #app[data-screen="nota"] #bg{opacity:0}
@@ -1120,6 +1120,36 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .bprow-acts{display:flex;flex:none}.bprow-acts .nbtn{width:34px;height:36px;font-size:16px}.bprow-acts .nbtn[disabled]{opacity:.3}
 .bpstar{color:#f59e0b}
 @media(max-width:480px){.bprow-acts .nbtn{width:30px}}
+
+/* ---- tipos de folha (linhas sempre cinza neutro) ---- */
+.bpg{--lh:var(--lhb)}
+.nsheet.paper-lines-wide,.nsheet.paper-dots-wide{--lh:42px}
+.bpg.paper-lines-wide,.bpg.paper-dots-wide{--lh:calc(var(--lhb) * 1.45)}
+.nsheet.paper-lines-wide,.bpg.paper-lines-wide{background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),var(--nline) calc(var(--lh) - 1px) var(--lh));background-position:0 6px}
+.bpg.paper-lines-wide{background-position:0 calc(var(--lh) * 2)}
+.nsheet.paper-margin,.bpg.paper-margin{background-image:linear-gradient(90deg,transparent calc(var(--lh) * 2.4),rgba(229,72,77,.5) calc(var(--lh) * 2.4),rgba(229,72,77,.5) calc(var(--lh) * 2.4 + 1.5px),transparent calc(var(--lh) * 2.4 + 1.5px)),repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),var(--nline) calc(var(--lh) - 1px) var(--lh));background-position:0 0,0 6px}
+.bpg.paper-margin{background-position:0 0,0 calc(var(--lh) * 2)}
+.nsheet.paper-margin .note-body,.nsheet.paper-margin .nhead{padding-left:calc(var(--lh) * 2.4 + 12px)}
+.nsheet.paper-cols,.bpg.paper-cols{background-image:linear-gradient(90deg,transparent calc(50% - 1px),var(--nline2) calc(50% - 1px),var(--nline2) calc(50% + 1px),transparent calc(50% + 1px)),repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),var(--nline) calc(var(--lh) - 1px) var(--lh));background-position:0 0,0 6px}
+.bpg.paper-cols{background-position:0 0,0 calc(var(--lh) * 2)}
+.bpg.paper-cornell{background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),var(--nline) calc(var(--lh) - 1px) var(--lh));background-position:0 calc(var(--lh) * 2)}
+.bpg.paper-cornell::before{content:"";position:absolute;left:28%;top:0;bottom:22%;width:2px;background:var(--nline2)}
+.bpg.paper-cornell::after{content:"Resumo";position:absolute;left:0;right:0;top:78%;border-top:2px solid var(--nline2);padding:4px 4%;font-size:12px;font-weight:600;color:var(--label3);background:var(--solid)}
+.bpg.paper-cornell.haspdf::before,.bpg.paper-cornell.haspdf::after{display:none}
+.nsheet.paper-mm,.bpg.paper-mm{background-image:linear-gradient(var(--nline) 1px,transparent 1px),linear-gradient(90deg,var(--nline) 1px,transparent 1px),linear-gradient(var(--nline0) 1px,transparent 1px),linear-gradient(90deg,var(--nline0) 1px,transparent 1px);background-size:var(--lh) var(--lh),var(--lh) var(--lh),calc(var(--lh) / 5) calc(var(--lh) / 5),calc(var(--lh) / 5) calc(var(--lh) / 5)}
+.nsheet.paper-dots-wide,.bpg.paper-dots-wide{background-image:radial-gradient(color-mix(in srgb,var(--label) 26%,transparent) 1.3px,transparent 1.6px);background-size:var(--lh) var(--lh);background-position:0 -9px}
+.bpg.paper-dots,.bpg.paper-dots-wide{background-position:calc(var(--lh) / -2) calc(var(--lh) / -2)}
+.bpg.haspdf{background-image:none!important}
+.papers{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:480px){.papers{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pp.paper-lines-wide{background-image:repeating-linear-gradient(to bottom,transparent 0 12px,var(--nline2) 12px 13px)}
+.pp.paper-lines,.pp.paper-margin,.pp.paper-cols,.pp.paper-cornell{background-image:repeating-linear-gradient(to bottom,transparent 0 8px,var(--nline2) 8px 9px)}
+.pp.paper-margin{background-image:linear-gradient(90deg,transparent 9px,rgba(229,72,77,.6) 9px 10.5px,transparent 10.5px),repeating-linear-gradient(to bottom,transparent 0 8px,var(--nline2) 8px 9px)}
+.pp.paper-cols{background-image:linear-gradient(90deg,transparent calc(50% - .75px),var(--nline2) calc(50% - .75px) calc(50% + .75px),transparent calc(50% + .75px)),repeating-linear-gradient(to bottom,transparent 0 8px,var(--nline2) 8px 9px)}
+.pp.paper-cornell{background-image:linear-gradient(90deg,transparent 28%,var(--label3) 28% calc(28% + 1.5px),transparent calc(28% + 1.5px)),linear-gradient(transparent 76%,var(--label3) 76% calc(76% + 1.5px),transparent calc(76% + 1.5px)),repeating-linear-gradient(to bottom,transparent 0 8px,var(--nline2) 8px 9px)}
+.pp.paper-grid{background-image:linear-gradient(var(--nline2) 1px,transparent 1px),linear-gradient(90deg,var(--nline2) 1px,transparent 1px)}
+.pp.paper-mm{background-image:linear-gradient(var(--nline2) 1px,transparent 1px),linear-gradient(90deg,var(--nline2) 1px,transparent 1px),linear-gradient(var(--nline) 1px,transparent 1px),linear-gradient(90deg,var(--nline) 1px,transparent 1px);background-size:12px 12px,12px 12px,3px 3px,3px 3px}
+.pp.paper-dots-wide{background-image:radial-gradient(color-mix(in srgb,var(--label) 35%,transparent) 1.2px,transparent 1.4px);background-size:13px 13px}
 
 </style>
 </head>
@@ -3921,7 +3951,8 @@ Object.assign(ICONS, {
 });
 const NOTE_COLORS = ['', '#fcd34d', '#fca5a5', '#86efac', '#7dd3fc', '#c4b5fd', '#f9a8d4', '#fdba74'];
 const CTX_LABEL = { pessoal: 'Pessoal', trabalho: 'Trabalho', faculdade: 'Faculdade' };
-const PAPERS = [['blank', 'Liso'], ['lines', 'Pautado'], ['grid', 'Quadriculado'], ['dots', 'Pontilhado']];
+const BOOK_PAPERS = [['blank', 'Liso'], ['lines', 'Pautado'], ['lines-wide', 'Pautado largo'], ['margin', 'Com margem'], ['cornell', 'Cornell'], ['cols', 'Duas colunas'], ['grid', 'Quadriculado'], ['mm', 'Milimetrado'], ['dots', 'Pontilhado'], ['dots-wide', 'Pontilhado largo']];
+const PAPERS = BOOK_PAPERS.filter(([k]) => k !== 'cornell'); // Cornell precisa de página (só no caderno)
 const noteById = id => S.notes.find(n => n.id === id);
 const discName = id => (S.disciplines.find(d => d.id === id) || {}).name || '';
 
@@ -4878,7 +4909,7 @@ function metaHTML(n) {
   return `<span>Editada ${noteWhen(n.updated)}</span>${words ? `<span>${words} ${words === 1 ? 'palavra' : 'palavras'}</span>` : ''}${tk.t ? `<span class="${tk.d === tk.t ? 'ok' : ''}">${ico('tasks')} ${tk.d}/${tk.t}</span>` : ''}${tags.map(t => `<span class="ntag sm">#${esc(t)}</span>`).join('')}`;
 }
 function updateMeta() { const m = $('#nmeta'), n = curNote(); if (m && n) m.innerHTML = metaHTML(n); const st = $('.nstart'); if (st && n) st.hidden = !!(htmlToText(n.html).trim() || n.strokes.length || /<(img|table|li)\b/.test(n.html)); }
-function applyNoteLook() { const n = curNote(), sheet = $('#nsheet'); if (!n || !sheet) return; sheet.className = `nsheet paper-${n.paper}`; sheet.dataset.mode = ui.nmode; const w = $('.note-wrap'); if (w) w.style.setProperty('--nc', n.color || 'transparent'); sizeNoteSheet(); }
+function applyNoteLook() { const n = curNote(), sheet = $('#nsheet'); if (!n || !sheet) return; sheet.className = n.book ? "nsheet paper-blank book" : `nsheet paper-${n.paper}`; sheet.dataset.mode = ui.nmode; const w = $('.note-wrap'); if (w) w.style.setProperty('--nc', n.color || 'transparent'); sizeNoteSheet(); }
 function applyMode() {
   const sheet = $('#nsheet'), b = bodyEl(); if (!sheet) return;
   sheet.dataset.mode = ui.nmode; if (b) b.setAttribute('contenteditable', ui.nmode === 'texto' ? 'true' : 'false');
@@ -5078,7 +5109,7 @@ function bookLayout(sheet, W) {
   const ph = W * PAGE_RATIO, pages = n.book.pages;
   sheet.style.minHeight = sheet.style.height = (pages.length * ph) + 'px';
   const box = $('#bpages'); if (!box) return;
-  box.style.setProperty('--lh', (W / 26).toFixed(2) + 'px');
+  box.style.setProperty('--lhb', (W / 26).toFixed(2) + 'px');
   const sig = W + '|' + pages.map(p => [p.id, p.aula, p.date, p.mark ? 1 : 0, pagePaper(n, p), p.bg ? p.bg.src + ':' + p.bg.p : ''].join(',')).join(';');
   if (sig !== bookSig || !box.children.length) {
     bookSig = sig;
@@ -5141,7 +5172,7 @@ function bookPanelHTML() {
     const sub = tab === 'aulas' ? `Página ${i + 1}` : [p.aula ? esc(p.aula) : '', p.date ? dmy(new Date(p.date + 'T12:00:00')) : '', p.bg ? 'PDF' : ''].filter(Boolean).join(' · ') || 'Sem aula';
     return `<div class="bprow${i === cur ? ' cur' : ''}"><button type="button" class="bprow-main" data-act="bookJump" data-i="${i}"><canvas class="bpthumb" data-i="${i}" width="60" height="84" aria-hidden="true"></canvas><span class="bprow-t"><b>${tab === 'aulas' ? esc(p.aula || 'Aula sem nome') : 'Página ' + (i + 1)}${p.mark ? ' <span class="bpstar">★</span>' : ''}</b><small>${sub}</small></span></button>
       <span class="bprow-acts"><button type="button" class="nbtn" data-act="bookMark" data-i="${i}" aria-label="${p.mark ? 'Desmarcar' : 'Marcar'} página ${i + 1}" aria-pressed="${!!p.mark}">${p.mark ? '★' : '☆'}</button><button type="button" class="nbtn" data-act="bookAula" data-i="${i}" aria-label="Aula da página ${i + 1}">${ico('pencil')}</button><button type="button" class="nbtn" data-act="bookUp" data-i="${i}" aria-label="Subir página ${i + 1}"${i === 0 ? ' disabled' : ''}>↑</button><button type="button" class="nbtn" data-act="bookDown" data-i="${i}" aria-label="Descer página ${i + 1}"${i === P.length - 1 ? ' disabled' : ''}>↓</button><button type="button" class="nbtn" data-act="bookDelAsk" data-i="${i}" aria-label="Apagar página ${i + 1}" style="color:var(--red)">${ico('trash')}</button></span></div>`; }).join('');
-  const papers = PAPERS.map(([k, l]) => `<button type="button" class="paperbtn" data-act="bookPaper" data-p="${k}" aria-pressed="${pagePaper(n, P[cur]) === k}"><span class="pp paper-${k}"></span>${l}</button>`).join('');
+  const papers = BOOK_PAPERS.map(([k, l]) => `<button type="button" class="paperbtn" data-act="bookPaper" data-p="${k}" aria-pressed="${pagePaper(n, P[cur]) === k}"><span class="pp paper-${k}"></span>${l}</button>`).join('');
   return `<div class="sheet glass glass-strong bpsheet" role="dialog" aria-modal="true" aria-label="Páginas do caderno"><div class="grab"></div>
     <div class="sh-h"><span></span><h2>${esc(n.title || 'Caderno')}</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">Pronto</button></div>
     <div class="bpacts"><button type="button" class="btn btn-tint btn-sm" data-act="bookAddEnd">${ico('plus')} Página</button><button type="button" class="btn btn-tint btn-sm" data-act="bookNewAula">${ico('book')} Nova aula</button><button type="button" class="btn btn-tint btn-sm" data-act="bookPdf">PDF por baixo</button><button type="button" class="btn btn-tint btn-sm" data-act="bookExport">Exportar PDF</button></div>
@@ -5188,15 +5219,25 @@ A.bookAddEnd = () => { const n = bookNote(); if (!n) return; const at = n.book.p
 A.bookPaper = el => { const n = bookNote(); if (!n) return; n.book.pages[bookCurPage()].paper = el.dataset.p; touch(n); sizeNoteSheet(); bookPanel(true); };
 A.bookPaperAll = () => { const n = bookNote(); if (!n) return; const p = pagePaper(n, n.book.pages[bookCurPage()]); n.paper = p; n.book.pages.forEach(x => { x.paper = ''; }); touch(n); sizeNoteSheet(); bookPanel(true); toast('Papel aplicado em todas as páginas'); };
 
+/* papel desenhado no canvas (miniaturas e PDF exportado), sempre em cinza neutro */
+function drawPaper(ctx, t, W, H) {
+  const base = W / 26, lh = /wide/.test(t) ? base * 1.45 : base, thin = Math.max(.5, W / 1000), line = 'rgba(60,60,67,.2)', strong = 'rgba(60,60,67,.42)';
+  const hl = (y, c, w) => { ctx.strokeStyle = c || line; ctx.lineWidth = w || thin; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); };
+  const vl = (x, y0, y1, c, w) => { ctx.strokeStyle = c || line; ctx.lineWidth = w || thin; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke(); };
+  if (/^lines|margin|cornell|cols/.test(t)) for (let y = lh * 2; y < H; y += lh) hl(y);
+  if (t === 'margin') vl(base * 2.4, 0, H, 'rgba(229,72,77,.55)', thin * 1.6);
+  if (t === 'cols') vl(W / 2, 0, H, strong, thin * 1.4);
+  if (t === 'cornell') { vl(W * .28, 0, H * .78, strong, thin * 1.6); hl(H * .78, strong, thin * 1.6); }
+  if (t === 'grid') { for (let y = lh; y < H; y += lh) hl(y); for (let x = lh; x < W; x += lh) vl(x, 0, H); }
+  if (t === 'mm') { const m = base / 5; for (let i = 1; i * m < H; i++) hl(i * m, i % 5 ? 'rgba(60,60,67,.09)' : line); for (let i = 1; i * m < W; i++) vl(i * m, 0, H, i % 5 ? 'rgba(60,60,67,.09)' : line); }
+  if (/^dots/.test(t)) { ctx.fillStyle = 'rgba(60,60,67,.38)'; for (let y = lh; y < H; y += lh) for (let x = lh; x < W; x += lh) { ctx.beginPath(); ctx.arc(x, y, Math.max(.6, W / 700), 0, 7); ctx.fill(); } }
+}
 /* miniaturas: fundo + tinta da página, sempre como papel claro */
 function drawPageTo(ctx, n, i, W, img) {
   const H = W * PAGE_RATIO, k = W / NB_W, p = n.book.pages[i];
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
   if (img) { try { const r = Math.min(W / img.width, H / img.height), w = img.width * r, h = img.height * r; ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h); } catch (e) {} }
-  else { const pp = pagePaper(n, p), lh = W / 26; ctx.strokeStyle = 'rgba(90,120,170,.28)'; ctx.fillStyle = 'rgba(90,100,120,.35)'; ctx.lineWidth = Math.max(.5, W / 900);
-    if (pp === 'lines') for (let y = lh * 2; y < H; y += lh) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-    if (pp === 'grid') { for (let y = lh; y < H; y += lh) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); } for (let x = lh; x < W; x += lh) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); } }
-    if (pp === 'dots') for (let y = lh; y < H; y += lh) for (let x = lh; x < W; x += lh) { ctx.beginPath(); ctx.arc(x, y, Math.max(.6, W / 700), 0, 7); ctx.fill(); } }
+  else drawPaper(ctx, pagePaper(n, p), W, H);
   /* a tinta vai numa camada separada: a borracha de pixel apaga só a tinta, nunca o papel ou o PDF */
   const ink = document.createElement('canvas'); ink.width = ctx.canvas.width; ink.height = ctx.canvas.height;
   const ix = ink.getContext('2d'); ix.setTransform(ctx.getTransform()); ix.translate(0, -i * PHU * k);
@@ -5986,7 +6027,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1796830745';
+const BUILD = '1796831995';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
