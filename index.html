@@ -1150,6 +1150,13 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .pp.paper-grid{background-image:linear-gradient(var(--nline2) 1px,transparent 1px),linear-gradient(90deg,var(--nline2) 1px,transparent 1px)}
 .pp.paper-mm{background-image:linear-gradient(var(--nline2) 1px,transparent 1px),linear-gradient(90deg,var(--nline2) 1px,transparent 1px),linear-gradient(var(--nline) 1px,transparent 1px),linear-gradient(90deg,var(--nline) 1px,transparent 1px);background-size:12px 12px,12px 12px,3px 3px,3px 3px}
 .pp.paper-dots-wide{background-image:radial-gradient(color-mix(in srgb,var(--label) 35%,transparent) 1.2px,transparent 1.4px);background-size:13px 13px}
+/* folha inteira aceita a caneta; teste do botão */
+#nhit{position:absolute;inset:0;z-index:2;pointer-events:none}
+.nsheet[data-mode="caneta"] #nhit{pointer-events:auto;touch-action:none;cursor:crosshair}
+.pentest{margin-top:10px;padding:14px;border:1.5px dashed var(--sep);border-radius:14px;text-align:center;font-size:13.5px;color:var(--label2);touch-action:none;user-select:none;-webkit-user-select:none}
+.pentest small{color:var(--label3)}
+/* a folha (linhas, grade, margem) começa depois do título */
+.nsheet .nhead{background:var(--bg);margin-bottom:10px;padding-bottom:6px}
 
 </style>
 </head>
@@ -4316,7 +4323,7 @@ Object.assign(ICONS, {
 const penWidth = (tool, size) => (1 + size * 1.5) * ({ pen: 1, fountain: 1.25, calli: 1.7, brush: 2.1, pencil: .8, marker: 2, highlighter: 4.2, eraser: 5 }[tool] || 1);
 let ncv = null, nctx = null, nlive = null, nlctx = null, nscale = 1, ndraw = false, ncur = null, ndel = null, holdT = 0, liveRaf = 0;
 /* botão lateral da caneta (S Pen, Surface, Apple Pencil não tem) ou ponta de borracha: apaga */
-const isPenBtn = e => (e.pointerType === 'pen' || e.pointerType === 'mouse' && ui.penSeen) && (e.buttons & 2 || e.buttons & 32 || e.button === 2 || e.button === 5);
+const isPenBtn = e => (e.pointerType === 'pen' || e.pointerType === 'mouse' && ui.penSeen) && ((e.buttons & ~1) !== 0 || e.button > 0); // qualquer botão além da ponta
 
 /* ---------- geometria ---------- */
 function outline(st) {
@@ -4619,6 +4626,8 @@ function bindInk() {
     }
   };
   nlive.onpointerup = end; nlive.onpointercancel = end;
+  /* a folha inteira aceita a caneta: se o toque cair fora da área já desenhada do canvas, ele se reposiciona e o traço começa ali */
+  const hit = $('#nhit'); if (hit) hit.onpointerdown = e => { if (ui.nmode !== 'caneta') return; sizeCanvas(); redrawInk(); nlive.onpointerdown(e); };
   nlive.onpointerleave = e => { if (e.pointerType !== 'touch' && ndraw) end(e); };
 }
 let sizeLazyT = 0; const sizeNoteSheetLazy = () => { clearTimeout(sizeLazyT); sizeLazyT = setTimeout(() => { const n = curNote(), sheet = $('#nsheet'); if (!n || !sheet) return; const before = n.pages; sizeNoteSheet(); if (n.pages !== before) toast('Página nova adicionada'); }, 400); };
@@ -4663,7 +4672,7 @@ function panelHTML() {
     ${slider('penSize', P.size, 1, 14, 'Espessura')}${slider('penOp', Math.round((P.op == null ? 1 : P.op) * 100), 10, 100, 'Opacidade', '%')}
     ${colors('penColor', P.color)}
     ${(P.favs || []).length ? `<div class="pfavs"><span>${ico('star')} Favoritas</span><div>${P.favs.map(favChip).join('')}</div></div>` : ''}
-    ${toggle('snap', P.snap, 'Ajustar formas', 'Segure a caneta parada no fim do traço')}${toggle('penOnly', P.penOnly, 'Só a caneta desenha', 'O dedo rola e dá zoom')}`;
+    ${toggle('snap', P.snap, 'Ajustar formas', 'Segure a caneta parada no fim do traço')}${toggle('penOnly', P.penOnly, 'Só a caneta desenha', 'O dedo rola e dá zoom')}<div class="pentest" id="pentest">Teste do botão da caneta: encoste a caneta aqui segurando o botão</div>`;
   if (p === 'highlighter') return `${head('Marca-texto')}<canvas id="penprev" class="penprev"></canvas><div class="pcolors">${swatches('hlColor', HL, P.hl)}<label class="swatch custom" aria-label="Outra cor"><input type="color" data-live="hlColorC" value="${/^#[0-9a-f]{6}$/i.test(P.hl) ? P.hl : '#facc15'}"></label></div>${slider('hlSize', P.hlSize, 1, 14, 'Espessura')}`;
   if (p === 'eraser') return `${head('Borracha')}<div class="ptypes three">${[['area', 'Por área', 'eraser'], ['stroke', 'Traço inteiro', 'strokeEr'], ['hl', 'Só marca-texto', 'highlighter']].map(([k, l, ic]) => `<button type="button" class="ptype" data-act="erMode" data-m="${k}" aria-pressed="${(P.er || 'area') === k}">${ico(ic)}<span>${l}</span></button>`).join('')}</div>${slider('erSize', P.erSize, 1, 14, 'Tamanho')}<p class="phint">Com a S Pen, segure o botão lateral para apagar a qualquer momento.</p><button type="button" class="btn btn-danger btn-sm" data-act="inkClear">${ico('trash')} Apagar todo o desenho</button>`;
   if (p === 'shape') return `${head('Formas')}<canvas id="penprev" class="penprev"></canvas><div class="ptypes">${SHAPES.map(([k, l, ic]) => `<button type="button" class="ptype" data-act="shapeKind" data-k="${k}" aria-pressed="${P.shape === k}">${ico(ic)}<span>${l}</span></button>`).join('')}</div>${slider('penSize', P.size, 1, 14, 'Espessura')}${colors('penColor', P.color)}<p class="phint">Dica: com a caneta, desenhe a forma à mão e segure parado no fim. Ela se ajusta sozinha.</p>`;
@@ -4965,7 +4974,7 @@ SCREENS.nota = {
     const empty = !htmlToText(n.html).trim() && !n.strokes.length && !/<(img|table|li)\b/.test(n.html);
     return { title: '', navTitle: '', right: `<div class="navbtns"><div class="nbgrp glass"><button type="button" class="nbtn" data-act="undoAny" aria-label="Desfazer">${ico('undo')}</button><button type="button" class="nbtn" data-act="redoAny" aria-label="Refazer">${ico('redo')}</button></div><button type="button" class="nbtn glass" data-act="noteMenu" data-id="${n.id}" aria-label="Opções da nota">${ico('more')}</button></div>`,
       body: `<article class="note-wrap" style="--nc:${n.color || 'transparent'}">
-        ${n.book ? `<div class="nhead"><button type="button" class="nfold" data-act="noteMenu" data-id="${n.id}">${ico('folder')} ${esc(noteFolder(n))}</button>        <input class="note-title" data-live="noteTitle" placeholder="Título" value="${esc(n.title)}" aria-label="Título da nota" maxlength="120" enterkeyhint="next">        <div id="nmeta" class="note-meta"></div></div>` : ''}<div id="nzoom" class="nzoom"><div id="nzoomin"><div id="nsheet" class="nsheet paper-${n.book ? 'blank book' : n.paper}" data-mode="${ui.nmode}">${n.book ? '<div id="bpages" class="bpages"></div>' : `<div class="nhead"><button type="button" class="nfold" data-act="noteMenu" data-id="${n.id}">${ico('folder')} ${esc(noteFolder(n))}</button>        <input class="note-title" data-live="noteTitle" placeholder="Título" value="${esc(n.title)}" aria-label="Título da nota" maxlength="120" enterkeyhint="next">        <div id="nmeta" class="note-meta"></div></div>`}<div id="nbody" class="note-body" contenteditable="true" spellcheck="true" data-ph="Comece a escrever, ou digite / para inserir blocos" role="textbox" aria-multiline="true" aria-label="Texto da nota">${sanitizeHTML(n.html)}</div><canvas id="nink" aria-hidden="true"></canvas><canvas id="nlive" aria-label="Área de desenho"></canvas><div id="nselbar" class="nselbar glass glass-strong" hidden></div>
+        ${n.book ? `<div class="nhead"><button type="button" class="nfold" data-act="noteMenu" data-id="${n.id}">${ico('folder')} ${esc(noteFolder(n))}</button>        <input class="note-title" data-live="noteTitle" placeholder="Título" value="${esc(n.title)}" aria-label="Título da nota" maxlength="120" enterkeyhint="next">        <div id="nmeta" class="note-meta"></div></div>` : ''}<div id="nzoom" class="nzoom"><div id="nzoomin"><div id="nsheet" class="nsheet paper-${n.book ? 'blank book' : n.paper}" data-mode="${ui.nmode}">${n.book ? '<div id="bpages" class="bpages"></div>' : `<div class="nhead"><button type="button" class="nfold" data-act="noteMenu" data-id="${n.id}">${ico('folder')} ${esc(noteFolder(n))}</button>        <input class="note-title" data-live="noteTitle" placeholder="Título" value="${esc(n.title)}" aria-label="Título da nota" maxlength="120" enterkeyhint="next">        <div id="nmeta" class="note-meta"></div></div>`}<div id="nbody" class="note-body" contenteditable="true" spellcheck="true" data-ph="Comece a escrever, ou digite / para inserir blocos" role="textbox" aria-multiline="true" aria-label="Texto da nota">${sanitizeHTML(n.html)}</div><canvas id="nink" aria-hidden="true"></canvas><canvas id="nlive" aria-label="Área de desenho"></canvas><div id="nhit" aria-hidden="true"></div><div id="nselbar" class="nselbar glass glass-strong" hidden></div>
           <div class="nstart"${empty ? '' : ' hidden'}><span>Começar com</span><div>${Object.entries(TEMPLATES).map(([k, t]) => `<button type="button" class="nst" data-act="tplApply" data-t="${k}">${ico(t.ic)} ${t.l}</button>`).join('')}<button type="button" class="nst" data-act="ntool" data-t="pen">${ico('penb')} Desenho</button></div></div></div></div></div><button type="button" id="nzpill" class="nzpill glass" data-act="zoomReset" hidden>100%</button>
         <input type="file" id="nimg" accept="image/*" hidden></article>
         <div id="ntools" class="ntools glass glass-strong" data-mode="${ui.nmode}" role="toolbar" aria-label="Ferramentas da nota">${toolsHTML()}</div>` };
@@ -5356,17 +5365,27 @@ const _noteOpen = A.noteOpen;
 A.noteOpen = el => { _noteOpen(el); const n = noteById(Number(el.dataset.id) || el.dataset.id); if (n && n.book && ui.nmode !== 'caneta') { ui.nmode = 'caneta'; render(); } };
 
 /* ---------- o canvas acompanha a rolagem; a barra mostra a página atual ---------- */
+function canvasFollow() {
+  const sh = $('#nsheet'), c = $('#nink'); if (!sh || !c || ndraw) return;
+  const z = zoomOf(), top = sh.getBoundingClientRect().top, vh = window.innerHeight || 800, a = Math.max(0, (-top) / z), b = Math.min(sh.clientHeight, (vh - top) / z), h = parseFloat(c.style.height) || 0;
+  if (a < nwinY - 2 || b > nwinY + h + 2) { sizeCanvas(); redrawInk(); }
+}
 let bookScrollRaf = 0;
 document.addEventListener('scroll', () => {
   if (bookScrollRaf || ui.lastKey !== 'nota') return;
-  bookScrollRaf = requestAnimationFrame(() => {
-    bookScrollRaf = 0; const sh = $('#nsheet'), c = $('#nink'); if (!sh || !c) return;
-    const z = zoomOf(), top = sh.getBoundingClientRect().top, vh = window.innerHeight || 800, a = (-top) / z, b = (vh - top) / z, h = parseFloat(c.style.height) || 0;
-    if (!ndraw && (a < nwinY - 4 && nwinY > 0 || b > nwinY + h + 4 && nwinY + h < sh.clientHeight - 2)) { sizeCanvas(); redrawInk(); }
-    if (bookNote()) { bookBar(); bookFillBgs(); }
-  });
+  bookScrollRaf = requestAnimationFrame(() => { bookScrollRaf = 0; canvasFollow(); if (bookNote()) { bookBar(); bookFillBgs(); } });
+}, true);
+/* rede de segurança: confere a cada meio segundo se a área visível tem canvas (rolagem por inércia, zoom, girar a tela) */
+setInterval(() => { if (ui.lastKey === 'nota' && document.visibilityState !== 'hidden') canvasFollow(); }, 500);
+window.addEventListener('resize', () => { if (ui.lastKey === 'nota') setTimeout(canvasFollow, 120); });
+/* teste do botão da caneta (no painel da caneta) */
+document.addEventListener('pointerdown', e => {
+  const t = e.target && e.target.closest && e.target.closest('#pentest'); if (!t) return; e.preventDefault();
+  const tipo = { pen: 'caneta', mouse: 'mouse', touch: 'dedo' }[e.pointerType] || e.pointerType;
+  t.innerHTML = `${isPenBtn(e) ? '<b class="pos">Botão reconhecido: apaga ✓</b>' : e.pointerType === 'pen' ? '<b>Ponta da caneta</b> (segure o botão e encoste de novo)' : '<b>Não é a caneta</b>'}<br><small>${esc(tipo)} · button ${e.button} · buttons ${e.buttons}</small>`;
 }, true);
 
+/* ---------- na matéria: escolher entre caderno e nota de texto ---------- */
 A.matNew = el => {
   const d = el.dataset.disc;
   openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Novo na matéria"><div class="grab"></div><div class="sh-h"><span></span><h2>Novo</h2><button type="button" class="linkish" data-act="closeSheet">Cancelar</button></div>
@@ -6027,7 +6046,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1796831995';
+const BUILD = '1796920068';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
