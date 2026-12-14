@@ -1235,6 +1235,7 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .sq{height:40px;border-radius:10px;border:1px solid var(--sep);background:none;color:var(--label2);font-weight:600}
 .sq.a{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--label)}.sq.on{outline:2px solid var(--accent)}
 .simq.rev{margin-bottom:10px}
+.accsub{font-size:11.5px;color:var(--label3);margin:-6px 0 2px}
 
 </style>
 </head>
@@ -5944,10 +5945,18 @@ SCREENS.concurso = {
       : `<section class="grp"><h2 class="grp-h"><span>Notícias rápidas</span>${N.updated ? `<span class="muted" style="font-size:12px;font-weight:500">atualizado ${fmtD(N.updated)}</span>` : ''}</h2>
         <div class="nbs">${NEWS_FILTERS.map(([k, l]) => `<button type="button" class="chip" data-act="cFilter" data-f="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
         ${items.length ? `<div class="ncards">${items.slice(0, 40).map(it => newsCard(it, c.watch.some(w => w.id === it.id))).join('')}</div>` : `<p class="phint" style="padding:16px;text-align:center">${CQ.news ? 'Nenhuma notícia nesse filtro ainda.' : 'Carregando…'}</p>`}</section>`;
-    return { title: 'Concurso', sub: s.q ? `${s.q} questões na base` : 'Notícias, datas e simulados', right: '', body: `${watchHTML()}${bank}${news}<input type="file" id="provaFile" accept="application/pdf,.pdf" hidden>` };
+    const nErr = CQ.data ? CQ.data.errs.length : null, nSims = (cq().sims || []).length;
+    const tools = s.q ? grp('Ferramentas', [
+      row({ lead: `<span class="row-ic" style="background:#ff453a">${ico('x')}</span>`, title: 'Caderno de erros', sub: nErr == null ? 'As questões que você errou, para refazer' : `${nErr} ${nErr === 1 ? 'questão para revisar' : 'questões para revisar'}`, act: 'push', data: { to: 'cqerros' } }),
+      row({ lead: `<span class="row-ic" style="background:var(--violet-f)">${ico('target')}</span>`, title: 'Desempenho', sub: 'Acerto por banca e por matéria, evolução', act: 'push', data: { to: 'cqstats' } }),
+      row({ lead: `<span class="row-ic" style="background:var(--sky-f,#38bdf8)">${ico('calendar')}</span>`, title: 'Histórico de simulados', sub: nSims ? `${nSims} ${nSims === 1 ? 'simulado feito' : 'simulados feitos'}` : 'Seus simulados aparecem aqui', act: 'push', data: { to: 'cqhist' } }),
+      row({ lead: `<span class="row-ic" style="background:#30d158">${ico('doc')}</span>`, title: 'Provas na base', sub: `${s.provas} ${s.provas === 1 ? 'prova' : 'provas'} · fazer a prova completa`, act: 'push', data: { to: 'cqprovas' } })].join('')) : '';
+    if (s.q && !CQ.data) cqData();
+    return { title: 'Concurso', sub: s.q ? `${s.q} questões na base` : 'Notícias, datas e simulados', right: '', body: `${watchHTML()}${bank}${tools}${news}<input type="file" id="provaFile" accept="application/pdf,.pdf" hidden>` };
   }
 };
 async function qStats() {
+  CQ.data = null;
   try { const [Q, P, Ans] = await Promise.all([qAll('q'), qAll('provas'), qAll('ans')]); const ok = Ans.filter(a => a.ok).length;
     CQ.stats = { q: Q.length, provas: P.length, bancas: [...new Set(P.map(p => p.banca).filter(Boolean))], feitas: Ans.length, acerto: pct(ok, Ans.length) }; } catch (e) { CQ.stats = { q: 0, provas: 0, bancas: [], feitas: 0, acerto: 0 }; }
   if (ui.tab === 'concurso' && !ui.stack.length) render();
@@ -6037,6 +6046,9 @@ A.simEnd = el => {
   qPut('ans', res).then(qStats);
   const ok = s.L.filter(q => s.pick[q.id] === q.ans).length, st = ensureStudy(), env = st.envs.find(e => e.kind === 'concurso') || curEnv();
   st.mocks.push({ id: uid(), envId: env.id, name: s.name, date: todayISO(), n: s.L.length, ok }); logStudy(null, s.mins, todayISO(), 'simulado');
+  const by = {}; s.L.forEach(q => { const k = q.mat || 'Geral'; by[k] = by[k] || [0, 0]; by[k][1]++; if (s.pick[q.id] === q.ans) by[k][0]++; });
+  const c = cq(); if (!Array.isArray(c.sims)) c.sims = []; c.sims.push({ id: uid(), date: todayISO(), name: s.name, n: s.L.length, ok, mins: s.mins, by }); if (c.sims.length > 200) c.sims.splice(0, c.sims.length - 200);
+  CQ.data = null;
   commit();
 };
 function simResult(s) {
@@ -6050,6 +6062,89 @@ function simResult(s) {
       ${btn('Voltar ao Concurso', 'simClose', {}, 'btn-primary btn-block')}` };
 }
 A.simClose = () => { CQ.sim = null; ui.stack = []; ui.tab = 'concurso'; render(); };
+
+
+/* ============================ FERRAMENTAS: caderno de erros, desempenho, histórico, provas ============================ */
+/* carrega a base uma vez e guarda em memória; é limpa quando muda (importação, simulado) */
+async function cqData() {
+  if (CQ.loading) return CQ.loading;
+  CQ.loading = (async () => { try { const [Q, Ans, P] = await Promise.all([qAll('q'), qAll('ans'), qAll('provas')]), byId = new Map(Q.map(q => [q.id, q]));
+    CQ.data = { Q, Ans, P, byId, errs: Ans.filter(a => !a.ok && byId.has(a.id)).sort((a, b) => b.at - a.at).map(a => ({ a, q: byId.get(a.id) })) }; } catch (e) { CQ.data = { Q: [], Ans: [], P: [], byId: new Map(), errs: [] }; }
+    CQ.loading = null; if (['concurso', 'cqerros', 'cqstats', 'cqprovas'].includes(curKey())) render(); })();
+  return CQ.loading;
+}
+const curKey = () => ui.stack.length ? ui.stack[ui.stack.length - 1].key : ui.tab;
+const loadingBody = () => `<p class="phint" style="padding:30px;text-align:center">Carregando a base de questões…</p>`;
+const altsHTML = (q, pick) => q.tipo === 'ce' ? `<p>Sua resposta: <b>${pick === 'C' ? 'Certo' : pick === 'E' ? 'Errado' : 'em branco'}</b> · Gabarito: <b class="pos">${q.ans === 'C' ? 'Certo' : 'Errado'}</b></p>`
+  : `<div class="simalts">${q.alts.map((a, k) => { const L = String.fromCharCode(65 + k); return `<div class="salt${L === q.ans ? ' right' : L === pick ? ' wrong' : ''}"><b>${L}</b><span>${esc(a)}</span></div>`; }).join('')}</div>`;
+
+SCREENS.cqerros = {
+  label: 'Caderno de erros',
+  render() {
+    const D = CQ.data; if (!D) { cqData(); return { title: 'Caderno de erros', navTitle: 'Caderno de erros', body: loadingBody() }; }
+    const f = ui.cqErrMat || '', mats = [...new Set(D.errs.map(e => e.q.mat || 'Geral'))].sort(), L = D.errs.filter(e => !f || (e.q.mat || 'Geral') === f);
+    return { title: 'Caderno de erros', navTitle: 'Caderno de erros', sub: `${D.errs.length} ${D.errs.length === 1 ? 'questão' : 'questões'}`, right: '',
+      body: D.errs.length ? `${btn(`${ico('play')} Refazer ${f ? 'as de ' + esc(f) : 'todas as erradas'} (${L.length})`, 'errRedo', {}, 'btn-primary btn-block')}
+        <div class="nbs" style="margin:12px 0"><button type="button" class="chip" data-act="errMat" data-m="" aria-pressed="${!f}">Todas</button>${mats.map(m => `<button type="button" class="chip" data-act="errMat" data-m="${esc(m)}" aria-pressed="${f === m}">${esc(m)}</button>`).join('')}</div>
+        ${L.slice(0, 60).map(({ a, q }) => `<div class="glass card simq rev"><div class="simmeta">${esc([q.banca, q.ano, q.orgao].filter(Boolean).join(' · '))}${q.mat ? ` · <b>${esc(q.mat)}</b>` : ''} · errou em ${fmtD(new Date(a.at).toISOString())}</div><p class="simtxt">${esc(q.txt)}</p>${altsHTML(q, a.pick)}<button type="button" class="linkish" data-act="errDone" data-id="${esc(q.id)}" style="justify-self:start">Já entendi, tirar do caderno</button></div>`).join('')}
+        ${L.length > 60 ? `<p class="phint" style="text-align:center">Mostrando 60 de ${L.length}. Refaça para ir limpando o caderno.</p>` : ''}`
+        : grp('', empty('Nenhum erro guardado', 'As questões que você errar nos simulados aparecem aqui. Quando acertar de novo, elas saem sozinhas.')) };
+  }
+};
+A.errMat = el => { ui.cqErrMat = el.dataset.m; render(); };
+A.errRedo = () => simStart({ modo: 'erros', n: '100', min: 3, mat: ui.cqErrMat || '' });
+A.errDone = async el => { const a = CQ.data && CQ.data.Ans.find(x => x.id === el.dataset.id); if (!a) return; await qPut('ans', [{ ...a, ok: true, cleared: true }]); CQ.data = null; toast('Tirada do caderno de erros'); cqData(); };
+
+SCREENS.cqstats = {
+  label: 'Desempenho',
+  render() {
+    const D = CQ.data; if (!D) { cqData(); return { title: 'Desempenho', navTitle: 'Desempenho', body: loadingBody() }; }
+    const agg = key => { const m = {}; D.Ans.forEach(a => { const q = D.byId.get(a.id); if (!q || a.cleared) return; const k = q[key] || 'Geral'; m[k] = m[k] || { n: 0, ok: 0 }; m[k].n++; if (a.ok) m[k].ok++; }); return Object.entries(m).sort((a, b) => pct(a[1].ok, a[1].n) - pct(b[1].ok, b[1].n)); };
+    const rows = L => L.map(([k, v]) => `<div class="accr"><span>${esc(k)}</span>${bar(pct(v.ok, v.n), pct(v.ok, v.n) >= 70 ? 'var(--emerald-f)' : pct(v.ok, v.n) >= 50 ? '#f59e0b' : 'var(--red)')}<b class="num">${pct(v.ok, v.n)}%</b></div><div class="accsub">${v.ok} de ${v.n}</div>`).join('');
+    const tot = D.Ans.filter(a => !a.cleared), ok = tot.filter(a => a.ok).length, sims = (cq().sims || []).slice(-15), cov = pct(new Set(D.Ans.map(a => a.id)).size, D.Q.length);
+    const evo = sims.length ? `<div class="pchart" style="grid-template-columns:repeat(${Math.max(sims.length, 5)},1fr)" role="img" aria-label="Acerto nos últimos simulados">${sims.map(x => `<div class="pcol" title="${esc(x.name)}: ${pct(x.ok, x.n)}%"><i style="height:${Math.max(4, pct(x.ok, x.n))}%;background:${pct(x.ok, x.n) >= 70 ? 'var(--emerald-f)' : 'var(--violet-f)'}"></i><span>${pct(x.ok, x.n)}</span></div>`).join('')}</div>` : '<p class="muted" style="font-size:13px">Faça simulados para ver a evolução.</p>';
+    return { title: 'Desempenho', navTitle: 'Desempenho', right: '',
+      body: `${card(`<div class="stats3"><div><b class="num">${tot.length}</b><span>respondidas</span></div><div><b class="num">${tot.length ? pct(ok, tot.length) + '%' : '—'}</b><span>de acerto</span></div><div><b class="num">${cov}%</b><span>da base vista</span></div></div>`)}
+        ${card(`<div class="card-h"><h3>Evolução</h3><span class="pill">últimos ${sims.length} simulados</span></div>${evo}`)}
+        ${tot.length ? card(`<div class="card-h"><h3>Por matéria</h3><span class="pill">pior primeiro</span></div><div class="accl">${rows(agg('mat'))}</div>`) + card(`<div class="card-h"><h3>Por banca</h3></div><div class="accl">${rows(agg('banca'))}</div>`) : ''}` };
+  }
+};
+
+SCREENS.cqhist = {
+  label: 'Histórico',
+  render() {
+    const L = (cq().sims || []).slice().reverse();
+    return { title: 'Histórico de simulados', navTitle: 'Histórico', right: '',
+      body: L.length ? grp('', L.map(x => row({ title: esc(x.name), sub: `${fmtD(x.date)} · ${x.ok} de ${x.n} · ${x.mins} min`, trail: `<b class="num" style="color:${pct(x.ok, x.n) >= 70 ? 'var(--green)' : 'var(--label)'}">${pct(x.ok, x.n)}%</b>`, act: 'simHistOpen', data: { id: x.id } })).join(''), `Média geral: ${pct(L.reduce((a, x) => a + x.ok, 0), L.reduce((a, x) => a + x.n, 0))}%`)
+        : grp('', empty('Nenhum simulado ainda', 'Quando você terminar um simulado, ele fica guardado aqui.')) };
+  }
+};
+A.simHistOpen = el => { const x = (cq().sims || []).find(y => String(y.id) === el.dataset.id); if (!x) return;
+  openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Simulado"><div class="grab"></div><div class="sh-h"><span></span><h2>${esc(x.name)}</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">OK</button></div>
+    <div class="countdown"><b class="num">${pct(x.ok, x.n)}%</b><span>${x.ok} de ${x.n} · ${x.mins} min · ${fmtD(x.date)}</span></div>
+    <div class="accl">${Object.entries(x.by || {}).sort((a, b) => pct(a[1][0], a[1][1]) - pct(b[1][0], b[1][1])).map(([k, [o, n]]) => `<div class="accr"><span>${esc(k)}</span>${bar(pct(o, n), pct(o, n) >= 70 ? 'var(--emerald-f)' : 'var(--red)')}<b class="num">${o}/${n}</b></div>`).join('')}</div></div>`); };
+
+SCREENS.cqprovas = {
+  label: 'Provas',
+  render() {
+    const D = CQ.data; if (!D) { cqData(); return { title: 'Provas na base', navTitle: 'Provas', body: loadingBody() }; }
+    const done = new Set(D.Ans.map(a => a.id)), P = D.P.slice().sort((a, b) => String(b.ano).localeCompare(String(a.ano)) || String(a.banca).localeCompare(String(b.banca)));
+    return { title: 'Provas na base', navTitle: 'Provas', sub: `${P.length} ${P.length === 1 ? 'prova' : 'provas'} · ${D.Q.length} questões`, right: '',
+      body: P.length ? grp('', P.map(p => { const qs = D.Q.filter(q => q.prova === p.id), seen = qs.filter(q => done.has(q.id)).length;
+        return row({ title: esc([p.orgao, p.ano].filter(Boolean).join(' · ') || p.banca), sub: `${esc(p.banca || '')}${p.cargo ? ' · ' + esc(p.cargo) : ''} · ${qs.length} questões${seen ? ` · ${pct(seen, qs.length)}% feita` : ''}`, act: 'provaOpen', data: { id: p.id } }); }).join(''), 'Toque numa prova para fazê-la completa, com tempo de prova real.')
+        : grp('', empty('Nenhuma prova ainda', 'Use “Buscar provas novas” ou “Importar prova” na aba Concurso.')) };
+  }
+};
+A.provaOpen = el => { const D = CQ.data, p = D && D.P.find(x => x.id === el.dataset.id); if (!p) return; const n = D.Q.filter(q => q.prova === p.id).length;
+  openForm({ title: [p.orgao, p.ano].filter(Boolean).join(' · ') || 'Prova', submit: 'Começar a prova', intro: `${p.banca || ''}${p.cargo ? ' · ' + p.cargo : ''} · ${n} questões na ordem original.`,
+    fields: [{ name: 'min', label: 'Tempo de prova (minutos)', type: 'number', step: '10', min: 0, value: Math.max(60, Math.round(n * 3 / 10) * 10) }],
+    onSubmit: v => { setTimeout(() => provaFull(p, Number(v.min) || 0), 30); },
+    onDelete: () => { qDelProva(p.id).then(() => { CQ.data = null; qStats(); toast('Prova apagada da base'); }); }, deleteLabel: 'Apagar prova da base' }); };
+function provaFull(p, min) {
+  const L = CQ.data.Q.filter(q => q.prova === p.id).sort((a, b) => a.n - b.n); if (!L.length) return;
+  CQ.sim = { L, pick: {}, i: 0, start: Date.now(), limit: Math.round(min * 60), done: false, name: `Prova ${[p.banca, p.orgao, p.ano].filter(Boolean).join(' ')}` };
+  push('simulado');
+}
 
 /* ============================ INTEGRAÇÃO: Google Agenda (aparece no Calendário do iPhone com alerta) ============================
    Usa o Google Identity Services só no navegador (sem servidor). Escopos mínimos:
@@ -6704,7 +6799,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797256170';
+const BUILD = '1797257402';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
