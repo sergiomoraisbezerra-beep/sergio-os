@@ -1202,6 +1202,39 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .studygo{white-space:normal;height:auto;min-height:48px;text-align:center}
 .focus-r{min-width:min(200px,100%)}
 .focuscard .card-h,.card-h:has(.pill[data-act="envEdit"]){flex-wrap:wrap;gap:6px}
+/* ---- 6 abas (Concurso) ---- */
+#tabbar{grid-template-columns:repeat(6,1fr)}
+.lens{width:calc((100% - 10px)/6)}
+@media (max-width:819px){#tabbar .tb{font-size:10px}#tabbar{width:min(calc(100% - 16px),480px)}}
+@media (min-width:820px){#tabbar{grid-template-columns:1fr}.lens{width:auto}}
+/* ---- Concurso: notícias, concursos acompanhados, simulado ---- */
+.ncards{display:grid;gap:12px}
+@media (min-width:820px){.ncards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ncard{display:grid;gap:8px}
+.ncard h3{font-size:17px;line-height:1.3;margin:0}
+.ncard-h{display:flex;align-items:center;gap:8px}
+.nst{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);text-transform:capitalize}
+.nuf{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--fill);color:var(--label2)}
+.nres{margin:0;color:var(--label2);font-size:14.5px;line-height:1.45}
+.ninfo{display:flex;flex-wrap:wrap;gap:6px}.ninfo span{font-size:12.5px;padding:3px 9px;border-radius:8px;background:var(--fill)}
+.ndates{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.ndates b{color:var(--label2);font-weight:600}
+.wcount{width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:18px;line-height:1}
+.wcount small{font-size:10px;font-weight:600;margin-top:-6px}
+.simclock{font-weight:700;font-size:16px;padding:6px 12px;border-radius:12px;background:var(--fill)}
+.simq{display:grid;gap:12px}
+.simmeta{font-size:12.5px;color:var(--label2)}
+.simtxt{margin:0;font-size:16.5px;line-height:1.55;white-space:pre-wrap}
+.simalts{display:grid;gap:8px}
+.salt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1.5px solid var(--sep);background:var(--fill);color:inherit;font:inherit;border-radius:14px;padding:12px 14px;line-height:1.45;cursor:pointer}
+.salt b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--card,rgba(255,255,255,.08));font-size:13px}
+.salt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}.salt.on b{background:var(--accent);color:#fff}
+.salt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent)}
+.salt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.simnavb{margin:12px 0}.simnavb .btn{flex:1}
+.sqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.sq{height:40px;border-radius:10px;border:1px solid var(--sep);background:none;color:var(--label2);font-weight:600}
+.sq.a{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--label)}.sq.on{outline:2px solid var(--accent)}
+.simq.rev{margin-bottom:10px}
 
 </style>
 </head>
@@ -1742,7 +1775,7 @@ function normalizeState(raw) {
   st.notebooks.forEach(n => { if (!Array.isArray(n.strokes)) n.strokes = []; if (!Array.isArray(n.checklist)) n.checklist = []; n.typedNotes = n.typedNotes || ''; n.context = n.context || 'geral'; });
   if (!st.notebooks.some(n => n.id === st.activeNotebookId)) st.activeNotebookId = st.notebooks[0].id;
   st.workFilter = st.workFilter === 'all' ? 'all' : 'pending';
-  st.activeTab = TAB_MAP[st.activeTab] || (['hoje', 'pessoal', 'trabalho', 'faculdade', 'notas'].includes(st.activeTab) ? st.activeTab : 'hoje');
+  st.activeTab = TAB_MAP[st.activeTab] || (['hoje', 'pessoal', 'trabalho', 'faculdade', 'notas', 'concurso'].includes(st.activeTab) ? st.activeTab : 'hoje');
   st.v = APP_VERSION;
   st.rev = Number(p.rev) || 0;
   return st;
@@ -2093,7 +2126,7 @@ function toast(msg, undo) {
 }
 
 /* ---------- navegação ---------- */
-const TABS = [['hoje', 'Hoje', 'home'], ['notas', 'Notas', 'pencil'], ['pessoal', 'Pessoal', 'user'], ['trabalho', 'Trabalho', 'briefcase'], ['faculdade', 'Estudos', 'cap']];
+const TABS = [['hoje', 'Hoje', 'home'], ['notas', 'Notas', 'pencil'], ['pessoal', 'Pessoal', 'user'], ['trabalho', 'Trabalho', 'briefcase'], ['faculdade', 'Estudos', 'cap'], ['concurso', 'Concurso', 'target']];
 function go(tab, o = {}) {
   const same = ui.tab === tab && !ui.stack.length;
   ui.tab = tab; ui.stack = [];
@@ -5760,6 +5793,264 @@ A.cardGrade = el => {
 /* ---------- Hoje: o card Foco vira o Pomodoro ---------- */
 hooks.afterRender.push(key => { if (key === 'materia' || key === 'faculdade') ensureStudy(); });
 
+/* ============================ CONCURSO: notícias, concursos acompanhados, base de questões (de provas oficiais em PDF) e simulados ============================
+   - Notícias e catálogo de provas vêm de arquivos do próprio site (noticias-concursos.json e provas-catalogo.json), atualizados por tarefas agendadas.
+   - As provas oficiais são baixadas pela ponte do Google (Apps Script) e transformadas em questões AQUI, no aparelho, com pdf.js.
+   - A base de questões fica no IndexedDB do aparelho (pode ter milhares de questões); os resultados dos simulados vão para S.study.mocks. */
+const CQ = { db: null, news: null, cat: null, busy: false, prog: '', sim: null };
+const NEWS_FILTERS = [['todos', 'Todos'], ['TO', 'Tocantins'], ['federal', 'Federais'], ['financeira', 'Financeira']];
+const ST_COLOR = { 'previsto': '#8e8e93', 'autorizado': '#0a84ff', 'banca definida': '#5e5ce6', 'edital publicado': '#ff9f0a', 'inscrições abertas': '#30d158', 'inscrições encerradas': '#ff453a', 'prova realizada': '#8e8e93' };
+const fmtD = iso => iso ? dmy(new Date(String(iso).slice(0, 10) + 'T12:00:00')) : '';
+const daysTo = iso => iso ? Math.ceil((new Date(String(iso).slice(0, 10) + 'T12:00:00') - new Date(todayISO() + 'T12:00:00')) / 864e5) : null;
+function cq() { if (!S.concurso || typeof S.concurso !== 'object') S.concurso = {}; const c = S.concurso; if (!Array.isArray(c.watch)) c.watch = []; if (!c.filter) c.filter = 'todos'; if (!c.seen || typeof c.seen !== 'object') c.seen = {}; return c; }
+
+/* ---------- IndexedDB: questões, provas importadas e respostas ---------- */
+function qdb() {
+  if (CQ.db) return CQ.db;
+  CQ.db = new Promise((res, rej) => { const r = indexedDB.open('sergio_qbank', 1);
+    r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('q', { keyPath: 'id' }).createIndex('prova', 'prova'); d.createObjectStore('provas', { keyPath: 'id' }); d.createObjectStore('ans', { keyPath: 'id' }); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  CQ.db.catch(() => { CQ.db = null; }); return CQ.db;
+}
+const tx = async (store, mode, fn) => { const d = await qdb(); return new Promise((res, rej) => { const t = d.transaction(store, mode), st = t.objectStore(store); const out = fn(st); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); }); };
+const qAll = store => tx(store, 'readonly', st => st.getAll());
+const qPut = (store, list) => tx(store, 'readwrite', st => { list.forEach(x => st.put(x)); });
+const qDelProva = async id => { const L = (await qAll('q')).filter(q => q.prova === id); await tx('q', 'readwrite', st => { L.forEach(q => st.delete(q.id)); }); await tx('provas', 'readwrite', st => { st.delete(id); }); };
+
+/* ============================ LEITOR DE PROVAS (PDF → questões) ============================ */
+/* texto em linhas, respeitando duas colunas e tirando cabeçalho/rodapé que se repetem */
+async function pdfLines(buf) {
+  const lib = await loadPdfJs(), doc = await lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise, pages = [];
+  for (let p = 1; p <= doc.numPages; p++) {
+    const page = await doc.getPage(p), vp = page.getViewport({ scale: 1 }), tc = await page.getTextContent(), mid = vp.width / 2;
+    const items = tc.items.filter(i => i.str && i.str.trim()).map(i => ({ s: i.str, x: i.transform[4], y: i.transform[5], w: i.width || 0 }));
+    const L = items.filter(i => i.x + i.w <= mid + 8), R = items.filter(i => i.x >= mid - 8), cross = items.filter(i => i.x < mid - 8 && i.x + i.w > mid + 8);
+    const twoCol = L.length > 15 && R.length > 15 && cross.length < items.length * .08;
+    const toLines = arr => { const rows = []; arr.sort((a, b) => b.y - a.y || a.x - b.x).forEach(i => { const r = rows.find(r => Math.abs(r.y - i.y) < 3.2); if (r) r.it.push(i); else rows.push({ y: i.y, it: [i] }); });
+      return rows.sort((a, b) => b.y - a.y).map(r => r.it.sort((a, b) => a.x - b.x).map(i => i.s).join(' ').replace(/\s+/g, ' ').trim()).filter(Boolean); };
+    pages.push(twoCol ? [...toLines(L), ...toLines(R.filter(i => !L.includes(i)))] : toLines(items));
+  }
+  const freq = {}; pages.forEach(pg => new Set(pg).forEach(l => { freq[l] = (freq[l] || 0) + 1; }));
+  const rep = pages.length >= 4 ? new Set(Object.keys(freq).filter(l => freq[l] >= pages.length * .5)) : new Set();
+  return pages.map(pg => pg.filter(l => !rep.has(l) && !/^(página|pág\.?)\s*\d+/i.test(l) && !/^\d+\s*(de|\/)\s*\d+$/.test(l)));
+}
+const isHeader = l => l.length >= 6 && l.length <= 70 && !/\d/.test(l) && /[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(l) && l === l.toUpperCase() && !/^\(?[A-E]\)/.test(l) && !/RASCUNHO|TIPO|BRANCA|AMARELA|CADERNO|INSTRU|ATENÇÃO|LEIA|BOA PROVA/i.test(l);
+/* divide em questões numeradas em sequência (1, 2, 3…); números fora da ordem são ignorados (evita números de página) */
+function splitQuestions(pages) {
+  const lines = pages.flat(), qs = []; let cur = null, mat = '', next = 1, pendingMat = '';
+  for (const l of lines) {
+    const m = l.match(/^(?:QUEST[ÃA]O\s+)?0*(\d{1,3})\s*(?:[.)–-]\s*|\s+|$)(.*)$/i);
+    if (m && Number(m[1]) === next && (m[2].length > 0 || l.trim().length <= 4)) {
+      if (pendingMat) { mat = pendingMat; pendingMat = ''; }
+      cur = { n: next, mat, body: m[2] ? [m[2]] : [] }; qs.push(cur); next++; continue;
+    }
+    if (isHeader(l)) { pendingMat = l.replace(/\s+/g, ' ').trim(); continue; }
+    if (cur) cur.body.push(l);
+  }
+  return qs;
+}
+/* junta as linhas quebradas do PDF; mantém quebra antes de itens (I –, II –, 1., •) e depois de ':' */
+const unwrap = t => t.trim().replace(/\n(?!(?:[IVX]{1,4}\s*[–\-.)]|\d{1,2}[.)]\s|[•\-–]\s))/g, (m, i, all) => /[:;]$/.test(all.slice(0, i).trimEnd()) ? '\n' : ' ').replace(/ {2,}/g, ' ');
+function parseQuestion(q) {
+  const t = q.body.join('\n').replace(/[ \t]+/g, ' ').trim(), marks = [];
+  const re = /(?:^|\s|\n)\(?([A-Ea-e])\)\s+/g; let m, want = 'A';
+  while ((m = re.exec(t))) { const L = m[1].toUpperCase(); if (L === want) { marks.push({ L, i: m.index + m[0].indexOf(m[1]) - (m[0].includes('(') ? 1 : 0), e: m.index + m[0].length }); want = String.fromCharCode(want.charCodeAt(0) + 1); if (want > 'E') break; } }
+  if (marks.length >= 4) { const alts = marks.map((k, i) => t.slice(k.e, i + 1 < marks.length ? marks[i + 1].i : undefined).replace(/\s*\n\s*/g, ' ').trim()); return { n: q.n, mat: q.mat, txt: unwrap(t.slice(0, marks[0].i)), alts, tipo: 'me' }; }
+  return { n: q.n, mat: q.mat, txt: unwrap(t), alts: null, tipo: 'ce' };
+}
+/* gabarito: pares "número resposta" ou tabelas (linha de números, depois linha de letras); escolhe o "tipo" da prova se houver vários */
+function parseGabarito(text, tipo) {
+  let t = ' ' + String(text || '').toUpperCase().replace(/ANULADA|NULA|ANUL\./g, 'X').replace(/CERTO/g, 'C').replace(/ERRADO/g, 'E') + ' ';
+  if (tipo) { const parts = t.split(/TIPO\s*0?(\d)\b/); if (parts.length > 2) { for (let i = 1; i < parts.length; i += 2) if (parts[i] === String(tipo)) { t = parts[i + 1]; break; } } }
+  const map = {}; let m; const re = /(?:^|[^\d])0*(\d{1,3})\s*[-–:.)]?\s*([A-EX*])(?![A-Z])/g;
+  while ((m = re.exec(t))) { const n = Number(m[1]); if (n >= 1 && n <= 300 && map[n] === undefined) map[n] = m[2] === '*' ? 'X' : m[2]; }
+  const tok = t.split(/[\s|;,]+/).filter(Boolean), grid = {};
+  for (let i = 0; i < tok.length; i++) { if (!/^\d{1,3}$/.test(tok[i])) continue; let j = i; const nums = []; while (j < tok.length && /^\d{1,3}$/.test(tok[j]) && (!nums.length || Number(tok[j]) === nums[nums.length - 1] + 1)) nums.push(Number(tok[j++])); if (nums.length < 4) continue; const ans = []; while (j < tok.length && /^[A-EX*]$/.test(tok[j]) && ans.length < nums.length) ans.push(tok[j++]); if (ans.length === nums.length) { nums.forEach((n, k) => { grid[n] = ans[k] === '*' ? 'X' : ans[k]; }); i = j - 1; } }
+  return Object.keys(grid).length > Object.keys(map).length * .8 ? grid : map;
+}
+async function pdfText(buf) { return (await pdfLines(buf)).map(p => p.join('\n')).join('\n'); }
+/* importa uma prova: devolve o relatório (quantas questões, quantas com gabarito) e guarda na base */
+async function importProva(meta, provaBuf, gabBuf, gabText) {
+  const pages = await pdfLines(provaBuf), first = pages.slice(0, 2).flat().join(' '), tipo = meta.tipo || ((first.match(/TIPO\s*0?(\d)/i) || [])[1]);
+  const raw = splitQuestions(pages).map(parseQuestion).filter(q => q.txt.length > 15 || q.alts);
+  const gab = parseGabarito(gabText || (gabBuf ? await pdfText(gabBuf) : ''), tipo);
+  const isCE = raw.filter(q => q.tipo === 'ce').length > raw.length * .6;
+  const id = meta.id || `${(meta.banca || 'banca').toLowerCase().replace(/\W+/g, '')}-${meta.ano || ''}-${uid()}`;
+  const ok = [];
+  raw.forEach(q => { const a = gab[q.n]; if (!a || a === 'X') return; if (isCE ? !/^[CE]$/.test(a) : !(q.alts && q.alts.length >= 4 && a.charCodeAt(0) - 65 < q.alts.length)) return;
+    ok.push({ id: `${id}-${q.n}`, prova: id, n: q.n, banca: meta.banca || '', ano: meta.ano || '', orgao: meta.orgao || '', cargo: meta.cargo || '', mat: (q.mat || meta.area || 'Geral').slice(0, 60), txt: q.txt, alts: isCE ? null : q.alts, ans: a, tipo: isCE ? 'ce' : 'me' }); });
+  const rep = { id, found: raw.length, gab: Object.keys(gab).length, ok: ok.length };
+  if (ok.length) { await qPut('q', ok); await qPut('provas', [{ ...meta, id, n: ok.length, found: raw.length, at: Date.now() }]); }
+  return rep;
+}
+
+/* ---------- baixar pela ponte do Google (só no app do GitHub, com login) ---------- */
+async function bridgePdf(url) {
+  if (IS_ARTIFACT || typeof BANK_URL === 'undefined' || !BANK_URL) throw new Error('A busca automática funciona no app do GitHub');
+  const tok = await Cloud.idToken().catch(() => null); if (!tok) throw new Error('Entre com sua conta Google em Ajustes para baixar provas');
+  const r = await fetch(BANK_URL, { method: 'POST', body: JSON.stringify({ idToken: tok, op: 'pdf', url }) }).then(x => x.json());
+  if (r.error) throw new Error(r.error === 'nao autorizado' ? 'A ponte do Google não autorizou' : r.error === 'site nao permitido' ? 'Site da prova não permitido na ponte' : /Unknown|sync/i.test(r.error) ? 'Atualize o código da ponte do Google' : r.error);
+  if (!r.b64) throw new Error('Atualize o código da ponte do Google (função de provas)');
+  const bin = atob(r.b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer;
+}
+/* catálogo: lista de provas oficiais (links) mantida pela rotina de 6 em 6 meses */
+async function loadJSON(name) { if (IS_ARTIFACT || location.protocol === 'file:') return null; try { const r = await fetch(`${name}?t=${Date.now()}`, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
+async function catalogSync(manual) {
+  if (CQ.busy) return; CQ.busy = true;
+  try {
+    const cat = CQ.cat = CQ.cat || await loadJSON('provas-catalogo.json'); if (!cat || !Array.isArray(cat.provas)) { if (manual) toast('Catálogo de provas ainda não disponível'); return; }
+    const have = new Set((await qAll('provas')).map(p => p.id)), fail = cq().fail || (cq().fail = {}), todo = cat.provas.filter(p => p.id && p.prova && !have.has(p.id) && (manual || !fail[p.id] || Date.now() - fail[p.id] > 7 * 864e5));
+    let n = 0, qn = 0;
+    for (const p of todo) {
+      CQ.prog = `Importando prova ${++n} de ${todo.length}: ${p.orgao || p.banca}`; refreshConc();
+      try { const pb = await bridgePdf(p.prova), gb = p.gabarito ? await bridgePdf(p.gabarito) : null, rep = await importProva(p, pb, gb, p.gabaritoTexto);
+        if (rep.ok < 5) fail[p.id] = Date.now(); else { qn += rep.ok; delete fail[p.id]; } }
+      catch (e) { fail[p.id] = Date.now(); if (/ponte|Entre com|GitHub/.test(e.message)) { CQ.prog = e.message; save(); refreshConc(); return; } }
+    }
+    CQ.prog = todo.length ? `${qn} questões novas na base` : ''; save(); refreshConc(); if (qn) toast(`${qn} questões novas na base`);
+  } finally { CQ.busy = false; }
+}
+const refreshConc = () => { if (ui.tab === 'concurso' && !ui.stack.length) render(); else { const el = $('#cqprog'); if (el) el.textContent = CQ.prog; } };
+
+/* ============================ TELA CONCURSO ============================ */
+async function loadNews() { if (CQ.news) return; CQ.news = await loadJSON('noticias-concursos.json') || { items: [], updated: '' }; refreshConc(); }
+function newsCard(it, watched) {
+  const d = it.datas || {}, st = (it.status || '').toLowerCase(), c = ST_COLOR[st] || '#8e8e93';
+  const dates = [['Edital', d.edital], ['Inscrições', d.inscIni && d.inscFim ? `${fmtD(d.inscIni)} a ${fmtD(d.inscFim)}` : d.inscFim ? `até ${fmtD(d.inscFim)}` : ''], ['Prova', d.prova]].filter(x => x[1]).map(([l, v]) => `<span><b>${l}</b> ${/^\d{4}-/.test(v) ? fmtD(v) : esc(v)}</span>`).join('');
+  return `<article class="glass card ncard"><div class="ncard-h"><span class="nst" style="--c:${c}">${esc(it.status || 'notícia')}</span>${it.uf ? `<span class="nuf">${esc(it.uf)}</span>` : ''}<span class="muted" style="margin-left:auto;font-size:12px">${fmtD(it.publicado)}</span></div>
+    <h3>${esc(it.titulo)}</h3><p class="nres">${esc(it.resumo || '')}</p>
+    <div class="ninfo">${[it.orgao, it.banca && 'Banca ' + it.banca, it.vagas && it.vagas + ' vagas', it.salario && 'até ' + it.salario, it.escolaridade].filter(Boolean).map(x => `<span>${esc(String(x))}</span>`).join('')}</div>
+    ${dates ? `<div class="ndates">${dates}</div>` : ''}
+    <div class="btns">${/^https:\/\//.test(it.url || '') ? `<a class="btn btn-glass btn-sm" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${ico('link')} Fonte${it.fonte ? ' · ' + esc(it.fonte) : ''}</a>` : ''}<button type="button" class="btn ${watched ? 'btn-glass' : 'btn-tint'} btn-sm" data-act="cWatch" data-id="${esc(it.id)}">${watched ? ico('check') + ' Acompanhando' : ico('plus') + ' Acompanhar'}</button></div></article>`;
+}
+function watchHTML() {
+  const L = cq().watch.slice().sort((a, b) => String((a.datas || {}).prova || '9').localeCompare(String((b.datas || {}).prova || '9')));
+  if (!L.length) return '';
+  return grp('Meus concursos', L.map(w => { const d = w.datas || {}, nx = [['inscrições até', d.inscFim], ['prova', d.prova]].find(([, v]) => /^\d{4}-/.test(v || '') && daysTo(v) >= 0), left = nx ? daysTo(nx[1]) : null;
+    return row({ lead: `<span class="wcount">${left == null ? '—' : left}<small>${left == null ? '' : left === 1 ? 'dia' : 'dias'}</small></span>`, title: esc(w.titulo), sub: nx ? `${nx[0]} ${fmtD(nx[1])}${w.banca ? ' · ' + esc(w.banca) : ''}` : esc(w.status || 'sem data ainda'), act: 'cWatchOpen', data: { id: w.id } }); }).join(''), 'As datas entram na sua agenda (Hoje e calendário).');
+}
+SCREENS.concurso = {
+  label: 'Concurso',
+  render() {
+    loadNews(); if (!CQ.stats) qStats(); const c = cq(), f = c.filter, N = CQ.news || { items: [] };
+    const items = (N.items || []).filter(it => f === 'todos' || (it.tags || []).includes(f) || (f === 'TO' && it.uf === 'TO') || (f === 'federal' && it.esfera === 'federal') || (f === 'financeira' && (it.area || []).some(a => /financ|contáb|contab|fiscal|banc|auditor|control/i.test(a))));
+    const s = CQ.stats || { q: 0, provas: 0, bancas: [], feitas: 0, acerto: 0 };
+    const bank = card(`<div class="card-h"><h3>Simulados</h3><span class="pill">${s.q} questões</span></div>
+      <div class="stats3"><div><b class="num">${s.provas}</b><span>provas na base</span></div><div><b class="num">${s.feitas}</b><span>respondidas</span></div><div><b class="num">${s.feitas ? s.acerto + '%' : '—'}</b><span>de acerto</span></div></div>
+      ${s.bancas.length ? `<p class="muted" style="font-size:13px;margin:8px 2px 0">Bancas: ${s.bancas.map(esc).join(', ')}</p>` : ''}
+      <p class="muted" id="cqprog" style="font-size:13px;margin:6px 2px 0">${esc(CQ.prog || '')}</p>
+      <div class="btns">${btn(`${ico('play')} Novo simulado`, 'simNew', {}, 'btn-primary', s.q ? '' : ' disabled')}${btn('Importar prova', 'provaImport', {}, 'btn-tint')}${btn('Buscar provas novas', 'catSync', {}, 'btn-glass')}</div>`);
+    const news = IS_ARTIFACT ? grp('Notícias', `<p class="phint" style="padding:16px">As notícias automáticas aparecem no app do GitHub.</p>`)
+      : `<section class="grp"><h2 class="grp-h"><span>Notícias rápidas</span>${N.updated ? `<span class="muted" style="font-size:12px;font-weight:500">atualizado ${fmtD(N.updated)}</span>` : ''}</h2>
+        <div class="nbs">${NEWS_FILTERS.map(([k, l]) => `<button type="button" class="chip" data-act="cFilter" data-f="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
+        ${items.length ? `<div class="ncards">${items.slice(0, 40).map(it => newsCard(it, c.watch.some(w => w.id === it.id))).join('')}</div>` : `<p class="phint" style="padding:16px;text-align:center">${CQ.news ? 'Nenhuma notícia nesse filtro ainda.' : 'Carregando…'}</p>`}</section>`;
+    return { title: 'Concurso', sub: s.q ? `${s.q} questões na base` : 'Notícias, datas e simulados', right: '', body: `${watchHTML()}${bank}${news}<input type="file" id="provaFile" accept="application/pdf,.pdf" hidden>` };
+  }
+};
+async function qStats() {
+  try { const [Q, P, Ans] = await Promise.all([qAll('q'), qAll('provas'), qAll('ans')]); const ok = Ans.filter(a => a.ok).length;
+    CQ.stats = { q: Q.length, provas: P.length, bancas: [...new Set(P.map(p => p.banca).filter(Boolean))], feitas: Ans.length, acerto: pct(ok, Ans.length) }; } catch (e) { CQ.stats = { q: 0, provas: 0, bancas: [], feitas: 0, acerto: 0 }; }
+  if (ui.tab === 'concurso' && !ui.stack.length) render();
+}
+A.cFilter = el => { cq().filter = el.dataset.f; commit(); };
+A.catSync = () => { catalogSync(true).then(qStats); };
+A.cWatch = el => {
+  const c = cq(), id = el.dataset.id, it = ((CQ.news || {}).items || []).find(x => String(x.id) === id); if (!it) return;
+  if (c.watch.some(w => w.id === id)) { c.watch = c.watch.filter(w => w.id !== id); S.studyItems = S.studyItems.filter(s => s.concId !== id); toast('Deixou de acompanhar'); }
+  else { c.watch.push({ id, titulo: it.titulo, banca: it.banca, status: it.status, datas: it.datas || {}, url: it.url });
+    const d = it.datas || {}; [['Fim das inscrições', d.inscFim], ['Prova', d.prova]].forEach(([k, v]) => { if (/^\d{4}-\d{2}-\d{2}$/.test(v || '') && v >= todayISO()) S.studyItems.push({ id: uid(), title: `${k} · ${it.orgao || it.titulo}`, date: v, time: '', kind: k === 'Prova' ? 'Prova' : 'Entrega', disciplineId: null, done: false, concId: id }); });
+    toast('Acompanhando: as datas foram para a agenda'); }
+  commit();
+};
+A.cWatchOpen = el => { const w = cq().watch.find(x => x.id === el.dataset.id); if (!w) return;
+  openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Concurso"><div class="grab"></div><div class="sh-h"><span></span><h2>${esc(w.titulo)}</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">OK</button></div>
+    <div class="list inset">${[['Edital', w.datas.edital], ['Inscrições até', w.datas.inscFim], ['Prova', w.datas.prova]].filter(x => x[1]).map(([l, v]) => row({ title: l, trail: `<b>${/^\d{4}-/.test(v) ? fmtD(v) : esc(v)}</b>` })).join('') || '<p class="phint" style="padding:14px">Sem datas ainda.</p>'}</div>
+    <div class="btns" style="margin-top:12px">${/^https:\/\//.test(w.url || '') ? `<a class="btn btn-glass" href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">${ico('link')} Abrir notícia</a>` : ''}<button type="button" class="btn btn-danger" data-act="cWatch" data-id="${esc(w.id)}">Parar de acompanhar</button></div></div>`); };
+
+/* ---------- importar prova manualmente (PDF da prova + PDF ou texto do gabarito) ---------- */
+A.provaImport = () => {
+  CQ.imp = { prova: null, gab: null };
+  openForm({ title: 'Importar prova oficial', submit: 'Ler a prova', intro: 'Baixe a prova e o gabarito no site da banca (FGV, Cebraspe, FCC, Vunesp…). O app separa as questões e confere com o gabarito.',
+    fields: [{ name: 'banca', label: 'Banca', type: 'text', required: true, placeholder: 'Ex.: FGV' }, { name: 'orgao', label: 'Órgão', type: 'text', placeholder: 'Ex.: SEFAZ-TO' }, { name: 'ano', label: 'Ano', type: 'number', step: '1', value: new Date().getFullYear() }, { name: 'cargo', label: 'Cargo', type: 'text', placeholder: 'Ex.: Auditor Fiscal' },
+      { name: 'gtxt', label: 'Gabarito (se não tiver o PDF, cole aqui: 1 A 2 C 3 E…)', type: 'textarea', rows: 3 }],
+    onSubmit: v => { CQ.imp.meta = { banca: v.banca.trim(), orgao: v.orgao.trim(), ano: v.ano, cargo: v.cargo.trim() }; CQ.imp.gtxt = v.gtxt; setTimeout(provaPickFiles, 50); } });
+};
+function provaPickFiles() {
+  openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Arquivos da prova"><div class="grab"></div><div class="sh-h"><button type="button" class="cancel" data-act="closeSheet">Cancelar</button><h2>Arquivos</h2><span></span></div>
+    <div class="list inset">${row({ title: 'PDF da prova', sub: '<span id="pfA">nenhum escolhido</span>', act: 'provaPick', data: { k: 'prova' } })}${row({ title: 'PDF do gabarito', sub: `<span id="pfB">${CQ.imp.gtxt ? 'usando o gabarito colado' : 'nenhum escolhido'}</span>`, act: 'provaPick', data: { k: 'gab' } })}</div>
+    <button type="button" class="btn btn-primary btn-block" data-act="provaRun" style="margin-top:12px">Ler e importar</button><p class="phint" id="pfMsg" style="padding:8px 4px"></p></div>`);
+}
+A.provaPick = el => { const k = el.dataset.k, f = $('#provaFile'); if (!f) return; f.onchange = async () => { const file = f.files && f.files[0]; f.value = ''; if (!file) return; CQ.imp[k] = await file.arrayBuffer(); const s = $(k === 'prova' ? '#pfA' : '#pfB'); if (s) s.textContent = file.name; }; f.click(); };
+A.provaRun = async () => {
+  const im = CQ.imp, msg = $('#pfMsg'); if (!im || !im.prova) { if (msg) msg.textContent = 'Escolha o PDF da prova.'; return; } if (!im.gab && !im.gtxt) { if (msg) msg.textContent = 'Escolha o PDF do gabarito ou cole o gabarito.'; return; }
+  if (msg) msg.textContent = 'Lendo a prova…';
+  try { const rep = await importProva(im.meta, im.prova, im.gab, im.gtxt); closeSheet();
+    if (rep.ok) toast(`${rep.ok} questões importadas (de ${rep.found} encontradas)`); else toast(`Não consegui casar as questões com o gabarito (${rep.found} questões, ${rep.gab} respostas)`);
+    qStats(); }
+  catch (e) { if (msg) msg.textContent = 'Não consegui ler esse PDF. Confira se é a prova em texto (não escaneada) e se há internet.'; }
+};
+
+/* ============================ SIMULADO ============================ */
+A.simNew = async () => {
+  const P = await qAll('provas'), bancas = [...new Set(P.map(p => p.banca).filter(Boolean))].sort(), Q = await qAll('q'), mats = [...new Set(Q.map(q => q.mat).filter(Boolean))].sort();
+  openForm({ title: 'Novo simulado', submit: 'Começar',
+    fields: [{ name: 'banca', label: 'Banca', type: 'select', value: '', options: [['', 'Todas'], ...bancas.map(b => [b, b])] }, { name: 'mat', label: 'Matéria', type: 'select', value: '', options: [['', 'Todas'], ...mats.slice(0, 200).map(m => [m, m.length > 40 ? m.slice(0, 40) + '…' : m])] },
+      { name: 'busca', label: 'Assunto (palavra no texto)', type: 'text', placeholder: 'Opcional. Ex.: juros' }, { name: 'n', label: 'Quantidade de questões', type: 'select', value: '20', options: [['10', '10'], ['20', '20'], ['40', '40'], ['60', '60'], ['100', '100']] },
+      { name: 'min', label: 'Tempo por questão (min)', type: 'number', step: '0.5', min: 0, value: 3 }, { name: 'modo', label: 'Quais questões', type: 'select', value: 'novas', options: [['novas', 'Que nunca fiz primeiro'], ['erros', 'Só as que errei'], ['todas', 'Qualquer uma']] }],
+    onSubmit: v => { setTimeout(() => simStart(v), 30); } });
+};
+async function simStart(v) {
+  const [Q, Ans] = await Promise.all([qAll('q'), qAll('ans')]), done = new Map(Ans.map(a => [a.id, a])), w = String(v.busca || '').toLowerCase().trim();
+  let L = Q.filter(q => (!v.banca || q.banca === v.banca) && (!v.mat || q.mat === v.mat) && (!w || q.txt.toLowerCase().includes(w) || (q.alts || []).some(a => a.toLowerCase().includes(w))));
+  if (v.modo === 'erros') L = L.filter(q => done.has(q.id) && !done.get(q.id).ok);
+  L.sort(() => Math.random() - .5); if (v.modo === 'novas') L.sort((a, b) => (done.has(a.id) ? 1 : 0) - (done.has(b.id) ? 1 : 0));
+  L = L.slice(0, Number(v.n) || 20);
+  if (!L.length) { toast('Nenhuma questão com esses filtros'); return; }
+  CQ.sim = { L, pick: {}, i: 0, start: Date.now(), limit: Math.round((Number(v.min) || 0) * 60 * L.length), done: false, name: `Simulado ${v.banca || 'misto'}${v.mat ? ' · ' + v.mat : ''}` };
+  push('simulado');
+}
+OUT['sim.time'] = () => { const s = CQ.sim; if (!s) return ''; const el = Math.floor((Date.now() - s.start) / 1000), left = s.limit ? s.limit - el : null; if (left != null && left <= 0 && !s.done) setTimeout(() => A.simEnd({ dataset: { force: 1 } }), 0); const t = left != null ? Math.max(0, left) : el; return `${Math.floor(t / 3600) ? Math.floor(t / 3600) + ':' : ''}${pad(Math.floor(t / 60) % 60)}:${pad(t % 60)}`; };
+let simIv = null;
+hooks.afterRender.push(key => { const on = key === 'simulado' && CQ.sim && !CQ.sim.done; if (on && !simIv) simIv = setInterval(refreshLive, 1000); else if (!on && simIv) { clearInterval(simIv); simIv = null; } if (key === 'concurso' && !CQ.autoTried) { CQ.autoTried = true; setTimeout(() => catalogSync(false).then(qStats), 1500); } });
+SCREENS.simulado = {
+  label: 'Simulado',
+  render() {
+    const s = CQ.sim; if (!s) { ui.stack = []; return SCREENS[ui.tab].render(); }
+    if (s.done) return simResult(s);
+    const q = s.L[s.i], p = s.pick[q.id], opts = q.tipo === 'ce' ? [['C', 'Certo'], ['E', 'Errado']] : q.alts.map((a, k) => [String.fromCharCode(65 + k), a]);
+    const nav = s.L.map((x, k) => `<button type="button" class="sq${k === s.i ? ' on' : ''}${s.pick[x.id] ? ' a' : ''}" data-act="simGo" data-i="${k}" aria-label="Questão ${k + 1}">${k + 1}</button>`).join('');
+    return { title: '', navTitle: `${s.i + 1} de ${s.L.length}`, sub: '', right: `<span class="simclock num" data-out="sim.time"></span>`,
+      body: `<div class="glass card simq"><div class="simmeta">${esc([q.banca, q.ano, q.orgao].filter(Boolean).join(' · '))}${q.mat ? ` · <b>${esc(q.mat)}</b>` : ''}</div>
+        <p class="simtxt">${esc(q.txt)}</p>${q.tipo === 'ce' ? '<p class="muted" style="font-size:13px">Julgue o item.</p>' : ''}
+        <div class="simalts">${opts.map(([k, t]) => `<button type="button" class="salt${p === k ? ' on' : ''}" data-act="simPick" data-k="${k}"><b>${q.tipo === 'ce' ? '' : k}</b><span>${esc(t)}</span></button>`).join('')}</div></div>
+        <div class="btns simnavb"><button type="button" class="btn btn-glass" data-act="simGo" data-i="${s.i - 1}"${s.i ? '' : ' disabled'}>Anterior</button>${s.i < s.L.length - 1 ? `<button type="button" class="btn btn-primary" data-act="simGo" data-i="${s.i + 1}">Próxima</button>` : `<button type="button" class="btn btn-primary" data-act="simEnd">Finalizar</button>`}</div>
+        <section class="grp"><h2 class="grp-h"><span>Questões · ${Object.keys(s.pick).length} respondidas</span><button type="button" class="more" data-act="simEnd">Finalizar</button></h2><div class="sqgrid">${nav}</div></section>` };
+  }
+};
+A.simPick = el => { const s = CQ.sim, q = s.L[s.i], k = el.dataset.k; s.pick[q.id] = s.pick[q.id] === k ? undefined : k; if (!s.pick[q.id]) delete s.pick[q.id]; render(); };
+A.simGo = el => { const s = CQ.sim, i = Number(el.dataset.i); if (i < 0 || i >= s.L.length) return; s.i = i; render(); $('#main') && $('#main').scrollTo({ top: 0 }); };
+A.simEnd = el => {
+  const s = CQ.sim; if (!s || s.done) return; const blank = s.L.length - Object.keys(s.pick).length;
+  if (!(el && el.dataset.force) && blank && !s.confirm) { s.confirm = true; toast(`Faltam ${blank} questões. Toque em Finalizar de novo para encerrar.`); return; }
+  s.done = true; s.mins = Math.max(1, Math.round((Date.now() - s.start) / 60000));
+  const res = s.L.map(q => ({ id: q.id, ok: s.pick[q.id] === q.ans, pick: s.pick[q.id] || '', at: Date.now() })).filter(r => r.pick);
+  qPut('ans', res).then(qStats);
+  const ok = s.L.filter(q => s.pick[q.id] === q.ans).length, st = ensureStudy(), env = st.envs.find(e => e.kind === 'concurso') || curEnv();
+  st.mocks.push({ id: uid(), envId: env.id, name: s.name, date: todayISO(), n: s.L.length, ok }); logStudy(null, s.mins, todayISO(), 'simulado');
+  commit();
+};
+function simResult(s) {
+  const ok = s.L.filter(q => s.pick[q.id] === q.ans), by = {};
+  s.L.forEach(q => { const k = q.mat || 'Geral'; by[k] = by[k] || { n: 0, ok: 0 }; by[k].n++; if (s.pick[q.id] === q.ans) by[k].ok++; });
+  const wrong = s.L.filter(q => s.pick[q.id] !== q.ans);
+  return { title: 'Resultado', navTitle: 'Resultado', sub: esc(s.name), right: '',
+    body: `${card(`<div class="countdown"><b class="num">${pct(ok.length, s.L.length)}%</b><span>${ok.length} de ${s.L.length} certas · ${s.mins} min</span></div>${bar(pct(ok.length, s.L.length), 'var(--emerald-f)')}
+      <div class="accl" style="margin-top:12px">${Object.entries(by).sort((a, b) => pct(a[1].ok, a[1].n) - pct(b[1].ok, b[1].n)).map(([k, v]) => `<div class="accr"><span>${esc(k)}</span>${bar(pct(v.ok, v.n), pct(v.ok, v.n) >= 70 ? 'var(--emerald-f)' : 'var(--red)')}<b class="num">${v.ok}/${v.n}</b></div>`).join('')}</div>`)}
+      ${wrong.length ? `<section class="grp"><h2 class="grp-h"><span>Revise as que errou · ${wrong.length}</span></h2>${wrong.map(q => `<div class="glass card simq rev"><div class="simmeta">${esc([q.banca, q.ano, q.orgao].filter(Boolean).join(' · '))}</div><p class="simtxt">${esc(q.txt)}</p>${q.tipo === 'ce' ? `<p>Sua resposta: <b>${s.pick[q.id] === 'C' ? 'Certo' : s.pick[q.id] === 'E' ? 'Errado' : 'em branco'}</b> · Gabarito: <b class="pos">${q.ans === 'C' ? 'Certo' : 'Errado'}</b></p>` : `<div class="simalts">${q.alts.map((a, k) => { const L = String.fromCharCode(65 + k); return `<div class="salt${L === q.ans ? ' right' : L === s.pick[q.id] ? ' wrong' : ''}"><b>${L}</b><span>${esc(a)}</span></div>`; }).join('')}</div>`}</div>`).join('')}</section>` : ''}
+      ${btn('Voltar ao Concurso', 'simClose', {}, 'btn-primary btn-block')}` };
+}
+A.simClose = () => { CQ.sim = null; ui.stack = []; ui.tab = 'concurso'; render(); };
+
 /* ============================ INTEGRAÇÃO: Google Agenda (aparece no Calendário do iPhone com alerta) ============================
    Usa o Google Identity Services só no navegador (sem servidor). Escopos mínimos:
    - calendar.app.created: o app cria a agenda "Sérgio OS" e só mexe nela;
@@ -6413,7 +6704,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797254004';
+const BUILD = '1797256170';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
