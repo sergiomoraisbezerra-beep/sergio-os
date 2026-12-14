@@ -1157,6 +1157,51 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .pentest small{color:var(--label3)}
 /* a folha (linhas, grade, margem) começa depois do título */
 .nsheet .nhead{background:var(--bg);margin-bottom:10px;padding-bottom:6px}
+/* treino: progresso fino em cima, cronômetro dentro do exercício, nº de séries */
+.sessbar{display:grid;gap:6px;margin:2px 2px 12px}
+.sessbar-t{font-size:14px;color:var(--label2)}.sessbar-t b{color:var(--label);font-size:16px}
+.exc-clock{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;border-radius:14px;background:var(--fill)}
+.exc-clock>div{display:grid;gap:2px;align-content:start}
+.exc-clock b{font-size:26px;line-height:1.1}
+.exc-clock .btn{justify-self:start;margin-top:4px}
+.setsn{display:flex;align-items:center;gap:10px;padding:4px 2px}
+.setsn>span{font-weight:600;color:var(--label2)}
+.setsn b{min-width:22px;text-align:center;font-size:18px}
+.setsn .tbn{width:38px;height:38px;border-radius:12px;background:var(--fill);font-size:20px;font-weight:700}
+.exc{scroll-margin-top:72px}
+/* ---- Estudos: ambientes, foco, ciclo, desempenho, cartões ---- */
+.envchips{margin:0 0 12px}
+.focus{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.focus-r{flex:1;min-width:200px;display:grid;gap:10px}
+.focus-sel{display:grid;gap:4px}.focus-sel select{width:100%}
+.focuscard .bar{margin-top:12px}
+.fparts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--label2)}
+.fparts i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.fparts b{color:var(--label)}
+.countdown{display:flex;align-items:baseline;gap:10px;margin:2px 0 8px}.countdown b{font-size:40px;line-height:1;letter-spacing:-.02em}.countdown span{color:var(--label2)}
+.stats3>button{border:0;background:var(--fill);border-radius:16px;padding:10px 8px;color:inherit;font:inherit;display:grid;justify-items:center;text-align:center;cursor:pointer}
+.cyc{gap:12px}.cyc .row-main{gap:4px}.cyc.done .row-t{color:var(--label2)}
+.cyc-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.pchart{display:grid;grid-template-columns:repeat(14,1fr);align-items:end;gap:4px;height:110px;margin:8px 0 12px}
+.pcol{display:grid;grid-template-rows:1fr auto;height:100%;align-items:end;gap:3px}
+.pcol i{display:block;border-radius:4px 4px 2px 2px;background:var(--violet-f);min-height:0}
+.pcol span{font-size:10px;color:var(--label3);text-align:center;height:12px}
+.accl{display:grid;gap:8px}
+.accr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 42px;align-items:center;gap:10px;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:2px 0;cursor:pointer}
+.accr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.accr b{text-align:right}
+.row.top{gap:10px}
+.topst{width:32px;height:32px;border-radius:50%;border:2px solid var(--sep);background:none;color:var(--accent);font-size:16px;flex:none;display:grid;place-items:center}
+.topst.st1{border-color:var(--sky-f,#38bdf8);color:var(--sky-f,#38bdf8)}.topst.st2{border-color:var(--violet-f);color:var(--violet-f)}.topst.st3{border-color:#f59e0b;color:#f59e0b;background:color-mix(in srgb,#f59e0b 14%,transparent)}
+.fcard{padding:18px;border-radius:16px;background:var(--fill);margin:4px 0 14px;min-height:140px}
+.fcard .fq{font-size:20px;font-weight:650;margin:8px 0 0;white-space:pre-wrap}
+.fcard hr{border:0;border-top:1px dashed var(--sep);margin:14px 0}
+.fcard .fa{font-size:17px;white-space:pre-wrap;margin:0}
+.fgrades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fgrades .btn{display:grid;gap:2px;padding:10px 4px}.fgrades small{font-size:11px;opacity:.75;font-weight:500}
+.envchips,.focus-r .nbs{flex-wrap:wrap;overflow:visible}
+.studygo{white-space:normal;height:auto;min-height:48px;text-align:center}
+.focus-r{min-width:min(200px,100%)}
+.focuscard .card-h,.card-h:has(.pill[data-act="envEdit"]){flex-wrap:wrap;gap:6px}
 
 </style>
 </head>
@@ -1657,7 +1702,8 @@ function normalizeState(raw) {
   st.wellness = { ...def.wellness, ...(p.wellness || {}) };
   st.exMedia = (p.exMedia && typeof p.exMedia === 'object' && !Array.isArray(p.exMedia)) ? { ...p.exMedia } : {};
   st.exLast = (p.exLast && typeof p.exLast === 'object' && !Array.isArray(p.exLast)) ? { ...p.exLast } : {};
-  st.session = (p.session && typeof p.session === 'object' && p.session.planId && Array.isArray(p.session.done)) ? { planId: Number(p.session.planId), startedAt: Number(p.session.startedAt) || Date.now(), done: p.session.done.map(Number), log: (p.session.log && typeof p.session.log === 'object') ? { ...p.session.log } : {} } : null;
+  st.session = (p.session && typeof p.session === 'object' && p.session.planId && Array.isArray(p.session.done)) ? { planId: Number(p.session.planId), startedAt: Number(p.session.startedAt) || Date.now(), done: p.session.done.map(Number), log: (p.session.log && typeof p.session.log === 'object') ? { ...p.session.log } : {}, exIds: Array.isArray(p.session.exIds) ? p.session.exIds.map(Number).filter(Number.isFinite) : null } : null;
+  st.exCfg = (p.exCfg && typeof p.exCfg === 'object' && !Array.isArray(p.exCfg)) ? { ...p.exCfg } : {}; // séries escolhidas por exercício
   st.waterLog = Array.isArray(p.waterLog) ? p.waterLog.filter(x => x && typeof x.ml === 'number' && x.iso).slice(-1500) : [];
   { const sum = st.waterLog.filter(x => x.iso === todayISO()).reduce((a, x) => a + x.ml, 0), old = p.health && p.health.waterDate === todayISO() ? Number(p.health.waterMl) || 0 : 0;
     if (old > sum) st.waterLog.push({ id: 1, iso: todayISO(), t: Date.now(), ml: old - sum }); st.health.waterDate = todayISO(); st.health.waterMl = st.waterLog.filter(x => x.iso === todayISO()).reduce((a, x) => a + x.ml, 0); }
@@ -2047,7 +2093,7 @@ function toast(msg, undo) {
 }
 
 /* ---------- navegação ---------- */
-const TABS = [['hoje', 'Hoje', 'home'], ['notas', 'Notas', 'pencil'], ['pessoal', 'Pessoal', 'user'], ['trabalho', 'Trabalho', 'briefcase'], ['faculdade', 'Faculdade', 'cap']];
+const TABS = [['hoje', 'Hoje', 'home'], ['notas', 'Notas', 'pencil'], ['pessoal', 'Pessoal', 'user'], ['trabalho', 'Trabalho', 'briefcase'], ['faculdade', 'Estudos', 'cap']];
 function go(tab, o = {}) {
   const same = ui.tab === tab && !ui.stack.length;
   ui.tab = tab; ui.stack = [];
@@ -2211,6 +2257,7 @@ A.seg = el => {
   else if (name === 'nbmode') ui.nbMode = val;
   else if (name === 'theme') { S.settings.theme = val; save(); }
   else if (name === 'fstatus') ui.seg.fstatus = val;
+  else if (name === 'mtab') ui.seg.mtab = val;
   else if (name === 'rotDay') { const top = ui.stack[ui.stack.length - 1]; if (top) top.params = { d: val }; ui.rdraft = null; }
   render();
 };
@@ -2480,7 +2527,7 @@ SCREENS.hoje = {
     const agenda = grp('Agenda de hoje', pending.length || doneToday.length ? pending.map(i => itemRow(i)).join('') + doneToday.map(i => itemRow(i)).join('') : empty('Nada marcado para hoje', 'Crie um hábito, uma demanda ou uma entrega e ela aparece aqui.'),
       '', `<button type="button" class="more" data-act="newHabit">+ Hábito</button>`);
 
-    const focus = grp('Foco do dia', pr.length ? pr.map(p => row({ lead: check(p.done, 'prioToggle', { id: p.id }, 'var(--violet)'), title: esc(p.text), act: 'prioEdit', data: { id: p.id }, cls: p.done ? 'done' : '' })).join('') : empty('Defina o que importa hoje', 'Até três metas deixam o dia mais leve.'));
+    const focus = focusCard() + (pr.length ? grp('Metas do dia', pr.map(p => row({ lead: check(p.done, 'prioToggle', { id: p.id }, 'var(--violet)'), title: esc(p.text), act: 'prioEdit', data: { id: p.id }, cls: p.done ? 'done' : '' })).join('')) : '');
 
     const bs = typeof billsSummary === 'function' ? billsSummary() : null, ym = todayISO().slice(0, 7);
     const gastoHoje = r2(S.transactions.filter(x => x.dateISO === t && x.type === 'expense' && !NON_FLOW.includes(x.category)).reduce((a, x) => a + x.amount, 0));
@@ -2766,21 +2813,23 @@ A.exRemove = el => { const p = activePlan(), id = Number(el.dataset.id); withUnd
 A.newPlan = () => openForm({ title: 'Nova ficha', fields: [{ name: 'name', label: 'Nome', type: 'text', wide: true, required: true, placeholder: 'Ex.: Treino D · Full body' }], onSubmit: v => { const p = { id: uid(), name: v.name, exerciseIds: [] }; S.workoutPlans.push(p); S.activeWorkoutPlanId = p.id; } });
 A.renamePlan = () => { const p = activePlan(); openForm({ title: 'Ficha', fields: [{ name: 'name', label: 'Nome', type: 'text', wide: true, required: true, value: p.name }], onSubmit: v => { p.name = v.name; }, onDelete: S.workoutPlans.length > 1 ? () => withUndo('Ficha excluída', () => { S.workoutPlans = S.workoutPlans.filter(x => x.id !== p.id); S.activeWorkoutPlanId = S.workoutPlans[0].id; }) : null, deleteLabel: 'Excluir ficha' }); };
 function libListHTML() {
-  const p = activePlan(), q = lib.q.trim().toLowerCase();
+  const p = activePlan(), q = lib.q.trim().toLowerCase(), ss = lib.sess && sessNow(), ids = ss ? sessIds(ss) : p.exerciseIds;
   const items = EXERCISE_LIBRARY.filter(e => (lib.muscle === 'all' || e.muscle === lib.muscle) && (!q || e.name.toLowerCase().includes(q)));
-  return items.length ? items.map(e => { const inPlan = p.exerciseIds.includes(e.id); return row({ lead: exThumb(e), title: esc(e.name), sub: `${esc(e.muscle)} · ${esc(e.sets)} · descanso ${esc(e.rest)}`, trail: `<button type="button" class="btn ${inPlan ? 'btn-primary' : 'btn-tint'} btn-sm" data-act="libToggle" data-id="${e.id}" aria-pressed="${inPlan}">${inPlan ? ico('check') : ico('plus')}</button>` }); }).join('') : empty('Nenhum exercício', 'Tente outro nome ou grupo muscular.');
+  return items.length ? items.map(e => { const inPlan = ids.includes(e.id); return row({ lead: exThumb(e), title: esc(e.name), sub: `${esc(e.muscle)} · ${esc(e.sets)} · descanso ${esc(e.rest)}`, trail: `<button type="button" class="btn ${inPlan ? 'btn-primary' : 'btn-tint'} btn-sm" data-act="libToggle" data-id="${e.id}" aria-pressed="${inPlan}">${inPlan ? ico('check') : ico('plus')}</button>` }); }).join('') : empty('Nenhum exercício', 'Tente outro nome ou grupo muscular.');
 }
 A.libToggle = el => {
-  const p = activePlan(), id = Number(el.dataset.id);
+  const p = activePlan(), id = Number(el.dataset.id), ss = lib.sess && sessNow();
+  if (ss) { const L = sessIds(ss); ss.exIds = L.includes(id) ? L.filter(x => x !== id) : [...L, id]; save(); $('#libList').innerHTML = libListHTML(); render(); return; } // só no treino de agora
   p.exerciseIds = p.exerciseIds.includes(id) ? p.exerciseIds.filter(x => x !== id) : [...p.exerciseIds, id];
   save(); $('#libList').innerHTML = libListHTML(); render();
 };
 A.libMuscle = el => { lib.muscle = el.dataset.m; $$('[data-act=libMuscle]').forEach(b => b.setAttribute('aria-pressed', String(b === el))); $('#libList').innerHTML = libListHTML(); };
 LIVE.libq = el => { lib.q = el.value; $('#libList').innerHTML = libListHTML(); };
-A.openLib = () => {
+A.openLib = fromSess => {
+  if (fromSess !== true) lib.sess = false;
   const muscles = ['all', ...new Set(EXERCISE_LIBRARY.map(e => e.muscle))];
   openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Biblioteca de exercícios"><div class="grab"></div>
-    <div class="sh-h"><span></span><h2>Biblioteca (${EXERCISE_LIBRARY.length})</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">Pronto</button></div>
+    <div class="sh-h"><span></span><h2>${lib.sess ? 'Adicionar ao treino' : `Biblioteca (${EXERCISE_LIBRARY.length})`}</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">Pronto</button></div>
     <input type="search" placeholder="Buscar exercício" data-live="libq" aria-label="Buscar exercício" value="${esc(lib.q)}">
     <div class="nbs">${muscles.map(m => `<button type="button" class="chip" data-act="libMuscle" data-m="${esc(m)}" aria-pressed="${lib.muscle === m}">${m === 'all' ? 'Todos' : esc(m)}</button>`).join('')}</div>
     <div class="list inset" id="libList">${libListHTML()}</div><p class="grp-f">Fotos de execução: free-exercise-db (domínio público).</p></div>`);
@@ -2818,7 +2867,9 @@ const searchUrl = e => `https://www.youtube.com/results?search_query=${encodeURI
 const videoUrl = e => { const m = S.exMedia[e.id]; return m && m.url && !isImgUrl(m.url) ? m.url : searchUrl(e); };
 function parseSets(e) {
   const s = String(e.sets || ''), x = s.match(/^(\d+)\s*x\s*(.+)$/i);
-  return x ? { n: clamp(parseInt(x[1], 10), 1, 12), reps: x[2].trim() } : { n: 1, reps: s };
+  const c = S.exCfg && S.exCfg[e.id], r = x ? { n: clamp(parseInt(x[1], 10), 1, 12), reps: x[2].trim() } : { n: 1, reps: s };
+  if (c && c.n) r.n = clamp(Number(c.n), 1, 12); // quantidade de séries escolhida por você
+  return r;
 }
 /* foto real em dois quadros (início e fim do movimento) alternando como GIF */
 const exPhoto = (e, big) => EX_PHOTO.has(e.id) ? `<span class="xph ${big ? 'big' : ''}"><img src="ex/${e.id}-0.jpg" alt="${esc(e.name)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"><img class="f2" src="ex/${e.id}-1.jpg" alt="" loading="lazy" decoding="async"></span>` : '';
@@ -2835,6 +2886,10 @@ function exDemo(e) {
 }
 const sessNow = () => S.session && S.session.planId ? S.session : null;
 const planExs = id => { const p = S.workoutPlans.find(x => x.id === id) || activePlan(); return p.exerciseIds.map(exById).filter(Boolean); };
+/* a sessão tem a própria lista: dá para tirar e pôr exercícios sem mexer na ficha */
+const sessPlanObj = s => S.workoutPlans.find(x => x.id === s.planId) || activePlan();
+const sessIds = s => { if (!Array.isArray(s.exIds)) s.exIds = sessPlanObj(s).exerciseIds.slice(); return s.exIds; };
+const sessExs = s => sessIds(s).map(exById).filter(Boolean);
 
 /* ---------- ações ---------- */
 const isTimed = e => /(\d+\s*(s|min))\s*$/i.test(parseSets(e).reps) && /^\d+\s*(s|min)/i.test(parseSets(e).reps);
@@ -2849,10 +2904,10 @@ const exFinished = (s, e) => s.done.includes(e.id);
 function syncDone(s, e) { const L = sessLog(s, e), all = L.length && L.every(x => x.done); s.done = s.done.filter(x => x !== e.id); if (all) s.done.push(e.id); }
 A.startWorkout = () => {
   if (!sessNow()) S.session = { planId: S.activeWorkoutPlanId || activePlan().id, startedAt: Date.now(), done: [], log: {} };
-  ui.sessOpen = null; save(); push('sessao');
+  ui.sessOpen = null; ui.sessScroll = true; save(); push('sessao');
 };
-A.sessPlan = el => { const s = sessNow(); if (s && !s.done.length && !Object.values(s.log).some(L => L.some(x => x.done))) { s.planId = Number(el.dataset.id); S.activeWorkoutPlanId = s.planId; s.log = {}; ui.sessOpen = null; commit(); } };
-A.exToggle = el => { const id = Number(el.dataset.id); ui.sessOpen = ui.sessOpen === id ? -1 : id; render(); };
+A.sessPlan = el => { const s = sessNow(); if (s && !s.done.length && !Object.values(s.log).some(L => L.some(x => x.done))) { s.planId = Number(el.dataset.id); S.activeWorkoutPlanId = s.planId; s.log = {}; s.exIds = null; ui.sessOpen = null; commit(); } };
+A.exToggle = el => { const id = Number(el.dataset.id); ui.sessOpen = ui.sessOpen === id ? -1 : id; ui.sessScroll = ui.sessOpen === id; render(); };
 LIVE.setKg = el => { const s = sessNow(); if (!s) return; const L = s.log[el.dataset.id]; if (L && L[el.dataset.i]) { L[el.dataset.i].kg = el.value; save(); } };
 LIVE.setReps = el => { const s = sessNow(); if (!s) return; const L = s.log[el.dataset.id]; if (L && L[el.dataset.i]) { L[el.dataset.i].reps = el.value; save(); } };
 A.setCheck = el => {
@@ -2868,15 +2923,28 @@ A.setCheck = el => {
     const rs = restSecs(e.rest); if (rs && i < L.length - 1) restT.start(rs); else restT.stop();
   } else restT.stop();
   syncDone(s, e);
-  if (exFinished(s, e)) { const nx = planExs(s.planId).find(x => !exFinished(s, x)); ui.sessOpen = nx ? nx.id : -1; toast(nx ? `${e.name} concluído · próximo: ${nx.name}` : 'Todos os exercícios feitos! Finalize o treino.'); }
+  if (exFinished(s, e)) { const nx = sessExs(s).find(x => !exFinished(s, x)); ui.sessOpen = nx ? nx.id : -1; toast(nx ? `${e.name} concluído · próximo: ${nx.name}` : 'Todos os exercícios feitos! Finalize o treino.'); }
   commit();
 };
+/* quantas séries: − / + (vale para as próximas vezes também) */
+A.setsN = el => {
+  const s = sessNow(), e = exById(Number(el.dataset.id)), d = Number(el.dataset.d); if (!s || !e) return;
+  const L = sessLog(s, e), n = clamp(L.length + d, 1, 12);
+  if (n < L.length) { if (L[L.length - 1].done) { toast('A última série já foi feita'); return; } L.pop(); } else if (n > L.length) { const last = L[L.length - 1]; L.push({ kg: last ? last.kg : '', reps: '', done: false }); }
+  S.exCfg[e.id] = { ...(S.exCfg[e.id] || {}), n }; syncDone(s, e); commit();
+};
+A.sessExDel = el => {
+  const s = sessNow(), id = Number(el.dataset.id), e = exById(id); if (!s) return;
+  withUndo(`${e ? e.name : 'Exercício'} tirado do treino`, () => { s.exIds = sessIds(s).filter(x => x !== id); s.done = s.done.filter(x => x !== id); const nx = sessExs(s).find(x => !exFinished(s, x)); ui.sessOpen = nx ? nx.id : -1; restT.stop(); });
+};
+A.sessLib = () => { lib.sess = true; A.openLib(true); };
+A.sessSavePlan = () => { const s = sessNow(); if (!s) return; const p = sessPlanObj(s); p.exerciseIds = sessIds(s).slice(); commit(); toast(`Ficha “${p.name}” atualizada`); };
 A.setAdd = el => { const s = sessNow(), e = exById(Number(el.dataset.id)); if (!s || !e) return; const L = sessLog(s, e), last = L[L.length - 1]; L.push({ kg: last ? last.kg : '', reps: '', done: false }); syncDone(s, e); commit(); };
-A.exSkip = el => { const s = sessNow(), id = Number(el.dataset.id); if (!s) return; if (!s.done.includes(id)) s.done.push(id); const nx = planExs(s.planId).find(x => !s.done.includes(x.id)); ui.sessOpen = nx ? nx.id : -1; restT.stop(); commit(); };
+A.exSkip = el => { const s = sessNow(), id = Number(el.dataset.id); if (!s) return; if (!s.done.includes(id)) s.done.push(id); const nx = sessExs(s).find(x => !s.done.includes(x.id)); ui.sessOpen = nx ? nx.id : -1; restT.stop(); commit(); };
 A.finishWorkout = () => {
   const s = sessNow(); if (!s) return;
   const t = todayISO(), mins = Math.max(1, Math.round((Date.now() - s.startedAt) / 60000)), nDone = s.done.length;
-  const exsLog = planExs(s.planId).map(e => ({ id: e.id, name: e.name, sets: (s.log[e.id] || []).filter(x => x.done).map(x => ({ kg: num(x.kg, 0), reps: String(x.reps || '') })) })).filter(x => x.sets.length);
+  const exsLog = sessExs(s).map(e => ({ id: e.id, name: e.name, sets: (s.log[e.id] || []).filter(x => x.done).map(x => ({ kg: num(x.kg, 0), reps: String(x.reps || '') })) })).filter(x => x.sets.length);
   const vol = exsLog.reduce((a, x) => a + x.sets.reduce((b, y) => b + y.kg * (parseInt(y.reps, 10) || 0), 0), 0);
   S.sessionLog.push({ id: uid(), iso: t, mins, plan: (S.workoutPlans.find(p => p.id === s.planId) || {}).name || 'Treino', volume: Math.round(vol), exercises: exsLog });
   if (S.sessionLog.length > 400) S.sessionLog.splice(0, S.sessionLog.length - 400);
@@ -2900,6 +2968,7 @@ A.exMedia = el => {
 OUT['sess.time'] = () => { const s = sessNow(); if (!s) return '0:00'; const t = Math.floor((Date.now() - s.startedAt) / 1000), h = Math.floor(t / 3600); return h ? `${h}:${pad(Math.floor(t / 60) % 60)}:${pad(t % 60)}` : `${Math.floor(t / 60)}:${pad(t % 60)}`; };
 let sessIv = null;
 hooks.afterRender.push(key => {
+  if (key === 'sessao' && ui.sessScroll) { ui.sessScroll = false; requestAnimationFrame(() => { const o = $('.exc.open'); if (o) o.scrollIntoView({ block: 'start', behavior: 'smooth' }); }); }
   const on = key === 'sessao' && sessNow();
   if (on && !sessIv) sessIv = setInterval(refreshLive, 1000); else if (!on && sessIv) { clearInterval(sessIv); sessIv = null; }
 });
@@ -2918,14 +2987,13 @@ SCREENS.sessao = {
   render() {
     const s = sessNow();
     if (!s) { ui.stack = []; return SCREENS[ui.tab].render(); }
-    const exs = planExs(s.planId), doneN = exs.filter(e => exFinished(s, e)).length;
+    const exs = sessExs(s), doneN = exs.filter(e => exFinished(s, e)).length;
     const cur = (exs.find(e => !exFinished(s, e)) || {}).id;
     const openId = ui.sessOpen === -1 ? null : (ui.sessOpen && exs.some(e => e.id === ui.sessOpen) ? ui.sessOpen : cur);
     const fresh = !s.done.length && !Object.values(s.log).some(L => L.some(x => x.done));
     const plans = fresh && S.workoutPlans.length > 1 ? `<div class="nbs">${S.workoutPlans.map(pl => `<button type="button" class="chip" data-act="sessPlan" data-id="${pl.id}" aria-pressed="${pl.id === s.planId}">${esc(pl.name)}</button>`).join('')}</div>` : '';
-    const top = card(`<div style="display:flex;align-items:center;gap:16px">${ring(exs.length ? doneN / exs.length : 0, { size: 84, color: 'var(--emerald-f)', center: `<span><b class="num" style="font-size:20px;display:block">${doneN}/${exs.length}</b><span style="font-size:11px;color:var(--label2)">feitos</span></span>` })}
-      <div style="min-width:0"><span class="muted">Tempo de treino</span><div class="num big" data-out="sess.time" style="font-size:34px"></div></div></div>
-      <div class="list inset"><div class="frow"><span class="fl">Descanso</span><span style="flex:1"></span><b class="num" data-out="rest.time" style="font-size:20px"></b>${btn('Iniciar', 'timerToggle', { k: 'rest' }, 'btn-tint btn-sm', ' data-out="rest.btn"')}</div></div>${plans}`);
+    const top = `<div class="sessbar"><div class="sessbar-t"><b class="num">${doneN}/${exs.length}</b> feitos</div>${bar(exs.length ? doneN / exs.length * 100 : 0, 'var(--emerald-f)')}</div>${plans}`;
+    const changed = sessIds(s).join(',') !== sessPlanObj(s).exerciseIds.join(',');
     const cards = exs.map(e => {
       const L = sessLog(s, e), { n, reps } = parseSets(e), done = exFinished(s, e), open = e.id === openId, dn = L.filter(x => x.done).length, last = S.exLast[e.id];
       const head = `<button type="button" class="exc-h" data-act="exToggle" data-id="${e.id}" aria-expanded="${open}">${exThumb(e)}<span class="exc-t"><b>${esc(e.name)}</b><span>${done ? 'Concluído' : `${dn}/${L.length} séries · ${esc(reps)}${restSecs(e.rest) ? ` · desc. ${esc(e.rest)}` : ''}`}</span></span><span class="exc-s ${done ? 'ok' : ''}">${done ? ico('check') : ico('chev', open ? 'down' : '')}</span></button>`;
@@ -2935,16 +3003,20 @@ SCREENS.sessao = {
       const hasMedia = !!(S.exMedia[e.id] && S.exMedia[e.id].url);
       return `<section class="glass exc open ${done ? 'done' : ''}">${head}
         <div class="exc-b">
+          <div class="exc-clock"><div><span class="muted">Tempo de treino</span><b class="num" data-out="sess.time"></b></div><div><span class="muted">Descanso</span><b class="num" data-out="rest.time"></b>${btn('Iniciar', 'timerToggle', { k: 'rest' }, 'btn-tint btn-sm', ' data-out="rest.btn"')}</div></div>
           ${exDemo(e)}
           <div class="tip"><b>Como fazer certo</b><p>${esc(EX_TIPS[e.id] || 'Movimento controlado, sem impulso, amplitude completa e respiração constante.')}</p></div>
           ${last && (last.kg !== '' || last.reps) ? `<p class="muted">Última vez: ${last.kg !== '' ? esc(last.kg) + ' kg' : ''}${last.kg !== '' && last.reps ? ' × ' : ''}${last.reps ? esc(last.reps) + (timed ? '' : ' reps') : ''}</p>` : ''}
           <div class="setgrid">${rows}</div>
-          <div class="btns"><button type="button" class="btn btn-glass btn-sm" data-act="setAdd" data-id="${e.id}">${ico('plus')} Série</button><a class="btn btn-tint btn-sm" href="${esc(videoUrl(e))}" target="_blank" rel="noopener noreferrer">${ico('play')} Ver vídeo</a><button type="button" class="btn btn-glass btn-sm" data-act="exMedia" data-id="${e.id}">${hasMedia ? 'Trocar mídia' : 'Minha mídia'}</button>${done ? '' : `<button type="button" class="btn btn-glass btn-sm" data-act="exSkip" data-id="${e.id}">Pular</button>`}</div>
+          <div class="setsn"><span>Séries</span><button type="button" class="tbn" data-act="setsN" data-id="${e.id}" data-d="-1" aria-label="Uma série a menos">−</button><b class="num">${L.length}</b><button type="button" class="tbn" data-act="setsN" data-id="${e.id}" data-d="1" aria-label="Uma série a mais">+</button><button type="button" class="linkish" data-act="sessExDel" data-id="${e.id}" style="margin-left:auto;color:var(--red)">Tirar do treino</button></div>
+          <div class="btns"><a class="btn btn-tint btn-sm" href="${esc(videoUrl(e))}" target="_blank" rel="noopener noreferrer">${ico('play')} Ver vídeo</a><button type="button" class="btn btn-glass btn-sm" data-act="exMedia" data-id="${e.id}">${hasMedia ? 'Trocar mídia' : 'Minha mídia'}</button>${done ? '' : `<button type="button" class="btn btn-glass btn-sm" data-act="exSkip" data-id="${e.id}">Pular</button>`}</div>
         </div></section>`;
     }).join('');
     const nm = (S.workoutPlans.find(x => x.id === s.planId) || {}).name || '';
     return { title: 'Treino', navTitle: esc(nm.split('•')[0].trim() || 'Treino'), sub: esc(nm), right: '',
-      body: `${top}<div class="excs">${cards || grp('', empty('Ficha vazia', 'Adicione exercícios em Treinos › Fichas.'))}</div>
+      body: `${top}<div class="excs">${cards || grp('', empty('Nenhum exercício', 'Adicione um exercício abaixo.'))}</div>
+      <button type="button" class="btn btn-tint btn-block" data-act="sessLib" style="margin-top:10px">${ico('plus')} Adicionar exercício</button>
+      ${changed ? `<button type="button" class="btn btn-glass btn-block" data-act="sessSavePlan" style="margin-top:8px">Salvar essas mudanças na ficha</button>` : ''}
       <p class="muted" style="text-align:center">Dicas gerais de execução. Se sentir dor ou tiver dúvida, procure um profissional de educação física.</p>
       ${btn(`${ico('check')} Finalizar treino`, 'finishWorkout', {}, 'btn-primary btn-block')}<button type="button" class="btn btn-glass btn-block" data-act="cancelWorkout" style="margin-top:10px">Cancelar treino</button>` };
   }
@@ -3743,12 +3815,13 @@ SCREENS.trabalho = {
 function editDiscipline(id) {
   const d = id ? S.disciplines.find(x => x.id === id) : null;
   openForm({
-    title: d ? 'Editar disciplina' : 'Nova disciplina', autofocus: !d,
+    title: d ? 'Editar matéria' : 'Nova matéria', autofocus: !d,
     fields: [
-      { name: 'name', label: 'Disciplina', type: 'text', wide: true, required: true, value: d ? d.name : '', placeholder: 'Ex.: Estruturas de Dados' },
-      { name: 'prof', label: 'Professor(a)', type: 'text', value: d ? d.prof : '', placeholder: 'Opcional' }
+      { name: 'name', label: 'Matéria', type: 'text', wide: true, required: true, value: d ? d.name : '', placeholder: 'Ex.: Estruturas de Dados' },
+      { name: 'prof', label: 'Professor(a)', type: 'text', value: d ? d.prof : '', placeholder: 'Opcional' },
+      { name: 'env', label: 'Ambiente', type: 'select', value: d ? d.envId : curEnv().id, options: ensureStudy().envs.map(e => [e.id, e.name]) }
     ],
-    onSubmit: v => { if (d) Object.assign(d, { name: v.name, prof: v.prof }); else S.disciplines.push({ id: uid(), name: v.name, prof: v.prof }); },
+    onSubmit: v => { const envId = Number(v.env) || curEnv().id; if (d) Object.assign(d, { name: v.name, prof: v.prof, envId }); else S.disciplines.push({ id: uid(), name: v.name, prof: v.prof, envId }); },
     onDelete: d ? () => withUndo('Disciplina excluída', () => { S.disciplines = S.disciplines.filter(x => x.id !== id); S.studyItems = S.studyItems.filter(s => s.disciplineId !== id); }) : null,
     deleteLabel: 'Excluir disciplina e entregas'
   });
@@ -3760,16 +3833,16 @@ SCREENS.faculdade = {
   label: 'Faculdade',
   render() {
     const t = todayISO(), st = ui.seg.fstatus || 'open', discName = id => (S.disciplines.find(d => d.id === id) || {}).name || 'Faculdade';
-    const items = S.studyItems.map(s => ({ kind: 'study', id: s.id, title: s.title, date: s.date, time: s.time, done: !!s.done, tag: `${s.kind || 'Entrega'} · ${discName(s.disciplineId)}`, rep: s.rep }));
+    const items = S.studyItems.filter(inEnvItem).map(s => ({ kind: 'study', id: s.id, title: s.title, date: s.date, time: s.time, done: !!s.done, tag: `${s.kind || 'Entrega'} · ${discName(s.disciplineId)}`, rep: s.rep }));
     const open = items.filter(i => !i.done).sort(byTime), done = items.filter(i => i.done).sort(byTime).reverse();
     const late = open.filter(i => i.date && i.date < t), soon = open.filter(i => !i.date || i.date >= t);
     const g = (title, list) => list.length ? grp(title, list.map(i => itemRow(i, { showDay: true })).join('')) : '';
     const list = st === 'done' ? g('Concluídas', done) : g('Atrasadas', late) + g('Próximas', soon);
     const none = st === 'done' ? !done.length : !open.length;
     const pomo = card(`<div class="card-h"><h3>Foco</h3><span class="pill">${S.pomoSessions || 0} ${(S.pomoSessions || 0) === 1 ? 'sessão' : 'sessões'}</span></div>${timerWidget('pomo', 'foco', [[25 * 60, '25 min'], [5 * 60, '5 min'], [50 * 60, '50 min']], 'var(--violet-f)', 148)}`);
-    const discs = `<section class="grp"><h2 class="grp-h"><span>Matérias</span><button type="button" class="linkish" data-act="newDiscipline">Nova matéria</button></h2><div class="mgrid">${S.disciplines.map(matCard).join('')}<button type="button" class="mcard mcard-new" data-act="newDiscipline">${ico('plus')}<span>Nova matéria</span></button></div></section>`;
+    const discs = `<section class="grp"><h2 class="grp-h"><span>Matérias</span><button type="button" class="linkish" data-act="newDiscipline">Nova matéria</button></h2><div class="mgrid">${envDiscs().map(matCard).join('')}<button type="button" class="mcard mcard-new" data-act="newDiscipline">${ico('plus')}<span>Nova matéria</span></button></div></section>`;
     return { title: 'Faculdade', sub: late.length ? `${late.length} ${late.length === 1 ? 'entrega atrasada' : 'entregas atrasadas'}` : `${open.length} em aberto`, right: plusBtn('newStudy', 'Nova prova ou entrega'),
-      body: `${discs}${seg('fstatus', [['open', 'Em aberto'], ['done', 'Concluídas']], st)}${list}${none ? grp('', empty(st === 'done' ? 'Nada concluído ainda' : 'Sem entregas', st === 'done' ? '' : 'Toque em + para cadastrar uma prova ou trabalho.')) : ''}${pomo}` };
+      body: `${discs}${seg('fstatus', [['open', 'Em aberto'], ['done', 'Concluídas']], st)}${list}${none ? grp('', empty(st === 'done' ? 'Nada concluído ainda' : 'Sem entregas', st === 'done' ? '' : 'Toque em + para cadastrar uma prova ou trabalho.')) : ''}` };
   }
 };
 
@@ -5051,7 +5124,7 @@ SCREENS.materia = {
     const fontes = grp(`Fontes${pdfN ? ` · ${pdfN} PDF${pdfN > 1 ? 's' : ''}` : ''}`, srcs.map(srcRow).join('') + `<div class="row srcadd"><button type="button" class="btn btn-tint btn-sm" data-act="srcAdd" data-id="${d.id}">${ico('plus')} Adicionar PDF</button><button type="button" class="btn btn-glass btn-sm" data-act="srcLink" data-id="${d.id}">${ico('link')} Link</button></div>`, IS_ARTIFACT ? 'PDFs de até 20 MB ficam na nuvem do app e abrem em qualquer aparelho. Toque para abrir.' : 'Nesta versão instalada, os PDFs ficam guardados só neste aparelho.');
     const ent = grp('Provas e entregas', (open.length ? open.map(i => itemRow(i, { showDay: true })).join('') : '') + row({ lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, title: '<span style="color:var(--accent)">Nova prova ou entrega</span>', act: 'studyFor', data: { id: d.id } }));
     return { title: '', navTitle: d.name, right: `<button type="button" class="nbtn glass" data-act="discEdit" data-id="${d.id}" aria-label="Editar matéria">${ico('sliders')}</button>`,
-      body: `${hero}${cad}${fontes}${ent}<input type="file" id="srcFile" accept="application/pdf,.pdf" multiple hidden>` };
+      body: `${hero}${matTabs(d)}${(ui.seg.mtab || 'cad') === 'cad' ? cad + fontes + ent : matTabBody(d)}<input type="file" id="srcFile" accept="application/pdf,.pdf" multiple hidden>` };
   }
 };
 A.discOpen = el => push('materia', { id: Number(el.dataset.id) });
@@ -5392,6 +5465,300 @@ A.matNew = el => {
     <div class="list inset">${row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('book')}</span>`, title: 'Caderno', sub: 'Páginas, caneta, aulas e PDF por baixo', act: 'bookNewGo', data: { disc: d } })}${row({ lead: `<span class="row-ic" style="background:var(--sky-f)">${ico('doc')}</span>`, title: 'Nota de texto', sub: 'Para digitar, com listas e tabelas', act: 'noteNew', data: { ctx: 'faculdade', disc: d, kind: 'lines' } })}</div></div>`);
 };
 A.bookNewGo = el => { closeSheet(true); A.bookNew(el); };
+
+/* ============================ ESTUDOS: ambientes (Faculdade, Concurso, livre), foco (Pomodoro), ciclo, edital, revisões, questões, cartões, simulados ============================ */
+const ENV_KINDS = [['faculdade', 'Faculdade'], ['concurso', 'Concurso'], ['livre', 'Estudo livre']];
+const REV_IV = [1, 7, 30, 90];                       // revisão espaçada: 1 dia, 1 semana, 1 mês, 3 meses
+const TOPIC_ST = ['Não estudado', 'Estudado', 'Revisado', 'Dominado'];
+const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return isoOf(d); };
+const hmin = m => { m = Math.round(m || 0); const h = Math.floor(m / 60); return h ? `${h}h${m % 60 ? pad(m % 60) : ''}` : `${m} min`; };
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+
+function ensureStudy() {
+  if (!S.study || typeof S.study !== 'object') S.study = {};
+  const st = S.study;
+  ['envs', 'sessions', 'topics', 'q', 'cards', 'mocks'].forEach(k => { if (!Array.isArray(st[k])) st[k] = []; });
+  if (!st.envs.length) st.envs.push({ id: uid(), name: 'Faculdade', kind: 'faculdade', exam: '', goalH: 10, cycle: [], cycleDone: {} });
+  st.envs.forEach(e => { if (!Array.isArray(e.cycle)) e.cycle = []; if (!e.cycleDone || typeof e.cycleDone !== 'object') e.cycleDone = {}; });
+  if (!st.envs.some(e => e.id === st.cur)) st.cur = st.envs[0].id;
+  const fac = (st.envs.find(e => e.kind === 'faculdade') || st.envs[0]).id;
+  S.disciplines.forEach(d => { if (!st.envs.some(e => e.id === d.envId)) d.envId = fac; });
+  if (!st.pomo || typeof st.pomo !== 'object') st.pomo = {};
+  const dp = { focus: 25, brk: 5, long: 15, every: 4, discId: null, phase: 'focus', count: 0, endAt: 0, left: 0 }; // completa sem trocar o objeto (quem já pegou a referência continua valendo)
+  Object.keys(dp).forEach(k => { if (st.pomo[k] === undefined) st.pomo[k] = dp[k]; });
+  if (!(st.dayGoal > 0)) st.dayGoal = 120;
+  return st;
+}
+const curEnv = () => { const st = ensureStudy(); return st.envs.find(e => e.id === st.cur); };
+const envOf = d => ensureStudy().envs.find(e => e.id === (d && d.envId));
+const envDiscs = (env = curEnv()) => S.disciplines.filter(d => d.envId === env.id);
+const inEnvItem = it => { const d = S.disciplines.find(x => x.id === it.disciplineId); return !d ? curEnv().kind === 'faculdade' : d.envId === curEnv().id; };
+const discSess = id => ensureStudy().sessions.filter(s => s.discId === id);
+const discQ = id => { const L = ensureStudy().q.filter(x => x.discId === id); return { n: L.reduce((a, x) => a + x.n, 0), ok: L.reduce((a, x) => a + x.ok, 0) }; };
+const discTopics = id => ensureStudy().topics.filter(t => t.discId === id);
+const topicQ = id => { const L = ensureStudy().q.filter(x => x.topicId === id); return { n: L.reduce((a, x) => a + x.n, 0), ok: L.reduce((a, x) => a + x.ok, 0) }; };
+const weekStart = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return isoOf(d); };
+const envMin = (env, from) => ensureStudy().sessions.filter(s => s.envId === env.id && (!from || s.date >= from)).reduce((a, s) => a + s.min, 0);
+const dayMin = iso => ensureStudy().sessions.filter(s => s.date === iso).reduce((a, s) => a + s.min, 0);
+const discNameOf = id => (S.disciplines.find(d => d.id === id) || {}).name || 'Geral';
+
+/* ---------- registrar tempo de estudo (foco ou manual) ---------- */
+function logStudy(discId, min, date = todayISO(), kind = 'foco') {
+  if (!(min > 0)) return; const st = ensureStudy(), d = S.disciplines.find(x => x.id === discId), env = d ? envOf(d) : curEnv();
+  st.sessions.push({ id: uid(), discId: d ? d.id : null, envId: env.id, date, min: Math.round(min), kind, t: Date.now() });
+  if (st.sessions.length > 4000) st.sessions.splice(0, st.sessions.length - 4000);
+  S.pomoLog = S.pomoLog || {}; S.pomoLog[date] = (S.pomoLog[date] || 0) + Math.round(min); // conta na nota de Vida
+  if (kind === 'foco') S.pomoSessions = (S.pomoSessions || 0) + 1;
+  if (d && env.cycle.some(c => c.discId === d.id)) env.cycleDone[d.id] = (env.cycleDone[d.id] || 0) + Math.round(min);
+}
+
+/* ============================ FOCO (Pomodoro) ============================ */
+const focusT = Timer('pomo', 25 * 60, () => focusPhaseEnd(false));
+const P = () => ensureStudy().pomo;
+const phaseSecs = ph => (ph === 'focus' ? P().focus : ph === 'long' ? P().long : P().brk) * 60;
+function focusPhaseEnd(silent) {
+  const p = P();
+  if (p.phase === 'focus') { logStudy(p.discId, p.focus); p.count++; p.phase = p.count % p.every ? 'break' : 'long'; if (!silent) toast(`Foco de ${p.focus} min salvo${p.discId ? ' em ' + discNameOf(p.discId) : ''}. Hora da pausa.`); }
+  else { p.phase = 'focus'; if (!silent) toast('Pausa terminada. Bora focar!'); }
+  p.endAt = 0; p.left = 0; focusT.total = focusT.remain = phaseSecs(p.phase); commit();
+}
+OUT['pomo.time'] = () => mmss(focusT.left());
+OUT['pomo.ring'] = () => RING_C(focusT.total ? focusT.left() / focusT.total : 0, 6);
+OUT['pomo.btn'] = () => ({ html: focusT.running ? `${ico('pause')} Pausar` : `${ico('play')} ${focusT.left() < focusT.total && focusT.left() > 0 ? 'Continuar' : P().phase === 'focus' ? 'Começar foco' : 'Começar pausa'}` });
+OUT['pomo.today'] = () => hmin(dayMin(todayISO()));
+A.focusToggle = () => {
+  const p = P();
+  if (focusT.running) { focusT.pause(); p.endAt = 0; p.left = focusT.left(); }
+  else { focusT.start(); p.endAt = Date.now() + focusT.left() * 1000; p.left = 0; }
+  save(); render();
+};
+A.focusSkip = () => { focusT.stop(); const p = P(); if (p.phase === 'focus') { p.phase = 'break'; } else p.phase = 'focus'; p.endAt = 0; p.left = 0; focusT.total = focusT.remain = phaseSecs(p.phase); commit(); };
+A.focusEnd = () => { // encerra o foco antes do fim e salva o tempo feito
+  const p = P(), done = Math.floor((focusT.total - focusT.left()) / 60); focusT.stop();
+  if (p.phase === 'focus' && done >= 1) { logStudy(p.discId, done); toast(`${done} min salvos${p.discId ? ' em ' + discNameOf(p.discId) : ''}`); }
+  p.phase = 'focus'; p.endAt = 0; p.left = 0; focusT.total = focusT.remain = phaseSecs('focus'); commit();
+};
+A.focusPreset = el => { const [f, b] = el.dataset.p.split('/').map(Number), p = P(); p.focus = f; p.brk = b; p.long = Math.max(b * 3, 15); if (!focusT.running) { focusT.total = focusT.remain = phaseSecs(p.phase); p.left = 0; } commit(); };
+LIVE.focusDisc = el => { P().discId = Number(el.value) || null; save(); };
+A.focusGoal = () => openForm({ title: 'Meta de estudo por dia', fields: [{ name: 'm', label: 'Minutos por dia', type: 'number', step: '5', min: 10, value: ensureStudy().dayGoal }], onSubmit: v => { const m = Number(v.m); if (!(m > 0)) return 'Coloque os minutos'; ensureStudy().dayGoal = Math.round(m); } });
+A.studyGo = el => { const id = Number(el.dataset.id) || null; P().discId = id; if (P().phase !== 'focus') { P().phase = 'focus'; focusT.set(phaseSecs('focus')); } if (!focusT.running) A.focusToggle(); else { save(); render(); } toast(`Foco em ${discNameOf(id)}`); };
+/* volta a contar depois de recarregar o app */
+(function resumeFocus() { try { const p = P(); focusT.total = phaseSecs(p.phase); if (p.endAt) { const l = Math.ceil((p.endAt - Date.now()) / 1000); if (l > 0) { focusT.remain = l; focusT.start(); } else focusPhaseEnd(true); } else focusT.remain = p.left > 0 ? Math.min(p.left, focusT.total) : focusT.total; } catch (e) {} })();
+
+function focusCard() {
+  const p = P(), today = dayMin(todayISO()), goal = ensureStudy().dayGoal, discs = S.disciplines, ph = p.phase;
+  const byDisc = {}; ensureStudy().sessions.filter(s => s.date === todayISO()).forEach(s => { byDisc[s.discId || 0] = (byDisc[s.discId || 0] || 0) + s.min; });
+  const parts = Object.entries(byDisc).sort((a, b) => b[1] - a[1]);
+  const opts = `<option value="">Sem matéria</option>${ensureStudy().envs.map(env => { const L = discs.filter(d => d.envId === env.id); return L.length ? `<optgroup label="${esc(env.name)}">${L.map(d => `<option value="${d.id}"${d.id === p.discId ? ' selected' : ''}>${esc(d.name)}</option>`).join('')}</optgroup>` : ''; }).join('')}`;
+  const color = ph === 'focus' ? 'var(--violet-f)' : 'var(--emerald-f)';
+  return card(`<div class="card-h"><h3>Foco</h3><button type="button" class="pill" data-act="focusGoal" aria-label="Mudar meta diária">${hmin(today)} de ${hmin(goal)} hoje</button></div>
+    <div class="focus">
+      ${ring(focusT.total ? focusT.left() / focusT.total : 0, { size: 150, stroke: 7, color, outKey: 'pomo.ring', center: `<span><b class="num" data-out="pomo.time" style="font-size:36px;display:block">${mmss(focusT.left())}</b><span class="muted" style="font-size:12.5px">${ph === 'focus' ? `Foco · ${p.count % p.every + 1}º de ${p.every}` : ph === 'long' ? 'Pausa longa' : 'Pausa'}</span></span>` })}
+      <div class="focus-r">
+        <label class="focus-sel"><span class="muted">Estudando</span><select data-live="focusDisc" aria-label="Matéria do foco">${opts}</select></label>
+        <div class="btns">${btn(`${ico('play')} Começar foco`, 'focusToggle', {}, 'btn-primary', ' data-out="pomo.btn"')}<button type="button" class="btn btn-glass" data-act="focusSkip">${ph === 'focus' ? 'Pular para pausa' : 'Pular pausa'}</button>${ph === 'focus' ? `<button type="button" class="btn btn-glass" data-act="focusEnd">Encerrar e salvar</button>` : ''}</div>
+        <div class="nbs">${[[25, 5], [50, 10], [90, 15]].map(([f, b]) => `<button type="button" class="chip" data-act="focusPreset" data-p="${f}/${b}" aria-pressed="${p.focus === f && p.brk === b}">${f}/${b}</button>`).join('')}<button type="button" class="chip" data-act="studyLog">+ Registrar estudo</button></div>
+      </div>
+    </div>
+    ${bar(pct(today, goal), 'var(--violet-f)')}
+    ${parts.length ? `<div class="fparts">${parts.map(([id, m]) => `<span><i style="background:${id !== '0' ? discTint(S.disciplines.find(d => d.id === Number(id)) || {}) : 'var(--label3)'}"></i>${esc(id !== '0' ? discNameOf(Number(id)) : 'Sem matéria')} <b>${hmin(m)}</b></span>`).join('')}</div>` : ''}`, 'focuscard');
+}
+
+/* ---------- registrar estudo feito fora do timer (com questões) ---------- */
+A.studyLog = el => {
+  const did = Number(el && el.dataset.id) || P().discId || '';
+  openForm({ title: 'Registrar estudo', submit: 'Salvar',
+    fields: [{ name: 'd', label: 'Matéria', type: 'select', value: did, options: [['', 'Sem matéria'], ...S.disciplines.map(d => [d.id, `${d.name} · ${(envOf(d) || {}).name || ''}`])] },
+      { name: 'min', label: 'Minutos estudados', type: 'number', step: '5', min: 0, value: '' }, { name: 'qn', label: 'Questões feitas', type: 'number', step: '1', min: 0, value: '' },
+      { name: 'qok', label: 'Acertos', type: 'number', step: '1', min: 0, value: '' }, { name: 'date', label: 'Data', type: 'date', value: todayISO() }],
+    onSubmit: v => { const d = Number(v.d) || null, m = Number(v.min) || 0, n = Math.round(Number(v.qn) || 0), ok = Math.round(Number(v.qok) || 0);
+      if (!m && !n) return 'Coloque os minutos ou as questões'; if (ok > n) return 'Acertos não pode passar das questões'; if (n && !d) return 'Para salvar questões, escolha a matéria';
+      if (m) logStudy(d, m, v.date || todayISO(), 'manual'); if (n) ensureStudy().q.push({ id: uid(), discId: d, topicId: null, date: v.date || todayISO(), n, ok }); }
+  });
+};
+
+/* ============================ AMBIENTES ============================ */
+function envChips() {
+  const st = ensureStudy();
+  return `<div class="nbs envchips" role="tablist" aria-label="Ambientes de estudo">${st.envs.map(e => `<button type="button" class="chip" role="tab" data-act="envSel" data-id="${e.id}" aria-pressed="${e.id === st.cur}">${esc(e.name)}</button>`).join('')}<button type="button" class="chip" data-act="envNew" aria-label="Novo ambiente">${ico('plus')} Ambiente</button></div>`;
+}
+A.envSel = el => { ensureStudy().cur = Number(el.dataset.id); commit(); };
+function editEnv(env) {
+  openForm({ title: env ? 'Ambiente de estudo' : 'Novo ambiente', autofocus: !env, submit: env ? 'Salvar' : 'Criar',
+    intro: env ? '' : 'Ex.: um concurso, um curso de inglês, uma certificação. Cada ambiente tem as próprias matérias, ciclo e metas.',
+    fields: [{ name: 'name', label: 'Nome', type: 'text', wide: true, required: true, value: env ? env.name : '', placeholder: 'Ex.: Concurso Banco do Brasil' },
+      { name: 'kind', label: 'Tipo', type: 'select', value: env ? env.kind : 'concurso', options: ENV_KINDS },
+      { name: 'exam', label: 'Data da prova', type: 'date', value: env ? env.exam : '' },
+      { name: 'goalH', label: 'Meta de horas por semana', type: 'number', step: '1', min: 0, value: env ? env.goalH : 15 }],
+    onSubmit: v => { const o = { name: v.name.trim(), kind: v.kind, exam: v.exam || '', goalH: Number(v.goalH) || 0 };
+      if (env) Object.assign(env, o); else { const e = { id: uid(), ...o, cycle: [], cycleDone: {} }; ensureStudy().envs.push(e); ensureStudy().cur = e.id; } },
+    onDelete: env && ensureStudy().envs.length > 1 ? () => { const st = ensureStudy(), to = st.envs.find(e => e.id !== env.id);
+      withUndo(`Ambiente “${env.name}” apagado (matérias foram para ${to.name})`, () => { S.disciplines.forEach(d => { if (d.envId === env.id) d.envId = to.id; }); st.sessions.forEach(s => { if (s.envId === env.id) s.envId = to.id; }); st.mocks = st.mocks.filter(m => m.envId !== env.id); st.envs = st.envs.filter(e => e.id !== env.id); st.cur = to.id; }); } : null,
+    deleteLabel: 'Apagar ambiente'
+  });
+}
+A.envNew = () => editEnv(null);
+A.envEdit = () => editEnv(curEnv());
+
+/* ============================ TELA ESTUDOS ============================ */
+function envHero(env) {
+  const wk = envMin(env, weekStart()), goal = (env.goalH || 0) * 60, discs = envDiscs(env), tops = ensureStudy().topics.filter(t => discs.some(d => d.id === t.discId));
+  const q = discs.reduce((a, d) => { const x = discQ(d.id); a.n += x.n; a.ok += x.ok; return a; }, { n: 0, ok: 0 });
+  const left = env.exam ? Math.ceil((new Date(env.exam + 'T12:00:00') - new Date(todayISO() + 'T12:00:00')) / 864e5) : null;
+  const next = cycleNext(env);
+  return card(`<div class="card-h"><h3>${esc(env.name)}</h3><button type="button" class="pill" data-act="envEdit">${ico('sliders')} Ajustes</button></div>
+    ${left != null ? `<div class="countdown"><b class="num">${left > 0 ? left : left === 0 ? 'Hoje' : '—'}</b><span>${left > 0 ? (left === 1 ? 'dia para a prova' : 'dias para a prova') : left === 0 ? 'é o dia da prova' : 'prova já passou'} · ${dmy(new Date(env.exam + 'T12:00:00'))}</span></div>` : ''}
+    <div class="frow" style="padding:0"><span class="muted">Semana: <b class="num" style="color:var(--label)">${hmin(wk)}</b>${goal ? ` de ${hmin(goal)}` : ''}</span></div>${goal ? bar(pct(wk, goal), 'var(--violet-f)') : ''}
+    <div class="stats3"><button type="button" data-act="statTab" data-t="edital"><b class="num">${pct(tops.filter(t => t.st > 0).length, tops.length)}%</b><span>do edital</span></button><button type="button" data-act="statTab" data-t="quest"><b class="num">${q.n ? pct(q.ok, q.n) + '%' : '—'}</b><span>de acerto${q.n ? ` (${q.n})` : ''}</span></button><div><b class="num">${hmin(envMin(env))}</b><span>no total</span></div></div>
+    ${discs.length ? `<button type="button" class="btn btn-primary btn-block studygo" data-act="studyGo" data-id="${next ? next.id : ''}">${ico('play')} Estudar agora${next ? ` · ${esc(next.name)}` : ''}</button>` : ''}`);
+}
+A.statTab = el => { ui.seg.mtab = el.dataset.t; const d = envDiscs()[0]; if (d) push('materia', { id: d.id }); };
+
+/* ciclo de estudos: cada matéria tem minutos por volta; termina a volta, recomeça */
+function cycleNext(env) { const c = env.cycle.filter(x => S.disciplines.some(d => d.id === x.discId)); if (!c.length) return envDiscs(env)[0] || null; const nx = c.find(x => (env.cycleDone[x.discId] || 0) < x.min) || c[0]; return S.disciplines.find(d => d.id === nx.discId); }
+function cycleHTML(env) {
+  const c = env.cycle.filter(x => S.disciplines.some(d => d.id === x.discId));
+  if (!c.length) return grp('Ciclo de estudos', row({ lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, title: '<span style="color:var(--accent)">Montar ciclo de estudos</span>', sub: 'Divide o tempo entre as matérias pelo peso de cada uma', act: 'cycleEdit' }));
+  const tot = c.reduce((a, x) => a + x.min, 0), done = c.reduce((a, x) => a + Math.min(x.min, env.cycleDone[x.discId] || 0), 0), all = done >= tot;
+  return grp(`Ciclo de estudos · ${pct(done, tot)}%`, c.map(x => { const d = S.disciplines.find(y => y.id === x.discId), m = env.cycleDone[x.discId] || 0, ok = m >= x.min;
+    return `<div class="row cyc${ok ? ' done' : ''}"><span class="cyc-dot" style="background:${discTint(d)}"></span><div class="row-main"><span class="row-t">${esc(d.name)}</span><span class="row-s">${hmin(Math.min(m, x.min))} de ${hmin(x.min)}</span>${bar(pct(m, x.min), discTint(d))}</div><button type="button" class="btn ${ok ? 'btn-glass' : 'btn-tint'} btn-sm" data-act="studyGo" data-id="${d.id}">${ok ? ico('check') : ico('play')}</button></div>`; }).join('')
+    + (all ? row({ title: '<b style="color:var(--green)">Volta completa! Recomeçar o ciclo</b>', act: 'cycleReset' }) : ''), 'Toque no play para focar na matéria. O tempo do foco entra aqui sozinho.', `<button type="button" class="more" data-act="cycleEdit">Editar</button>`);
+}
+A.cycleEdit = () => {
+  const env = curEnv(), discs = envDiscs(env); if (!discs.length) { toast('Crie as matérias primeiro'); return; }
+  openForm({ title: 'Ciclo de estudos', intro: 'Minutos de cada matéria por volta do ciclo. Dê mais tempo às matérias de maior peso ou mais difíceis; 0 tira do ciclo.',
+    fields: discs.map(d => ({ name: 'm' + d.id, label: d.name, type: 'number', step: '15', min: 0, value: (env.cycle.find(x => x.discId === d.id) || {}).min || 60 })),
+    onSubmit: v => { env.cycle = discs.map(d => ({ discId: d.id, min: Math.round(Number(v['m' + d.id]) || 0) })).filter(x => x.min > 0); } });
+};
+A.cycleReset = () => { curEnv().cycleDone = {}; commit(); toast('Nova volta do ciclo'); };
+
+/* revisões que vencem hoje (todas as matérias do ambiente) */
+function revisionsHTML(env) {
+  const t = todayISO(), ids = envDiscs(env).map(d => d.id), due = ensureStudy().topics.filter(x => ids.includes(x.discId) && x.next && x.next <= t).sort((a, b) => a.next.localeCompare(b.next));
+  if (!due.length) return '';
+  return grp(`Revisões de hoje · ${due.length}`, due.slice(0, 12).map(x => row({ lead: `<span class="cyc-dot" style="background:${discTint(S.disciplines.find(d => d.id === x.discId))}"></span>`, title: esc(x.name), sub: `${esc(discNameOf(x.discId))} · ${x.next < t ? `<span style="color:var(--red)">atrasada desde ${dmy(new Date(x.next + 'T12:00:00'))}</span>` : `${x.lvl + 1}ª revisão`}`, trail: `<button type="button" class="btn btn-tint btn-sm" data-act="topRev" data-id="${x.id}">Revisei</button>` })).join(''), 'Revisão espaçada: 1 dia, 1 semana, 1 mês e 3 meses depois de estudar.');
+}
+
+/* desempenho: horas por dia (14 dias) e acerto por matéria */
+function perfHTML(env) {
+  const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(isoOf(d)); }
+  const S2 = ensureStudy().sessions.filter(s => s.envId === env.id), v = days.map(d => S2.filter(s => s.date === d).reduce((a, s) => a + s.min, 0)), max = Math.max(60, ...v);
+  const cols = days.map((d, i) => `<div class="pcol" title="${dmy(new Date(d + 'T12:00:00'))}: ${hmin(v[i])}"><i style="height:${Math.max(v[i] ? 4 : 0, v[i] / max * 100)}%"></i><span>${i % 2 ? '' : Number(d.slice(8))}</span></div>`).join('');
+  const acc = envDiscs(env).map(d => ({ d, ...discQ(d.id) })).filter(x => x.n).sort((a, b) => pct(a.ok, a.n) - pct(b.ok, b.n));
+  return card(`<div class="card-h"><h3>Desempenho</h3><span class="pill">${hmin(v.reduce((a, b) => a + b, 0))} em 14 dias</span></div>
+    <div class="pchart" role="img" aria-label="Horas de estudo nos últimos 14 dias">${cols}</div>
+    ${acc.length ? `<div class="accl"><span class="muted">Acerto por matéria (pior primeiro)</span>${acc.map(x => `<button type="button" class="accr" data-act="discOpenQ" data-id="${x.d.id}"><span>${esc(x.d.name)}</span>${bar(pct(x.ok, x.n), pct(x.ok, x.n) >= 70 ? 'var(--emerald-f)' : pct(x.ok, x.n) >= 50 ? 'var(--amber-f, #f59e0b)' : 'var(--red)')}<b class="num">${pct(x.ok, x.n)}%</b></button>`).join('')}</div>` : '<p class="muted" style="font-size:13px">Registre questões para ver o acerto por matéria.</p>'}`);
+}
+A.discOpenQ = el => { ui.seg.mtab = 'quest'; push('materia', { id: Number(el.dataset.id) }); };
+
+/* simulados */
+function mocksHTML(env) {
+  const L = ensureStudy().mocks.filter(m => m.envId === env.id).sort((a, b) => b.date.localeCompare(a.date));
+  return grp('Simulados', L.map(m => row({ title: esc(m.name), sub: `${dmy(new Date(m.date + 'T12:00:00'))} · ${m.ok} de ${m.n}`, trail: `<b class="num" style="color:${pct(m.ok, m.n) >= 70 ? 'var(--green)' : 'var(--label)'}">${pct(m.ok, m.n)}%</b>`, act: 'mockEdit', data: { id: m.id } })).join('')
+    + row({ lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, title: '<span style="color:var(--accent)">Registrar simulado</span>', act: 'mockEdit' }), L.length > 1 ? `Média: ${pct(L.reduce((a, m) => a + m.ok, 0), L.reduce((a, m) => a + m.n, 0))}%` : '');
+}
+A.mockEdit = el => {
+  const st = ensureStudy(), m = el && el.dataset.id ? st.mocks.find(x => x.id === Number(el.dataset.id)) : null;
+  openForm({ title: m ? 'Simulado' : 'Novo simulado', fields: [{ name: 'name', label: 'Nome', type: 'text', wide: true, required: true, value: m ? m.name : '', placeholder: 'Ex.: Simulado 1 · Cebraspe' }, { name: 'date', label: 'Data', type: 'date', value: m ? m.date : todayISO() }, { name: 'n', label: 'Questões', type: 'number', step: '1', min: 1, value: m ? m.n : '' }, { name: 'ok', label: 'Acertos', type: 'number', step: '1', min: 0, value: m ? m.ok : '' }],
+    onSubmit: v => { const n = Math.round(Number(v.n) || 0), ok = Math.round(Number(v.ok) || 0); if (!n) return 'Coloque o número de questões'; if (ok > n) return 'Acertos não pode passar das questões'; const o = { name: v.name, date: v.date || todayISO(), n, ok }; if (m) Object.assign(m, o); else st.mocks.push({ id: uid(), envId: curEnv().id, ...o }); },
+    onDelete: m ? () => withUndo('Simulado apagado', () => { st.mocks = st.mocks.filter(x => x.id !== m.id); }) : null });
+};
+
+function cardsDueN(ids) { const t = todayISO(); return ensureStudy().cards.filter(c => ids.includes(c.discId) && (!c.due || c.due <= t)).length; }
+
+/* a aba Estudos: o ambiente Faculdade mantém entregas e provas; Concurso e livre ganham o painel completo */
+const _facRender = SCREENS.faculdade.render;
+SCREENS.faculdade.label = 'Estudos';
+SCREENS.faculdade.render = function () {
+  const env = curEnv(), chips = envChips();
+  if (env.kind === 'faculdade') { const r = _facRender.call(this); r.title = 'Estudos'; r.body = chips + envHero(env) + focusCard() + cycleHTML(env) + revisionsHTML(env) + r.body + perfHTML(env); return r; }
+  const discs = envDiscs(env), ids = discs.map(d => d.id), due = cardsDueN(ids);
+  const mats = `<section class="grp"><h2 class="grp-h"><span>Matérias</span><button type="button" class="linkish" data-act="newDiscipline">Nova matéria</button></h2><div class="mgrid">${discs.map(matCard).join('')}<button type="button" class="mcard mcard-new" data-act="newDiscipline">${ico('plus')}<span>Nova matéria</span></button></div></section>`;
+  const fc = due ? grp('', row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('book')}</span>`, title: `Revisar ${due} ${due === 1 ? 'cartão' : 'cartões'}`, sub: 'Flashcards com repetição espaçada', act: 'cardsReview', data: { scope: 'env' } })) : '';
+  return { title: 'Estudos', sub: esc(env.name), right: plusBtn('studyLog', 'Registrar estudo'),
+    body: `${chips}${envHero(env)}${focusCard()}${revisionsHTML(env)}${fc}${cycleHTML(env)}${mats}${perfHTML(env)}${mocksHTML(env)}` };
+};
+
+/* ============================ MATÉRIA: Edital, Questões, Cartões ============================ */
+function matTabs(d) { const t = ui.seg.mtab || 'cad', due = cardsDueN([d.id]); return seg('mtab', [['cad', 'Cadernos'], ['edital', 'Edital'], ['quest', 'Questões'], ['cards', due ? `Cartões · ${due}` : 'Cartões']], t); }
+function matTabBody(d) {
+  const t = ui.seg.mtab, st = ensureStudy();
+  if (t === 'edital') {
+    const L = discTopics(d.id), done = L.filter(x => x.st > 0).length;
+    return `${L.length ? `<div class="frow" style="padding:4px 2px"><span class="muted">${done} de ${L.length} tópicos estudados</span></div>${bar(pct(done, L.length), discTint(d))}` : ''}
+      ${grp('Tópicos do edital', L.map(x => { const q = topicQ(x.id); return `<div class="row top"><button type="button" class="topst st${x.st}" data-act="topSt" data-id="${x.id}" aria-label="${TOPIC_ST[x.st]}: tocar para mudar">${['', '◐', '●', '★'][x.st]}</button><button type="button" class="row-main" data-act="topEdit" data-id="${x.id}" style="border:0;background:none;text-align:left;color:inherit"><span class="row-t">${esc(x.name)}</span><span class="row-s">${TOPIC_ST[x.st]}${x.next ? ` · revisar ${x.next <= todayISO() ? '<b style="color:var(--orange)">hoje</b>' : dmy(new Date(x.next + 'T12:00:00'))}` : ''}${q.n ? ` · ${pct(q.ok, q.n)}% (${q.n} q.)` : ''}</span></button></div>`; }).join('')
+        + row({ lead: `<span style="color:var(--accent)">${ico('plus')}</span>`, title: '<span style="color:var(--accent)">Adicionar tópicos</span>', sub: 'Cole vários de uma vez, um por linha', act: 'topAdd', data: { id: d.id } }), 'Toque no círculo para marcar: estudado → revisado → dominado. Ao marcar “estudado”, as revisões são agendadas sozinhas.')}`;
+  }
+  if (t === 'quest') {
+    const L = st.q.filter(x => x.discId === d.id).sort((a, b) => b.date.localeCompare(a.date)), q = discQ(d.id), tops = discTopics(d.id).map(x => ({ x, ...topicQ(x.id) })).filter(x => x.n).sort((a, b) => pct(a.ok, a.n) - pct(b.ok, b.n));
+    return `${card(`<div class="stats3"><div><b class="num">${q.n}</b><span>questões</span></div><div><b class="num">${q.ok}</b><span>acertos</span></div><div><b class="num">${q.n ? pct(q.ok, q.n) + '%' : '—'}</b><span>acerto</span></div></div>${btn(`${ico('plus')} Registrar questões`, 'qAdd', { id: d.id }, 'btn-primary btn-block')}`)}
+      ${tops.length ? grp('Tópicos mais fracos', tops.slice(0, 6).map(x => `<div class="row"><div class="row-main"><span class="row-t">${esc(x.x.name)}</span>${bar(pct(x.ok, x.n), pct(x.ok, x.n) >= 70 ? 'var(--emerald-f)' : 'var(--red)')}</div><b class="num">${pct(x.ok, x.n)}%</b></div>`).join('')) : ''}
+      ${L.length ? grp('Histórico', L.slice(0, 40).map(x => row({ title: `${x.ok} de ${x.n} · <b>${pct(x.ok, x.n)}%</b>`, sub: `${dmy(new Date(x.date + 'T12:00:00'))}${x.topicId ? ' · ' + esc((st.topics.find(y => y.id === x.topicId) || {}).name || '') : ''}`, act: 'qEdit', data: { id: x.id } })).join('')) : ''}`;
+  }
+  if (t === 'cards') {
+    const L = st.cards.filter(c => c.discId === d.id), due = cardsDueN([d.id]);
+    return `${card(`<div class="stats3"><div><b class="num">${L.length}</b><span>cartões</span></div><div><b class="num">${due}</b><span>para hoje</span></div><div><b class="num">${L.filter(c => (c.iv || 0) >= 21).length}</b><span>firmes</span></div></div>
+      <div class="btns">${due ? btn(`${ico('play')} Revisar ${due}`, 'cardsReview', { scope: 'disc', id: d.id }, 'btn-primary') : ''}${btn(`${ico('plus')} Novo cartão`, 'cardEdit', { disc: d.id }, 'btn-tint')}</div>`)}
+      ${L.length ? grp('Cartões', L.map(c => row({ title: esc(c.f), sub: c.due && c.due > todayISO() ? `próxima ${dmy(new Date(c.due + 'T12:00:00'))}` : 'para revisar', act: 'cardEdit', data: { id: c.id } })).join('')) : grp('', empty('Nenhum cartão', 'Crie perguntas e respostas curtas: o app mostra cada uma no dia certo para você não esquecer.'))}`;
+  }
+  return '';
+}
+/* edital */
+A.topAdd = el => { const d = Number(el.dataset.id); openForm({ title: 'Tópicos do edital', fields: [{ name: 't', label: 'Um tópico por linha', type: 'textarea', rows: 8, placeholder: 'Ex.:\nPolítica monetária\nOferta e demanda de moeda\nTaxa Selic' }],
+  onSubmit: v => { const L = String(v.t || '').split(/\n+/).map(x => x.replace(/^[\s\-•*\d.)]+/, '').trim()).filter(Boolean); if (!L.length) return 'Escreva pelo menos um tópico'; L.forEach(name => ensureStudy().topics.push({ id: uid(), discId: d, name, st: 0, lvl: 0, next: '' })); setTimeout(() => toast(`${L.length} ${L.length === 1 ? 'tópico adicionado' : 'tópicos adicionados'}`), 50); } }); };
+A.topSt = el => { const x = ensureStudy().topics.find(y => y.id === Number(el.dataset.id)); if (!x) return; x.st = (x.st + 1) % 4;
+  if (x.st === 1) { x.lvl = 0; x.next = addDays(todayISO(), REV_IV[0]); } if (x.st === 3) x.next = ''; if (x.st === 0) { x.next = ''; x.lvl = 0; } commit(); };
+A.topRev = el => { const x = ensureStudy().topics.find(y => y.id === Number(el.dataset.id)); if (!x) return; x.lvl = (x.lvl || 0) + 1; if (x.st < 2) x.st = 2;
+  if (x.lvl >= REV_IV.length) { x.next = ''; x.st = 3; toast(`“${x.name}” dominado`); } else { x.next = addDays(todayISO(), REV_IV[x.lvl]); toast(`Próxima revisão em ${REV_IV[x.lvl]} ${REV_IV[x.lvl] === 1 ? 'dia' : 'dias'}`); } commit(); };
+A.topEdit = el => { const st = ensureStudy(), x = st.topics.find(y => y.id === Number(el.dataset.id)); if (!x) return;
+  openForm({ title: 'Tópico', fields: [{ name: 'name', label: 'Tópico', type: 'text', wide: true, required: true, value: x.name }, { name: 'st', label: 'Situação', type: 'select', value: x.st, options: TOPIC_ST.map((l, i) => [i, l]) }, { name: 'next', label: 'Próxima revisão', type: 'date', value: x.next || '' }],
+    onSubmit: v => { x.name = v.name; x.st = Number(v.st); x.next = x.st === 3 ? '' : v.next || (x.st === 1 && !x.next ? addDays(todayISO(), 1) : ''); },
+    onDelete: () => withUndo('Tópico apagado', () => { st.topics = st.topics.filter(y => y.id !== x.id); }) }); };
+/* questões */
+function qForm(d, x) {
+  const tops = discTopics(d);
+  openForm({ title: x ? 'Questões' : 'Registrar questões', fields: [{ name: 'n', label: 'Questões feitas', type: 'number', step: '1', min: 1, value: x ? x.n : '' }, { name: 'ok', label: 'Acertos', type: 'number', step: '1', min: 0, value: x ? x.ok : '' },
+    ...(tops.length ? [{ name: 'tp', label: 'Tópico', type: 'select', value: x ? x.topicId || '' : '', options: [['', 'Vários / não sei'], ...tops.map(t => [t.id, t.name])] }] : []), { name: 'date', label: 'Data', type: 'date', value: x ? x.date : todayISO() }],
+    onSubmit: v => { const n = Math.round(Number(v.n) || 0), ok = Math.round(Number(v.ok) || 0); if (!n) return 'Coloque quantas questões'; if (ok > n) return 'Acertos não pode passar das questões';
+      const o = { n, ok, topicId: Number(v.tp) || null, date: v.date || todayISO() }; if (x) Object.assign(x, o); else ensureStudy().q.push({ id: uid(), discId: d, ...o });
+      if (o.topicId) { const t = ensureStudy().topics.find(y => y.id === o.topicId); if (t && !t.st) { t.st = 1; t.lvl = 0; t.next = addDays(todayISO(), 1); } } },
+    onDelete: x ? () => withUndo('Registro apagado', () => { const st = ensureStudy(); st.q = st.q.filter(y => y.id !== x.id); }) : null });
+}
+A.qAdd = el => qForm(Number(el.dataset.id), null);
+A.qEdit = el => { const x = ensureStudy().q.find(y => y.id === Number(el.dataset.id)); if (x) qForm(x.discId, x); };
+/* cartões (repetição espaçada) */
+A.cardEdit = el => {
+  const st = ensureStudy(), c = el.dataset.id ? st.cards.find(x => x.id === Number(el.dataset.id)) : null, disc = c ? c.discId : Number(el.dataset.disc);
+  openForm({ title: c ? 'Cartão' : 'Novo cartão', fields: [{ name: 'f', label: 'Pergunta (frente)', type: 'textarea', rows: 3, value: c ? c.f : '' }, { name: 'b', label: 'Resposta (verso)', type: 'textarea', rows: 4, value: c ? c.b : '' }], submit: c ? 'Salvar' : 'Criar',
+    onSubmit: v => { const f = String(v.f || '').trim(), b = String(v.b || '').trim(); if (!f || !b) return 'Preencha a pergunta e a resposta'; if (c) Object.assign(c, { f, b }); else st.cards.push({ id: uid(), discId: disc, f, b, due: '', iv: 0, ef: 2.5, reps: 0 }); },
+    onDelete: c ? () => withUndo('Cartão apagado', () => { st.cards = st.cards.filter(x => x.id !== c.id); }) : null });
+};
+let review = null;
+A.cardsReview = el => {
+  const t = todayISO(), ids = el.dataset.scope === 'disc' ? [Number(el.dataset.id)] : envDiscs().map(d => d.id);
+  const L = ensureStudy().cards.filter(c => ids.includes(c.discId) && (!c.due || c.due <= t)).sort(() => Math.random() - .5);
+  if (!L.length) { toast('Nenhum cartão para hoje'); return; } review = { L, i: 0, show: false, ok: 0 }; reviewDraw();
+};
+function reviewDraw() {
+  const r = review; if (!r) return; const c = r.L[r.i];
+  const inner = !c ? `<div class="sh-h"><span></span><h2>Revisão feita</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">Pronto</button></div><p class="phint" style="text-align:center;padding:24px">${r.L.length} ${r.L.length === 1 ? 'cartão revisado' : 'cartões revisados'} · ${r.ok} de primeira</p>`
+    : `<div class="sh-h"><button type="button" class="cancel" data-act="closeSheet">Sair</button><h2>${r.i + 1} de ${r.L.length}</h2><span></span></div>
+      <div class="fcard"><span class="muted">${esc(discNameOf(c.discId))}</span><p class="fq">${esc(c.f)}</p>${r.show ? `<hr><p class="fa">${esc(c.b)}</p>` : ''}</div>
+      ${r.show ? `<div class="fgrades">${[['0', 'Errei', 'hoje'], ['1', 'Difícil', ''], ['2', 'Bom', ''], ['3', 'Fácil', '']].map(([g, l]) => `<button type="button" class="btn ${g === '0' ? 'btn-danger' : g === '2' ? 'btn-primary' : 'btn-glass'}" data-act="cardGrade" data-g="${g}">${l}<small>${nextIvLabel(c, Number(g))}</small></button>`).join('')}</div>` : `<button type="button" class="btn btn-primary btn-block" data-act="cardShow">Mostrar resposta</button>`}`;
+  const el = $('.fsheet'); if (el) el.innerHTML = inner; else openSheet(`<div class="sheet glass glass-strong fsheet" role="dialog" aria-modal="true" aria-label="Revisar cartões"><div class="grab"></div>${inner}</div>`);
+}
+function nextIv(c, g) { const iv = c.iv || 0, ef = c.ef || 2.5; if (g === 0) return 0; if (!iv) return g === 1 ? 1 : g === 2 ? 1 : 4; return Math.max(1, Math.round(g === 1 ? iv * 1.2 : g === 2 ? iv * ef : iv * ef * 1.3)); }
+const nextIvLabel = (c, g) => { const n = nextIv(c, g); return n === 0 ? 'de novo' : n === 1 ? '1 dia' : n < 30 ? `${n} dias` : `${Math.round(n / 30)} m`; };
+A.cardShow = () => { if (review) { review.show = true; reviewDraw(); } };
+A.cardGrade = el => {
+  const r = review; if (!r) return; const c = r.L[r.i], g = Number(el.dataset.g), n = nextIv(c, g);
+  c.ef = Math.max(1.3, (c.ef || 2.5) + [-.2, -.15, 0, .15][g]); c.iv = n; c.reps = (c.reps || 0) + 1; c.due = addDays(todayISO(), n);
+  if (g === 0) r.L.push(c); else if (r.L.indexOf(c) === r.i && !r.L.slice(0, r.i).includes(c)) r.ok++;
+  r.i++; r.show = false; save(); reviewDraw();
+};
+
+/* ---------- Hoje: o card Foco vira o Pomodoro ---------- */
+hooks.afterRender.push(key => { if (key === 'materia' || key === 'faculdade') ensureStudy(); });
 
 /* ============================ INTEGRAÇÃO: Google Agenda (aparece no Calendário do iPhone com alerta) ============================
    Usa o Google Identity Services só no navegador (sem servidor). Escopos mínimos:
@@ -6046,7 +6413,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1796920068';
+const BUILD = '1797254004';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
