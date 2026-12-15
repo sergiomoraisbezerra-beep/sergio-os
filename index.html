@@ -1293,6 +1293,23 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .b-warn b{display:flex;align-items:center;gap:8px;color:#ff9f0a}.b-warn b .ic{width:17px;height:17px}.b-warn ul{margin:8px 0 0;padding-left:20px}.b-warn li{margin:5px 0}
 .lstep .b-fixh{border:0;margin-top:10px;padding-top:0}
 .lnav{display:flex;gap:10px;margin-top:18px;position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:8px 0}.lnav .btn{flex:1}
+.accchips{margin:0 0 10px}
+/* aula numa página só, com índice fixo */
+.lesson .l-title{font-size:28px;line-height:1.15;margin:4px 0 8px;letter-spacing:-.02em}
+.lidx{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin:6px 0 4px;background:linear-gradient(var(--bg) 70%,transparent)}
+.lidx::-webkit-scrollbar{display:none}
+.lidx-b{flex:none;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;background:var(--fill);color:var(--label2);white-space:nowrap;cursor:pointer}
+.lidx-b.go{background:var(--c,var(--accent));color:#fff}
+.lpart{scroll-margin-top:120px;padding-top:4px}
+.lpart h2{font-size:21px;line-height:1.25;margin:22px 0 8px;letter-spacing:-.01em}
+.lpart p{margin:0 0 12px}.lpart .b-list{padding-left:22px}.lpart .b-list li{margin:6px 0}
+.lpart .b-note{font-size:14px;color:var(--label2)}
+.lpart .b-ex{border-top:1px solid var(--sep);padding:12px 0}.lpart .b-ex:last-of-type{border-bottom:1px solid var(--sep)}
+.lpart .b-ex summary{cursor:pointer;line-height:1.5}.lpart .b-ex summary span{font-weight:700;color:var(--c,var(--accent))}.lpart .b-ex p{margin:8px 0 0;color:var(--label2)}
+.lpart .b-warn{margin-top:18px}
+.lesson{overflow-x:clip}
+.lesson{width:100%;min-width:0;max-width:min(680px,100%);box-sizing:border-box}.lidx{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.lidx{background:color-mix(in srgb,var(--solid,#111) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:8px 6px;border-radius:14px}
 
 </style>
 </head>
@@ -3204,7 +3221,7 @@ function finBody() {
   const rows = row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('target')}</span>`, title: 'Plano Dez → Jan', sub: `Dezembro fecha em ${brlSigned(res.endingDec)}`, trail: `<span class="num ${res.janEnding < 0 ? 'neg' : 'pos'}">${brlSigned(res.janEnding)}</span>`, act: 'push', data: { to: 'plano' }, chev: true })
     + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('bank')}</span>`, title: 'Empréstimos e parcelas', sub: `Saldo devedor ${brl(clt.totalBalance)}`, trail: `<span class="num">${brl(clt.simulatedTotal)}/mês</span>`, act: 'push', data: { to: 'emprestimos' }, chev: true })
     + row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('cart')}</span>`, title: 'Casa e marmitas', sub: `Mercado ${brl(mk)} de ${brl(mkCap)}`, act: 'push', data: { to: 'casa' }, chev: true });
-  return `${monthNavHTML()}<div class="cards">${hero}</div>${typeof billsCardHTML === 'function' ? billsCardHTML() : ''}${typeof compHTML === 'function' ? compHTML() : ''}${typeof dailyChartHTML === 'function' ? dailyChartHTML(finMonth()) : ''}${typeof monthsChartHTML === 'function' ? monthsChartHTML() : ''}${tetos}${typeof bankCardHTML === 'function' ? bankCardHTML() : ''}<div class="cards">${quick}</div>${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em Lançar para começar.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}${grp('Planejamento', rows)}`;
+  return `${monthNavHTML()}${typeof accChipsHTML === 'function' ? accChipsHTML() : ''}<div class="cards">${hero}</div>${typeof billsCardHTML === 'function' ? billsCardHTML() : ''}${typeof compHTML === 'function' ? compHTML() : ''}${typeof dailyChartHTML === 'function' ? dailyChartHTML(finMonth()) : ''}${typeof monthsChartHTML === 'function' ? monthsChartHTML() : ''}${tetos}${typeof bankCardHTML === 'function' ? bankCardHTML() : ''}<div class="cards">${quick}</div>${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em Lançar para começar.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}${grp('Planejamento', rows)}`;
 }
 function tetoRow(c) {
   const sp = spentIn(S, c.name, finMonth()), cap = envelopeCap(S, c.name), over = cap > 0 && sp > cap, pct = cap ? (sp / cap) * 100 : 0;
@@ -3220,7 +3237,7 @@ function finTetos(limit) { // categorias e tetos sempre abertos: as que mais gas
 LIVE.txq = el => { ui.txq = el.value; const box = $('#txList'); if (box) box.innerHTML = txListHTML(); };
 function txListHTML() {
   const f = ui.seg.txf || 'all', q = (ui.txq || '').trim().toLowerCase();
-  const list = S.transactions.filter(t => (f === 'all' || t.type === f) && (!q || (t.desc + ' ' + t.category).toLowerCase().includes(q)))
+  const list = S.transactions.filter(t => (f === 'all' || t.type === f) && (!q || (t.desc + ' ' + t.category).toLowerCase().includes(q)) && (typeof txInAcc !== 'function' || txInAcc(t)))
     .sort((a, b) => (b.dateISO || '').localeCompare(a.dateISO || '') || b.id - a.id);
   if (!list.length) return `<div class="glass list">${empty('Nada encontrado', 'Ajuste o filtro ou a busca.')}</div>`;
   const by = {}; list.forEach(t => { const k = (t.dateISO || '').slice(0, 7) || '—'; (by[k] = by[k] || []).push(t); });
@@ -3234,7 +3251,7 @@ SCREENS.extrato = {
   render() {
     return { title: 'Extrato', navTitle: 'Extrato', sub: `${S.transactions.length} lançamentos`, right: plusBtn('newTx', 'Novo lançamento'), body: `
       <div class="glass list quick"><span style="color:var(--label2)">${ico('search')}</span><input type="search" placeholder="Buscar no extrato" data-live="txq" aria-label="Buscar no extrato" value="${esc(ui.txq || '')}"></div>
-      ${seg('txf', [['all', 'Tudo'], ['income', 'Receitas'], ['expense', 'Despesas']], ui.seg.txf || 'all')}
+      ${typeof accChipsHTML === 'function' ? accChipsHTML() : ''}${seg('txf', [['all', 'Tudo'], ['income', 'Receitas'], ['expense', 'Despesas']], ui.seg.txf || 'all')}
       <div id="txList" style="display:flex;flex-direction:column;gap:22px">${txListHTML()}</div>` };
   }
 };
@@ -3492,7 +3509,7 @@ A.finMonth = el => { const now = todayISO().slice(0, 7), k = shiftMonth(finMonth
 A.finMonthSet = el => { ui.finMonth = el.dataset.m; render(); };
 /* lançamentos de despesa do mês por meio de pagamento: crédito = compras no cartão; débito = conta, Pix e o resto */
 function monthSpend(month = finMonth()) {
-  const ex = S.transactions.filter(t => t.type === 'expense' && (t.dateISO || '').startsWith(month) && !NON_FLOW.includes(t.category));
+  const ex = S.transactions.filter(t => t.type === 'expense' && (t.dateISO || '').startsWith(month) && !NON_FLOW.includes(t.category) && (typeof txInAcc !== 'function' || txInAcc(t)));
   const group = list => { const m = {}; list.forEach(t => { m[t.category] = (m[t.category] || 0) + (Number(t.amount) || 0); }); return Object.entries(m).map(([cat, v]) => ({ cat, v: r2(v) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v); };
   const open = month === todayISO().slice(0, 7) && typeof cardOpen === 'function' ? cardOpen().list.filter(t => !NON_FLOW.includes(t.category)) : [];
   return { credito: group(open.length ? open : ex.filter(t => t.card)), debito: group(ex.filter(t => !t.card)) };
@@ -3539,7 +3556,7 @@ SCREENS.relatorio = {
   label: 'Relatório',
   render(params) {
     const k = (params && params.k) || 'debito', month = finMonth(), now = todayISO().slice(0, 7), isCard = k === 'credito';
-    const inMonth = S.transactions.filter(t => (t.dateISO || '').startsWith(month));
+    const inMonth = S.transactions.filter(t => (t.dateISO || '').startsWith(month) && (typeof txInAcc !== 'function' || txInAcc(t)));
     const list = (isCard ? inMonth.filter(t => t.card) : inMonth.filter(t => !t.card)).sort((a, b) => (b.dateISO || '').localeCompare(a.dateISO || '') || b.id - a.id);
     const out = list.filter(t => t.type === 'expense'), inc = list.filter(t => t.type === 'income');
     const spend = out.filter(t => !NON_FLOW.includes(t.category)), sum = a => r2(a.reduce((x, t) => x + (Number(t.amount) || 0), 0));
@@ -3560,7 +3577,7 @@ SCREENS.relatorio = {
     const cats = parts.length ? grp('Por categoria', `<div class="comp" style="padding:12px 14px">${'<div class="comp-d">' + donutSVG(parts, r2(parts.reduce((x, p) => x + p.v, 0)), isCard ? 'Crédito' : 'Débito') + '</div>'}<div class="comp-l">${parts.map(p => `<button type="button" class="lg" data-act="catOpen" data-name="${esc(p.cat)}"><i style="background:${catColor(p.cat)}"></i><span class="lg-n">${esc(p.cat)}</span><span class="lg-v num">${brl(p.v)}</span><span class="lg-p">${Math.round(p.v / parts.reduce((x, q) => x + q.v, 0) * 100)}%</span></button>`).join('')}</div></div>`) : '';
     const rows = list.length ? grp(isCard ? 'Compras e lançamentos' : 'Movimentações', list.map(txRow).join(''), `${list.length} ${list.length === 1 ? 'lançamento' : 'lançamentos'}`) : empty('Nada neste mês', 'Escolha outro mês acima.');
     const title = isCard ? 'Cartão de crédito' : 'Conta e Pix';
-    return { title, navTitle: title, sub: monthTitle(month), body: `${monthNavHTML()}<div class="cards">${head}</div>${cats}${rows}` };
+    return { title, navTitle: title, sub: monthTitle(month), body: `${monthNavHTML()}${typeof accChipsHTML === 'function' ? accChipsHTML() : ''}<div class="cards">${head}</div>${cats}${rows}` };
   }
 };
 
@@ -6326,24 +6343,23 @@ SCREENS.aula = {
     if (u.step === 'quiz') return quizScreen(a, u, cor);
     if (u.step === 'fim') return endScreen(a, u, cor);
     const vids = (a.videos || []).filter(v => /^[\w-]{11}$/.test(v.yt || '')), F = fixItems(a), steps = aulaSteps(a, vids, F);
-    u.si = Math.max(0, Math.min(steps.length - 1, u.si || 0)); const st = steps[u.si], last = u.si === steps.length - 1;
-    const phases = [['ler', 'Ler'], ['video', 'Vídeo'], ['fix', 'Fixar']].filter(([ph]) => steps.some(x => x.ph === ph));
-    let body = '';
-    if (st.k === 'sec') body = `<h2>${esc(st.s.h)}</h2><p>${linesHTML(st.s.p)}</p>`;
-    else if (st.k === 'pontos') body = `<h2>Para guardar</h2><ul class="b-list">${a.pontos.map(o => `<li>${esc(o)}</li>`).join('')}</ul>`;
-    else if (st.k === 'ex') body = `<h2>Exemplos</h2><p class="b-note">Tente resolver antes de abrir a resolução.</p>${a.exemplos.map((x, n) => `<details class="b-ex"><summary><span>Exemplo ${n + 1}.</span> ${esc(x.t)}</summary><p>${linesHTML(x.exp)}</p></details>`).join('')}`;
-    else if (st.k === 'atencao') body = `<h2>Pontos de atenção</h2><div class="b-warn"><b>${ico('bolt')} Cuidado na prova</b><ul>${a.pegadinhas.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>`;
-    else if (st.k === 'video') body = `<h2>Explicação em vídeo</h2>${vids.map(v => `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}" title="${esc(v.titulo || 'Vídeo')}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="b-cap">${esc(v.titulo || '')}${v.canal ? ' · ' + esc(v.canal) : ''}</p>`).join('')}`;
-    else if (st.k === 'fix') body = fixHTML(a, u);
-    const canNext = st.k !== 'fix' || u.fixDone;
+    const secHTML = (st, n) => {
+      if (st.k === 'sec') return `<h2>${esc(st.s.h)}</h2><p>${linesHTML(st.s.p)}</p>`;
+      if (st.k === 'pontos') return `<h2>Para guardar</h2><ul class="b-list">${a.pontos.map(o => `<li>${esc(o)}</li>`).join('')}</ul>`;
+      if (st.k === 'ex') return `<h2>Exemplos</h2><p class="b-note">Tente resolver antes de abrir a resolução.</p>${a.exemplos.map((x, m) => `<details class="b-ex"><summary><span>Exemplo ${m + 1}.</span> ${esc(x.t)}</summary><p>${linesHTML(x.exp)}</p></details>`).join('')}`;
+      if (st.k === 'atencao') return `<div class="b-warn"><b>${ico('bolt')} Pontos de atenção</b><ul>${a.pegadinhas.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>`;
+      if (st.k === 'video') return `<h2>Explicação em vídeo</h2>${vids.map(v => `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}" title="${esc(v.titulo || 'Vídeo')}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="b-cap">${esc(v.titulo || '')}${v.canal ? ' · ' + esc(v.canal) : ''}</p>`).join('')}`;
+      if (st.k === 'fix') return fixHTML(a, u);
+      return '';
+    };
+    const label = st => st.k === 'sec' ? st.s.h : { pontos: 'Para guardar', ex: 'Exemplos', atencao: 'Atenção', video: 'Vídeo', fix: 'Fixação' }[st.k];
     return { title: '', navTitle: t ? esc(t.mat.nome) : 'Aula', right: '',
       body: `<article class="lesson" style="--c:${cor}">
-        <p class="b-kicker">${esc(a.nome)}</p>
-        <div class="steps" role="progressbar" aria-valuemin="1" aria-valuemax="${steps.length}" aria-valuenow="${u.si + 1}">${steps.map((x, n) => `<button type="button" class="sdot${n < u.si ? ' done' : n === u.si ? ' on' : ''}" data-act="aulaStep" data-i="${n}" aria-label="Etapa ${n + 1}"></button>`).join('')}</div>
-        <p class="sphase">${phases.map(([ph, l]) => `<span class="${st.ph === ph ? 'on' : ''}">${l}</span>`).join(' · ')} <span class="muted">· ${u.si + 1} de ${steps.length}</span></p>
-        ${u.si === 0 && a.objetivos && a.objetivos.length ? `<p class="b-lead">Nesta aula: ${a.objetivos.map(o => esc(o.charAt(0).toLowerCase() + o.slice(1))).join('; ')}.</p>` : ''}
-        <div class="lstep">${body}</div>
-        <div class="lnav"><button type="button" class="btn btn-glass" data-act="aulaStep" data-i="${u.si - 1}"${u.si ? '' : ' disabled'}>← Anterior</button>${last ? (canNext ? `<button type="button" class="btn btn-primary" data-act="aulaQuiz">Atividade →</button>` : `<button type="button" class="btn btn-glass" data-act="aulaQuiz">Pular</button>`) : `<button type="button" class="btn btn-primary" data-act="aulaStep" data-i="${u.si + 1}"${canNext ? '' : ' disabled'}>Próximo →</button>`}</div>
+        <p class="b-kicker">${t ? esc(t.mat.nome) + ' · ' + esc(t.mod.nome) : ''}</p><h1 class="l-title">${esc(a.nome)}</h1>
+        ${a.objetivos && a.objetivos.length ? `<p class="b-lead">Nesta aula: ${a.objetivos.map(o => esc(o.charAt(0).toLowerCase() + o.slice(1))).join('; ')}.</p>` : ''}
+        <nav class="lidx" aria-label="Partes da aula">${steps.map((st, n) => `<button type="button" class="lidx-b" data-act="aulaGo" data-i="${n}">${esc(label(st))}</button>`).join('')}<button type="button" class="lidx-b go" data-act="aulaQuiz">Atividade</button></nav>
+        ${steps.map((st, n) => `<section class="lpart" id="lp${n}">${secHTML(st, n)}</section>`).join('')}
+        <div class="b-end">${u.fixDone || !F.length ? btn(`${ico('play')} Fazer a atividade (${(a.questoes || []).length} questões)`, 'aulaQuiz', {}, 'btn-primary btn-block') : `<button type="button" class="linkish" data-act="aulaQuiz">Pular a fixação e ir para a atividade</button>`}</div>
       </article>` };
   }
 };
@@ -6356,6 +6372,7 @@ function aulaSteps(a, vids, F) {
   if (F.length) L.push({ k: 'fix', ph: 'fix' });
   return L.length ? L : [{ k: 'sec', s: { h: a.nome, p: '' }, ph: 'ler' }];
 }
+A.aulaGo = el => { const sec = $('#lp' + el.dataset.i), m = $('#main'); if (!sec || !m) return; const nav = $('.lidx'), off = (nav ? nav.getBoundingClientRect().bottom : 120) + 8; m.scrollTo({ top: m.scrollTop + sec.getBoundingClientRect().top - off, left: 0, behavior: 'smooth' }); };
 A.aulaStep = el => { const i = Number(el.dataset.i); if (!ui.aula || i < 0) return; ui.aula.si = i; render(); $('#main') && $('#main').scrollTo({ top: 0 }); };
 /* ---------- fixação: uma pergunta de marcar por ponto-chave; a errada volta no fim até acertar todas (reaprendizado com critério) ---------- */
 function fixItems(a) {
@@ -6374,7 +6391,7 @@ function fixHTML(a, u) {
     ${pick ? `<p class="b-fb ${pick === q.ans ? 'ok' : 'no'}"><b>${pick === q.ans ? 'Certo.' : 'Ainda não, essa volta no fim.'}</b> ${esc(q.exp || '')}</p>${btn('Continuar', 'fixNext', {}, 'btn-primary btn-block')}` : ''}</div>`;
 }
 A.fixPick = el => { const f = ui.aula.fix; if (!f || f.pick) return; f.pick = el.dataset.k; f.tries++; render(); };
-A.fixNext = () => { const u = ui.aula, f = u.fix, a = LC.aulas[u.id], F = fixItems(a), k = f.queue.shift(); if (f.pick === F[k].ans) f.ok.add(k); else f.queue.push(k); f.pick = null; render(); requestAnimationFrame(() => { const el = $('.fix'); if (el) el.scrollIntoView({ block: 'center' }); }); };
+A.fixNext = () => { const u = ui.aula, f = u.fix, a = LC.aulas[u.id], F = fixItems(a), k = f.queue.shift(); if (f.pick === F[k].ans) f.ok.add(k); else f.queue.push(k); f.pick = null; render(); requestAnimationFrame(() => { const el = $('.fix') || $('.b-fixh'); if (el) el.scrollIntoView({ block: 'center' }); }); };
 A.aulaQuiz = () => { ui.aula.step = 'quiz'; ui.aula.i = 0; ui.aula.picks = {}; render(); $('#main') && $('#main').scrollTo({ top: 0 }); };
 function quizScreen(a, u, cor) {
   const Q = a.questoes || [], q = Q[u.i], pick = u.picks[u.i];
@@ -7073,12 +7090,12 @@ async function bankSync(quiet) {
       else if (out) category = bankCat(t);
       else category = /sal[aá]rio|folha|proventos|pagto\s*sal/i.test(raw) ? 'Salário / Renda' : 'Pix recebido';
       // compra no cartão: conta como gasto da categoria, mas o dinheiro só sai do caixa quando a fatura é paga
-      S.transactions.unshift({ id: uid() + n, desc, amount, type, category, account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, via: 'bank', bankId: t.id, card: card || undefined });
+      S.transactions.unshift({ id: uid() + n, desc, amount, type, category, account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, via: 'bank', bankId: t.id, bankAcc: t.acc, card: card || undefined });
       n++;
     }
     S.transactions.forEach(x => { if (x.via === 'bank' && (x.desc.includes('|') || x.desc === x.desc.toUpperCase() || /\b(ltda|s\.a\.?|tecnologia|agencia)\b/i.test(x.desc) || /^Tra-\d{5,}/i.test(x.desc))) x.desc = bankName(x.desc); if (x.via === 'bank' && x.category === 'Outros') x.category = bankCat({ desc: x.desc }); });
     const cut = addDaysISO(-120, todayISO()); for (const k in b.seen) if (b.seen[k] < cut) delete b.seen[k];
-    b.accounts = j.accounts; b.last = Date.now(); b.err = ''; b.hist = true;
+    b.accounts = j.accounts; b.last = Date.now(); b.err = ''; b.hist = true; bankBackfillAcc(); bankPairTransfers();
     if (typeof linkAll === 'function') linkAll();
     bankReconcile(); save(); render();
     if (n || !quiet) toast(n ? `${n} ${n === 1 ? 'gasto do banco lançado' : 'gastos do banco lançados'} em Finanças` : 'Banco em dia, nada novo');
@@ -7088,12 +7105,13 @@ async function bankSync(quiet) {
 A.bankSync = () => bankSync(false);
 /* o saldo em caixa passa a ser o saldo real da conta: guarda a diferença entre o que o app calcula e o que o banco diz */
 function bankReconcile() {
-  const conta = (bk().accounts || []).find(a => a.type === 'BANK'); if (!conta || conta.balance == null || S.finance.cashAuto === false) return;
-  const base = ledgerSummary(S).balance - (Number(S.finance.cashAdjust) || 0);
-  S.finance.cashAdjust = r2(conta.balance - base); S.finance.cashAt = Date.now(); S.finance.cashBank = conta.balance;
+  const contas = bankAccs('BANK').filter(a => a.balance != null); if (!contas.length || S.finance.cashAuto === false) return;
+  const total = r2(contas.reduce((s, a) => s + a.balance, 0)), base = ledgerSummary(S).balance - (Number(S.finance.cashAdjust) || 0);
+  S.finance.cashAdjust = r2(total - base); S.finance.cashAt = Date.now(); S.finance.cashBank = total;
 }
 function bankCashLine(bal) {
-  const conta = (bk().accounts || []).find(a => a.type === 'BANK'); if (!bankOk() || !conta || S.finance.cashAuto === false) return '';
+  const cs = bankAccs('BANK'); if (!bankOk() || !cs.length || S.finance.cashAuto === false) return '';
+  const conta = cs.length === 1 ? cs[0] : { name: `${cs.length} contas`, balance: r2(cs.reduce((s, a) => s + (a.balance || 0), 0)) };
   const hora = S.finance.cashAt ? new Date(S.finance.cashAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
   const diff = r2(bal - (conta.balance || 0));
   return Math.abs(diff) < 0.01
@@ -7102,19 +7120,28 @@ function bankCashLine(bal) {
 }
 /* compras do cartão que formam o limite usado: das mais novas para trás até somar o saldo devedor */
 function cardOpen() {
-  const cred = (bk().accounts || []).find(a => a.type === 'CREDIT'); if (!cred) return { list: [], used: 0, limit: 0 };
-  const used = Math.abs(cred.balance || 0), all = S.transactions.filter(t => t.card && t.type === 'expense').sort((a, b) => (b.dateISO || '').localeCompare(a.dateISO || '') || b.id - a.id);
-  const list = []; let s = 0; for (const t of all) { if (s >= used - 0.009) break; list.push(t); s += t.amount; }
-  return { list, used, limit: cred.creditLimit || (used + (cred.limit || 0)), free: cred.limit, due: cred.dueDate };
+  const creds = bankAccs('CREDIT').filter(a => accVisible(a)); if (!creds.length) return { list: [], used: 0, limit: 0 };
+  const many = bankAccs('CREDIT').length > 1, out = { list: [], used: 0, limit: 0, free: 0, due: creds[0].dueDate };
+  creds.forEach(cred => {
+    const used = Math.abs(cred.balance || 0), all = S.transactions.filter(t => t.card && t.type === 'expense' && (!many || t.bankAcc === cred.id || (!t.bankAcc && cred === bankAccs('CREDIT')[0]))).sort((a, b) => (b.dateISO || '').localeCompare(a.dateISO || '') || b.id - a.id);
+    let s = 0; for (const t of all) { if (s >= used - 0.009) break; out.list.push(t); s += t.amount; }
+    out.used = r2(out.used + used); out.limit = r2(out.limit + (cred.creditLimit || (used + (cred.limit || 0)))); out.free = r2(out.free + (cred.limit || 0));
+  });
+  return out;
 }
 function bankCardHTML() {
   if (!bankOk()) return '';
   const b = bk(), acc = b.accounts || [];
   const when = b.last ? `Atualizado ${new Date(b.last).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : 'Ainda não buscou';
-  const upd = row({ title: `<span style="color:var(--accent)">${ico('refresh')} Atualizar agora</span>`, sub: b.err ? `<span class="neg">${esc(b.err)}</span>` : when, act: 'bankSync' });
+  const upd = row({ title: `<span style="color:var(--accent)">${ico('repeat')} Atualizar agora</span>`, sub: b.err ? `<span class="neg">${esc(b.err)}</span>` : when, act: 'bankSync' });
   if (!acc.length) return grp('Banco (Open Finance)', row({ title: 'Conectar ao banco', sub: 'Busca saldos e lançamentos pelo Meu Pluggy', act: 'bankSync', chev: true }));
   /* um cartão só (débito e crédito juntos), com a opção de ver cada lado */
-  const conta = acc.find(a => a.type === 'BANK'), cred = acc.find(a => a.type === 'CREDIT');
+  if (bankGroups().length > 1 && !ui.accF) {
+    const tot = r2(bankAccs('BANK').reduce((x, a) => x + (a.balance || 0), 0)), o = cardOpen();
+    return grp('Bancos (Open Finance)', `<div class="bk"><div class="bk-v"><span class="muted">Saldo somado das contas</span><b class="num ${tot < 0 ? 'neg' : ''}">${brl(tot)}</b></div>${o.limit ? `<div class="bk-s">Cartões: ${brl(o.used)} usados de ${brl(o.limit)}</div>` : ''}</div>`
+      + bankAccs().map(a => row({ title: esc(accBank(a)) + ' · ' + esc(a.type === 'CREDIT' ? 'Cartão ' + (a.name || '') : 'Conta'), sub: a.number ? '•••• ' + esc(String(a.number).slice(-4)) : '', trail: `<span class="num ${a.type === 'CREDIT' || (a.balance || 0) < 0 ? 'neg' : ''}">${a.type === 'CREDIT' ? '−' + brl(Math.abs(a.balance || 0)) : brl(a.balance || 0)}</span>`, act: 'accF', data: { b: accBank(a) } })).join('') + upd, 'Toque numa conta para ver só ela.');
+  }
+  const vis = acc.filter(accVisible), conta = vis.find(a => a.type === 'BANK'), cred = vis.find(a => a.type === 'CREDIT');
   const mode = ui.seg.bankmode || (conta ? 'debito' : 'credito');
   const bankName = (conta && conta.name) || (cred && cred.bank && !/meu\s*pluggy/i.test(cred.bank) ? cred.bank : 'Banco');
   const nome = cred ? `${bankName} · ${cred.name}` : bankName;
@@ -7129,6 +7156,40 @@ function bankCardHTML() {
 /* busca sozinho ao abrir, no máximo a cada 3 horas */
 setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { const t = setInterval(() => { if (Cloud.email()) { clearInterval(t); bankSync(true); } }, 2000); setTimeout(() => clearInterval(t), 30000); } }, 3000);
 
+/* ---------- várias contas: saldo somado e filtro por banco ---------- */
+const bankAccs = type => (bk().accounts || []).filter(a => !type || a.type === type);
+const accBank = a => (a && (a.bank && !/meu\s*pluggy/i.test(a.bank) ? a.bank : a.name)) || 'Banco';
+const bankGroups = () => [...new Set(bankAccs().map(accBank))];
+const accVisible = a => !ui.accF || accBank(a) === ui.accF;
+/* lançamentos antigos (de quando só havia uma conta) ficam na conta/cartão que já existia */
+function bankBackfillAcc() { const B = bankAccs('BANK')[0], C = bankAccs('CREDIT')[0]; S.transactions.forEach(t => { if (t.via === 'bank' && !t.bankAcc) { const a = t.card ? C : B; if (a) t.bankAcc = a.id; } }); }
+/* filtro: "Todas" mostra tudo; um banco mostra só o que veio dele */
+function txInAcc(t) { if (!ui.accF) return true; const a = bankAccs().find(x => x.id === t.bankAcc); return !!a && accBank(a) === ui.accF; }
+function accChipsHTML() {
+  const G = bankGroups(); if (G.length < 2) return '';
+  return `<div class="nbs accchips" role="tablist" aria-label="Filtrar por banco"><button type="button" class="chip" data-act="accF" data-b="" aria-pressed="${!ui.accF}">Todas</button>${G.map(g => `<button type="button" class="chip" data-act="accF" data-b="${esc(g)}" aria-pressed="${ui.accF === g}">${esc(g)}</button>`).join('')}</div>`;
+}
+A.accF = el => { ui.accF = el.dataset.b || ''; render(); };
+
+/* dinheiro que só mudou de uma conta sua para outra não é gasto nem renda:
+   saída numa conta + entrada do mesmo valor em OUTRA conta sua, até 2 dias de diferença → as duas viram Transferências */
+function bankPairTransfers() {
+  if (bankAccs('BANK').length < 2) return 0;
+  const L = S.transactions.filter(t => t.via === 'bank' && !t.card && t.bankAcc && t.category !== 'Fatura do cartão');
+  const used = new Set(); let n = 0, days = (x, y) => (new Date(x.dateISO) - new Date(y.dateISO)) / 864e5;
+  /* para cada entrada, a saída mais provável: mesmo valor, outra conta sua, mais perto no tempo, de preferência antes da entrada e com cara de Pix/TED */
+  const score = (i, o) => Math.abs(days(i, o)) + (days(i, o) < 0 ? .5 : 0) + (/pix|ted|doc|transf/i.test(o.desc + ' ' + (o.bankDesc || '')) ? 0 : .3) + (o.category === 'Transferências' ? -.2 : 0);
+  L.filter(t => t.type === 'income').sort((x, y) => (x.dateISO || '').localeCompare(y.dateISO || '')).forEach(i => {
+    if (used.has(i.id)) return;
+    const c = L.filter(o => o.type === 'expense' && !used.has(o.id) && o.bankAcc !== i.bankAcc && Math.abs(o.amount - i.amount) < 0.01 && Math.abs(days(i, o)) <= 2).sort((x, y) => score(i, x) - score(i, y));
+    const o = c[0]; if (!o) return; used.add(o.id); used.add(i.id);
+    const from = accBank(bankAccs().find(a => a.id === o.bankAcc)), to = accBank(bankAccs().find(a => a.id === i.bankAcc));
+    if (o.category !== 'Transferências' || i.category !== 'Transferências') n++;
+    o.category = i.category = 'Transferências'; o.desc = `Transferência para ${to}`; i.desc = `Transferência de ${from}`; o.pairId = i.id; i.pairId = o.id;
+  });
+  return n;
+}
+
 /* ============================ início ============================ */
 (function start() {
   main = $('#main'); nav = $('#nav'); tabbar = $('#tabbar');
@@ -7140,7 +7201,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797363035';
+const BUILD = '1797365243';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
