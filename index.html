@@ -6364,11 +6364,11 @@ SCREENS.aula = {
   }
 };
 function aulaSteps(a, vids, F) {
-  const L = (a.resumo || []).map(sec => ({ k: 'sec', s: sec, ph: 'ler' }));
+  const L = vids.length ? [{ k: 'video', ph: 'video' }] : []; // vídeo primeiro
+  (a.resumo || []).forEach(sec => L.push({ k: 'sec', s: sec, ph: 'ler' }));
   if (a.pontos && a.pontos.length) L.push({ k: 'pontos', ph: 'ler' });
   if (a.exemplos && a.exemplos.length) L.push({ k: 'ex', ph: 'ler' });
   if (a.pegadinhas && a.pegadinhas.length) L.push({ k: 'atencao', ph: 'ler' });
-  if (vids.length) L.push({ k: 'video', ph: 'video' });
   if (F.length) L.push({ k: 'fix', ph: 'fix' });
   return L.length ? L : [{ k: 'sec', s: { h: a.nome, p: '' }, ph: 'ler' }];
 }
@@ -7201,7 +7201,7 @@ function bankPairTransfers() {
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797365243';
+const BUILD = '1797365455';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
