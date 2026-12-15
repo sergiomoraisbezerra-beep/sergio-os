@@ -1274,6 +1274,25 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .book .b-q{font-size:17.5px;font-weight:600;line-height:1.5;margin:6px 0 12px}
 .book .b-fb{margin:12px 0;padding-left:12px;border-left:3px solid var(--green);font-size:15.5px}.book .b-fb.no{border-color:var(--red)}
 .book .b-end{margin-top:24px}
+/* ---- aula em etapas ---- */
+.lesson{max-width:680px;margin:0 auto;padding:2px 2px 24px;font-size:17px;line-height:1.7}
+.lesson .b-kicker{margin:0;font-size:13px;font-weight:600;color:var(--c,var(--accent))}
+.steps{display:flex;gap:5px;margin:10px 0 6px}
+.sdot{flex:1;height:6px;border:0;border-radius:4px;background:var(--sep);padding:0;cursor:pointer}
+.sdot.done{background:color-mix(in srgb,var(--c,var(--accent)) 55%,transparent)}.sdot.on{background:var(--c,var(--accent))}
+.sphase{margin:0 0 14px;font-size:13px;color:var(--label3);font-weight:600}.sphase .on{color:var(--label)}
+.lesson .b-lead{color:var(--label2);font-size:15.5px;margin:0 0 6px}
+.lstep{min-height:42vh}
+.lstep h2{font-size:22px;line-height:1.25;margin:10px 0 10px;letter-spacing:-.01em}
+.lstep p{margin:0 0 12px}
+.lstep .b-list{padding-left:22px}.lstep .b-list li{margin:6px 0}
+.lstep .b-note{font-size:14px;color:var(--label2)}
+.lstep .b-ex{border-top:1px solid var(--sep);padding:12px 0}.lstep .b-ex:last-of-type{border-bottom:1px solid var(--sep)}
+.lstep .b-ex summary{cursor:pointer;line-height:1.5}.lstep .b-ex summary span{font-weight:700;color:var(--c,var(--accent))}.lstep .b-ex p{margin:8px 0 0;color:var(--label2)}
+.b-warn{border-radius:16px;padding:14px 16px;background:color-mix(in srgb,#ff9f0a 12%,transparent);border:1px solid color-mix(in srgb,#ff9f0a 40%,transparent)}
+.b-warn b{display:flex;align-items:center;gap:8px;color:#ff9f0a}.b-warn b .ic{width:17px;height:17px}.b-warn ul{margin:8px 0 0;padding-left:20px}.b-warn li{margin:5px 0}
+.lstep .b-fixh{border:0;margin-top:10px;padding-top:0}
+.lnav{display:flex;gap:10px;margin-top:18px;position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:8px 0}.lnav .btn{flex:1}
 
 </style>
 </head>
@@ -6295,7 +6314,7 @@ SCREENS.trilhamat = {
 
 /* ============================ AULA: resumo → vídeo → explique → atividade ============================ */
 async function getAula(id) { if (LC.aulas[id]) return LC.aulas[id]; const a = await loadJSON(`conteudo/${id}.json`); if (a) LC.aulas[id] = a; return a; }
-A.aulaOpen = el => { const id = el.dataset.id; if (!id) return; ui.aula = { id, step: 'ler', i: 0, picks: {}, fix: null, fixDone: false }; push('aula', { id }); getAula(id).then(() => { if (curKey() === 'aula') render(); }); };
+A.aulaOpen = el => { const id = el.dataset.id; if (!id) return; ui.aula = { id, step: 'ler', i: 0, si: 0, picks: {}, fix: null, fixDone: false }; push('aula', { id }); getAula(id).then(() => { if (curKey() === 'aula') render(); }); };
 const linesHTML = t => esc(t).replace(/\n/g, '<br>');
 SCREENS.aula = {
   label: 'Aula',
@@ -6306,23 +6325,38 @@ SCREENS.aula = {
     const t = allTopics().find(x => x.id === a.id), cor = t ? t.mat.cor : 'var(--accent)';
     if (u.step === 'quiz') return quizScreen(a, u, cor);
     if (u.step === 'fim') return endScreen(a, u, cor);
-    const vids = (a.videos || []).filter(v => /^[\w-]{11}$/.test(v.yt || '')), F = fixItems(a);
-    const exN = (a.exemplos || []).length;
+    const vids = (a.videos || []).filter(v => /^[\w-]{11}$/.test(v.yt || '')), F = fixItems(a), steps = aulaSteps(a, vids, F);
+    u.si = Math.max(0, Math.min(steps.length - 1, u.si || 0)); const st = steps[u.si], last = u.si === steps.length - 1;
+    const phases = [['ler', 'Ler'], ['video', 'Vídeo'], ['fix', 'Fixar']].filter(([ph]) => steps.some(x => x.ph === ph));
+    let body = '';
+    if (st.k === 'sec') body = `<h2>${esc(st.s.h)}</h2><p>${linesHTML(st.s.p)}</p>`;
+    else if (st.k === 'pontos') body = `<h2>Para guardar</h2><ul class="b-list">${a.pontos.map(o => `<li>${esc(o)}</li>`).join('')}</ul>`;
+    else if (st.k === 'ex') body = `<h2>Exemplos</h2><p class="b-note">Tente resolver antes de abrir a resolução.</p>${a.exemplos.map((x, n) => `<details class="b-ex"><summary><span>Exemplo ${n + 1}.</span> ${esc(x.t)}</summary><p>${linesHTML(x.exp)}</p></details>`).join('')}`;
+    else if (st.k === 'atencao') body = `<h2>Pontos de atenção</h2><div class="b-warn"><b>${ico('bolt')} Cuidado na prova</b><ul>${a.pegadinhas.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>`;
+    else if (st.k === 'video') body = `<h2>Explicação em vídeo</h2>${vids.map(v => `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}" title="${esc(v.titulo || 'Vídeo')}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="b-cap">${esc(v.titulo || '')}${v.canal ? ' · ' + esc(v.canal) : ''}</p>`).join('')}`;
+    else if (st.k === 'fix') body = fixHTML(a, u);
+    const canNext = st.k !== 'fix' || u.fixDone;
     return { title: '', navTitle: t ? esc(t.mat.nome) : 'Aula', right: '',
-      body: `<article class="book" style="--c:${cor}">
-        <p class="b-kicker">${t ? esc(t.mat.nome) + ' · ' + esc(t.mod.nome) : ''}</p><h1 class="b-title">${esc(a.nome)}</h1>
-        ${a.objetivos && a.objetivos.length ? `<p class="b-lead">Nesta aula: ${a.objetivos.map(o => esc(o.charAt(0).toLowerCase() + o.slice(1))).join('; ')}.</p>` : ''}
-        <hr class="b-rule">
-        ${(a.resumo || []).map(sec => `<h2>${esc(sec.h)}</h2><p>${linesHTML(sec.p)}</p>`).join('')}
-        ${a.pontos && a.pontos.length ? `<h2>Para guardar</h2><ul class="b-list">${a.pontos.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
-        ${exN ? `<h2>Exemplos</h2><p class="b-note">Tente resolver antes de abrir a resolução.</p>${a.exemplos.map((x, n) => `<details class="b-ex"><summary><span>Exemplo ${n + 1}.</span> ${esc(x.t)}</summary><p>${linesHTML(x.exp)}</p></details>`).join('')}` : ''}
-        ${a.pegadinhas && a.pegadinhas.length ? `<h2>Cuidado com</h2><ul class="b-list warn">${a.pegadinhas.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
-        ${vids.length ? `<h2>Explicação em vídeo</h2>${vids.map(v => `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}" title="${esc(v.titulo || 'Vídeo')}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="b-cap">${esc(v.titulo || '')}${v.canal ? ' · ' + esc(v.canal) : ''}</p>`).join('')}` : ''}
-        ${F.length ? fixHTML(a, u) : ''}
-        <div class="b-end">${u.fixDone || !F.length ? btn(`${ico('play')} Fazer a atividade (${(a.questoes || []).length} questões)`, 'aulaQuiz', {}, 'btn-primary btn-block') : `<button type="button" class="linkish" data-act="aulaQuiz">Pular a fixação e ir para a atividade</button>`}</div>
+      body: `<article class="lesson" style="--c:${cor}">
+        <p class="b-kicker">${esc(a.nome)}</p>
+        <div class="steps" role="progressbar" aria-valuemin="1" aria-valuemax="${steps.length}" aria-valuenow="${u.si + 1}">${steps.map((x, n) => `<button type="button" class="sdot${n < u.si ? ' done' : n === u.si ? ' on' : ''}" data-act="aulaStep" data-i="${n}" aria-label="Etapa ${n + 1}"></button>`).join('')}</div>
+        <p class="sphase">${phases.map(([ph, l]) => `<span class="${st.ph === ph ? 'on' : ''}">${l}</span>`).join(' · ')} <span class="muted">· ${u.si + 1} de ${steps.length}</span></p>
+        ${u.si === 0 && a.objetivos && a.objetivos.length ? `<p class="b-lead">Nesta aula: ${a.objetivos.map(o => esc(o.charAt(0).toLowerCase() + o.slice(1))).join('; ')}.</p>` : ''}
+        <div class="lstep">${body}</div>
+        <div class="lnav"><button type="button" class="btn btn-glass" data-act="aulaStep" data-i="${u.si - 1}"${u.si ? '' : ' disabled'}>← Anterior</button>${last ? (canNext ? `<button type="button" class="btn btn-primary" data-act="aulaQuiz">Atividade →</button>` : `<button type="button" class="btn btn-glass" data-act="aulaQuiz">Pular</button>`) : `<button type="button" class="btn btn-primary" data-act="aulaStep" data-i="${u.si + 1}"${canNext ? '' : ' disabled'}>Próximo →</button>`}</div>
       </article>` };
   }
 };
+function aulaSteps(a, vids, F) {
+  const L = (a.resumo || []).map(sec => ({ k: 'sec', s: sec, ph: 'ler' }));
+  if (a.pontos && a.pontos.length) L.push({ k: 'pontos', ph: 'ler' });
+  if (a.exemplos && a.exemplos.length) L.push({ k: 'ex', ph: 'ler' });
+  if (a.pegadinhas && a.pegadinhas.length) L.push({ k: 'atencao', ph: 'ler' });
+  if (vids.length) L.push({ k: 'video', ph: 'video' });
+  if (F.length) L.push({ k: 'fix', ph: 'fix' });
+  return L.length ? L : [{ k: 'sec', s: { h: a.nome, p: '' }, ph: 'ler' }];
+}
+A.aulaStep = el => { const i = Number(el.dataset.i); if (!ui.aula || i < 0) return; ui.aula.si = i; render(); $('#main') && $('#main').scrollTo({ top: 0 }); };
 /* ---------- fixação: uma pergunta de marcar por ponto-chave; a errada volta no fim até acertar todas (reaprendizado com critério) ---------- */
 function fixItems(a) {
   if (Array.isArray(a.fixacao) && a.fixacao.length) return a.fixacao.filter(q => Array.isArray(q.alts) && q.alts.length >= 3);
@@ -6367,7 +6401,7 @@ function endScreen(a, u, cor) {
       <p style="margin:12px 2px 0">${p >= 85 ? 'Muito bem.' : p >= 60 ? 'Bom começo.' : 'Normal errar na primeira vez: é o esforço de lembrar que fixa.'} Esse tópico volta para revisão em <b>${u.days} ${u.days === 1 ? 'dia' : 'dias'}</b>.${(a.cartoes || []).length ? ` ${(a.cartoes || []).length} cartões entraram na sua revisão.` : ''}</p>`)}
       ${btn('Rever o conteúdo', 'aulaBack', {}, 'btn-glass btn-block')}${btn('Voltar ao plano', 'aulaClose', {}, 'btn-primary btn-block')}` };
 }
-A.aulaBack = () => { ui.aula.step = 'ler'; render(); };
+A.aulaBack = () => { ui.aula.step = 'ler'; ui.aula.si = 0; render(); };
 A.aulaClose = () => { ui.stack = []; ui.tab = 'concurso'; ui.seg.cqtab = 'estudar'; render(); };
 
 /* ---------- revisão intercalada: questões de vários tópicos vencidos, misturadas ---------- */
@@ -7106,7 +7140,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797362442';
+const BUILD = '1797363035';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
