@@ -1236,6 +1236,24 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .sq.a{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--label)}.sq.on{outline:2px solid var(--accent)}
 .simq.rev{margin-bottom:10px}
 .accsub{font-size:11.5px;color:var(--label3);margin:-6px 0 2px}
+/* ---- Aprender: plano do dia, trilha, aula ---- */
+.plan{display:grid;gap:8px}
+.plan-i{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:14px;padding:10px 12px;background:var(--fill);color:inherit;font:inherit;cursor:pointer}
+.plan-i>span:nth-child(2){flex:1;display:grid;min-width:0}.plan-i b{font-size:15px}.plan-i small{color:var(--label2);font-size:12.5px}
+.plan-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}.plan-ic .ic{width:17px;height:17px}
+.lmats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.lmat{display:grid;gap:4px;text-align:left;border:0;border-radius:16px;padding:12px;background:var(--fill);color:inherit;font:inherit;cursor:pointer;border-top:3px solid var(--c)}
+.lmat b{font-size:14.5px;line-height:1.25}.lmat small{color:var(--label2);font-size:12px}
+.tst{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:var(--label3);border:1.5px solid var(--sep)}
+.tst.st-aprendendo{color:#ff9f0a;border-color:#ff9f0a}.tst.st-revisando{color:var(--accent);border-color:var(--accent)}.tst.st-dominado{color:#f59e0b;border-color:#f59e0b;background:color-mix(in srgb,#f59e0b 14%,transparent)}
+.row.dim .row-t{color:var(--label2)}
+.lsec{border-left:4px solid var(--c)}.lsec h3{margin:0 0 6px;font-size:17px}.lsec p{margin:0;font-size:16px;line-height:1.6}
+.lobj,.lkey{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.45}.lkey.warn li::marker{color:var(--red)}
+.yt{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lvid{display:grid;gap:6px}.lvid small{color:var(--label2)}
+.lex{padding:12px 14px;border-bottom:1px solid var(--sep)}.lex:last-child{border-bottom:0}.lex summary{cursor:pointer;font-weight:600;line-height:1.4}.lex p{margin:8px 0 0;color:var(--label2);line-height:1.5}
+.lnote{width:100%;min-height:90px;border-radius:12px;padding:10px;font:inherit;background:var(--fill);border:1px solid var(--sep);color:inherit}
+.lfb{padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.5}.lfb.ok{background:color-mix(in srgb,var(--green) 14%,transparent)}.lfb.no{background:color-mix(in srgb,var(--red) 12%,transparent)}
 
 </style>
 </head>
@@ -2292,6 +2310,8 @@ A.seg = el => {
   else if (name === 'theme') { S.settings.theme = val; save(); }
   else if (name === 'fstatus') ui.seg.fstatus = val;
   else if (name === 'mtab') ui.seg.mtab = val;
+  else if (name === 'cqtab') ui.seg.cqtab = val;
+  else if (name === 'lnivel') { if (typeof learn === 'function') learn().nivel = val; save(); }
   else if (name === 'rotDay') { const top = ui.stack[ui.stack.length - 1]; if (top) top.params = { d: val }; ui.rdraft = null; }
   render();
 };
@@ -5952,7 +5972,8 @@ SCREENS.concurso = {
       row({ lead: `<span class="row-ic" style="background:var(--sky-f,#38bdf8)">${ico('calendar')}</span>`, title: 'Histórico de simulados', sub: nSims ? `${nSims} ${nSims === 1 ? 'simulado feito' : 'simulados feitos'}` : 'Seus simulados aparecem aqui', act: 'push', data: { to: 'cqhist' } }),
       row({ lead: `<span class="row-ic" style="background:#30d158">${ico('doc')}</span>`, title: 'Provas na base', sub: `${s.provas} ${s.provas === 1 ? 'prova' : 'provas'} · fazer a prova completa`, act: 'push', data: { to: 'cqprovas' } })].join('')) : '';
     if (s.q && !CQ.data) cqData();
-    return { title: 'Concurso', sub: s.q ? `${s.q} questões na base` : 'Notícias, datas e simulados', right: '', body: `${watchHTML()}${bank}${tools}${news}<input type="file" id="provaFile" accept="application/pdf,.pdf" hidden>` };
+    const tab = ui.seg.cqtab || 'estudar', head = typeof learnHead === 'function' ? learnHead() : '';
+    return { title: 'Concurso', sub: cqPastaName(), right: '', body: `${head}${tab === 'estudar' && typeof learnBody === 'function' ? learnBody() : tab === 'praticar' ? bank + tools : watchHTML() + news}<input type="file" id="provaFile" accept="application/pdf,.pdf" hidden>` };
   }
 };
 async function qStats() {
@@ -6073,7 +6094,7 @@ async function cqData() {
     CQ.loading = null; if (['concurso', 'cqerros', 'cqstats', 'cqprovas'].includes(curKey())) render(); })();
   return CQ.loading;
 }
-const curKey = () => ui.stack.length ? ui.stack[ui.stack.length - 1].key : ui.tab;
+const curKey = () => ui.stack.length ? ui.stack[ui.stack.length - 1].name : ui.tab;
 const loadingBody = () => `<p class="phint" style="padding:30px;text-align:center">Carregando a base de questões…</p>`;
 const altsHTML = (q, pick) => q.tipo === 'ce' ? `<p>Sua resposta: <b>${pick === 'C' ? 'Certo' : pick === 'E' ? 'Errado' : 'em branco'}</b> · Gabarito: <b class="pos">${q.ans === 'C' ? 'Certo' : 'Errado'}</b></p>`
   : `<div class="simalts">${q.alts.map((a, k) => { const L = String.fromCharCode(65 + k); return `<div class="salt${L === q.ans ? ' right' : L === pick ? ' wrong' : ''}"><b>${L}</b><span>${esc(a)}</span></div>`; }).join('')}</div>`;
@@ -6145,6 +6166,248 @@ function provaFull(p, min) {
   CQ.sim = { L, pick: {}, i: 0, start: Date.now(), limit: Math.round(min * 60), done: false, name: `Prova ${[p.banca, p.orgao, p.ano].filter(Boolean).join(' ')}` };
   push('simulado');
 }
+
+function cqPastaName() { const p = typeof curPasta === 'function' && curPasta(); return p ? esc(p.nome) : 'Estudo, simulados e notícias'; }
+
+/* ============================ APRENDER: trilha por matéria, aulas, revisão espaçada e rotina do dia ============================
+   Base em evidência (Dunlosky et al., 2013): prática de testes e prática distribuída = alta utilidade; autoexplicação e
+   prática intercalada = utilidade moderada; reler e grifar = baixa. Por isso cada aula termina em atividade, as revisões
+   são espaçadas e ajustadas pelo seu acerto, e a revisão do dia mistura matérias.
+   Conteúdo: conteudo/trilha.json (matérias → módulos → tópicos) e conteudo/<id>.json (aulas), escritos por uma rotina agendada. */
+const BASICAS = ['lingua-portuguesa', 'raciocinio-logico', 'informatica', 'matematica'];
+const LC = { trilha: null, indice: null, aulas: {}, loading: false };
+function learn() {
+  if (!S.learn || typeof S.learn !== 'object') S.learn = {};
+  const l = S.learn; if (!l.t || typeof l.t !== 'object') l.t = {}; if (!Array.isArray(l.cards)) l.cards = []; if (!l.notes || typeof l.notes !== 'object') l.notes = {};
+  if (!l.semana || typeof l.semana !== 'object') l.semana = {}; if (!['medio', 'superior', 'ambos'].includes(l.nivel)) l.nivel = 'ambos';
+  if (!l.done || typeof l.done !== 'object') l.done = {}; return l;
+}
+const topState = id => learn().t[id] || { st: 'novo' };
+async function loadLearn() {
+  if (LC.trilha || LC.loading) return; LC.loading = true;
+  const [t, i] = await Promise.all([loadJSON('conteudo/trilha.json'), loadJSON('conteudo/indice.json')]);
+  LC.trilha = t || { materias: [] }; LC.indice = new Set((i && i.aulas) || []); LC.loading = false;
+  if (['concurso', 'trilhamat', 'aula'].includes(curKey())) render();
+}
+const allTopics = () => (LC.trilha ? LC.trilha.materias : []).flatMap(m => m.modulos.flatMap(mo => mo.topicos.map(t => ({ ...t, mat: m, mod: mo }))));
+const nivelOk = t => learn().nivel === 'ambos' || (learn().nivel === 'medio' ? t.nivel === 'medio' : true);
+const hasAula = id => LC.indice && LC.indice.has(id);
+
+/* ---------- semana: você define quantos minutos por dia ---------- */
+const DOW = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+const weekKey = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return isoOf(d); };
+const minsToday = () => { const w = learn().semana[weekKey()]; return w ? Number(w[new Date().getDay()]) || 0 : null; };
+A.weekPlan = () => {
+  const cur = learn().semana[weekKey()] || learn().semana[Object.keys(learn().semana).sort().pop()] || [0, 60, 60, 60, 60, 60, 0];
+  openForm({ title: 'Seu tempo de estudo nesta semana', intro: 'Minutos por dia. O plano de cada dia se ajusta a isso: primeiro as revisões que vencem, depois aula nova.',
+    fields: [1, 2, 3, 4, 5, 6, 0].map(d => ({ name: 'd' + d, label: DOW[d], type: 'number', step: '15', min: 0, value: cur[d] })),
+    onSubmit: v => { learn().semana[weekKey()] = [0, 1, 2, 3, 4, 5, 6].map(d => Math.max(0, Math.round(Number(v['d' + d]) || 0))); } });
+};
+
+/* ---------- agendamento: revisão espaçada ajustada pelo acerto ---------- */
+function scheduleTopic(id, score, first) {
+  const s = learn().t[id] = { ...topState(id) }, iv = s.iv || 0;
+  let n = first ? (score < .6 ? 1 : score < .85 ? 3 : 7) : (score >= .85 ? Math.max(3, Math.round(iv * 2.5)) : score >= .6 ? Math.max(2, Math.round(iv * 1.5)) : 1);
+  s.iv = n; s.next = addDays(todayISO(), n); s.last = todayISO(); s.scores = [...(s.scores || []), [todayISO(), Math.round(score * 100)]].slice(-12);
+  s.st = n >= 45 && score >= .85 ? 'dominado' : score < .6 ? 'aprendendo' : 'revisando'; return n;
+}
+const dueTopics = () => Object.entries(learn().t).filter(([, s]) => s.next && s.next <= todayISO() && s.st !== 'novo').sort((a, b) => a[1].next.localeCompare(b[1].next)).map(([id]) => id);
+const dueCards = () => learn().cards.filter(c => !c.due || c.due <= todayISO());
+
+/* ---------- plano do dia: revisões vencidas primeiro, depois aula nova (matérias intercaladas) ---------- */
+function nextLessons(n, pool) {
+  const L = learn(), all = (pool || allTopics()).filter(t => nivelOk(t) && topState(t.id).st === 'novo');
+  const lastMat = {}; Object.entries(L.t).forEach(([id, s]) => { const t = allTopics().find(x => x.id === id); if (t && s.last) lastMat[t.mat.id] = Math.max(lastMat[t.mat.id] || 0, Date.parse(s.last)); });
+  const prio = m => (pool ? 0 : BASICAS.includes(m) ? 0 : 1);
+  const order = [...new Set(all.map(t => t.mat.id))].sort((a, b) => prio(a) - prio(b) || (lastMat[a] || 0) - (lastMat[b] || 0));
+  const out = []; let k = 0; while (out.length < n && k < 50) { for (const m of order) { const t = all.find(x => x.mat.id === m && !out.includes(x) && hasAula(x.id)); if (t) out.push(t); if (out.length >= n) break; } k++; if (!order.length) break; }
+  return out;
+}
+function todayPlan(pool) {
+  const mins = minsToday(), rev = dueTopics().filter(id => !pool || pool.some(t => t.id === id)), cards = dueCards().length;
+  const revMin = rev.length * 4 + Math.ceil(cards * .4), left = mins == null ? 60 : Math.max(0, mins - revMin);
+  const nNew = mins === 0 ? 0 : Math.max(left >= 20 || mins == null ? 1 : 0, Math.floor(left / 30));
+  return { mins, rev, cards, revMin, novas: nextLessons(Math.min(nNew, 3), pool) };
+}
+
+/* ============================ TELA: cabeçalho de pastas + abas ============================ */
+const pastas = () => { const c = cq(); if (!Array.isArray(c.pastas)) c.pastas = []; return c.pastas; };
+const curPasta = () => pastas().find(p => p.id === cq().pasta) || null;
+function learnHead() {
+  const P = pastas(), cur = cq().pasta || '';
+  return `<div class="nbs envchips"><button type="button" class="chip" data-act="pastaSel" data-id="" aria-pressed="${!cur}">Geral</button>${P.map(p => `<button type="button" class="chip" data-act="pastaSel" data-id="${p.id}" aria-pressed="${cur === p.id}">${esc(p.nome)}</button>`).join('')}<button type="button" class="chip" data-act="pastaNew">${ico('plus')} Concurso</button></div>
+    ${seg('cqtab', [['estudar', 'Estudar'], ['praticar', 'Praticar'], ['noticias', 'Notícias']], ui.seg.cqtab || 'estudar')}`;
+}
+A.pastaSel = el => { cq().pasta = Number(el.dataset.id) || ''; commit(); };
+
+function learnBody() {
+  if (IS_ARTIFACT) return grp('', `<p class="phint" style="padding:16px">As aulas e a rotina de estudo funcionam no app do GitHub.</p>`);
+  if (!LC.trilha) { loadLearn(); return `<p class="phint" style="padding:24px;text-align:center">Carregando a trilha de estudo…</p>`; }
+  const p = curPasta(), pool = p ? pastaPool(p) : null, plan = todayPlan(pool), mins = plan.mins;
+  const doneToday = (learn().done[todayISO()] || 0);
+  const planCard = card(`<div class="card-h"><h3>Estudo de hoje</h3><button type="button" class="pill" data-act="weekPlan">${mins == null ? 'Definir semana' : mins ? hmin(mins) + ' hoje' : 'Dia livre'}</button></div>
+    ${mins == null ? `<p class="muted" style="font-size:13.5px;margin:0 0 8px">Diga quanto tempo terá em cada dia desta semana e o plano se ajusta.</p>` : ''}
+    <div class="plan">
+      ${plan.rev.length ? `<button type="button" class="plan-i" data-act="revStart"><span class="plan-ic" style="background:#ff9f0a">${ico('repeat')}</span><span><b>Revisão intercalada</b><small>${plan.rev.length} ${plan.rev.length === 1 ? 'tópico vence' : 'tópicos vencem'} hoje · ~${plan.rev.length * 4} min</small></span>${ico('chev')}</button>` : ''}
+      ${plan.cards ? `<button type="button" class="plan-i" data-act="lCards"><span class="plan-ic" style="background:var(--indigo-f)">${ico('book')}</span><span><b>Cartões</b><small>${plan.cards} para hoje · ~${Math.ceil(plan.cards * .4)} min</small></span>${ico('chev')}</button>` : ''}
+      ${plan.novas.map(t => `<button type="button" class="plan-i" data-act="aulaOpen" data-id="${t.id}"><span class="plan-ic" style="background:${t.mat.cor}">${ico('play')}</span><span><b>${esc(t.nome)}</b><small>${esc(t.mat.nome)} · aula nova · ~30 min</small></span>${ico('chev')}</button>`).join('')}
+      ${!plan.rev.length && !plan.cards && !plan.novas.length ? `<p class="phint" style="padding:8px 2px">${mins === 0 ? 'Hoje é dia livre no seu plano.' : 'Tudo em dia! As próximas aulas estão sendo preparadas.'}</p>` : ''}
+    </div>${doneToday ? `<p class="muted" style="font-size:13px;margin:8px 2px 0">Hoje você já concluiu ${doneToday} ${doneToday === 1 ? 'atividade' : 'atividades'}.</p>` : ''}`);
+  if (p) return planCard + pastaHTML(p);
+  const mats = LC.trilha.materias.filter(m => learn().nivel !== 'medio' || m.nivel.includes('medio')).sort((a, b) => (BASICAS.includes(a.id) ? 0 : 1) - (BASICAS.includes(b.id) ? 0 : 1));
+  const matCardL = m => { const T = m.modulos.flatMap(x => x.topicos).filter(nivelOk), st = T.map(t => topState(t.id).st), ok = st.filter(x => x !== 'novo').length, dom = st.filter(x => x === 'dominado').length;
+    return `<button type="button" class="lmat" data-act="push" data-to="trilhamat" data-id="${m.id}" style="--c:${m.cor}"><b>${esc(m.nome)}</b><small>${ok}/${T.length} estudados${dom ? ` · ${dom} dominados` : ''}</small>${bar(pct(ok, T.length), m.cor)}</button>`; };
+  return `${planCard}<section class="grp"><h2 class="grp-h"><span>Trilha por matéria</span></h2>${seg('lnivel', [['ambos', 'Médio e superior'], ['medio', 'Só médio'], ['superior', 'Superior']], learn().nivel)}<div class="lmats">${mats.map(matCardL).join('')}</div></section>
+    <p class="phint" style="padding:4px 6px">Como funciona: cada aula termina numa atividade (testar a si mesmo é uma das técnicas com mais evidência). O seu acerto decide quando o tópico volta para revisão: errou mais, volta amanhã; acertou bem, o intervalo cresce.</p>`;
+}
+
+/* ---------- matéria: módulos e tópicos ---------- */
+const ST_ICO = { novo: '○', aprendendo: '◐', revisando: '◑', dominado: '★' };
+SCREENS.trilhamat = {
+  label: 'Matéria',
+  render(params) {
+    if (!LC.trilha) { loadLearn(); return { title: '', navTitle: 'Matéria', body: loadingBody() }; }
+    const m = LC.trilha.materias.find(x => x.id === params.id); if (!m) return { title: 'Matéria', navTitle: 'Matéria', body: '' };
+    return { title: esc(m.nome), navTitle: esc(m.nome), right: '', body: m.modulos.map(mo => grp(esc(mo.nome), mo.topicos.filter(nivelOk).map(t => { const s = topState(t.id), ok = hasAula(t.id);
+      return row({ lead: `<span class="tst st-${s.st}">${ST_ICO[s.st]}</span>`, title: esc(t.nome), sub: `${t.nivel === 'superior' ? 'Superior · ' : ''}${s.st === 'novo' ? (ok ? 'Aula pronta' : 'Aula em preparação') : s.next ? `revisar ${s.next <= todayISO() ? 'hoje' : fmtD(s.next)} · último acerto ${(s.scores || []).slice(-1)[0]?.[1] ?? '—'}%` : ''}`, act: ok ? 'aulaOpen' : '', data: { id: t.id }, cls: ok ? '' : 'dim' }); }).join(''))).join('') };
+  }
+};
+
+/* ============================ AULA: resumo → vídeo → explique → atividade ============================ */
+async function getAula(id) { if (LC.aulas[id]) return LC.aulas[id]; const a = await loadJSON(`conteudo/${id}.json`); if (a) LC.aulas[id] = a; return a; }
+A.aulaOpen = el => { const id = el.dataset.id; if (!id) return; ui.aula = { id, step: 'ler', i: 0, picks: {} }; push('aula', { id }); getAula(id).then(() => { if (curKey() === 'aula') render(); }); };
+const linesHTML = t => esc(t).replace(/\n/g, '<br>');
+SCREENS.aula = {
+  label: 'Aula',
+  render(params) {
+    const a = LC.aulas[params.id], u = ui.aula && ui.aula.id === params.id ? ui.aula : (ui.aula = { id: params.id, step: 'ler', i: 0, picks: {} });
+    if (!a) return { title: '', navTitle: 'Aula', body: loadingBody() };
+    const t = allTopics().find(x => x.id === a.id), cor = t ? t.mat.cor : 'var(--accent)';
+    if (u.step === 'quiz') return quizScreen(a, u, cor);
+    if (u.step === 'fim') return endScreen(a, u, cor);
+    const vids = (a.videos || []).filter(v => /^[\w-]{11}$/.test(v.yt || ''));
+    return { title: esc(a.nome), navTitle: t ? esc(t.mat.nome) : 'Aula', right: '',
+      body: `${a.objetivos && a.objetivos.length ? card(`<div class="card-h"><h3>Ao final você vai saber</h3></div><ul class="lobj">${a.objetivos.map(o => `<li>${esc(o)}</li>`).join('')}</ul>`) : ''}
+        ${(a.resumo || []).map(s => `<section class="glass card lsec" style="--c:${cor}"><h3>${esc(s.h)}</h3><p>${linesHTML(s.p)}</p></section>`).join('')}
+        ${a.pontos && a.pontos.length ? card(`<div class="card-h"><h3>Pontos-chave</h3></div><ul class="lkey">${a.pontos.map(o => `<li>${esc(o)}</li>`).join('')}</ul>`) : ''}
+        ${vids.length ? `<section class="grp"><h2 class="grp-h"><span>Explicação em vídeo</span></h2>${vids.map(v => `<div class="glass card lvid"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}" title="${esc(v.titulo || 'Vídeo')}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><small>${esc(v.titulo || '')}${v.canal ? ' · ' + esc(v.canal) : ''}</small></div>`).join('')}</section>` : ''}
+        ${a.exemplos && a.exemplos.length ? grp('Exemplos resolvidos', a.exemplos.map(x => `<details class="lex"><summary>${esc(x.t)}</summary><p>${linesHTML(x.exp)}</p></details>`).join(''), 'Tente resolver antes de abrir a resposta.') : ''}
+        ${a.pegadinhas && a.pegadinhas.length ? card(`<div class="card-h"><h3>Cuidado com</h3></div><ul class="lkey warn">${a.pegadinhas.map(o => `<li>${esc(o)}</li>`).join('')}</ul>`) : ''}
+        ${card(`<div class="card-h"><h3>Explique com suas palavras</h3></div><p class="muted" style="font-size:13px;margin:0 0 8px">Escrever por que a regra funciona ajuda a fixar (autoexplicação). Opcional.</p><textarea class="lnote" data-live="aulaNote" rows="4" placeholder="Ex.: os juros simples crescem em linha reta porque…">${esc(learn().notes[a.id] || '')}</textarea>`)}
+        ${btn(`${ico('play')} Fazer a atividade (${(a.questoes || []).length} questões)`, 'aulaQuiz', {}, 'btn-primary btn-block')}` };
+  }
+};
+LIVE.aulaNote = el => { const u = ui.aula; if (u) { learn().notes[u.id] = el.value.slice(0, 4000); save(); } };
+A.aulaQuiz = () => { ui.aula.step = 'quiz'; ui.aula.i = 0; ui.aula.picks = {}; render(); $('#main') && $('#main').scrollTo({ top: 0 }); };
+function quizScreen(a, u, cor) {
+  const Q = a.questoes || [], q = Q[u.i], pick = u.picks[u.i];
+  const opts = q.tipo === 'ce' ? [['C', 'Certo'], ['E', 'Errado']] : q.alts.map((x, k) => [String.fromCharCode(65 + k), x]);
+  return { title: '', navTitle: `Atividade ${u.i + 1} de ${Q.length}`, right: '',
+    body: `<div class="glass card simq"><div class="simmeta">${esc(a.nome)}</div><p class="simtxt">${esc(q.q)}</p>
+      <div class="simalts">${opts.map(([k, t]) => `<button type="button" class="salt${pick ? (k === q.ans ? ' right' : k === pick ? ' wrong' : '') : ''}" data-act="aulaPick" data-k="${k}"${pick ? ' disabled' : ''}><b>${q.tipo === 'ce' ? '' : k}</b><span>${esc(t)}</span></button>`).join('')}</div>
+      ${pick ? `<div class="lfb ${pick === q.ans ? 'ok' : 'no'}"><b>${pick === q.ans ? 'Certo!' : 'Não foi dessa vez.'}</b> ${esc(q.exp || '')}</div>` : ''}</div>
+      ${pick ? btn(u.i < Q.length - 1 ? 'Próxima' : 'Ver resultado', 'aulaNext', {}, 'btn-primary btn-block') : ''}` };
+}
+A.aulaPick = el => { const u = ui.aula; if (u.picks[u.i]) return; u.picks[u.i] = el.dataset.k; render(); };
+A.aulaNext = () => {
+  const u = ui.aula, a = LC.aulas[u.id], Q = a.questoes || [];
+  if (u.i < Q.length - 1) { u.i++; render(); $('#main') && $('#main').scrollTo({ top: 0 }); return; }
+  const ok = Q.filter((q, k) => u.picks[k] === q.ans).length, sc = Q.length ? ok / Q.length : 0, first = topState(u.id).st === 'novo';
+  u.ok = ok; u.days = scheduleTopic(u.id, sc, first);
+  if (first) (a.cartoes || []).forEach((c, k) => { const id = `${u.id}-${k}`; if (!learn().cards.some(x => x.id === id)) learn().cards.push({ id, topic: u.id, discId: null, f: c.f, b: c.b, due: addDays(todayISO(), 1), iv: 0, ef: 2.5, reps: 0 }); });
+  learn().done[todayISO()] = (learn().done[todayISO()] || 0) + 1; logStudy(null, 25, todayISO(), 'aula');
+  u.step = 'fim'; commit();
+};
+function endScreen(a, u, cor) {
+  const n = (a.questoes || []).length, p = pct(u.ok, n);
+  return { title: 'Aula concluída', navTitle: esc(a.nome), right: '',
+    body: `${card(`<div class="countdown"><b class="num">${p}%</b><span>${u.ok} de ${n} na atividade</span></div>${bar(p, p >= 85 ? 'var(--emerald-f)' : p >= 60 ? '#f59e0b' : 'var(--red)')}
+      <p style="margin:12px 2px 0">${p >= 85 ? 'Muito bem.' : p >= 60 ? 'Bom começo.' : 'Normal errar na primeira vez: é o esforço de lembrar que fixa.'} Esse tópico volta para revisão em <b>${u.days} ${u.days === 1 ? 'dia' : 'dias'}</b>.${(a.cartoes || []).length ? ` ${(a.cartoes || []).length} cartões entraram na sua revisão.` : ''}</p>`)}
+      ${btn('Rever o conteúdo', 'aulaBack', {}, 'btn-glass btn-block')}${btn('Voltar ao plano', 'aulaClose', {}, 'btn-primary btn-block')}` };
+}
+A.aulaBack = () => { ui.aula.step = 'ler'; render(); };
+A.aulaClose = () => { ui.stack = []; ui.tab = 'concurso'; ui.seg.cqtab = 'estudar'; render(); };
+
+/* ---------- revisão intercalada: questões de vários tópicos vencidos, misturadas ---------- */
+A.revStart = async () => {
+  const p = curPasta(), pool = p ? pastaPool(p) : null, ids = dueTopics().filter(id => !pool || pool.some(t => t.id === id)).slice(0, 8), items = [];
+  for (const id of ids) { const a = await getAula(id); if (!a) continue; const Q = (a.questoes || []).slice().sort(() => Math.random() - .5).slice(0, 3); Q.forEach(q => items.push({ ...q, topic: id, tname: a.nome })); }
+  if (!items.length) { toast('Nada para revisar agora'); return; }
+  for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+  ui.rev = { items, i: 0, picks: {} }; push('revisao');
+};
+SCREENS.revisao = {
+  label: 'Revisão',
+  render() {
+    const r = ui.rev; if (!r) { ui.stack = []; return SCREENS.concurso.render(); }
+    if (r.done) { const by = {}; r.items.forEach((q, k) => { by[q.tname] = by[q.tname] || [0, 0]; by[q.tname][1]++; if (r.picks[k] === q.ans) by[q.tname][0]++; });
+      return { title: 'Revisão feita', navTitle: 'Revisão', right: '', body: card(`<div class="accl">${Object.entries(by).map(([k, [o, n]]) => `<div class="accr"><span>${esc(k)}</span>${bar(pct(o, n), pct(o, n) >= 85 ? 'var(--emerald-f)' : pct(o, n) >= 60 ? '#f59e0b' : 'var(--red)')}<b class="num">${o}/${n}</b></div>`).join('')}</div><p class="muted" style="font-size:13px;margin:10px 2px 0">Os intervalos de cada tópico foram ajustados pelo seu acerto.</p>`) + btn('Voltar ao plano', 'aulaClose', {}, 'btn-primary btn-block') }; }
+    const q = r.items[r.i], pick = r.picks[r.i], opts = q.tipo === 'ce' ? [['C', 'Certo'], ['E', 'Errado']] : q.alts.map((x, k) => [String.fromCharCode(65 + k), x]);
+    return { title: '', navTitle: `Revisão ${r.i + 1} de ${r.items.length}`, right: '',
+      body: `<div class="glass card simq"><div class="simmeta">${esc(q.tname)}</div><p class="simtxt">${esc(q.q)}</p><div class="simalts">${opts.map(([k, t]) => `<button type="button" class="salt${pick ? (k === q.ans ? ' right' : k === pick ? ' wrong' : '') : ''}" data-act="revPick" data-k="${k}"${pick ? ' disabled' : ''}><b>${q.tipo === 'ce' ? '' : k}</b><span>${esc(t)}</span></button>`).join('')}</div>
+        ${pick ? `<div class="lfb ${pick === q.ans ? 'ok' : 'no'}"><b>${pick === q.ans ? 'Certo!' : 'Errou.'}</b> ${esc(q.exp || '')}</div>` : ''}</div>${pick ? btn(r.i < r.items.length - 1 ? 'Próxima' : 'Terminar', 'revNext', {}, 'btn-primary btn-block') : ''}` };
+  }
+};
+A.revPick = el => { const r = ui.rev; if (r.picks[r.i]) return; r.picks[r.i] = el.dataset.k; render(); };
+A.revNext = () => { const r = ui.rev; if (r.i < r.items.length - 1) { r.i++; render(); return; }
+  const by = {}; r.items.forEach((q, k) => { by[q.topic] = by[q.topic] || [0, 0]; by[q.topic][1]++; if (r.picks[k] === q.ans) by[q.topic][0]++; });
+  Object.entries(by).forEach(([id, [o, n]]) => scheduleTopic(id, o / n, false)); learn().done[todayISO()] = (learn().done[todayISO()] || 0) + 1; logStudy(null, Math.max(5, r.items.length), todayISO(), 'revisão'); r.done = true; commit(); };
+A.lCards = () => { const L = dueCards(); if (!L.length) { toast('Nenhum cartão para hoje'); return; } review = { L: L.sort(() => Math.random() - .5), i: 0, show: false, ok: 0 }; reviewDraw(); };
+
+/* ============================ PASTAS DE CONCURSO: edital → tópicos da trilha ============================ */
+const lnorm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ');
+const STOP = new Set('de da do das dos e a o as os em no na nos nas para por com sem sua seu suas seus um uma ao aos ou que lei n nº art arts'.split(' '));
+const toks = s => lnorm(s).split(' ').filter(w => w.length > 2 && !STOP.has(w));
+/* liga um item do edital ao tópico mais parecido; palavras raras (como "crase") pesam mais que comuns (como "emprego") */
+let DF = null;
+function bestTopic(text, matHint) {
+  const T = allTopics(); if (!DF) { DF = {}; T.forEach(t => new Set(toks(t.nome)).forEach(w => { DF[w] = (DF[w] || 0) + 1; })); }
+  const wt = w => 1 / Math.log(2 + (DF[w] || 0)), a = toks(text); if (!a.length) return null; let best = null, bs = 0;
+  const near = (w, x) => w === x || (x.length > 5 && w.length > 5 && (x.startsWith(w.slice(0, 6)) || w.startsWith(x.slice(0, 6))));
+  T.forEach(t => { const b = [...new Set(toks(t.nome))]; if (!b.length) return; const hit = b.filter(x => a.some(w => near(w, x)));
+    const prec = hit.reduce((s2, x) => s2 + wt(x), 0) / b.reduce((s2, x) => s2 + wt(x), 0), qa = a.filter(w => b.some(x => near(w, x))), rec = qa.reduce((s2, w) => s2 + wt(w), 0) / a.reduce((s2, w) => s2 + wt(w), 0);
+    let sc = (prec + rec) / 2; if (matHint) { const h = toks(matHint), m = toks(t.mat.nome); sc += .2 * h.filter(w => m.includes(w)).length / Math.max(h.length, m.length); } if (sc > bs) { bs = sc; best = t; } });
+  return bs >= .5 ? best.id : null;
+}
+function parseEdital(text) {
+  let t = String(text || ''); const k = t.search(/CONTE[ÚU]DO[S]?\s+PROGRAM[ÁA]TICO|CONHECIMENTOS\s+(B[ÁA]SICOS|GERAIS|ESPEC[ÍI]FICOS)/i); if (k > 0) t = t.slice(k);
+  const lines = t.split(/\n+/).map(l => l.trim()).filter(Boolean), out = []; let cur = null;
+  lines.forEach(l => { const hdr = l.length < 90 && !/^\d/.test(l) && (l === l.toUpperCase() && /[A-ZÁÉÍÓÚ]{4}/.test(l) || /:\s*$/.test(l));
+    const parts = (hdr ? '' : l).split(/(?:^|\s)\d{1,2}(?:\.\d{1,2})*\s*[.)–-]?\s+|;\s*|\.\s+(?=[A-ZÁÉÍÓÚ])/).map(x => x.replace(/[.;:\s]+$/, '').trim()).filter(x => x.length > 3);
+    if (hdr) { cur = { mat: l.replace(/:\s*$/, '').trim(), itens: [] }; out.push(cur); return; }
+    if (!cur) { cur = { mat: 'Conteúdo', itens: [] }; out.push(cur); }
+    parts.forEach(x => cur.itens.push({ t: x.slice(0, 160), map: bestTopic(x, cur.mat) })); });
+  return out.filter(m => m.itens.length);
+}
+const pastaPool = p => { const ids = new Set(p.edital.flatMap(m => m.itens.map(i => i.map)).filter(Boolean)); return allTopics().filter(t => ids.has(t.id)); };
+A.pastaNew = () => editPasta(null);
+function editPasta(p) {
+  CQ.editalBuf = null;
+  openForm({ title: p ? 'Concurso' : 'Novo concurso', submit: p ? 'Salvar' : 'Criar', intro: p ? '' : 'Cole o conteúdo programático do edital (ou envie o PDF depois). O app liga cada tópico às aulas da trilha.',
+    fields: [{ name: 'nome', label: 'Nome', type: 'text', wide: true, required: true, value: p ? p.nome : '', placeholder: 'Ex.: SEFAZ-TO Auditor' }, { name: 'banca', label: 'Banca', type: 'text', value: p ? p.banca : '' }, { name: 'data', label: 'Data da prova', type: 'date', value: p ? p.data : '' },
+      { name: 'edital', label: 'Conteúdo programático (texto do edital)', type: 'textarea', rows: 8, value: '', placeholder: p ? 'Deixe vazio para manter o edital atual' : 'LÍNGUA PORTUGUESA: 1 Compreensão e interpretação de textos. 2 Ortografia…' }],
+    onSubmit: v => { const ed = v.edital && v.edital.trim() ? parseEdital(v.edital) : null; if (!p && !ed) return 'Cole o conteúdo programático do edital';
+      if (p) Object.assign(p, { nome: v.nome, banca: v.banca, data: v.data }, ed ? { edital: ed } : {}); else { const np = { id: uid(), nome: v.nome, banca: v.banca, data: v.data, edital: ed, manual: {} }; pastas().push(np); cq().pasta = np.id; }
+      const e = (p || curPasta()).edital, n = e.reduce((a, m) => a + m.itens.length, 0), mp = e.reduce((a, m) => a + m.itens.filter(i => i.map).length, 0); setTimeout(() => toast(`${n} tópicos do edital, ${mp} ligados a aulas da trilha`), 60); },
+    onDelete: p ? () => withUndo(`Concurso “${p.nome}” apagado`, () => { cq().pastas = pastas().filter(x => x.id !== p.id); cq().pasta = ''; }) : null, deleteLabel: 'Apagar concurso' });
+}
+A.pastaEdit = () => { const p = curPasta(); if (p) editPasta(p); };
+A.pastaPdf = () => { const f = $('#provaFile'); if (!f) return; f.onchange = async () => { const file = f.files && f.files[0]; f.value = ''; const p = curPasta(); if (!file || !p) return; toast('Lendo o edital…');
+  try { const ed = parseEdital(await pdfText(await file.arrayBuffer())); if (!ed.length) { toast('Não achei o conteúdo programático nesse PDF'); return; } p.edital = ed; commit(); toast(`${ed.reduce((a, m) => a + m.itens.length, 0)} tópicos lidos do edital`); } catch (e) { toast('Não consegui ler esse PDF'); } }; f.click(); };
+A.edItem = el => { const p = curPasta(); if (!p) return; const [mi, ii] = el.dataset.k.split('.').map(Number), it = p.edital[mi] && p.edital[mi].itens[ii]; if (!it) return;
+  if (it.map && hasAula(it.map)) { A.aulaOpen({ dataset: { id: it.map } }); return; } p.manual = p.manual || {}; p.manual[el.dataset.k] = !p.manual[el.dataset.k]; commit(); };
+function pastaHTML(p) {
+  const left = daysTo(p.data), tot = p.edital.reduce((a, m) => a + m.itens.length, 0);
+  const isDone = (k, it) => (it.map && topState(it.map).st !== 'novo') || (p.manual && p.manual[k]);
+  const dn = p.edital.reduce((a, m, mi) => a + m.itens.filter((it, ii) => isDone(mi + '.' + ii, it)).length, 0);
+  return `${card(`<div class="card-h"><h3>${esc(p.nome)}</h3><button type="button" class="pill" data-act="pastaEdit">${ico('sliders')} Editar</button></div>
+      ${left != null ? `<div class="countdown"><b class="num">${left > 0 ? left : '—'}</b><span>${left > 0 ? 'dias para a prova' : 'data da prova passou'}${p.banca ? ' · ' + esc(p.banca) : ''}</span></div>` : ''}
+      <div class="frow" style="padding:0"><span class="muted">Edital: <b style="color:var(--label)">${dn} de ${tot}</b> tópicos estudados</span></div>${bar(pct(dn, tot), 'var(--violet-f)')}
+      <div class="btns" style="margin-top:10px">${btn('Enviar PDF do edital', 'pastaPdf', {}, 'btn-glass btn-sm')}</div>`)}
+    ${p.edital.map((m, mi) => grp(`${esc(m.mat)} · ${m.itens.filter((it, ii) => isDone(mi + '.' + ii, it)).length}/${m.itens.length}`, m.itens.map((it, ii) => { const k = mi + '.' + ii, d = isDone(k, it), s = it.map ? topState(it.map) : null;
+      return row({ lead: `<span class="tst ${d ? 'st-revisando' : 'st-novo'}">${s && s.st !== 'novo' ? ST_ICO[s.st] : d ? '✓' : '○'}</span>`, title: esc(it.t), sub: it.map ? (hasAula(it.map) ? `Aula: ${esc((allTopics().find(t => t.id === it.map) || {}).nome || '')}` : 'Aula em preparação') : 'Sem aula ligada · toque para marcar como estudado', act: 'edItem', data: { k } }); }).join(''))).join('')}`;
+}
+hooks.afterRender.push(key => { if (key === 'concurso' && !LC.trilha && !LC.loading && !IS_ARTIFACT) loadLearn(); });
 
 /* ============================ INTEGRAÇÃO: Google Agenda (aparece no Calendário do iPhone com alerta) ============================
    Usa o Google Identity Services só no navegador (sem servidor). Escopos mínimos:
@@ -6799,7 +7062,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797257402';
+const BUILD = '1797361559';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;

@@ -1,0 +1,137 @@
+{
+ "nome": "Proposições e conectivos",
+ "materia": "raciocinio-logico",
+ "nivel": "medio",
+ "objetivos": [
+  "Reconhecer o que é e o que não é proposição",
+  "Identificar os conectivos e seus símbolos",
+  "Saber quando cada proposição composta é verdadeira"
+ ],
+ "preTeste": {
+  "q": "Qual destas frases é uma proposição lógica?",
+  "alts": [
+   "Que dia lindo!",
+   "Feche a porta.",
+   "Brasília é a capital do Brasil.",
+   "Será que vai chover?",
+   "x + 2 = 5"
+  ],
+  "ans": "C",
+  "exp": "Proposição é uma frase declarativa que pode ser julgada como verdadeira ou falsa. Exclamações, ordens e perguntas não são; 'x + 2 = 5' é uma sentença aberta (depende de x)."
+ },
+ "resumo": [
+  {
+   "h": "Proposição",
+   "p": "É toda oração declarativa que admite um, e só um, valor lógico: verdadeiro (V) ou falso (F). Não são proposições: perguntas, ordens, exclamações e sentenças abertas (com variável, como 'ele é médico' ou 'x > 3')."
+  },
+  {
+   "h": "Conectivos",
+   "p": "Negação: ~p (não p)\nConjunção: p ∧ q (p e q) — só é V se as duas forem V.\nDisjunção inclusiva: p ∨ q (p ou q) — só é F se as duas forem F.\nDisjunção exclusiva: p ⊻ q (ou p ou q) — V quando os valores são diferentes.\nCondicional: p → q (se p, então q) — só é F quando p é V e q é F.\nBicondicional: p ↔ q (p se e somente se q) — V quando os valores são iguais."
+  },
+  {
+   "h": "O caso que mais cai",
+   "p": "A condicional 'Se p, então q' só é falsa no caso 'Vera Fischer' (V → F). Se o antecedente é falso, a condicional é verdadeira, não importa o consequente."
+  },
+  {
+   "h": "Número de linhas",
+   "p": "Uma tabela-verdade com n proposições simples tem 2ⁿ linhas. Com 3 proposições, 8 linhas."
+  }
+ ],
+ "pontos": [
+  "Proposição = frase declarativa com valor V ou F",
+  "Sentença aberta não é proposição",
+  "∧ só é V com V e V",
+  "∨ só é F com F e F",
+  "→ só é F em V → F",
+  "↔ é V quando os valores são iguais",
+  "Tabela-verdade: 2ⁿ linhas"
+ ],
+ "exemplos": [
+  {
+   "t": "p: 'Hoje é sábado' (F), q: 'Está chovendo' (V). Qual o valor de p → q?",
+   "exp": "F → V é verdadeiro. A condicional só é falsa em V → F."
+  },
+  {
+   "t": "Quantas linhas tem a tabela-verdade de (p ∧ q) → (r ∨ s)?",
+   "exp": "4 proposições simples: 2⁴ = 16 linhas."
+  }
+ ],
+ "pegadinhas": [
+  "Achar que 'ele é alto' é proposição (é sentença aberta: quem é 'ele'?)",
+  "Confundir 'ou' inclusivo com 'ou... ou' exclusivo",
+  "Achar que F → V é falso"
+ ],
+ "videos": [],
+ "questoes": [
+  {
+   "tipo": "ce",
+   "q": "A frase 'Quantos anos você tem?' é uma proposição.",
+   "ans": "E",
+   "exp": "Perguntas não admitem valor lógico, então não são proposições."
+  },
+  {
+   "tipo": "me",
+   "q": "Sabendo que p é falsa e q é verdadeira, assinale a proposição VERDADEIRA:",
+   "alts": [
+    "p ∧ q",
+    "p ↔ q",
+    "q → p",
+    "p ∨ q",
+    "~q"
+   ],
+   "ans": "D",
+   "exp": "p ∨ q é V porque basta uma ser V. p ∧ q é F; p ↔ q é F (valores diferentes); q → p é V → F = F; ~q é F."
+  },
+  {
+   "tipo": "ce",
+   "q": "A proposição 'Se 2 + 2 = 5, então Palmas é a capital do Tocantins' é verdadeira.",
+   "ans": "C",
+   "exp": "O antecedente é falso, então a condicional é verdadeira (F → V = V)."
+  },
+  {
+   "tipo": "me",
+   "q": "A tabela-verdade de uma proposição composta por 5 proposições simples distintas tem quantas linhas?",
+   "alts": [
+    "10",
+    "16",
+    "25",
+    "32",
+    "64"
+   ],
+   "ans": "D",
+   "exp": "2⁵ = 32 linhas."
+  },
+  {
+   "tipo": "ce",
+   "q": "A disjunção exclusiva 'ou p ou q' é verdadeira quando p e q são ambas verdadeiras.",
+   "ans": "E",
+   "exp": "Na disjunção exclusiva, é V apenas quando os valores são diferentes. Com V e V, ela é falsa."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Quando a condicional p → q é falsa?",
+   "b": "Só quando p é V e q é F (V → F)."
+  },
+  {
+   "f": "Quando a conjunção p ∧ q é verdadeira?",
+   "b": "Só quando p e q são verdadeiras."
+  },
+  {
+   "f": "Quando a disjunção inclusiva p ∨ q é falsa?",
+   "b": "Só quando p e q são falsas."
+  },
+  {
+   "f": "Nº de linhas da tabela-verdade com n proposições",
+   "b": "2ⁿ"
+  },
+  {
+   "f": "'x é maior que 3' é proposição?",
+   "b": "Não. É sentença aberta (depende do valor de x)."
+  }
+ ],
+ "fontes": [],
+ "id": "raciocinio-l-proposicoes-e-conectivos",
+ "atualizado": "2026-12-14",
+ "autor": "Claude"
+}

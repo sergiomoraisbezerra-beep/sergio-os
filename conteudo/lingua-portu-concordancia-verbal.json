@@ -1,0 +1,131 @@
+{
+ "nome": "Concordância verbal",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "objetivos": [
+  "Fazer o verbo concordar com o sujeito",
+  "Resolver os casos especiais que mais caem",
+  "Identificar o sujeito em frases invertidas"
+ ],
+ "preTeste": {
+  "q": "Assinale a frase CORRETA segundo a norma-padrão:",
+  "alts": [
+   "Faziam dois anos que não o via.",
+   "Haviam muitas pessoas na fila.",
+   "Chegou, finalmente, os documentos.",
+   "Existem muitas dúvidas sobre o edital.",
+   "Aluga-se casas na praia."
+  ],
+  "ans": "D",
+  "exp": "'Existir' é verbo pessoal e concorda com o sujeito 'muitas dúvidas'. 'Fazer' (tempo) e 'haver' (existir) são impessoais e ficam no singular; 'os documentos chegaram'; 'alugam-se casas' (voz passiva sintética)."
+ },
+ "resumo": [
+  {
+   "h": "Regra geral",
+   "p": "O verbo concorda em número e pessoa com o núcleo do sujeito, esteja o sujeito antes ou depois do verbo. Em frases invertidas, encontre o sujeito perguntando 'o que' ou 'quem' realiza a ação."
+  },
+  {
+   "h": "Verbos impessoais",
+   "p": "Ficam sempre na 3ª pessoa do singular: HAVER no sentido de existir ou de tempo decorrido ('Havia problemas'; 'Há dez anos') e FAZER indicando tempo ('Faz dois anos'). Se estiverem numa locução, o auxiliar também fica no singular: 'Deve haver soluções'."
+  },
+  {
+   "h": "Partícula SE",
+   "p": "Com verbo transitivo direto, o SE é apassivador e o verbo concorda com o sujeito: 'Vendem-se casas'. Com verbo intransitivo ou transitivo indireto, o SE indica sujeito indeterminado e o verbo fica no singular: 'Precisa-se de vendedores'."
+  },
+  {
+   "h": "Casos que mais caem",
+   "p": "Sujeito composto antes do verbo → plural. 'A maioria de/ grande parte de' + plural → singular ou plural. 'Mais de um' → singular. 'Um dos que' → normalmente plural. Pronome relativo QUE → o verbo concorda com o antecedente: 'Fui eu que fiz'; QUEM → 3ª pessoa: 'Fui eu quem fez'."
+  }
+ ],
+ "pontos": [
+  "Verbo concorda com o núcleo do sujeito",
+  "Haver (existir/tempo) e fazer (tempo) ficam no singular",
+  "Vendem-se casas (SE apassivador)",
+  "Precisa-se de pessoas (SE índice de indeterminação)",
+  "Sujeito posposto continua mandando no verbo"
+ ],
+ "exemplos": [
+  {
+   "t": "'Sobrou' ou 'sobraram' muitas vagas?",
+   "exp": "Sobraram muitas vagas: o sujeito é 'muitas vagas' (posposto)."
+  },
+  {
+   "t": "'Deve haver' ou 'devem haver' alternativas?",
+   "exp": "Deve haver: 'haver' é impessoal e transmite a impessoalidade ao auxiliar."
+  }
+ ],
+ "pegadinhas": [
+  "Concordar o verbo com o termo mais próximo em vez do núcleo do sujeito",
+  "Pluralizar 'haver' no sentido de existir",
+  "Confundir SE apassivador com índice de indeterminação"
+ ],
+ "videos": [],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que a concordância verbal está CORRETA:",
+   "alts": [
+    "Houveram muitos acidentes na rodovia.",
+    "Fazem cinco anos que ele se formou.",
+    "Vendem-se apartamentos no centro.",
+    "Precisam-se de técnicos.",
+    "Devem haver erros no relatório."
+   ],
+   "ans": "C",
+   "exp": "'Apartamentos' é sujeito da passiva sintética, então o verbo vai ao plural. As demais deveriam ser: houve, faz, precisa-se, deve haver."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase 'Chegaram ao órgão os novos servidores', o verbo está corretamente no plural, concordando com o sujeito posposto.",
+   "ans": "C",
+   "exp": "O sujeito 'os novos servidores' está depois do verbo, mas a concordância continua sendo com ele."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase 'Trata-se de questões complexas', o verbo deveria estar no plural: 'Tratam-se de questões complexas'.",
+   "ans": "E",
+   "exp": "'Tratar de' é transitivo indireto; o SE é índice de indeterminação do sujeito e o verbo fica no singular."
+  },
+  {
+   "tipo": "me",
+   "q": "Complete corretamente: '___ de três meses que o processo está parado e ___ poucas chances de solução.'",
+   "alts": [
+    "Fazem / existe",
+    "Faz / existem",
+    "Faz / existe",
+    "Fazem / existem",
+    "Fez / existe"
+   ],
+   "ans": "B",
+   "exp": "'Fazer' indicando tempo é impessoal (faz); 'existir' é pessoal e concorda com 'poucas chances' (existem)."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em 'Fui eu que resolvi o problema', a concordância está correta.",
+   "ans": "C",
+   "exp": "Com o relativo QUE, o verbo concorda com o antecedente 'eu': resolvi."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "'Haver' no sentido de existir vai para o plural?",
+   "b": "Não. É impessoal: 'Havia muitos candidatos'."
+  },
+  {
+   "f": "Vende-se ou vendem-se casas?",
+   "b": "Vendem-se casas (SE apassivador, sujeito 'casas')."
+  },
+  {
+   "f": "Precisa-se ou precisam-se de vendedores?",
+   "b": "Precisa-se (SE índice de indeterminação, VTI)."
+  },
+  {
+   "f": "'Faz' ou 'fazem' dez anos?",
+   "b": "Faz dez anos (fazer indicando tempo é impessoal)."
+  }
+ ],
+ "fontes": [],
+ "id": "lingua-portu-concordancia-verbal",
+ "atualizado": "2026-12-14",
+ "autor": "Claude"
+}

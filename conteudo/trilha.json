@@ -1,0 +1,1011 @@
+{
+ "updated": "2026-12-14",
+ "versao": 1,
+ "materias": [
+  {
+   "id": "lingua-portuguesa",
+   "nome": "Língua Portuguesa",
+   "cor": "#0a84ff",
+   "nivel": [
+    "medio",
+    "superior"
+   ],
+   "modulos": [
+    {
+     "id": "lingua-portuguesa-leitura-e-interpretacao",
+     "nome": "Leitura e interpretação",
+     "topicos": [
+      {
+       "id": "lingua-portu-compreensao-e-interpretacao-de-textos",
+       "nome": "Compreensão e interpretação de textos",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-tipologia-e-generos-textuais",
+       "nome": "Tipologia e gêneros textuais",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-coesao-e-coerencia",
+       "nome": "Coesão e coerência",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-sentido-das-palavras-sinonimia-antonimia-polissemia",
+       "nome": "Sentido das palavras (sinonímia, antonímia, polissemia)",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "lingua-portuguesa-ortografia-e-acentuacao",
+     "nome": "Ortografia e acentuação",
+     "topicos": [
+      {
+       "id": "lingua-portu-ortografia-oficial",
+       "nome": "Ortografia oficial",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-acentuacao-grafica",
+       "nome": "Acentuação gráfica",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-uso-do-hifen",
+       "nome": "Uso do hífen",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-uso-da-crase",
+       "nome": "Uso da crase",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "lingua-portuguesa-morfologia",
+     "nome": "Morfologia",
+     "topicos": [
+      {
+       "id": "lingua-portu-classes-de-palavras",
+       "nome": "Classes de palavras",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-emprego-de-pronomes",
+       "nome": "Emprego de pronomes",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-colocacao-pronominal",
+       "nome": "Colocação pronominal",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-tempos-e-modos-verbais",
+       "nome": "Tempos e modos verbais",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-vozes-verbais",
+       "nome": "Vozes verbais",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "lingua-portuguesa-sintaxe",
+     "nome": "Sintaxe",
+     "topicos": [
+      {
+       "id": "lingua-portu-termos-da-oracao",
+       "nome": "Termos da oração",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-periodo-composto-por-coordenacao",
+       "nome": "Período composto por coordenação",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-periodo-composto-por-subordinacao",
+       "nome": "Período composto por subordinação",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-concordancia-verbal",
+       "nome": "Concordância verbal",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-concordancia-nominal",
+       "nome": "Concordância nominal",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-regencia-verbal-e-nominal",
+       "nome": "Regência verbal e nominal",
+       "nivel": "medio"
+      },
+      {
+       "id": "lingua-portu-pontuacao",
+       "nome": "Pontuação",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "lingua-portuguesa-redacao-oficial",
+     "nome": "Redação oficial",
+     "topicos": [
+      {
+       "id": "lingua-portu-manual-de-redacao-da-presidencia",
+       "nome": "Manual de Redação da Presidência",
+       "nivel": "superior"
+      },
+      {
+       "id": "lingua-portu-pronomes-de-tratamento",
+       "nome": "Pronomes de tratamento",
+       "nivel": "medio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "raciocinio-logico",
+   "nome": "Raciocínio Lógico",
+   "cor": "#5e5ce6",
+   "nivel": [
+    "medio",
+    "superior"
+   ],
+   "modulos": [
+    {
+     "id": "raciocinio-logico-logica-proposicional",
+     "nome": "Lógica proposicional",
+     "topicos": [
+      {
+       "id": "raciocinio-l-proposicoes-e-conectivos",
+       "nome": "Proposições e conectivos",
+       "nivel": "medio"
+      },
+      {
+       "id": "raciocinio-l-tabela-verdade",
+       "nome": "Tabela-verdade",
+       "nivel": "medio"
+      },
+      {
+       "id": "raciocinio-l-equivalencias-logicas",
+       "nome": "Equivalências lógicas",
+       "nivel": "medio"
+      },
+      {
+       "id": "raciocinio-l-negacao-de-proposicoes",
+       "nome": "Negação de proposições",
+       "nivel": "medio"
+      },
+      {
+       "id": "raciocinio-l-argumentos-e-validade",
+       "nome": "Argumentos e validade",
+       "nivel": "superior"
+      }
+     ]
+    },
+    {
+     "id": "raciocinio-logico-logica-de-argumentacao",
+     "nome": "Lógica de argumentação",
+     "topicos": [
+      {
+       "id": "raciocinio-l-diagramas-logicos-todo-algum-nenhum",
+       "nome": "Diagramas lógicos (todo, algum, nenhum)",
+       "nivel": "medio"
+      },
+      {
+       "id": "raciocinio-l-sequencias-e-padroes",
+       "nome": "Sequências e padrões",
+       "nivel": "medio"
+      },
+      {
+       "id": "raciocinio-l-verdades-e-mentiras",
+       "nome": "Verdades e mentiras",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "raciocinio-logico-analise-combinatoria-e-probabilidade",
+     "nome": "Análise combinatória e probabilidade",
+     "topicos": [
+      {
+       "id": "raciocinio-l-principio-fundamental-da-contagem",
+       "nome": "Princípio fundamental da contagem",
+       "nivel": "medio"
+      },
+      {
+       "id": "raciocinio-l-arranjos-e-combinacoes",
+       "nome": "Arranjos e combinações",
+       "nivel": "medio"
+      },
+      {
+       "id": "raciocinio-l-permutacoes",
+       "nome": "Permutações",
+       "nivel": "medio"
+      },
+      {
+       "id": "raciocinio-l-probabilidade-basica",
+       "nome": "Probabilidade básica",
+       "nivel": "medio"
+      },
+      {
+       "id": "raciocinio-l-probabilidade-condicional",
+       "nome": "Probabilidade condicional",
+       "nivel": "superior"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matematica",
+   "nome": "Matemática",
+   "cor": "#30d158",
+   "nivel": [
+    "medio",
+    "superior"
+   ],
+   "modulos": [
+    {
+     "id": "matematica-aritmetica",
+     "nome": "Aritmética",
+     "topicos": [
+      {
+       "id": "matematica-operacoes-com-numeros-reais",
+       "nome": "Operações com números reais",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-fracoes-e-decimais",
+       "nome": "Frações e decimais",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-mmc-e-mdc",
+       "nome": "MMC e MDC",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-razao-e-proporcao",
+       "nome": "Razão e proporção",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-regra-de-tres-simples-e-composta",
+       "nome": "Regra de três simples e composta",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-porcentagem",
+       "nome": "Porcentagem",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "matematica-algebra",
+     "nome": "Álgebra",
+     "topicos": [
+      {
+       "id": "matematica-equacoes-de-1-grau",
+       "nome": "Equações de 1º grau",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-equacoes-de-2-grau",
+       "nome": "Equações de 2º grau",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-sistemas-lineares",
+       "nome": "Sistemas lineares",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-funcoes-do-1-e-2-grau",
+       "nome": "Funções do 1º e 2º grau",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-progressoes-aritmetica-e-geometrica",
+       "nome": "Progressões aritmética e geométrica",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "matematica-geometria",
+     "nome": "Geometria",
+     "topicos": [
+      {
+       "id": "matematica-areas-e-perimetros",
+       "nome": "Áreas e perímetros",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-volumes",
+       "nome": "Volumes",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-teorema-de-pitagoras",
+       "nome": "Teorema de Pitágoras",
+       "nivel": "medio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matematica-financeira",
+   "nome": "Matemática Financeira",
+   "cor": "#ff9f0a",
+   "nivel": [
+    "medio",
+    "superior"
+   ],
+   "modulos": [
+    {
+     "id": "matematica-financeira-juros",
+     "nome": "Juros",
+     "topicos": [
+      {
+       "id": "matematica-f-juros-simples",
+       "nome": "Juros simples",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-f-juros-compostos",
+       "nome": "Juros compostos",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-f-taxas-equivalentes-e-proporcionais",
+       "nome": "Taxas equivalentes e proporcionais",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-f-taxa-nominal-e-efetiva",
+       "nome": "Taxa nominal e efetiva",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-f-taxa-real-e-inflacao",
+       "nome": "Taxa real e inflação",
+       "nivel": "superior"
+      }
+     ]
+    },
+    {
+     "id": "matematica-financeira-descontos-e-rendas",
+     "nome": "Descontos e rendas",
+     "topicos": [
+      {
+       "id": "matematica-f-desconto-simples",
+       "nome": "Desconto simples",
+       "nivel": "medio"
+      },
+      {
+       "id": "matematica-f-desconto-composto",
+       "nome": "Desconto composto",
+       "nivel": "superior"
+      },
+      {
+       "id": "matematica-f-rendas-e-series-uniformes",
+       "nome": "Rendas e séries uniformes",
+       "nivel": "superior"
+      },
+      {
+       "id": "matematica-f-sistemas-de-amortizacao-sac-e-price",
+       "nome": "Sistemas de amortização SAC e Price",
+       "nivel": "superior"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "informatica",
+   "nome": "Informática",
+   "cor": "#64d2ff",
+   "nivel": [
+    "medio",
+    "superior"
+   ],
+   "modulos": [
+    {
+     "id": "informatica-sistemas-e-ferramentas",
+     "nome": "Sistemas e ferramentas",
+     "topicos": [
+      {
+       "id": "informatica-windows-e-gerenciamento-de-arquivos",
+       "nome": "Windows e gerenciamento de arquivos",
+       "nivel": "medio"
+      },
+      {
+       "id": "informatica-editor-de-texto-word-writer",
+       "nome": "Editor de texto (Word/Writer)",
+       "nivel": "medio"
+      },
+      {
+       "id": "informatica-planilhas-excel-calc",
+       "nome": "Planilhas (Excel/Calc)",
+       "nivel": "medio"
+      },
+      {
+       "id": "informatica-apresentacoes",
+       "nome": "Apresentações",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "informatica-internet-e-seguranca",
+     "nome": "Internet e segurança",
+     "topicos": [
+      {
+       "id": "informatica-navegadores-e-busca",
+       "nome": "Navegadores e busca",
+       "nivel": "medio"
+      },
+      {
+       "id": "informatica-correio-eletronico",
+       "nome": "Correio eletrônico",
+       "nivel": "medio"
+      },
+      {
+       "id": "informatica-seguranca-da-informacao",
+       "nome": "Segurança da informação",
+       "nivel": "medio"
+      },
+      {
+       "id": "informatica-malwares-e-golpes",
+       "nome": "Malwares e golpes",
+       "nivel": "medio"
+      },
+      {
+       "id": "informatica-backup-e-nuvem",
+       "nome": "Backup e nuvem",
+       "nivel": "medio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "direito-constitucional",
+   "nome": "Direito Constitucional",
+   "cor": "#ff375f",
+   "nivel": [
+    "superior",
+    "medio"
+   ],
+   "modulos": [
+    {
+     "id": "direito-constitucional-fundamentos",
+     "nome": "Fundamentos",
+     "topicos": [
+      {
+       "id": "direito-cons-principios-fundamentais",
+       "nome": "Princípios fundamentais",
+       "nivel": "medio"
+      },
+      {
+       "id": "direito-cons-direitos-e-garantias-fundamentais",
+       "nome": "Direitos e garantias fundamentais",
+       "nivel": "medio"
+      },
+      {
+       "id": "direito-cons-remedios-constitucionais",
+       "nome": "Remédios constitucionais",
+       "nivel": "superior"
+      },
+      {
+       "id": "direito-cons-direitos-sociais",
+       "nome": "Direitos sociais",
+       "nivel": "medio"
+      },
+      {
+       "id": "direito-cons-nacionalidade-e-direitos-politicos",
+       "nome": "Nacionalidade e direitos políticos",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "direito-constitucional-organizacao-do-estado",
+     "nome": "Organização do Estado",
+     "topicos": [
+      {
+       "id": "direito-cons-organizacao-politico-administrativa",
+       "nome": "Organização político-administrativa",
+       "nivel": "medio"
+      },
+      {
+       "id": "direito-cons-administracao-publica-na-constituicao-art-37-a-41",
+       "nome": "Administração Pública na Constituição (art. 37 a 41)",
+       "nivel": "medio"
+      },
+      {
+       "id": "direito-cons-poderes-legislativo-executivo-e-judiciario",
+       "nome": "Poderes Legislativo, Executivo e Judiciário",
+       "nivel": "superior"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "direito-administrativo",
+   "nome": "Direito Administrativo",
+   "cor": "#bf5af2",
+   "nivel": [
+    "superior",
+    "medio"
+   ],
+   "modulos": [
+    {
+     "id": "direito-administrativo-bases",
+     "nome": "Bases",
+     "topicos": [
+      {
+       "id": "direito-admi-principios-da-administracao-publica",
+       "nome": "Princípios da Administração Pública",
+       "nivel": "medio"
+      },
+      {
+       "id": "direito-admi-organizacao-administrativa",
+       "nome": "Organização administrativa",
+       "nivel": "medio"
+      },
+      {
+       "id": "direito-admi-poderes-administrativos",
+       "nome": "Poderes administrativos",
+       "nivel": "medio"
+      },
+      {
+       "id": "direito-admi-atos-administrativos",
+       "nome": "Atos administrativos",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "direito-administrativo-agentes-e-controle",
+     "nome": "Agentes e controle",
+     "topicos": [
+      {
+       "id": "direito-admi-agentes-publicos",
+       "nome": "Agentes públicos",
+       "nivel": "medio"
+      },
+      {
+       "id": "direito-admi-lei-8-112-90-servidores-federais",
+       "nome": "Lei 8.112/90 (servidores federais)",
+       "nivel": "medio"
+      },
+      {
+       "id": "direito-admi-responsabilidade-civil-do-estado",
+       "nome": "Responsabilidade civil do Estado",
+       "nivel": "superior"
+      },
+      {
+       "id": "direito-admi-controle-da-administracao",
+       "nome": "Controle da Administração",
+       "nivel": "superior"
+      },
+      {
+       "id": "direito-admi-improbidade-administrativa",
+       "nome": "Improbidade administrativa",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "direito-administrativo-contratos-e-licitacoes",
+     "nome": "Contratos e licitações",
+     "topicos": [
+      {
+       "id": "direito-admi-lei-14-133-21-licitacoes",
+       "nome": "Lei 14.133/21 (licitações)",
+       "nivel": "medio"
+      },
+      {
+       "id": "direito-admi-contratos-administrativos",
+       "nome": "Contratos administrativos",
+       "nivel": "superior"
+      },
+      {
+       "id": "direito-admi-servicos-publicos",
+       "nome": "Serviços públicos",
+       "nivel": "superior"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "administracao-publica",
+   "nome": "Administração Pública",
+   "cor": "#ac8e68",
+   "nivel": [
+    "superior"
+   ],
+   "modulos": [
+    {
+     "id": "administracao-publica-gestao",
+     "nome": "Gestão",
+     "topicos": [
+      {
+       "id": "administraca-modelos-de-administracao-publica-patrimonialista-burocrat",
+       "nome": "Modelos de administração pública (patrimonialista, burocrático, gerencial)",
+       "nivel": "medio"
+      },
+      {
+       "id": "administraca-planejamento-estrategico",
+       "nome": "Planejamento estratégico",
+       "nivel": "medio"
+      },
+      {
+       "id": "administraca-gestao-de-pessoas",
+       "nome": "Gestão de pessoas",
+       "nivel": "medio"
+      },
+      {
+       "id": "administraca-gestao-por-processos",
+       "nome": "Gestão por processos",
+       "nivel": "medio"
+      },
+      {
+       "id": "administraca-gestao-de-projetos",
+       "nome": "Gestão de projetos",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "administracao-publica-governanca",
+     "nome": "Governança",
+     "topicos": [
+      {
+       "id": "administraca-governanca-e-compliance",
+       "nome": "Governança e compliance",
+       "nivel": "medio"
+      },
+      {
+       "id": "administraca-etica-no-servico-publico",
+       "nome": "Ética no serviço público",
+       "nivel": "medio"
+      },
+      {
+       "id": "administraca-gestao-de-riscos-e-controle-interno",
+       "nome": "Gestão de riscos e controle interno",
+       "nivel": "medio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afo",
+   "nome": "AFO",
+   "cor": "#ffd60a",
+   "nivel": [
+    "superior"
+   ],
+   "modulos": [
+    {
+     "id": "afo-orcamento",
+     "nome": "Orçamento",
+     "topicos": [
+      {
+       "id": "afo-principios-orcamentarios",
+       "nome": "Princípios orçamentários",
+       "nivel": "medio"
+      },
+      {
+       "id": "afo-ciclo-orcamentario",
+       "nome": "Ciclo orçamentário",
+       "nivel": "medio"
+      },
+      {
+       "id": "afo-ppa-ldo-e-loa",
+       "nome": "PPA, LDO e LOA",
+       "nivel": "medio"
+      },
+      {
+       "id": "afo-creditos-adicionais",
+       "nome": "Créditos adicionais",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "afo-receita-e-despesa",
+     "nome": "Receita e despesa",
+     "topicos": [
+      {
+       "id": "afo-receita-publica",
+       "nome": "Receita pública",
+       "nivel": "medio"
+      },
+      {
+       "id": "afo-despesa-publica-e-estagios",
+       "nome": "Despesa pública e estágios",
+       "nivel": "medio"
+      },
+      {
+       "id": "afo-restos-a-pagar-e-dea",
+       "nome": "Restos a pagar e DEA",
+       "nivel": "medio"
+      },
+      {
+       "id": "afo-lei-de-responsabilidade-fiscal",
+       "nome": "Lei de Responsabilidade Fiscal",
+       "nivel": "medio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contabilidade-geral",
+   "nome": "Contabilidade Geral",
+   "cor": "#32ade6",
+   "nivel": [
+    "superior",
+    "medio"
+   ],
+   "modulos": [
+    {
+     "id": "contabilidade-geral-fundamentos",
+     "nome": "Fundamentos",
+     "topicos": [
+      {
+       "id": "contabilidad-conceito-objeto-e-usuarios",
+       "nome": "Conceito, objeto e usuários",
+       "nivel": "medio"
+      },
+      {
+       "id": "contabilidad-patrimonio-e-equacao-patrimonial",
+       "nome": "Patrimônio e equação patrimonial",
+       "nivel": "medio"
+      },
+      {
+       "id": "contabilidad-contas-e-plano-de-contas",
+       "nome": "Contas e plano de contas",
+       "nivel": "medio"
+      },
+      {
+       "id": "contabilidad-metodo-das-partidas-dobradas-e-lancamentos",
+       "nome": "Método das partidas dobradas e lançamentos",
+       "nivel": "medio"
+      }
+     ]
+    },
+    {
+     "id": "contabilidade-geral-demonstracoes",
+     "nome": "Demonstrações",
+     "topicos": [
+      {
+       "id": "contabilidad-balanco-patrimonial",
+       "nome": "Balanço patrimonial",
+       "nivel": "medio"
+      },
+      {
+       "id": "contabilidad-demonstracao-do-resultado-dre",
+       "nome": "Demonstração do resultado (DRE)",
+       "nivel": "medio"
+      },
+      {
+       "id": "contabilidad-dfc-e-dmpl",
+       "nome": "DFC e DMPL",
+       "nivel": "superior"
+      },
+      {
+       "id": "contabilidad-analise-das-demonstracoes",
+       "nome": "Análise das demonstrações",
+       "nivel": "superior"
+      }
+     ]
+    },
+    {
+     "id": "contabilidade-geral-operacoes",
+     "nome": "Operações",
+     "topicos": [
+      {
+       "id": "contabilidad-estoques",
+       "nome": "Estoques",
+       "nivel": "medio"
+      },
+      {
+       "id": "contabilidad-depreciacao-e-amortizacao",
+       "nome": "Depreciação e amortização",
+       "nivel": "medio"
+      },
+      {
+       "id": "contabilidad-provisoes-e-passivos",
+       "nome": "Provisões e passivos",
+       "nivel": "medio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contabilidade-publica",
+   "nome": "Contabilidade Pública",
+   "cor": "#0fb5a6",
+   "nivel": [
+    "superior"
+   ],
+   "modulos": [
+    {
+     "id": "contabilidade-publica-mcasp",
+     "nome": "MCASP",
+     "topicos": [
+      {
+       "id": "contabilidad-regimes-contabeis-e-pcasp",
+       "nome": "Regimes contábeis e PCASP",
+       "nivel": "medio"
+      },
+      {
+       "id": "contabilidad-variacoes-patrimoniais",
+       "nome": "Variações patrimoniais",
+       "nivel": "medio"
+      },
+      {
+       "id": "contabilidad-demonstracoes-contabeis-do-setor-publico",
+       "nome": "Demonstrações contábeis do setor público",
+       "nivel": "medio"
+      },
+      {
+       "id": "contabilidad-patrimonio-publico-e-ativos",
+       "nome": "Patrimônio público e ativos",
+       "nivel": "medio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "economia",
+   "nome": "Economia",
+   "cor": "#ff6482",
+   "nivel": [
+    "superior"
+   ],
+   "modulos": [
+    {
+     "id": "economia-micro-e-macro",
+     "nome": "Micro e macro",
+     "topicos": [
+      {
+       "id": "economia-oferta-e-demanda",
+       "nome": "Oferta e demanda",
+       "nivel": "medio"
+      },
+      {
+       "id": "economia-elasticidades",
+       "nome": "Elasticidades",
+       "nivel": "medio"
+      },
+      {
+       "id": "economia-estruturas-de-mercado",
+       "nome": "Estruturas de mercado",
+       "nivel": "medio"
+      },
+      {
+       "id": "economia-contas-nacionais-e-pib",
+       "nome": "Contas nacionais e PIB",
+       "nivel": "medio"
+      },
+      {
+       "id": "economia-inflacao-e-indices-de-precos",
+       "nome": "Inflação e índices de preços",
+       "nivel": "medio"
+      },
+      {
+       "id": "economia-politica-monetaria-e-copom",
+       "nome": "Política monetária e Copom",
+       "nivel": "medio"
+      },
+      {
+       "id": "economia-politica-fiscal",
+       "nome": "Política fiscal",
+       "nivel": "medio"
+      },
+      {
+       "id": "economia-cambio-e-balanco-de-pagamentos",
+       "nome": "Câmbio e balanço de pagamentos",
+       "nivel": "medio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "estatistica",
+   "nome": "Estatística",
+   "cor": "#8e8e93",
+   "nivel": [
+    "superior"
+   ],
+   "modulos": [
+    {
+     "id": "estatistica-descritiva",
+     "nome": "Descritiva",
+     "topicos": [
+      {
+       "id": "estatistica-medidas-de-tendencia-central",
+       "nome": "Medidas de tendência central",
+       "nivel": "medio"
+      },
+      {
+       "id": "estatistica-medidas-de-dispersao",
+       "nome": "Medidas de dispersão",
+       "nivel": "medio"
+      },
+      {
+       "id": "estatistica-graficos-e-tabelas",
+       "nome": "Gráficos e tabelas",
+       "nivel": "medio"
+      },
+      {
+       "id": "estatistica-nocoes-de-probabilidade-e-distribuicoes",
+       "nome": "Noções de probabilidade e distribuições",
+       "nivel": "superior"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "atualidades-e-conhecimentos-gerais",
+   "nome": "Atualidades e Conhecimentos Gerais",
+   "cor": "#a2845e",
+   "nivel": [
+    "medio",
+    "superior"
+   ],
+   "modulos": [
+    {
+     "id": "atualidades-e-conhecimentos-gerais-brasil-e-mundo",
+     "nome": "Brasil e mundo",
+     "topicos": [
+      {
+       "id": "atualidades-atualidades-de-economia",
+       "nome": "Atualidades de economia",
+       "nivel": "medio"
+      },
+      {
+       "id": "atualidades-atualidades-de-politica-e-sociedade",
+       "nome": "Atualidades de política e sociedade",
+       "nivel": "medio"
+      },
+      {
+       "id": "atualidades-meio-ambiente-e-sustentabilidade",
+       "nome": "Meio ambiente e sustentabilidade",
+       "nivel": "medio"
+      },
+      {
+       "id": "atualidades-tocantins-historia-e-geografia",
+       "nome": "Tocantins: história e geografia",
+       "nivel": "medio"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

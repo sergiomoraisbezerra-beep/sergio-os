@@ -1,0 +1,138 @@
+{
+ "nome": "Juros simples",
+ "materia": "matematica-financeira",
+ "nivel": "medio",
+ "objetivos": [
+  "Calcular juros e montante no regime simples",
+  "Converter taxa e prazo para a mesma unidade",
+  "Resolver problemas de capital, taxa e tempo"
+ ],
+ "preTeste": {
+  "q": "Você aplica R$ 1.000 a 2% ao mês, juros simples, por 5 meses. Quanto recebe de juros?",
+  "alts": [
+   "R$ 20",
+   "R$ 100",
+   "R$ 104,08",
+   "R$ 200",
+   "R$ 1.100"
+  ],
+  "ans": "B",
+  "exp": "No regime simples, os juros de cada mês são sempre 2% de R$ 1.000 = R$ 20. Em 5 meses: 5 × 20 = R$ 100."
+ },
+ "resumo": [
+  {
+   "h": "A ideia",
+   "p": "No regime de juros simples, os juros de cada período são calculados sempre sobre o capital inicial. Por isso eles crescem em linha reta: a cada período soma-se o mesmo valor."
+  },
+  {
+   "h": "As fórmulas",
+   "p": "J = C · i · t\nM = C + J = C · (1 + i · t)\nC é o capital, i a taxa (na forma decimal), t o tempo, J os juros e M o montante."
+  },
+  {
+   "h": "Mesma unidade sempre",
+   "p": "Taxa e tempo precisam estar na mesma unidade. Se a taxa é mensal e o prazo está em anos, converta o prazo para meses (ou a taxa para anual: no simples, 2% a.m. equivale a 24% a.a., pois as taxas são proporcionais)."
+  },
+  {
+   "h": "Como as bancas cobram",
+   "p": "Normalmente pedem uma das quatro grandezas (C, i, t ou M) a partir das outras. Isole a incógnita na fórmula do montante ou dos juros. Atenção a prazos em dias: no ano comercial, 1 mês = 30 dias e 1 ano = 360 dias."
+  }
+ ],
+ "pontos": [
+  "Juros simples = juros sempre sobre o capital inicial",
+  "J = C·i·t e M = C(1 + i·t)",
+  "Taxa em decimal: 5% = 0,05",
+  "Taxa e tempo na mesma unidade",
+  "Taxas proporcionais: 1% a.m. = 12% a.a."
+ ],
+ "exemplos": [
+  {
+   "t": "Capital de R$ 2.500 a 3% a.m. por 8 meses. Qual o montante?",
+   "exp": "J = 2.500 × 0,03 × 8 = R$ 600. M = 2.500 + 600 = R$ 3.100."
+  },
+  {
+   "t": "Em quanto tempo R$ 4.000 rende R$ 1.200 a 1,5% a.m.?",
+   "exp": "1.200 = 4.000 × 0,015 × t → 1.200 = 60t → t = 20 meses."
+  }
+ ],
+ "pegadinhas": [
+  "Esquecer de converter a taxa percentual para decimal",
+  "Misturar taxa anual com prazo em meses",
+  "Confundir juros (J) com montante (M) na resposta"
+ ],
+ "videos": [],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um capital de R$ 5.000 aplicado a juros simples de 1,2% ao mês gera, em 10 meses, um montante de:",
+   "alts": [
+    "R$ 5.120",
+    "R$ 5.600",
+    "R$ 5.633,73",
+    "R$ 6.000",
+    "R$ 6.200"
+   ],
+   "ans": "B",
+   "exp": "J = 5.000 × 0,012 × 10 = R$ 600; M = R$ 5.600."
+  },
+  {
+   "tipo": "me",
+   "q": "Qual taxa mensal de juros simples faz R$ 800 virarem R$ 1.040 em 6 meses?",
+   "alts": [
+    "4%",
+    "5%",
+    "6%",
+    "3%",
+    "2,5%"
+   ],
+   "ans": "B",
+   "exp": "J = 240. 240 = 800 × i × 6 → 240 = 4.800i → i = 0,05 = 5% a.m."
+  },
+  {
+   "tipo": "ce",
+   "q": "No regime de juros simples, a taxa de 18% ao ano é proporcional à taxa de 1,5% ao mês.",
+   "ans": "C",
+   "exp": "Correto: 18% ÷ 12 meses = 1,5% a.m. No simples, taxas proporcionais são equivalentes."
+  },
+  {
+   "tipo": "ce",
+   "q": "Aplicando R$ 1.000 a 10% a.m. em juros simples por 3 meses, o montante é R$ 1.331.",
+   "ans": "E",
+   "exp": "Errado. Em juros simples, J = 1.000 × 0,10 × 3 = 300, M = R$ 1.300. R$ 1.331 seria o montante em juros compostos."
+  },
+  {
+   "tipo": "me",
+   "q": "Um capital ficou aplicado por 90 dias a 2% ao mês (juros simples, ano comercial) e rendeu R$ 360. O capital era:",
+   "alts": [
+    "R$ 3.000",
+    "R$ 6.000",
+    "R$ 18.000",
+    "R$ 9.000",
+    "R$ 4.500"
+   ],
+   "ans": "B",
+   "exp": "90 dias = 3 meses. 360 = C × 0,02 × 3 = 0,06C → C = R$ 6.000."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Fórmula dos juros simples",
+   "b": "J = C · i · t (taxa em decimal, mesma unidade do tempo)"
+  },
+  {
+   "f": "Fórmula do montante no simples",
+   "b": "M = C · (1 + i · t)"
+  },
+  {
+   "f": "No juros simples, 3% a.m. equivale a quanto ao ano?",
+   "b": "36% a.a. (taxas proporcionais)"
+  },
+  {
+   "f": "Ano comercial: quantos dias tem o mês e o ano?",
+   "b": "Mês de 30 dias, ano de 360 dias"
+  }
+ ],
+ "fontes": [],
+ "id": "matematica-f-juros-simples",
+ "atualizado": "2026-12-14",
+ "autor": "Claude"
+}
