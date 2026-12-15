@@ -3166,6 +3166,7 @@ const monthTitle = ym => { const [y, m] = ym.split('-').map(Number); return `${M
 /* ---------- lançamentos ---------- */
 function editTx(id, preset) {
   const t = id ? S.transactions.find(x => x.id === id) : null;
+  if (typeof bankCatsEnsure === 'function') bankCatsEnsure(); // Transferências sempre disponível para marcar
   const cats = S.finance.categories.map(c => [c.name, `${c.icon} ${c.name}`]);
   openForm({
     title: t ? 'Editar lançamento' : 'Novo lançamento', autofocus: !t,
@@ -3180,7 +3181,9 @@ function editTx(id, preset) {
     ],
     onSubmit: v => {
       const d = { desc: v.desc, amount: r2(v.amount), type: v.type || 'expense', category: v.category, dateISO: v.dateISO, date: shortDate(v.dateISO), paid: v.paid, pay: v.pay || undefined, card: v.pay === 'credito' || undefined };
+      const before = t ? { category: t.category, desc: t.desc } : null;
       if (t) Object.assign(t, d); else S.transactions.unshift({ id: uid(), account: 'checking', recurring: false, ...d });
+      if (t && typeof ruleAsk === 'function') setTimeout(() => ruleAsk(t, before), 420);
       if (typeof linkAll === 'function') setTimeout(() => { linkAll(); save(); render(); }, 0);
     },
     onDelete: t ? () => withUndo('Lançamento excluído', () => { S.transactions = S.transactions.filter(x => x.id !== id); }) : null,
@@ -7147,8 +7150,9 @@ async function bankSync(quiet) {
       else if (self) { category = 'Transferências'; desc = out ? 'Pix para você mesmo' : 'Pix de você mesmo'; }
       else if (out) category = bankCat(t);
       else category = /sal[aá]rio|folha|proventos|pagto\s*sal/i.test(raw) ? 'Salário / Renda' : 'Pix recebido';
+      const ru = !fatura && ruleFor(raw, type); if (ru) { if (ru.cat) category = ru.cat; if (ru.desc) desc = ru.desc; } // o que o Sérgio já ensinou
       // compra no cartão: conta como gasto da categoria, mas o dinheiro só sai do caixa quando a fatura é paga
-      S.transactions.unshift({ id: uid() + n, desc, amount, type, category, account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, via: 'bank', bankId: t.id, bankAcc: t.acc, card: card || undefined });
+      S.transactions.unshift({ id: uid() + n, desc, amount, type, category, account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, via: 'bank', bankId: t.id, bankAcc: t.acc, bankRaw: raw.trim(), card: card || undefined });
       n++;
     }
     S.transactions.forEach(x => { if (x.via === 'bank' && (x.desc.includes('|') || x.desc === x.desc.toUpperCase() || /\b(ltda|s\.a\.?|tecnologia|agencia)\b/i.test(x.desc) || /^Tra-\d{5,}/i.test(x.desc))) x.desc = bankName(x.desc); if (x.via === 'bank' && x.category === 'Outros') x.category = bankCat({ desc: x.desc }); });
@@ -7248,6 +7252,40 @@ function bankPairTransfers() {
   return n;
 }
 
+/* ============ regras aprendidas: mudou a categoria ou o nome, o mesmo texto do banco passa a vir igual ============ */
+const RULE_STOP = /\b(pix|ted|doc|enviado|recebido|transf\w*|pagamento|pagto|pgto|compra|cartao|debito|credito|de|da|do|das|dos|para|e)\b/g;
+function ruleKey(txt, type) {
+  const k = String(txt || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\d+/g, ' ').replace(/[^a-z]+/g, ' ').replace(RULE_STOP, ' ').replace(/\s+/g, ' ').trim();
+  return k.length >= 3 ? `${type === 'income' ? 'in' : 'out'}:${k}` : '';
+}
+const rules = () => S.finance.rules || (S.finance.rules = {});
+function ruleFor(raw, type) { const R = rules(), a = ruleKey(raw, type), b = ruleKey(bankName(raw), type); return (a && R[a]) || (b && R[b]) || null; }
+const txRuleKey = (t, desc) => ruleKey(t.bankRaw || desc || t.desc, t.type);
+/* chamada depois de salvar a edição: pergunta se deve lembrar (e se aplica aos outros iguais) */
+function ruleAsk(t, before) {
+  const catCh = before.category !== t.category, nameCh = before.desc !== t.desc; if (!catCh && !nameCh) return;
+  const key = txRuleKey(t, before.desc); if (!key) return;
+  const others = S.transactions.filter(x => x !== t && x.type === t.type && txRuleKey(x) === key);
+  ui.rulePend = { key, id: t.id, cat: catCh ? t.category : null, desc: nameCh ? t.desc : null, others: others.map(x => x.id) };
+  const what = [catCh ? `na categoria <b>${esc(t.category)}</b>` : '', nameCh ? `com o nome <b>${esc(t.desc)}</b>` : ''].filter(Boolean).join(' e ');
+  const shown = esc(before.desc);
+  openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Lembrar"><div class="grab"></div>
+    <div class="sh-h"><span></span><h2>Lembrar para os próximos?</h2><span></span></div>
+    <p style="padding:0 8px;line-height:1.5">Quando vier de novo <b>“${shown}”</b>, colocar ${what}.</p>
+    ${others.length ? `<button type="button" class="btn btn-primary btn-block" data-act="ruleSave" data-all="1">Sim, e mudar os outros ${others.length} já lançados</button>
+      <button type="button" class="btn btn-glass btn-block" data-act="ruleSave">Sim, só os próximos</button>`
+      : `<button type="button" class="btn btn-primary btn-block" data-act="ruleSave">Sim, lembrar</button>`}
+    <button type="button" class="btn btn-glass btn-block" data-act="closeSheet">Não, só este</button></div>`);
+}
+A.ruleSave = el => {
+  const p = ui.rulePend; if (!p) return closeSheet();
+  const r = rules()[p.key] || {}; if (p.cat) r.cat = p.cat; if (p.desc) r.desc = p.desc; rules()[p.key] = r;
+  let n = 0;
+  if (el.dataset.all) S.transactions.forEach(x => { if (p.others.includes(x.id)) { if (p.cat) x.category = p.cat; if (p.desc) x.desc = p.desc; n++; } });
+  ui.rulePend = null; closeSheet(); save(); render();
+  toast(n ? `Lembrado. ${n} ${n === 1 ? 'lançamento mudou' : 'lançamentos mudaram'} também.` : 'Lembrado para os próximos.');
+};
+
 /* ============================ início ============================ */
 (function start() {
   main = $('#main'); nav = $('#nav'); tabbar = $('#tabbar');
@@ -7259,7 +7297,7 @@ function bankPairTransfers() {
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797366274';
+const BUILD = '1797368529';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
