@@ -48,12 +48,24 @@
  ],
  "exemplos": [
   {
-   "t": "p: 'Hoje é sábado' (F), q: 'Está chovendo' (V). Qual o valor de p → q?",
-   "exp": "F → V é verdadeiro. A condicional só é falsa em V → F."
+   "t": "(Fácil) 'O Brasil fica na Europa' é proposição? Qual o valor?",
+   "exp": "Sim, é declarativa. Valor lógico: falso."
   },
   {
-   "t": "Quantas linhas tem a tabela-verdade de (p ∧ q) → (r ∨ s)?",
+   "t": "(Fácil) p: 'Hoje é sábado' (F), q: 'Está chovendo' (V). Qual o valor de p ∧ q?",
+   "exp": "F ∧ V = F, porque o 'e' exige as duas verdadeiras."
+  },
+  {
+   "t": "(Médio) Com os mesmos valores, qual o valor de p → q e de q → p?",
+   "exp": "p → q = F → V = V. q → p = V → F = F."
+  },
+  {
+   "t": "(Médio) Quantas linhas tem a tabela-verdade de (p ∧ q) → (r ∨ s)?",
    "exp": "4 proposições simples: 2⁴ = 16 linhas."
+  },
+  {
+   "t": "(Nível de banca) Sabendo que 'Se Ana estuda, então passa' é FALSA, o que se conclui?",
+   "exp": "A condicional só é falsa em V → F. Logo, Ana estuda (V) e não passa (F)."
   }
  ],
  "pegadinhas": [
@@ -106,6 +118,32 @@
    "q": "A disjunção exclusiva 'ou p ou q' é verdadeira quando p e q são ambas verdadeiras.",
    "ans": "E",
    "exp": "Na disjunção exclusiva, é V apenas quando os valores são diferentes. Com V e V, ela é falsa."
+  },
+  {
+   "tipo": "me",
+   "q": "Considere verdadeira a proposição 'Se chove, então o jogo é adiado'. Sabe-se que o jogo NÃO foi adiado. Conclui-se que:",
+   "alts": [
+    "Choveu",
+    "Não choveu",
+    "O jogo foi cancelado",
+    "Choveu e o jogo foi adiado",
+    "Nada se pode concluir"
+   ],
+   "ans": "B",
+   "exp": "Se tivesse chovido (V), o jogo teria que ser adiado para a condicional continuar verdadeira. Como não foi adiado, não choveu (modus tollens)."
+  },
+  {
+   "tipo": "me",
+   "q": "Em uma tabela com p, q e r, em quantas linhas a proposição p ∧ q ∧ r é verdadeira?",
+   "alts": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "8"
+   ],
+   "ans": "A",
+   "exp": "A conjunção de três proposições só é V quando as três são V: 1 linha das 8."
   }
  ],
  "cartoes": [
@@ -133,5 +171,73 @@
  "fontes": [],
  "id": "raciocinio-l-proposicoes-e-conectivos",
  "atualizado": "2026-12-14",
- "autor": "Claude"
+ "autor": "Claude",
+ "fixacao": [
+  {
+   "q": "Qual destas é uma proposição?",
+   "alts": [
+    "Feche a janela.",
+    "Palmas fica no Tocantins.",
+    "Que horas são?",
+    "Ele é alto."
+   ],
+   "ans": "B",
+   "exp": "É declarativa e pode ser julgada V ou F. 'Ele é alto' é sentença aberta."
+  },
+  {
+   "q": "A conjunção p ∧ q só é verdadeira quando:",
+   "alts": [
+    "p ou q é V",
+    "p e q são V",
+    "p e q são F",
+    "p é F"
+   ],
+   "ans": "B",
+   "exp": "No 'e', as duas partes precisam ser verdadeiras."
+  },
+  {
+   "q": "A disjunção inclusiva p ∨ q só é falsa quando:",
+   "alts": [
+    "p e q são F",
+    "p e q são V",
+    "p é V e q é F",
+    "nunca é falsa"
+   ],
+   "ans": "A",
+   "exp": "Basta uma parte verdadeira para o 'ou' ser verdadeiro; só é falso se as duas forem falsas."
+  },
+  {
+   "q": "A condicional p → q é falsa somente quando:",
+   "alts": [
+    "p é F e q é V",
+    "p é F e q é F",
+    "p é V e q é F",
+    "p é V e q é V"
+   ],
+   "ans": "C",
+   "exp": "Só a combinação V → F torna a condicional falsa."
+  },
+  {
+   "q": "A bicondicional p ↔ q é verdadeira quando:",
+   "alts": [
+    "p e q têm o mesmo valor",
+    "p e q têm valores diferentes",
+    "p é V",
+    "q é V"
+   ],
+   "ans": "A",
+   "exp": "No 'se e somente se', os valores precisam ser iguais (V e V ou F e F)."
+  },
+  {
+   "q": "Quantas linhas tem a tabela-verdade com 4 proposições simples?",
+   "alts": [
+    "8",
+    "16",
+    "4",
+    "32"
+   ],
+   "ans": "B",
+   "exp": "2⁴ = 16 linhas."
+  }
+ ]
 }

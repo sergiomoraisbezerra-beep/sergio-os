@@ -46,12 +46,24 @@
  ],
  "exemplos": [
   {
-   "t": "Capital de R$ 2.500 a 3% a.m. por 8 meses. Qual o montante?",
+   "t": "(Fácil) R$ 1.000 a 2% a.m. por 4 meses. Quanto de juros?",
+   "exp": "J = 1.000 × 0,02 × 4 = R$ 80."
+  },
+  {
+   "t": "(Fácil) R$ 2.500 a 3% a.m. por 8 meses. Qual o montante?",
    "exp": "J = 2.500 × 0,03 × 8 = R$ 600. M = 2.500 + 600 = R$ 3.100."
   },
   {
-   "t": "Em quanto tempo R$ 4.000 rende R$ 1.200 a 1,5% a.m.?",
+   "t": "(Médio) Em quanto tempo R$ 4.000 rende R$ 1.200 a 1,5% a.m.?",
    "exp": "1.200 = 4.000 × 0,015 × t → 1.200 = 60t → t = 20 meses."
+  },
+  {
+   "t": "(Médio) Um capital aplicado a 24% a.a. por 5 meses gerou R$ 300 de juros. Qual o capital?",
+   "exp": "Converta a taxa: 24% a.a. = 2% a.m. 300 = C × 0,02 × 5 = 0,1C → C = R$ 3.000."
+  },
+  {
+   "t": "(Nível de banca) Uma loja vende uma TV por R$ 2.000 à vista ou R$ 2.300 em uma parcela única daqui a 3 meses. Qual a taxa mensal de juros simples embutida?",
+   "exp": "Os juros são 2.300 − 2.000 = 300 sobre o valor à vista. 300 = 2.000 × i × 3 → 300 = 6.000i → i = 0,05 = 5% a.m."
   }
  ],
  "pegadinhas": [
@@ -111,6 +123,32 @@
    ],
    "ans": "B",
    "exp": "90 dias = 3 meses. 360 = C × 0,02 × 3 = 0,06C → C = R$ 6.000."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma empresa tomou R$ 12.000 emprestados a juros simples de 1,5% ao mês e quitou a dívida 10 meses depois. Quanto pagou de juros?",
+   "alts": [
+    "R$ 180",
+    "R$ 1.200",
+    "R$ 1.800",
+    "R$ 1.926,52",
+    "R$ 13.800"
+   ],
+   "ans": "C",
+   "exp": "J = 12.000 × 0,015 × 10 = R$ 1.800. R$ 13.800 seria o montante, não os juros."
+  },
+  {
+   "tipo": "me",
+   "q": "Um boleto de R$ 800 cobra multa zero e juros simples de 0,1% ao dia. Pago com 25 dias de atraso, o valor total será:",
+   "alts": [
+    "R$ 802,00",
+    "R$ 820,00",
+    "R$ 825,00",
+    "R$ 880,00",
+    "R$ 1.000,00"
+   ],
+   "ans": "B",
+   "exp": "J = 800 × 0,001 × 25 = R$ 20. Total = R$ 820."
   }
  ],
  "cartoes": [
@@ -134,5 +172,62 @@
  "fontes": [],
  "id": "matematica-f-juros-simples",
  "atualizado": "2026-12-14",
- "autor": "Claude"
+ "autor": "Claude",
+ "fixacao": [
+  {
+   "q": "No regime de juros simples, os juros de cada mês são calculados sobre:",
+   "alts": [
+    "O capital inicial",
+    "O montante do mês anterior",
+    "Os juros acumulados",
+    "A inflação do período"
+   ],
+   "ans": "A",
+   "exp": "No simples, a base é sempre o capital inicial; por isso os juros são iguais em todos os períodos."
+  },
+  {
+   "q": "Qual fórmula dá o montante em juros simples?",
+   "alts": [
+    "M = C · (1 + i)ᵗ",
+    "M = C · (1 + i · t)",
+    "M = C · i · t",
+    "M = C / (1 + i · t)"
+   ],
+   "ans": "B",
+   "exp": "M = C + J = C + C·i·t = C·(1 + i·t). A potência (1 + i)ᵗ é de juros compostos."
+  },
+  {
+   "q": "Para usar 5% ao mês na fórmula, a taxa deve ser escrita como:",
+   "alts": [
+    "5",
+    "0,5",
+    "0,05",
+    "500"
+   ],
+   "ans": "C",
+   "exp": "Percentual vira decimal dividindo por 100: 5% = 0,05."
+  },
+  {
+   "q": "Taxa de 2% a.m. e prazo de 1 ano e meio. O t a usar na fórmula é:",
+   "alts": [
+    "1,5",
+    "18",
+    "12",
+    "180"
+   ],
+   "ans": "B",
+   "exp": "Taxa e tempo na mesma unidade: 1 ano e meio = 18 meses."
+  },
+  {
+   "q": "No regime simples, 1,5% ao mês é proporcional a quanto ao ano?",
+   "alts": [
+    "15% a.a.",
+    "18% a.a.",
+    "19,56% a.a.",
+    "12% a.a."
+   ],
+   "ans": "B",
+   "exp": "No simples, multiplica pelo número de períodos: 1,5% × 12 = 18% a.a. (19,56% seria a equivalente composta)."
+  }
+ ]
 }

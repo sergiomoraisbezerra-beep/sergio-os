@@ -104,6 +104,32 @@
    "q": "Em 'Fui eu que resolvi o problema', a concordância está correta.",
    "ans": "C",
    "exp": "Com o relativo QUE, o verbo concorda com o antecedente 'eu': resolvi."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um ofício, o servidor escreveu: 'Segue anexo os relatórios de 2025.' A correção adequada é:",
+   "alts": [
+    "Segue anexos os relatórios",
+    "Seguem anexos os relatórios",
+    "Seguem anexo os relatórios",
+    "Segue anexas os relatórios",
+    "Não há erro"
+   ],
+   "ans": "B",
+   "exp": "O sujeito é 'os relatórios' (plural, posposto): o verbo vai ao plural (seguem) e 'anexo' concorda como adjetivo (anexos)."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a frase CORRETA para um comunicado interno:",
+   "alts": [
+    "Devem haver ajustes no cronograma.",
+    "Faltou dois servidores na reunião.",
+    "Existe várias pendências no sistema.",
+    "Ocorreram três falhas na rede ontem.",
+    "Fazem meses que o setor espera."
+   ],
+   "ans": "D",
+   "exp": "'Ocorrer' é pessoal e concorda com 'três falhas'. Corrigindo as demais: deve haver; faltaram; existem; faz meses."
   }
  ],
  "cartoes": [
@@ -127,5 +153,62 @@
  "fontes": [],
  "id": "lingua-portu-concordancia-verbal",
  "atualizado": "2026-12-14",
- "autor": "Claude"
+ "autor": "Claude",
+ "fixacao": [
+  {
+   "q": "Em regra, o verbo concorda com:",
+   "alts": [
+    "A palavra mais próxima",
+    "O núcleo do sujeito",
+    "O objeto direto",
+    "O adjunto adverbial"
+   ],
+   "ans": "B",
+   "exp": "A concordância é com o núcleo do sujeito, esteja ele antes ou depois do verbo."
+  },
+  {
+   "q": "Qual frase está correta?",
+   "alts": [
+    "Haviam muitos candidatos.",
+    "Houveram problemas.",
+    "Havia muitos candidatos.",
+    "Hão muitos candidatos."
+   ],
+   "ans": "C",
+   "exp": "'Haver' no sentido de existir é impessoal: fica no singular."
+  },
+  {
+   "q": "Qual frase está correta?",
+   "alts": [
+    "Fazem dois anos que moro aqui.",
+    "Faz dois anos que moro aqui.",
+    "Fizeram dois anos que moro aqui.",
+    "Farão dois anos que moro aqui."
+   ],
+   "ans": "B",
+   "exp": "'Fazer' indicando tempo decorrido é impessoal."
+  },
+  {
+   "q": "Qual frase está correta?",
+   "alts": [
+    "Vende-se casas.",
+    "Vendem-se casas.",
+    "Vendem-se de casas.",
+    "Vende-se de casas."
+   ],
+   "ans": "B",
+   "exp": "Com verbo transitivo direto, o SE é apassivador e o verbo concorda com o sujeito 'casas'."
+  },
+  {
+   "q": "Qual frase está correta?",
+   "alts": [
+    "Precisam-se de vendedores.",
+    "Precisa-se de vendedores.",
+    "Precisam-se vendedores.",
+    "Precisa-se vendedores."
+   ],
+   "ans": "B",
+   "exp": "'Precisar de' é transitivo indireto: o SE indetermina o sujeito e o verbo fica no singular."
+  }
+ ]
 }

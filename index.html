@@ -1254,6 +1254,26 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .lex{padding:12px 14px;border-bottom:1px solid var(--sep)}.lex:last-child{border-bottom:0}.lex summary{cursor:pointer;font-weight:600;line-height:1.4}.lex p{margin:8px 0 0;color:var(--label2);line-height:1.5}
 .lnote{width:100%;min-height:90px;border-radius:12px;padding:10px;font:inherit;background:var(--fill);border:1px solid var(--sep);color:inherit}
 .lfb{padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.5}.lfb.ok{background:color-mix(in srgb,var(--green) 14%,transparent)}.lfb.no{background:color-mix(in srgb,var(--red) 12%,transparent)}
+/* ---- aula em texto corrido (tipo livro) ---- */
+.book{max-width:680px;margin:0 auto;padding:4px 4px 24px;font-size:17px;line-height:1.7;color:var(--label)}
+.book .b-kicker{margin:0;font-size:13px;font-weight:600;color:var(--c,var(--accent));letter-spacing:.01em}
+.book .b-title{font-size:30px;line-height:1.15;margin:4px 0 10px;letter-spacing:-.02em}
+.book .b-lead{margin:0;color:var(--label2);font-size:16px}
+.book .b-rule{border:0;border-top:1px solid var(--sep);margin:18px 0 6px}
+.book h2{font-size:20px;line-height:1.3;margin:26px 0 6px;letter-spacing:-.01em}
+.book p{margin:0 0 12px}
+.book .b-list{margin:0 0 12px;padding-left:22px}.book .b-list li{margin:4px 0}
+.book .b-list.warn li::marker{color:var(--red)}
+.book .b-note{font-size:14px;color:var(--label2);margin-bottom:8px}
+.book .b-ex{border-top:1px solid var(--sep);padding:10px 0}.book .b-ex:last-of-type{border-bottom:1px solid var(--sep)}
+.book .b-ex summary{cursor:pointer;line-height:1.5}.book .b-ex summary span{font-weight:700;color:var(--c,var(--accent))}
+.book .b-ex p{margin:8px 0 0;color:var(--label2)}
+.book .yt{margin-top:8px}.book .b-cap{font-size:13px;color:var(--label2);margin-top:6px}
+.book .b-fixh{display:flex;align-items:center;gap:12px;margin-top:32px;padding-top:18px;border-top:1px solid var(--sep)}
+.b-dots{display:inline-flex;gap:5px}.b-dots i{width:9px;height:9px;border-radius:50%;background:var(--sep)}.b-dots i.on{background:var(--green)}
+.book .b-q{font-size:17.5px;font-weight:600;line-height:1.5;margin:6px 0 12px}
+.book .b-fb{margin:12px 0;padding-left:12px;border-left:3px solid var(--green);font-size:15.5px}.book .b-fb.no{border-color:var(--red)}
+.book .b-end{margin-top:24px}
 
 </style>
 </head>
@@ -6256,7 +6276,7 @@ function learnBody() {
   if (p) return planCard + pastaHTML(p);
   const mats = LC.trilha.materias.filter(m => learn().nivel !== 'medio' || m.nivel.includes('medio')).sort((a, b) => (BASICAS.includes(a.id) ? 0 : 1) - (BASICAS.includes(b.id) ? 0 : 1));
   const matCardL = m => { const T = m.modulos.flatMap(x => x.topicos).filter(nivelOk), st = T.map(t => topState(t.id).st), ok = st.filter(x => x !== 'novo').length, dom = st.filter(x => x === 'dominado').length;
-    return `<button type="button" class="lmat" data-act="push" data-to="trilhamat" data-id="${m.id}" style="--c:${m.cor}"><b>${esc(m.nome)}</b><small>${ok}/${T.length} estudados${dom ? ` · ${dom} dominados` : ''}</small>${bar(pct(ok, T.length), m.cor)}</button>`; };
+    return `<button type="button" class="lmat" data-act="matOpen" data-id="${m.id}" style="--c:${m.cor}"><b>${esc(m.nome)}</b><small>${ok}/${T.length} estudados${dom ? ` · ${dom} dominados` : ''}</small>${bar(pct(ok, T.length), m.cor)}</button>`; };
   return `${planCard}<section class="grp"><h2 class="grp-h"><span>Trilha por matéria</span></h2>${seg('lnivel', [['ambos', 'Médio e superior'], ['medio', 'Só médio'], ['superior', 'Superior']], learn().nivel)}<div class="lmats">${mats.map(matCardL).join('')}</div></section>
     <p class="phint" style="padding:4px 6px">Como funciona: cada aula termina numa atividade (testar a si mesmo é uma das técnicas com mais evidência). O seu acerto decide quando o tópico volta para revisão: errou mais, volta amanhã; acertou bem, o intervalo cresce.</p>`;
 }
@@ -6275,7 +6295,7 @@ SCREENS.trilhamat = {
 
 /* ============================ AULA: resumo → vídeo → explique → atividade ============================ */
 async function getAula(id) { if (LC.aulas[id]) return LC.aulas[id]; const a = await loadJSON(`conteudo/${id}.json`); if (a) LC.aulas[id] = a; return a; }
-A.aulaOpen = el => { const id = el.dataset.id; if (!id) return; ui.aula = { id, step: 'ler', i: 0, picks: {} }; push('aula', { id }); getAula(id).then(() => { if (curKey() === 'aula') render(); }); };
+A.aulaOpen = el => { const id = el.dataset.id; if (!id) return; ui.aula = { id, step: 'ler', i: 0, picks: {}, fix: null, fixDone: false }; push('aula', { id }); getAula(id).then(() => { if (curKey() === 'aula') render(); }); };
 const linesHTML = t => esc(t).replace(/\n/g, '<br>');
 SCREENS.aula = {
   label: 'Aula',
@@ -6286,28 +6306,49 @@ SCREENS.aula = {
     const t = allTopics().find(x => x.id === a.id), cor = t ? t.mat.cor : 'var(--accent)';
     if (u.step === 'quiz') return quizScreen(a, u, cor);
     if (u.step === 'fim') return endScreen(a, u, cor);
-    const vids = (a.videos || []).filter(v => /^[\w-]{11}$/.test(v.yt || ''));
-    return { title: esc(a.nome), navTitle: t ? esc(t.mat.nome) : 'Aula', right: '',
-      body: `${a.objetivos && a.objetivos.length ? card(`<div class="card-h"><h3>Ao final você vai saber</h3></div><ul class="lobj">${a.objetivos.map(o => `<li>${esc(o)}</li>`).join('')}</ul>`) : ''}
-        ${(a.resumo || []).map(s => `<section class="glass card lsec" style="--c:${cor}"><h3>${esc(s.h)}</h3><p>${linesHTML(s.p)}</p></section>`).join('')}
-        ${a.pontos && a.pontos.length ? card(`<div class="card-h"><h3>Pontos-chave</h3></div><ul class="lkey">${a.pontos.map(o => `<li>${esc(o)}</li>`).join('')}</ul>`) : ''}
-        ${vids.length ? `<section class="grp"><h2 class="grp-h"><span>Explicação em vídeo</span></h2>${vids.map(v => `<div class="glass card lvid"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}" title="${esc(v.titulo || 'Vídeo')}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><small>${esc(v.titulo || '')}${v.canal ? ' · ' + esc(v.canal) : ''}</small></div>`).join('')}</section>` : ''}
-        ${a.exemplos && a.exemplos.length ? grp('Exemplos resolvidos', a.exemplos.map(x => `<details class="lex"><summary>${esc(x.t)}</summary><p>${linesHTML(x.exp)}</p></details>`).join(''), 'Tente resolver antes de abrir a resposta.') : ''}
-        ${a.pegadinhas && a.pegadinhas.length ? card(`<div class="card-h"><h3>Cuidado com</h3></div><ul class="lkey warn">${a.pegadinhas.map(o => `<li>${esc(o)}</li>`).join('')}</ul>`) : ''}
-        ${card(`<div class="card-h"><h3>Explique com suas palavras</h3></div><p class="muted" style="font-size:13px;margin:0 0 8px">Escrever por que a regra funciona ajuda a fixar (autoexplicação). Opcional.</p><textarea class="lnote" data-live="aulaNote" rows="4" placeholder="Ex.: os juros simples crescem em linha reta porque…">${esc(learn().notes[a.id] || '')}</textarea>`)}
-        ${btn(`${ico('play')} Fazer a atividade (${(a.questoes || []).length} questões)`, 'aulaQuiz', {}, 'btn-primary btn-block')}` };
+    const vids = (a.videos || []).filter(v => /^[\w-]{11}$/.test(v.yt || '')), F = fixItems(a);
+    const exN = (a.exemplos || []).length;
+    return { title: '', navTitle: t ? esc(t.mat.nome) : 'Aula', right: '',
+      body: `<article class="book" style="--c:${cor}">
+        <p class="b-kicker">${t ? esc(t.mat.nome) + ' · ' + esc(t.mod.nome) : ''}</p><h1 class="b-title">${esc(a.nome)}</h1>
+        ${a.objetivos && a.objetivos.length ? `<p class="b-lead">Nesta aula: ${a.objetivos.map(o => esc(o.charAt(0).toLowerCase() + o.slice(1))).join('; ')}.</p>` : ''}
+        <hr class="b-rule">
+        ${(a.resumo || []).map(sec => `<h2>${esc(sec.h)}</h2><p>${linesHTML(sec.p)}</p>`).join('')}
+        ${a.pontos && a.pontos.length ? `<h2>Para guardar</h2><ul class="b-list">${a.pontos.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
+        ${exN ? `<h2>Exemplos</h2><p class="b-note">Tente resolver antes de abrir a resolução.</p>${a.exemplos.map((x, n) => `<details class="b-ex"><summary><span>Exemplo ${n + 1}.</span> ${esc(x.t)}</summary><p>${linesHTML(x.exp)}</p></details>`).join('')}` : ''}
+        ${a.pegadinhas && a.pegadinhas.length ? `<h2>Cuidado com</h2><ul class="b-list warn">${a.pegadinhas.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
+        ${vids.length ? `<h2>Explicação em vídeo</h2>${vids.map(v => `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}" title="${esc(v.titulo || 'Vídeo')}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="b-cap">${esc(v.titulo || '')}${v.canal ? ' · ' + esc(v.canal) : ''}</p>`).join('')}` : ''}
+        ${F.length ? fixHTML(a, u) : ''}
+        <div class="b-end">${u.fixDone || !F.length ? btn(`${ico('play')} Fazer a atividade (${(a.questoes || []).length} questões)`, 'aulaQuiz', {}, 'btn-primary btn-block') : `<button type="button" class="linkish" data-act="aulaQuiz">Pular a fixação e ir para a atividade</button>`}</div>
+      </article>` };
   }
 };
-LIVE.aulaNote = el => { const u = ui.aula; if (u) { learn().notes[u.id] = el.value.slice(0, 4000); save(); } };
+/* ---------- fixação: uma pergunta de marcar por ponto-chave; a errada volta no fim até acertar todas (reaprendizado com critério) ---------- */
+function fixItems(a) {
+  if (Array.isArray(a.fixacao) && a.fixacao.length) return a.fixacao.filter(q => Array.isArray(q.alts) && q.alts.length >= 3);
+  const C = (a.cartoes || []).filter(c => c.f && c.b); if (C.length < 3) return [];
+  return C.map((c, k) => { const others = C.filter((x, j) => j !== k).map(x => x.b).slice(0, 3), alts = [c.b, ...others].sort((x, y) => (x + k).localeCompare(y + k)); return { q: c.f, alts, ans: String.fromCharCode(65 + alts.indexOf(c.b)), exp: '' }; });
+}
+function fixHTML(a, u) {
+  const F = fixItems(a); if (!F.length) return '';
+  if (!u.fix) u.fix = { queue: F.map((q, k) => k), ok: new Set(), pick: null, tries: 0 };
+  const f = u.fix, total = F.length, dots = F.map((q, k) => `<i class="${f.ok.has(k) ? 'on' : ''}"></i>`).join('');
+  const head = `<h2 class="b-fixh">Fixação <span class="b-dots" aria-label="${f.ok.size} de ${total} certas">${dots}</span></h2>`;
+  if (!f.queue.length) { u.fixDone = true; return `${head}<p>Você acertou todos os ${total} pontos-chave${f.tries > total ? ` (em ${f.tries} tentativas)` : ' de primeira'}.</p>`; }
+  const k = f.queue[0], q = F[k], pick = f.pick;
+  return `${head}<p class="b-note">Uma pergunta por ponto-chave. A que errar volta no fim, até acertar todas.</p><div class="fix"><p class="b-q">${esc(q.q)}</p><div class="simalts">${q.alts.map((t, j) => { const L = String.fromCharCode(65 + j); return `<button type="button" class="salt${pick ? (L === q.ans ? ' right' : L === pick ? ' wrong' : '') : ''}" data-act="fixPick" data-k="${L}"${pick ? ' disabled' : ''}><b>${L}</b><span>${esc(t)}</span></button>`; }).join('')}</div>
+    ${pick ? `<p class="b-fb ${pick === q.ans ? 'ok' : 'no'}"><b>${pick === q.ans ? 'Certo.' : 'Ainda não, essa volta no fim.'}</b> ${esc(q.exp || '')}</p>${btn('Continuar', 'fixNext', {}, 'btn-primary btn-block')}` : ''}</div>`;
+}
+A.fixPick = el => { const f = ui.aula.fix; if (!f || f.pick) return; f.pick = el.dataset.k; f.tries++; render(); };
+A.fixNext = () => { const u = ui.aula, f = u.fix, a = LC.aulas[u.id], F = fixItems(a), k = f.queue.shift(); if (f.pick === F[k].ans) f.ok.add(k); else f.queue.push(k); f.pick = null; render(); requestAnimationFrame(() => { const el = $('.fix'); if (el) el.scrollIntoView({ block: 'center' }); }); };
 A.aulaQuiz = () => { ui.aula.step = 'quiz'; ui.aula.i = 0; ui.aula.picks = {}; render(); $('#main') && $('#main').scrollTo({ top: 0 }); };
 function quizScreen(a, u, cor) {
   const Q = a.questoes || [], q = Q[u.i], pick = u.picks[u.i];
   const opts = q.tipo === 'ce' ? [['C', 'Certo'], ['E', 'Errado']] : q.alts.map((x, k) => [String.fromCharCode(65 + k), x]);
   return { title: '', navTitle: `Atividade ${u.i + 1} de ${Q.length}`, right: '',
-    body: `<div class="glass card simq"><div class="simmeta">${esc(a.nome)}</div><p class="simtxt">${esc(q.q)}</p>
+    body: `<article class="book"><p class="b-kicker">${esc(a.nome)} · atividade ${u.i + 1} de ${Q.length}</p><p class="b-q">${esc(q.q)}</p>
       <div class="simalts">${opts.map(([k, t]) => `<button type="button" class="salt${pick ? (k === q.ans ? ' right' : k === pick ? ' wrong' : '') : ''}" data-act="aulaPick" data-k="${k}"${pick ? ' disabled' : ''}><b>${q.tipo === 'ce' ? '' : k}</b><span>${esc(t)}</span></button>`).join('')}</div>
-      ${pick ? `<div class="lfb ${pick === q.ans ? 'ok' : 'no'}"><b>${pick === q.ans ? 'Certo!' : 'Não foi dessa vez.'}</b> ${esc(q.exp || '')}</div>` : ''}</div>
-      ${pick ? btn(u.i < Q.length - 1 ? 'Próxima' : 'Ver resultado', 'aulaNext', {}, 'btn-primary btn-block') : ''}` };
+      ${pick ? `<p class="b-fb ${pick === q.ans ? 'ok' : 'no'}"><b>${pick === q.ans ? 'Certo.' : 'Não foi dessa vez.'}</b> ${esc(q.exp || '')}</p>${btn(u.i < Q.length - 1 ? 'Próxima' : 'Ver resultado', 'aulaNext', {}, 'btn-primary btn-block')}` : ''}</article>` };
 }
 A.aulaPick = el => { const u = ui.aula; if (u.picks[u.i]) return; u.picks[u.i] = el.dataset.k; render(); };
 A.aulaNext = () => {
@@ -6409,6 +6450,8 @@ function pastaHTML(p) {
       return row({ lead: `<span class="tst ${d ? 'st-revisando' : 'st-novo'}">${s && s.st !== 'novo' ? ST_ICO[s.st] : d ? '✓' : '○'}</span>`, title: esc(it.t), sub: it.map ? (hasAula(it.map) ? `Aula: ${esc((allTopics().find(t => t.id === it.map) || {}).nome || '')}` : 'Aula em preparação') : 'Sem aula ligada · toque para marcar como estudado', act: 'edItem', data: { k } }); }).join(''))).join('')}`;
 }
 hooks.afterRender.push(key => { if (key === 'concurso' && !LC.trilha && !LC.loading && !IS_ARTIFACT) loadLearn(); });
+
+A.matOpen = el => push('trilhamat', { id: el.dataset.id });
 
 /* ============================ INTEGRAÇÃO: Google Agenda (aparece no Calendário do iPhone com alerta) ============================
    Usa o Google Identity Services só no navegador (sem servidor). Escopos mínimos:
@@ -7063,7 +7106,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797361752';
+const BUILD = '1797362442';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
