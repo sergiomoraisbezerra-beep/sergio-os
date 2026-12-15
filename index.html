@@ -6265,7 +6265,7 @@ function learnBody() {
 const ST_ICO = { novo: '○', aprendendo: '◐', revisando: '◑', dominado: '★' };
 SCREENS.trilhamat = {
   label: 'Matéria',
-  render(params) {
+  render(params = {}) {
     if (!LC.trilha) { loadLearn(); return { title: '', navTitle: 'Matéria', body: loadingBody() }; }
     const m = LC.trilha.materias.find(x => x.id === params.id); if (!m) return { title: 'Matéria', navTitle: 'Matéria', body: '' };
     return { title: esc(m.nome), navTitle: esc(m.nome), right: '', body: m.modulos.map(mo => grp(esc(mo.nome), mo.topicos.filter(nivelOk).map(t => { const s = topState(t.id), ok = hasAula(t.id);
@@ -6279,7 +6279,8 @@ A.aulaOpen = el => { const id = el.dataset.id; if (!id) return; ui.aula = { id, 
 const linesHTML = t => esc(t).replace(/\n/g, '<br>');
 SCREENS.aula = {
   label: 'Aula',
-  render(params) {
+  render(params = {}) {
+    if (!params.id) { ui.stack = []; return SCREENS.concurso.render(); }
     const a = LC.aulas[params.id], u = ui.aula && ui.aula.id === params.id ? ui.aula : (ui.aula = { id: params.id, step: 'ler', i: 0, picks: {} });
     if (!a) return { title: '', navTitle: 'Aula', body: loadingBody() };
     const t = allTopics().find(x => x.id === a.id), cor = t ? t.mat.cor : 'var(--accent)';
@@ -7062,7 +7063,7 @@ setTimeout(() => { if (bankOk() && Date.now() - (bk().last || 0) > 3 * 36e5) { c
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797361559';
+const BUILD = '1797361752';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
