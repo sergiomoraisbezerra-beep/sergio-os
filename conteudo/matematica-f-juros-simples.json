@@ -19,24 +19,6 @@
   "ans": "B",
   "exp": "No regime simples, os juros de cada mês são sempre 2% de R$ 1.000 = R$ 20. Em 5 meses: 5 × 20 = R$ 100."
  },
- "resumo": [
-  {
-   "h": "A ideia",
-   "p": "No regime de juros simples, os juros de cada período são calculados sempre sobre o capital inicial. Por isso eles crescem em linha reta: a cada período soma-se o mesmo valor."
-  },
-  {
-   "h": "As fórmulas",
-   "p": "J = C · i · t\nM = C + J = C · (1 + i · t)\nC é o capital, i a taxa (na forma decimal), t o tempo, J os juros e M o montante."
-  },
-  {
-   "h": "Mesma unidade sempre",
-   "p": "Taxa e tempo precisam estar na mesma unidade. Se a taxa é mensal e o prazo está em anos, converta o prazo para meses (ou a taxa para anual: no simples, 2% a.m. equivale a 24% a.a., pois as taxas são proporcionais)."
-  },
-  {
-   "h": "Como as bancas cobram",
-   "p": "Normalmente pedem uma das quatro grandezas (C, i, t ou M) a partir das outras. Isole a incógnita na fórmula do montante ou dos juros. Atenção a prazos em dias: no ano comercial, 1 mês = 30 dias e 1 ano = 360 dias."
-  }
- ],
  "pontos": [
   "Juros simples = juros sempre sobre o capital inicial",
   "J = C·i·t e M = C(1 + i·t)",
@@ -46,30 +28,31 @@
  ],
  "exemplos": [
   {
-   "t": "(Fácil) R$ 1.000 a 2% a.m. por 4 meses. Quanto de juros?",
-   "exp": "J = 1.000 × 0,02 × 4 = R$ 80."
+   "t": "(Fácil) R$ 5.000 a 2,5% ao mês por 6 meses. Qual o montante?",
+   "exp": "J = 5.000 × 0,025 × 6 = R$ 750.\n\nM = 5.000 + 750 = **R$ 5.750**."
   },
   {
-   "t": "(Fácil) R$ 2.500 a 3% a.m. por 8 meses. Qual o montante?",
-   "exp": "J = 2.500 × 0,03 × 8 = R$ 600. M = 2.500 + 600 = R$ 3.100."
+   "t": "(Fácil) R$ 12.000 a 18% ao ano por 40 dias, no ano comercial. Quanto rende?",
+   "exp": "40 dias = 40/360 do ano.\n\nJ = 12.000 × 0,18 × 40/360 = **R$ 240**."
   },
   {
-   "t": "(Médio) Em quanto tempo R$ 4.000 rende R$ 1.200 a 1,5% a.m.?",
-   "exp": "1.200 = 4.000 × 0,015 × t → 1.200 = 60t → t = 20 meses."
+   "t": "(Médio) Que capital, a 1,2% ao mês, vira R$ 5.600 em 10 meses?",
+   "exp": "M = C · (1 + i · t) → 5.600 = C × (1 + 0,012 × 10) = 1,12C.\n\nC = 5.600 ÷ 1,12 = **R$ 5.000**."
   },
   {
-   "t": "(Médio) Um capital aplicado a 24% a.a. por 5 meses gerou R$ 300 de juros. Qual o capital?",
-   "exp": "Converta a taxa: 24% a.a. = 2% a.m. 300 = C × 0,02 × 5 = 0,1C → C = R$ 3.000."
+   "t": "(Médio) A que taxa mensal um capital dobra em 25 meses?",
+   "exp": "Dobrar significa J = C.\n\nC = C × i × 25 → 1 = 25i → i = 0,04 = **4% ao mês**."
   },
   {
-   "t": "(Nível de banca) Uma loja vende uma TV por R$ 2.000 à vista ou R$ 2.300 em uma parcela única daqui a 3 meses. Qual a taxa mensal de juros simples embutida?",
-   "exp": "Os juros são 2.300 − 2.000 = 300 sobre o valor à vista. 300 = 2.000 × i × 3 → 300 = 6.000i → i = 0,05 = 5% a.m."
+   "t": "(Nível de banca) Celular por R$ 1.500 à vista, ou R$ 500 de entrada mais R$ 1.100 daqui a 2 meses. Qual a taxa mensal de juros simples?",
+   "exp": "Financiado = 1.500 − 500 = R$ 1.000. Juros = 1.100 − 1.000 = R$ 100.\n\n100 = 1.000 × i × 2 → i = 0,05 = **5% ao mês**."
   }
  ],
  "pegadinhas": [
-  "Esquecer de converter a taxa percentual para decimal",
-  "Misturar taxa anual com prazo em meses",
-  "Confundir juros (J) com montante (M) na resposta"
+  "Usar a taxa em porcentagem (5) em vez de decimal (0,05)",
+  "Misturar taxa **ao ano** com prazo **em meses**",
+  "Responder os **juros** quando a banca pediu o **montante** (ou o contrário)",
+  "Esquecer de descontar a **entrada** no financiamento"
  ],
  "videos": [],
  "questoes": [
@@ -169,9 +152,26 @@
    "b": "Mês de 30 dias, ano de 360 dias"
   }
  ],
- "fontes": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Taxas proporcionais e equivalentes",
+   "url": "https://www.estrategiaconcursos.com.br/blog/taxas-de-juros-proporcionais-e-equivalentes/amp/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Juros simples e compostos",
+   "url": "https://www.estrategiaconcursos.com.br/blog/juros-simples-compostos/amp/"
+  },
+  {
+   "titulo": "Gran Cursos – Questões de juros simples comentadas",
+   "url": "https://blog.grancursosonline.com.br/questoes-de-juros-simples/"
+  },
+  {
+   "titulo": "Portal da OBMEP – Matemática Financeira (material teórico)",
+   "url": "https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/coves0w34rkk0.pdf"
+  }
+ ],
  "id": "matematica-f-juros-simples",
- "atualizado": "2026-12-14",
+ "atualizado": "2026-12-15",
  "autor": "Claude",
  "fixacao": [
   {
@@ -229,5 +229,101 @@
    "ans": "B",
    "exp": "No simples, multiplica pelo número de períodos: 1,5% × 12 = 18% a.a. (19,56% seria a equivalente composta)."
   }
+ ],
+ "abertura": "Juros simples é a porta de entrada da Matemática Financeira, e cai muito em concursos bancários e de nível médio. A conta em si é fácil. Onde as pessoas erram é **na preparação**: taxa em porcentagem em vez de decimal, taxa ao ano com prazo em meses, ou responder os juros quando a banca pediu o montante.\n\nVamos entender a ideia antes da fórmula. Assim você não depende de decorar.",
+ "topicos": [
+  {
+   "h": "A ideia: juros sempre sobre o mesmo valor",
+   "conceito": "No regime de juros simples, os juros de cada período são calculados ==sempre sobre o capital inicial==. O juro do primeiro mês é igual ao do segundo, que é igual ao do terceiro.\n\nPor isso os juros simples crescem **em linha reta**: a cada período, soma-se o mesmo valor. É diferente dos juros compostos, em que o juro de um mês passa a render juros no mês seguinte.",
+   "exemplos": [
+    {
+     "f": "R$ 1.000 a 10% ao mês por 3 meses.",
+     "nota": "Mês 1: +100. Mês 2: +100. Mês 3: +100. Total de juros: R$ 300. Montante: R$ 1.300."
+    }
+   ],
+   "naProva": "Às vezes a banca nem dá a fórmula: descreve que “os juros são calculados sobre o valor inicial”. Isso é o sinal de **juros simples**.",
+   "curto": "A ideia"
+  },
+  {
+   "h": "As fórmulas",
+   "conceito": "Com a ideia acima, a fórmula sai sozinha. Se cada período rende **C · i** e são **t** períodos:\n\n**J = C · i · t**\n**M = C + J = C · (1 + i · t)**\n\nOnde **C** é o capital, **i** é a taxa, **t** é o tempo, **J** são os juros e **M** é o montante (capital mais juros).\n\nAntes de usar, ==escreva a taxa em decimal==: divida por 100. 5% vira 0,05; 1,5% vira 0,015.",
+   "exemplos": [
+    {
+     "f": "R$ 2.500 a 3% ao mês por 8 meses. Qual o montante?",
+     "nota": "J = 2.500 × 0,03 × 8 = R$ 600. M = 2.500 + 600 = **R$ 3.100**."
+    },
+    {
+     "f": "Em quanto tempo R$ 4.000 rendem R$ 1.200 a 1,5% ao mês?",
+     "nota": "1.200 = 4.000 × 0,015 × t → 1.200 = 60t → **t = 20 meses**."
+    }
+   ],
+   "naProva": "A banca dá três das quatro grandezas (C, i, t, M ou J) e pede a que falta. **Isole a incógnita** e confira a resposta: refaça a conta com o valor encontrado e veja se bate com o enunciado.",
+   "curto": "Fórmulas"
+  },
+  {
+   "h": "Taxa e tempo na mesma unidade",
+   "conceito": "A regra de ouro: ==taxa e tempo precisam estar na mesma unidade==. Se a taxa é ao mês, o tempo vai em meses. Se é ao ano, em anos.\n\nNos juros simples, as taxas são **proporcionais**: basta multiplicar ou dividir. 2% ao mês equivale a 24% ao ano (2 × 12). 36% ao ano equivale a 3% ao mês (36 ÷ 12).\n\nQuando o prazo vem em **dias**, use o **ano comercial**: mês de 30 dias e ano de 360 dias, a menos que o enunciado diga outra coisa. Se ele pedir **juros exatos**, o ano tem 365 dias.",
+   "exemplos": [
+    {
+     "f": "Um capital a 24% ao ano por 5 meses gerou R$ 300 de juros. Qual o capital?",
+     "nota": "24% a.a. = 2% a.m. → 300 = C × 0,02 × 5 = 0,1C → **C = R$ 3.000**."
+    },
+    {
+     "f": "R$ 9.000 a 12% ao ano por 90 dias (ano comercial).",
+     "nota": "90 dias = 90/360 = 0,25 ano. J = 9.000 × 0,12 × 0,25 = **R$ 270**."
+    }
+   ],
+   "naProva": "É aqui que mora a maior parte das pegadinhas: o enunciado dá a taxa **ao ano** e o prazo **em meses ou dias**, e as alternativas erradas são justamente o resultado de quem esqueceu de converter.",
+   "curto": "Unidades"
+  },
+  {
+   "h": "Taxa embutida numa compra",
+   "conceito": "Um tipo de questão muito comum: a loja oferece um preço **à vista** e outro **a prazo**. A diferença entre eles são os **juros**, e o capital é o **valor à vista** (é o que você estaria “pegando emprestado”).\n\nCom isso, é só aplicar J = C · i · t e achar a taxa.",
+   "exemplos": [
+    {
+     "f": "TV por R$ 2.000 à vista ou R$ 2.300 numa parcela única daqui a 3 meses. Qual a taxa mensal?",
+     "nota": "J = 2.300 − 2.000 = 300. 300 = 2.000 × i × 3 → 300 = 6.000i → **i = 5% ao mês**."
+    }
+   ],
+   "naProva": "Se houver **entrada**, desconte-a do valor à vista antes de calcular: o capital financiado é só o que sobrou.",
+   "curto": "Compra a prazo"
+  }
+ ],
+ "esquema": [
+  [
+   "O quê",
+   "Como",
+   "Exemplo"
+  ],
+  [
+   "Juros",
+   "J = C · i · t",
+   "1.000 × 0,02 × 4 = 80"
+  ],
+  [
+   "Montante",
+   "M = C · (1 + i · t)",
+   "1.000 × 1,08 = 1.080"
+  ],
+  [
+   "Taxa",
+   "Sempre em decimal",
+   "5% = 0,05"
+  ],
+  [
+   "Unidades",
+   "Taxa e tempo iguais",
+   "2% a.m. = 24% a.a."
+  ],
+  [
+   "Dias",
+   "Ano comercial: 30 e 360",
+   "90 dias = 0,25 ano"
+  ],
+  [
+   "Compra a prazo",
+   "C = à vista; J = diferença",
+   "2.300 − 2.000 = 300"
+  ]
  ]
 }

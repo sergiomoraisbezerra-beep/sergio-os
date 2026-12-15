@@ -19,24 +19,6 @@
   "ans": "C",
   "exp": "Proposição é uma frase declarativa que pode ser julgada como verdadeira ou falsa. Exclamações, ordens e perguntas não são; 'x + 2 = 5' é uma sentença aberta (depende de x)."
  },
- "resumo": [
-  {
-   "h": "Proposição",
-   "p": "É toda oração declarativa que admite um, e só um, valor lógico: verdadeiro (V) ou falso (F). Não são proposições: perguntas, ordens, exclamações e sentenças abertas (com variável, como 'ele é médico' ou 'x > 3')."
-  },
-  {
-   "h": "Conectivos",
-   "p": "Negação: ~p (não p)\nConjunção: p ∧ q (p e q) — só é V se as duas forem V.\nDisjunção inclusiva: p ∨ q (p ou q) — só é F se as duas forem F.\nDisjunção exclusiva: p ⊻ q (ou p ou q) — V quando os valores são diferentes.\nCondicional: p → q (se p, então q) — só é F quando p é V e q é F.\nBicondicional: p ↔ q (p se e somente se q) — V quando os valores são iguais."
-  },
-  {
-   "h": "O caso que mais cai",
-   "p": "A condicional 'Se p, então q' só é falsa no caso 'Vera Fischer' (V → F). Se o antecedente é falso, a condicional é verdadeira, não importa o consequente."
-  },
-  {
-   "h": "Número de linhas",
-   "p": "Uma tabela-verdade com n proposições simples tem 2ⁿ linhas. Com 3 proposições, 8 linhas."
-  }
- ],
  "pontos": [
   "Proposição = frase declarativa com valor V ou F",
   "Sentença aberta não é proposição",
@@ -48,30 +30,31 @@
  ],
  "exemplos": [
   {
-   "t": "(Fácil) 'O Brasil fica na Europa' é proposição? Qual o valor?",
-   "exp": "Sim, é declarativa. Valor lógico: falso."
+   "t": "(Fácil) “x + 3 = 7” é uma proposição?",
+   "exp": "**Não.** É sentença aberta: o valor depende de x."
   },
   {
-   "t": "(Fácil) p: 'Hoje é sábado' (F), q: 'Está chovendo' (V). Qual o valor de p ∧ q?",
-   "exp": "F ∧ V = F, porque o 'e' exige as duas verdadeiras."
+   "t": "(Fácil) p é V, q é F e r é V. Quanto vale (p ∧ q) ∨ r?",
+   "exp": "p ∧ q = V ∧ F = F.\n\nF ∨ r = F ∨ V = **V**."
   },
   {
-   "t": "(Médio) Com os mesmos valores, qual o valor de p → q e de q → p?",
-   "exp": "p → q = F → V = V. q → p = V → F = F."
+   "t": "(Médio) p é V e q é F. Quanto vale ~p → q?",
+   "exp": "~p = F. Então F → F = **V** (antecedente falso, condicional verdadeira)."
   },
   {
-   "t": "(Médio) Quantas linhas tem a tabela-verdade de (p ∧ q) → (r ∨ s)?",
-   "exp": "4 proposições simples: 2⁴ = 16 linhas."
+   "t": "(Médio) p é V e q é F. Quanto valem p ↔ q e ~p ↔ q?",
+   "exp": "p ↔ q = V ↔ F = **F** (valores diferentes).\n\n~p ↔ q = F ↔ F = **V** (valores iguais)."
   },
   {
-   "t": "(Nível de banca) Sabendo que 'Se Ana estuda, então passa' é FALSA, o que se conclui?",
-   "exp": "A condicional só é falsa em V → F. Logo, Ana estuda (V) e não passa (F)."
+   "t": "(Nível de banca) “Se João é aprovado, então viaja” é verdadeira, e João não viajou. O que se conclui?",
+   "exp": "Se João tivesse sido aprovado, teríamos V → F, e a frase seria falsa. Como ela é verdadeira, **João não foi aprovado**."
   }
  ],
  "pegadinhas": [
-  "Achar que 'ele é alto' é proposição (é sentença aberta: quem é 'ele'?)",
-  "Confundir 'ou' inclusivo com 'ou... ou' exclusivo",
-  "Achar que F → V é falso"
+  "Achar que **“ele é alto”** é proposição (é sentença aberta)",
+  "Confundir **“ou”** (inclusivo) com **“ou... ou”** (exclusivo)",
+  "Achar que **F → V** ou **F → F** é falso",
+  "Contar **~p** como uma proposição a mais na tabela-verdade"
  ],
  "videos": [],
  "questoes": [
@@ -168,9 +151,26 @@
    "b": "Não. É sentença aberta (depende do valor de x)."
   }
  ],
- "fontes": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Tabela-verdade: entenda de uma vez por todas",
+   "url": "https://www.estrategiaconcursos.com.br/blog/tabela-verdade-entenda/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Operadores lógicos secundários",
+   "url": "https://www.estrategiaconcursos.com.br/blog/operadores-logicos-secundarios/amp/"
+  },
+  {
+   "titulo": "Nova Concursos – Raciocínio lógico para concursos",
+   "url": "https://www.novaconcursos.com.br/portal/?p=127720"
+  },
+  {
+   "titulo": "TJSP – Apostila 3: Raciocínio lógico",
+   "url": "https://www.tjsp.jus.br/Download/EJUS/AVAS/Capacitacao/Apostila03RaciocinioLogico.pdf"
+  }
+ ],
  "id": "raciocinio-l-proposicoes-e-conectivos",
- "atualizado": "2026-12-14",
+ "atualizado": "2026-12-15",
  "autor": "Claude",
  "fixacao": [
   {
@@ -239,5 +239,125 @@
    "ans": "B",
    "exp": "2⁴ = 16 linhas."
   }
+ ],
+ "abertura": "Lógica proposicional é a base de quase todo o Raciocínio Lógico cobrado em concursos. Equivalências, negações e argumentos, que vêm nas próximas aulas, dependem do que você vai ver aqui.\n\nO segredo não é decorar tabelas, e sim entender **quando cada conectivo é falso**. Sabendo isso, você monta qualquer tabela-verdade de cabeça.",
+ "topicos": [
+  {
+   "h": "O que é uma proposição",
+   "conceito": "Proposição é uma ==frase declarativa que pode ser julgada como verdadeira (V) ou falsa (F)==, e só uma das duas.\n\n**Não** são proposições:\n\n- perguntas (“Que horas são?”)\n- ordens (“Estude mais.”)\n- exclamações (“Que prova difícil!”)\n- **sentenças abertas**, que têm uma variável e não dá para julgar (“Ele é médico”, “x + 2 = 5”)",
+   "exemplos": [
+    {
+     "f": "“Palmas é a capital do Tocantins.”",
+     "nota": "Proposição verdadeira.",
+     "ok": true
+    },
+    {
+     "f": "“O Brasil fica na Europa.”",
+     "nota": "Também é proposição: falsa, mas dá para julgar.",
+     "ok": true
+    },
+    {
+     "f": "“Ele foi aprovado no concurso.”",
+     "nota": "Não é proposição: quem é “ele”? É sentença aberta.",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe costuma apresentar uma frase e afirmar que ela “é uma proposição”. Teste: **dá para dizer se é V ou F?** Se depende de quem é “ele” ou de quanto vale “x”, a resposta é não.",
+   "curto": "Proposição"
+  },
+  {
+   "h": "Os conectivos e quando cada um é falso",
+   "conceito": "Os conectivos ligam proposições simples e formam proposições compostas. Grave **o caso que torna cada um falso** (ou verdadeiro), e não a tabela inteira:\n\n- **Negação (~p, “não p”)**: inverte o valor.\n- **Conjunção (p ∧ q, “p e q”)**: ==só é V se as duas forem V==.\n- **Disjunção (p ∨ q, “p ou q”)**: ==só é F se as duas forem F==.\n- **Disjunção exclusiva (p ⊻ q, “ou p ou q”)**: V quando os valores são **diferentes**.\n- **Condicional (p → q, “se p, então q”)**: ==só é F quando p é V e q é F==.\n- **Bicondicional (p ↔ q, “p se e somente se q”)**: V quando os valores são **iguais**.",
+   "exemplos": [
+    {
+     "f": "p: “Hoje é sábado” (F); q: “Está chovendo” (V). Quanto vale p ∧ q?",
+     "nota": "F ∧ V = **F**: o “e” exige as duas verdadeiras."
+    },
+    {
+     "f": "Com os mesmos valores, quanto vale p ∨ q?",
+     "nota": "F ∨ V = **V**: basta uma verdadeira."
+    },
+    {
+     "f": "“Ou estudo, ou viajo”, com as duas verdadeiras.",
+     "nota": "V ⊻ V = **F**: no “ou... ou” só uma pode acontecer."
+    }
+   ],
+   "naProva": "Preste atenção na **escrita** do conectivo: “ou” sozinho é disjunção inclusiva; “ou... ou” é exclusiva. E “p, se q” significa **q → p**: a condição é o que vem depois do “se”.",
+   "curto": "Conectivos"
+  },
+  {
+   "h": "A condicional, o caso que mais cai",
+   "conceito": "A condicional **“Se p, então q”** só é falsa quando a primeira parte é verdadeira e a segunda é falsa. Para lembrar, muitos professores usam o apelido ==“Vera Fischer” (V → F = falso)==.\n\nConsequência importante: **se o antecedente (p) é falso, a condicional é verdadeira**, não importa o que venha depois. Pense numa promessa: “Se chover, levo guarda-chuva”. Se não chover, você não quebrou a promessa, leve ou não o guarda-chuva.",
+   "exemplos": [
+    {
+     "f": "“Se 2 + 2 = 5, então Palmas fica no Pará.”",
+     "nota": "F → F = **V**. Antecedente falso, condicional verdadeira."
+    },
+    {
+     "f": "“Se Ana estuda, então passa” é FALSA. O que se conclui?",
+     "nota": "Só há um jeito de ser falsa: **Ana estuda e não passa** (V → F)."
+    }
+   ],
+   "naProva": "Quando o enunciado diz que uma condicional é **falsa**, você ganha os dois valores de uma vez: o antecedente é **V** e o consequente é **F**. Comece a questão por aí.",
+   "curto": "Condicional"
+  },
+  {
+   "h": "Quantas linhas tem a tabela-verdade",
+   "conceito": "Cada proposição simples pode ser V ou F. Com **n** proposições simples diferentes, a tabela-verdade tem ==2ⁿ linhas==.\n\nConte só as **diferentes**: se p aparece três vezes na fórmula, conta uma vez.",
+   "exemplos": [
+    {
+     "f": "Quantas linhas tem (p ∧ q) → (r ∨ s)?",
+     "nota": "4 proposições diferentes: 2⁴ = **16 linhas**."
+    },
+    {
+     "f": "E (p → q) ∧ (~p ∨ q)?",
+     "nota": "Só p e q: 2² = **4 linhas**."
+    }
+   ],
+   "naProva": "A pegadinha é **contar a negação como proposição nova**. ~p não é uma proposição diferente de p.",
+   "curto": "Tabela-verdade"
+  }
+ ],
+ "esquema": [
+  [
+   "Conectivo",
+   "Leitura",
+   "É falso quando"
+  ],
+  [
+   "~p",
+   "não p",
+   "p é V"
+  ],
+  [
+   "p ∧ q",
+   "p e q",
+   "pelo menos uma é F"
+  ],
+  [
+   "p ∨ q",
+   "p ou q",
+   "as duas são F"
+  ],
+  [
+   "p ⊻ q",
+   "ou p ou q",
+   "as duas têm o mesmo valor"
+  ],
+  [
+   "p → q",
+   "se p, então q",
+   "p é V e q é F (Vera Fischer)"
+  ],
+  [
+   "p ↔ q",
+   "p se e somente se q",
+   "os valores são diferentes"
+  ],
+  [
+   "Linhas",
+   "2ⁿ",
+   "n = proposições diferentes"
+  ]
  ]
 }

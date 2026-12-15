@@ -19,24 +19,6 @@
   "ans": "D",
   "exp": "'Existir' é verbo pessoal e concorda com o sujeito 'muitas dúvidas'. 'Fazer' (tempo) e 'haver' (existir) são impessoais e ficam no singular; 'os documentos chegaram'; 'alugam-se casas' (voz passiva sintética)."
  },
- "resumo": [
-  {
-   "h": "Regra geral",
-   "p": "O verbo concorda em número e pessoa com o núcleo do sujeito, esteja o sujeito antes ou depois do verbo. Em frases invertidas, encontre o sujeito perguntando 'o que' ou 'quem' realiza a ação."
-  },
-  {
-   "h": "Verbos impessoais",
-   "p": "Ficam sempre na 3ª pessoa do singular: HAVER no sentido de existir ou de tempo decorrido ('Havia problemas'; 'Há dez anos') e FAZER indicando tempo ('Faz dois anos'). Se estiverem numa locução, o auxiliar também fica no singular: 'Deve haver soluções'."
-  },
-  {
-   "h": "Partícula SE",
-   "p": "Com verbo transitivo direto, o SE é apassivador e o verbo concorda com o sujeito: 'Vendem-se casas'. Com verbo intransitivo ou transitivo indireto, o SE indica sujeito indeterminado e o verbo fica no singular: 'Precisa-se de vendedores'."
-  },
-  {
-   "h": "Casos que mais caem",
-   "p": "Sujeito composto antes do verbo → plural. 'A maioria de/ grande parte de' + plural → singular ou plural. 'Mais de um' → singular. 'Um dos que' → normalmente plural. Pronome relativo QUE → o verbo concorda com o antecedente: 'Fui eu que fiz'; QUEM → 3ª pessoa: 'Fui eu quem fez'."
-  }
- ],
  "pontos": [
   "Verbo concorda com o núcleo do sujeito",
   "Haver (existir/tempo) e fazer (tempo) ficam no singular",
@@ -44,20 +26,12 @@
   "Precisa-se de pessoas (SE índice de indeterminação)",
   "Sujeito posposto continua mandando no verbo"
  ],
- "exemplos": [
-  {
-   "t": "'Sobrou' ou 'sobraram' muitas vagas?",
-   "exp": "Sobraram muitas vagas: o sujeito é 'muitas vagas' (posposto)."
-  },
-  {
-   "t": "'Deve haver' ou 'devem haver' alternativas?",
-   "exp": "Deve haver: 'haver' é impessoal e transmite a impessoalidade ao auxiliar."
-  }
- ],
+ "exemplos": [],
  "pegadinhas": [
-  "Concordar o verbo com o termo mais próximo em vez do núcleo do sujeito",
-  "Pluralizar 'haver' no sentido de existir",
-  "Confundir SE apassivador com índice de indeterminação"
+  "Concordar o verbo com a palavra **mais próxima** em vez do núcleo do sujeito",
+  "Pôr **haver** no plural quando significa existir (“haviam pessoas”)",
+  "Achar que **existir** também é impessoal",
+  "Confundir **SE apassivador** (vai ao plural) com **SE índice de indeterminação** (fica no singular)"
  ],
  "videos": [],
  "questoes": [
@@ -150,9 +124,26 @@
    "b": "Faz dez anos (fazer indicando tempo é impessoal)."
   }
  ],
- "fontes": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Concordância nominal e verbal para concursos",
+   "url": "https://www.estrategiaconcursos.com.br/blog/?p=856451"
+  },
+  {
+   "titulo": "Gran Cursos – Concordância verbal e nominal",
+   "url": "https://blog.grancursosonline.com.br/concordancia-verbal-e-nominal/"
+  },
+  {
+   "titulo": "Nova Concursos – Concordância verbal: regras e exemplos",
+   "url": "https://www.novaconcursos.com.br/portal/teoria/concordancia-verbal"
+  },
+  {
+   "titulo": "Toda Matéria – Concordância verbal",
+   "url": "https://www.todamateria.com.br/concordancia-verbal/"
+  }
+ ],
  "id": "lingua-portu-concordancia-verbal",
- "atualizado": "2026-12-14",
+ "atualizado": "2026-12-15",
  "autor": "Claude",
  "fixacao": [
   {
@@ -210,5 +201,169 @@
    "ans": "B",
    "exp": "'Precisar de' é transitivo indireto: o SE indetermina o sujeito e o verbo fica no singular."
   }
+ ],
+ "abertura": "Concordância verbal é um dos assuntos que **mais aparecem** nas provas de Português, de nível médio a superior. A boa notícia: quase tudo sai de **uma regra só**. O que a banca faz é esconder o sujeito, colocá-lo depois do verbo ou usar verbos que não têm sujeito, para ver se você cai.\n\nNesta aula vamos por partes: primeiro a regra geral, depois os verbos que fogem dela e, por fim, os casos especiais que mais caem.",
+ "topicos": [
+  {
+   "h": "A regra geral",
+   "conceito": "O verbo concorda com o **núcleo do sujeito** em número (singular ou plural) e em pessoa (eu, tu, ele...). Ou seja: ==quem manda no verbo é o sujeito==, e não a palavra que está mais perto dele.\n\nPara achar o sujeito, pergunte ao verbo **“o que?”** ou **“quem?”**. A resposta é o sujeito, esteja ele antes ou depois do verbo.",
+   "exemplos": [
+    {
+     "f": "Os relatórios do setor **chegaram** ontem.",
+     "nota": "O núcleo é “relatórios” (plural). “Setor” está mais perto, mas não manda no verbo."
+    },
+    {
+     "f": "**Sobraram** muitas vagas no concurso.",
+     "nota": "O que sobrou? “Muitas vagas”. O sujeito veio depois do verbo e continua mandando nele.",
+     "ok": true
+    },
+    {
+     "f": "Sobrou muitas vagas no concurso.",
+     "nota": "Errado: o verbo ficou no singular por causa da ordem invertida.",
+     "ok": false
+    }
+   ],
+   "naProva": "As bancas adoram **inverter a frase** (verbo antes do sujeito) ou **afastar o verbo do sujeito** com uma expressão longa no meio, como em “A lista com os nomes dos aprovados nas três etapas **saiu**”. Sempre volte ao núcleo.",
+   "curto": "Regra geral"
+  },
+  {
+   "h": "Verbos impessoais: haver e fazer",
+   "conceito": "Alguns verbos **não têm sujeito**. Sem sujeito, não há com quem concordar, então eles ficam ==sempre na 3ª pessoa do singular==.\n\n- **Haver** com sentido de *existir* ou de *tempo passado*\n- **Fazer** indicando *tempo* ou *clima*\n\nAtenção: o verbo **existir** não é impessoal. Ele tem sujeito e vai ao plural normalmente.\n\nQuando o verbo impessoal está numa **locução**, o auxiliar também fica no singular: a impessoalidade “contamina” o auxiliar.",
+   "exemplos": [
+    {
+     "f": "**Havia** muitos candidatos na sala.",
+     "nota": "Haver = existir → singular.",
+     "ok": true
+    },
+    {
+     "f": "Haviam muitos candidatos na sala.",
+     "ok": false
+    },
+    {
+     "f": "**Existiam** muitos candidatos na sala.",
+     "nota": "Existir tem sujeito (“muitos candidatos”) → plural.",
+     "ok": true
+    },
+    {
+     "f": "**Faz** dois anos que estudo para concurso.",
+     "ok": true
+    },
+    {
+     "f": "**Deve haver** soluções para o problema.",
+     "nota": "O auxiliar “deve” fica no singular por causa do haver.",
+     "ok": true
+    }
+   ],
+   "naProva": "O truque mais comum é **trocar haver por existir** (ou o contrário) numa reescrita e perguntar se a concordância continua correta. Se o enunciado trocar “havia problemas” por “existia problemas”, a reescrita está **errada**: o certo seria “existiam”.",
+   "curto": "Haver e fazer"
+  },
+  {
+   "h": "O pronome SE",
+   "conceito": "O **SE** aparece em duas situações que mudam a concordância. A pista está no **tipo de verbo**.\n\n**1. SE apassivador** (verbo transitivo direto, que não pede preposição). A frase está na voz passiva, e o termo que vem depois é o **sujeito**. Logo, ==o verbo concorda com ele==.\n\n**2. SE índice de indeterminação do sujeito** (verbo que pede preposição, ou que não tem complemento). Aqui o sujeito é indeterminado e o verbo ==fica no singular==.\n\nUm teste rápido para o primeiro caso: passe para a passiva analítica. “Vendem-se casas” vira “Casas **são vendidas**”. Se a troca funciona, o SE é apassivador.",
+   "exemplos": [
+    {
+     "f": "**Vendem-se** casas na praia.",
+     "nota": "Vender é transitivo direto. Casas são vendidas → plural.",
+     "ok": true
+    },
+    {
+     "f": "Aluga-se apartamentos.",
+     "nota": "O certo é “alugam-se apartamentos”.",
+     "ok": false
+    },
+    {
+     "f": "**Precisa-se** de técnicos.",
+     "nota": "Precisar pede a preposição “de” → singular.",
+     "ok": true
+    },
+    {
+     "f": "**Trata-se** de questões difíceis.",
+     "nota": "“Tratar de” pede preposição → singular, mesmo com “questões” no plural.",
+     "ok": true
+    }
+   ],
+   "naProva": "Procure a **preposição** logo depois do verbo. Se ela aparece (de, em, a, com), o verbo fica no singular. Se não aparece e o termo seguinte está no plural, o verbo vai ao plural.",
+   "curto": "Pronome SE"
+  },
+  {
+   "h": "Casos especiais que mais caem",
+   "conceito": "Depois da regra geral, estes são os casos que mais aparecem nas questões:\n\n- **Sujeito composto antes do verbo**: plural. “O diretor e a secretária **assinaram**.”\n- **A maioria de / grande parte de + plural**: o verbo pode ficar no **singular ou no plural**. As duas formas são aceitas.\n- **Mais de um**: verbo no **singular**. “Mais de um candidato **faltou**.”\n- **Um dos que**: o mais comum é o **plural**, mas o singular também é aceito.\n- **Pronome QUE**: o verbo concorda com a palavra que vem **antes** do que. “Fui eu que **fiz**.”\n- **Pronome QUEM**: o verbo vai, de preferência, para a **3ª pessoa** (“Fui eu quem **fez**”), mas concordar com o antecedente (“quem **fiz**”) também é aceito.",
+   "exemplos": [
+    {
+     "f": "A maioria dos servidores **aprovou** / **aprovaram** a proposta.",
+     "nota": "As duas formas estão certas.",
+     "ok": true
+    },
+    {
+     "f": "Mais de um livro queimaram no incêndio.",
+     "nota": "O certo é “queimou”.",
+     "ok": false
+    },
+    {
+     "f": "Foram eles que **erraram** o cálculo.",
+     "nota": "Que → concorda com “eles”.",
+     "ok": true
+    }
+   ],
+   "naProva": "Quando a questão pede a alternativa **incorreta**, desconfie das que usam casos com **duas formas aceitas** (maioria de, um dos que, quem). Elas costumam estar certas, e o erro está em outro lugar, quase sempre num **haver no plural** ou num **SE** mal concordado.",
+   "curto": "Casos especiais"
+  }
+ ],
+ "esquema": [
+  [
+   "Caso",
+   "Regra",
+   "Exemplo"
+  ],
+  [
+   "Regra geral",
+   "Verbo concorda com o **núcleo** do sujeito",
+   "Os relatórios do setor chegaram"
+  ],
+  [
+   "Sujeito depois do verbo",
+   "Concorda do mesmo jeito",
+   "Sobraram muitas vagas"
+  ],
+  [
+   "Haver (existir/tempo)",
+   "Sempre singular, e o auxiliar também",
+   "Havia problemas; deve haver erros"
+  ],
+  [
+   "Fazer (tempo)",
+   "Sempre singular",
+   "Faz dois anos"
+  ],
+  [
+   "Existir",
+   "Tem sujeito → concorda",
+   "Existiam problemas"
+  ],
+  [
+   "SE + verbo sem preposição",
+   "Concorda com o termo seguinte",
+   "Vendem-se casas"
+  ],
+  [
+   "SE + verbo com preposição",
+   "Singular",
+   "Precisa-se de técnicos"
+  ],
+  [
+   "A maioria de + plural",
+   "Singular ou plural",
+   "A maioria dos alunos chegou/chegaram"
+  ],
+  [
+   "Mais de um",
+   "Singular",
+   "Mais de um candidato faltou"
+  ],
+  [
+   "Que / Quem",
+   "Que: antecedente. Quem: 3ª pessoa (ou antecedente)",
+   "Fui eu que fiz; fui eu quem fez"
+  ]
  ]
 }

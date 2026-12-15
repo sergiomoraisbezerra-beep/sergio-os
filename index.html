@@ -1310,6 +1310,33 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .lesson{overflow-x:clip}
 .lesson{width:100%;min-width:0;max-width:min(680px,100%);box-sizing:border-box}.lidx{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
 .lidx{background:color-mix(in srgb,var(--solid,#111) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:8px 6px;border-radius:14px}
+/* ---- aula: tipografia de leitura (linha de ~65 caracteres, 16–22px, entrelinha 1,6) ---- */
+.lesson{--read:"Literata","Iowan Old Style","Charter","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;font-size:var(--lz,18px);line-height:1.6;max-width:min(36em,100%);color:var(--label);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal;hyphens:manual}
+.lesson.serif{font-family:var(--read)}.lesson.sans{font-family:var(--sans)}
+.lesson .l-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--sans)}
+.l-aa{display:flex;gap:4px;flex:none}.l-aa button{border:0;border-radius:999px;padding:5px 10px;font:600 12px var(--sans);background:var(--fill);color:var(--label2);cursor:pointer}
+.lesson .l-title{font-family:var(--sans);font-size:1.6em;line-height:1.15;font-weight:800;margin:6px 0 10px}
+.lesson .l-open p{font-size:1.06em;color:var(--label);margin:0 0 .8em}
+.lesson .lidx,.lesson .b-kicker,.lesson .b-note,.lesson .b-cap,.lesson .b-fixh,.lesson .salt,.lesson .btn,.lesson .linkish,.lesson .b-warn b{font-family:var(--sans)}
+.lesson .lpart h2{font-family:var(--sans);font-size:1.22em;font-weight:750;line-height:1.25;margin:1.8em 0 .5em;letter-spacing:-.01em}
+.lesson .lpart p{margin:0 0 .85em}
+.lesson strong{font-weight:700;color:var(--label)}
+.lesson mark{color:inherit;background:linear-gradient(transparent 45%,color-mix(in srgb,#ffd60a 42%,transparent) 45%);padding:0 .08em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lesson .l-ul{margin:0 0 .9em;padding-left:1.2em}.lesson .l-ul li{margin:.3em 0}.lesson .l-ul li::marker{color:var(--c,var(--accent))}
+.lesson .l-lab{font:700 .7em/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--accent));margin:1.3em 0 .55em}
+.lesson .l-ex{display:flex;gap:10px;padding:.15em 0 .15em .9em;border-left:2px solid color-mix(in srgb,var(--c,var(--accent)) 45%,transparent);margin:0 0 .8em}
+.lesson .l-ex.bad{border-left-color:color-mix(in srgb,var(--red) 55%,transparent)}.lesson .l-ex.good{border-left-color:color-mix(in srgb,var(--green) 60%,transparent)}
+.lesson .l-mk{font:700 .85em/1.9 var(--sans);flex:none}.lesson .l-ex.bad .l-mk{color:var(--red)}.lesson .l-ex.good .l-mk{color:var(--green)}
+.lesson .l-ex p{margin:0}.lesson .l-exf{font-style:italic}.lesson .l-exn{color:var(--label2);font-size:.92em;margin-top:.2em!important}
+.lesson .l-prova p{margin:0 0 .6em}
+.lesson .l-tbw{overflow-x:auto;margin:0 0 1em}
+.lesson .l-tb{border-collapse:collapse;width:100%;font-size:.86em;line-height:1.45}
+.lesson .l-tb th{font-family:var(--sans);text-align:left;font-size:.82em;text-transform:uppercase;letter-spacing:.05em;color:var(--label2);padding:6px 8px;border-bottom:2px solid var(--sep)}
+.lesson .l-tb td{padding:8px;border-bottom:1px solid var(--sep);vertical-align:top}.lesson .l-tb td:first-child{font-weight:700;font-family:var(--sans)}
+.lesson .b-ex summary{line-height:1.5}.lesson .b-ex p{color:var(--label);margin:.5em 0 0}
+.lesson .b-warn{font-size:.95em}
+
+@media (prefers-color-scheme:dark){.lesson mark{background:linear-gradient(transparent 45%,rgba(255,214,10,.30) 45%)}}
 
 </style>
 </head>
@@ -6333,6 +6360,30 @@ SCREENS.trilhamat = {
 async function getAula(id) { if (LC.aulas[id]) return LC.aulas[id]; const a = await loadJSON(`conteudo/${id}.json`); if (a) LC.aulas[id] = a; return a; }
 A.aulaOpen = el => { const id = el.dataset.id; if (!id) return; ui.aula = { id, step: 'ler', i: 0, si: 0, picks: {}, fix: null, fixDone: false }; push('aula', { id }); getAula(id).then(() => { if (curKey() === 'aula') render(); }); };
 const linesHTML = t => esc(t).replace(/\n/g, '<br>');
+/* texto rico das aulas: **negrito**, ==marca-texto==, parágrafos por linha em branco, "- " vira lista */
+const rtInline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/(^|[\s(“])\*([^*\s][^*]*?)\*(?=[\s.,;:!?)”]|$)/g, '$1<em>$2</em>');
+function rt(s) {
+  return String(s || '').split(/\n\s*\n/).map(b => {
+    const L = b.split('\n');
+    if (L.every(x => /^\s*[-•]\s+/.test(x))) return `<ul class="l-ul">${L.map(x => `<li>${rtInline(x.replace(/^\s*[-•]\s+/, ''))}</li>`).join('')}</ul>`;
+    return `<p>${L.map(rtInline).join('<br>')}</p>`;
+  }).join('');
+}
+/* leitura: fonte e tamanho escolhidos pelo usuário (Literata é livre, OFL) */
+function leitura() { const l = learn(); if (!l.leitura) l.leitura = { f: 'serif', z: 18 }; return l.leitura; }
+function loadReadFont() { if (document.getElementById('lit-font')) return; const k = document.createElement('link'); k.id = 'lit-font'; k.rel = 'stylesheet'; k.href = 'https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap'; document.head.appendChild(k); }
+A.lerFonte = () => { const r = leitura(); r.f = r.f === 'serif' ? 'sans' : 'serif'; commit(); };
+A.lerZ = el => { const r = leitura(); r.z = Math.max(16, Math.min(22, r.z + Number(el.dataset.d))); commit(); };
+function topicoHTML(tp) {
+  const ex = (tp.exemplos || []).map(x => `<div class="l-ex${x.ok === false ? ' bad' : x.ok === true ? ' good' : ''}">${x.ok === false ? '<span class="l-mk">✗</span>' : x.ok === true ? '<span class="l-mk">✓</span>' : ''}<div><p class="l-exf">${rtInline(x.f || x.t || '')}</p>${x.nota || x.exp ? `<p class="l-exn">${rtInline(x.nota || x.exp)}</p>` : ''}</div></div>`).join('');
+  return `<h2>${esc(tp.h)}</h2>${rt(tp.conceito)}
+    ${ex ? `<p class="l-lab">Exemplos</p>${ex}` : ''}
+    ${tp.naProva ? `<p class="l-lab">Na prova</p><div class="l-prova">${rt(tp.naProva)}</div>` : ''}`;
+}
+function esquemaHTML(E) {
+  const [h, ...rows] = E;
+  return `<h2>Esquema da aula</h2><div class="l-tbw"><table class="l-tb"><thead><tr>${h.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${rtInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
 SCREENS.aula = {
   label: 'Aula',
   render(params = {}) {
@@ -6342,35 +6393,42 @@ SCREENS.aula = {
     const t = allTopics().find(x => x.id === a.id), cor = t ? t.mat.cor : 'var(--accent)';
     if (u.step === 'quiz') return quizScreen(a, u, cor);
     if (u.step === 'fim') return endScreen(a, u, cor);
-    const vids = (a.videos || []).filter(v => /^[\w-]{11}$/.test(v.yt || '')), F = fixItems(a), steps = aulaSteps(a, vids, F);
-    const secHTML = (st, n) => {
-      if (st.k === 'sec') return `<h2>${esc(st.s.h)}</h2><p>${linesHTML(st.s.p)}</p>`;
-      if (st.k === 'pontos') return `<h2>Para guardar</h2><ul class="b-list">${a.pontos.map(o => `<li>${esc(o)}</li>`).join('')}</ul>`;
-      if (st.k === 'ex') return `<h2>Exemplos</h2><p class="b-note">Tente resolver antes de abrir a resolução.</p>${a.exemplos.map((x, m) => `<details class="b-ex"><summary><span>Exemplo ${m + 1}.</span> ${esc(x.t)}</summary><p>${linesHTML(x.exp)}</p></details>`).join('')}`;
-      if (st.k === 'atencao') return `<div class="b-warn"><b>${ico('bolt')} Pontos de atenção</b><ul>${a.pegadinhas.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>`;
+    const vids = (a.videos || []).filter(v => /^[\w-]{11}$/.test(v.yt || '')), F = fixItems(a), steps = aulaSteps(a, vids, F), r = leitura();
+    if (r.f === 'serif') loadReadFont();
+    const secHTML = st => {
+      if (st.k === 'top') return topicoHTML(st.s);
+      if (st.k === 'sec') return `<h2>${esc(st.s.h)}</h2>${rt(st.s.p)}`;
+      if (st.k === 'esq') return esquemaHTML(a.esquema);
+      if (st.k === 'pontos') return `<h2>Para guardar</h2><ul class="l-ul">${a.pontos.map(o => `<li>${rtInline(o)}</li>`).join('')}</ul>`;
+      if (st.k === 'ex') return `<h2>${a.topicos ? 'Treine com exercícios resolvidos' : 'Exemplos'}</h2><p class="b-note">Tente resolver antes de abrir a resolução.</p>${a.exemplos.map((x, m) => `<details class="b-ex"><summary><span>${m + 1}.</span> ${rtInline(x.t)}</summary>${rt(x.exp)}</details>`).join('')}`;
+      if (st.k === 'atencao') return `<div class="b-warn"><b>${ico('bolt')} Pontos de atenção</b><ul>${a.pegadinhas.map(o => `<li>${rtInline(o)}</li>`).join('')}</ul></div>`;
       if (st.k === 'video') return `<h2>Explicação em vídeo</h2>${vids.map(v => `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}" title="${esc(v.titulo || 'Vídeo')}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="b-cap">${esc(v.titulo || '')}${v.canal ? ' · ' + esc(v.canal) : ''}</p>`).join('')}`;
       if (st.k === 'fix') return fixHTML(a, u);
       return '';
     };
-    const label = st => st.k === 'sec' ? st.s.h : { pontos: 'Para guardar', ex: 'Exemplos', atencao: 'Atenção', video: 'Vídeo', fix: 'Fixação' }[st.k];
+    const label = st => st.k === 'top' ? (st.s.curto || st.s.h) : st.k === 'sec' ? st.s.h : { esq: 'Esquema', pontos: 'Para guardar', ex: 'Exercícios', atencao: 'Atenção', video: 'Vídeo', fix: 'Fixação' }[st.k];
     return { title: '', navTitle: t ? esc(t.mat.nome) : 'Aula', right: '',
-      body: `<article class="lesson" style="--c:${cor}">
-        <p class="b-kicker">${t ? esc(t.mat.nome) + ' · ' + esc(t.mod.nome) : ''}</p><h1 class="l-title">${esc(a.nome)}</h1>
-        ${a.objetivos && a.objetivos.length ? `<p class="b-lead">Nesta aula: ${a.objetivos.map(o => esc(o.charAt(0).toLowerCase() + o.slice(1))).join('; ')}.</p>` : ''}
+      body: `<article class="lesson ${r.f === 'serif' ? 'serif' : 'sans'}" style="--c:${cor};--lz:${r.z}px">
+        <div class="l-top"><p class="b-kicker">${t ? esc(t.mat.nome) + ' · ' + esc(t.mod.nome) : ''}</p>
+          <div class="l-aa" role="group" aria-label="Leitura"><button type="button" data-act="lerFonte" title="Trocar a letra">${r.f === 'serif' ? 'Aa serifa' : 'Aa reta'}</button><button type="button" data-act="lerZ" data-d="-1" aria-label="Letra menor">A−</button><button type="button" data-act="lerZ" data-d="1" aria-label="Letra maior">A+</button></div></div>
+        <h1 class="l-title">${esc(a.nome)}</h1>
+        ${a.abertura ? `<div class="l-open">${rt(a.abertura)}</div>` : a.objetivos && a.objetivos.length ? `<p class="b-lead">Nesta aula: ${a.objetivos.map(o => esc(o.charAt(0).toLowerCase() + o.slice(1))).join('; ')}.</p>` : ''}
         <nav class="lidx" aria-label="Partes da aula">${steps.map((st, n) => `<button type="button" class="lidx-b" data-act="aulaGo" data-i="${n}">${esc(label(st))}</button>`).join('')}<button type="button" class="lidx-b go" data-act="aulaQuiz">Atividade</button></nav>
-        ${steps.map((st, n) => `<section class="lpart" id="lp${n}">${secHTML(st, n)}</section>`).join('')}
+        ${steps.map((st, n) => `<section class="lpart" id="lp${n}">${secHTML(st)}</section>`).join('')}
         <div class="b-end">${u.fixDone || !F.length ? btn(`${ico('play')} Fazer a atividade (${(a.questoes || []).length} questões)`, 'aulaQuiz', {}, 'btn-primary btn-block') : `<button type="button" class="linkish" data-act="aulaQuiz">Pular a fixação e ir para a atividade</button>`}</div>
       </article>` };
   }
 };
 function aulaSteps(a, vids, F) {
-  const L = vids.length ? [{ k: 'video', ph: 'video' }] : []; // vídeo primeiro
-  (a.resumo || []).forEach(sec => L.push({ k: 'sec', s: sec, ph: 'ler' }));
-  if (a.pontos && a.pontos.length) L.push({ k: 'pontos', ph: 'ler' });
-  if (a.exemplos && a.exemplos.length) L.push({ k: 'ex', ph: 'ler' });
-  if (a.pegadinhas && a.pegadinhas.length) L.push({ k: 'atencao', ph: 'ler' });
-  if (F.length) L.push({ k: 'fix', ph: 'fix' });
-  return L.length ? L : [{ k: 'sec', s: { h: a.nome, p: '' }, ph: 'ler' }];
+  const L = vids.length ? [{ k: 'video' }] : []; // vídeo primeiro
+  if (Array.isArray(a.topicos) && a.topicos.length) a.topicos.forEach(tp => L.push({ k: 'top', s: tp }));
+  else (a.resumo || []).forEach(sec => L.push({ k: 'sec', s: sec }));
+  if (Array.isArray(a.esquema) && a.esquema.length > 1) L.push({ k: 'esq' });
+  else if (a.pontos && a.pontos.length) L.push({ k: 'pontos' });
+  if (a.pegadinhas && a.pegadinhas.length) L.push({ k: 'atencao' });
+  if (a.exemplos && a.exemplos.length) L.push({ k: 'ex' });
+  if (F.length) L.push({ k: 'fix' });
+  return L.length ? L : [{ k: 'sec', s: { h: a.nome, p: '' } }];
 }
 A.aulaGo = el => { const sec = $('#lp' + el.dataset.i), m = $('#main'); if (!sec || !m) return; const nav = $('.lidx'), off = (nav ? nav.getBoundingClientRect().bottom : 120) + 8; m.scrollTo({ top: m.scrollTop + sec.getBoundingClientRect().top - off, left: 0, behavior: 'smooth' }); };
 A.aulaStep = el => { const i = Number(el.dataset.i); if (!ui.aula || i < 0) return; ui.aula.si = i; render(); $('#main') && $('#main').scrollTo({ top: 0 }); };
@@ -7201,7 +7259,7 @@ function bankPairTransfers() {
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797365455';
+const BUILD = '1797366274';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
