@@ -1,0 +1,413 @@
+{
+ "nome": "Compreensão e interpretação de textos",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "objetivos": [
+  "Separar o que o texto diz do que se pode concluir dele",
+  "Reconhecer extrapolação, redução e contradição nas alternativas",
+  "Identificar pressupostos e subentendidos"
+ ],
+ "preTeste": {
+  "q": "Texto: “Neste ano, o tribunal voltou a cumprir o prazo de julgamento das ações previdenciárias.” Pode-se afirmar, com base no texto, que:",
+  "alts": [
+   "O tribunal sempre cumpriu os prazos previdenciários.",
+   "Em algum momento anterior, o tribunal já havia cumprido esse prazo.",
+   "O tribunal é o mais eficiente do país.",
+   "As ações previdenciárias são as mais numerosas do tribunal.",
+   "O prazo de julgamento foi reduzido neste ano."
+  ],
+  "ans": "B",
+  "exp": "“Voltou a cumprir” pressupõe que o prazo já foi cumprido antes (e deixou de ser em algum momento). “Sempre” contradiz isso; as demais extrapolam o texto."
+ },
+ "pontos": [
+  "Compreender é achar o que está escrito; interpretar é concluir a partir do escrito",
+  "Toda resposta precisa de apoio no texto",
+  "Extrapolação, redução e contradição são os três erros clássicos",
+  "Pressuposto vem marcado em palavras e sobrevive à negação",
+  "Subentendido é insinuação: depende do contexto e pode ser negado pelo autor",
+  "Palavras absolutas (sempre, nunca, apenas, todos) pedem cuidado redobrado"
+ ],
+ "exemplos": [
+  {
+   "t": "Como atacar uma questão de interpretação em 4 passos",
+   "exp": "1. Leia o **enunciado** antes do texto: ele diz o que procurar (ideia central? inferência? sentido de uma palavra?).\n\n2. Leia o texto inteiro uma vez, sem marcar nada, só para pegar o assunto e a posição do autor.\n\n3. Para cada alternativa, volte ao **trecho** que ela cita e compare palavra por palavra.\n\n4. Elimine as que **extrapolam**, **reduzem** ou **contradizem**. A que sobra precisa ter apoio no texto."
+  },
+  {
+   "t": "Teste da negação aplicado",
+   "exp": "Frase: “O servidor **continua** aguardando a nomeação.”\n\nNegando: “O servidor **não continua** aguardando a nomeação.”\n\nNas duas versões permanece a ideia de que ele **já aguardava antes**. Isso é um **pressuposto**, criado pelo verbo *continuar*."
+  }
+ ],
+ "pegadinhas": [
+  "Marcar a alternativa que é **verdadeira no mundo real**, mas não está no texto (extrapolação)",
+  "Aceitar alternativa com **sempre**, **nunca**, **apenas** ou **todos** quando o texto fala em *muitos*, *em geral* ou *alguns*",
+  "Confundir a opinião de uma **pessoa citada** no texto com a opinião do **autor**",
+  "Escolher uma alternativa que repete as **mesmas palavras** do texto, mas inverte a relação de causa e consequência",
+  "Tratar um **subentendido** como se fosse afirmação certa do texto"
+ ],
+ "videos": [],
+ "abertura": "Interpretação de textos é a parte da prova de Português que **mais vale pontos**. Em muitas provas, metade ou mais das questões de Português giram em torno de um ou dois textos. E ela aparece disfarçada até em questões de gramática, quando a banca pergunta se uma reescrita “mantém o sentido original”.\n\nNesta aula você vai aprender a separar o que o texto **diz** do que ele **permite concluir**, a reconhecer os três erros que as bancas plantam nas alternativas, a lidar com informações implícitas e a entender o estilo de cada banca.",
+ "topicos": [
+  {
+   "h": "Compreender x interpretar",
+   "curto": "Compreensão",
+   "conceito": "**Compreender** é captar o que está escrito, na superfície do texto. A resposta está lá, com outras palavras. **Interpretar** é ir um passo além: tirar uma conclusão que o texto autoriza, mas não diz com todas as letras.\n\nAs duas tarefas têm uma coisa em comum, e ela é a chave de tudo: ==a resposta certa sempre tem apoio no texto==. Seu conhecimento de mundo ajuda a entender, mas não pode ser a base da resposta.\n\nRepare nos comandos. Expressões como *segundo o texto*, *o autor afirma* e *de acordo com o texto* pedem compreensão. Já *infere-se*, *conclui-se*, *depreende-se* e *o texto sugere* pedem interpretação.",
+   "exemplos": [
+    {
+     "f": "Texto: “A inflação de alimentos caiu pelo terceiro mês seguido.” Afirmação: “O preço dos alimentos subiu menos que antes.”",
+     "nota": "Compreensão: é a mesma ideia com outras palavras. Inflação menor significa alta menor, não queda de preço.",
+     "ok": true
+    },
+    {
+     "f": "Mesmo texto. Afirmação: “Os alimentos ficaram mais baratos.”",
+     "nota": "Errado: inflação menor não quer dizer preço menor. Os preços ainda podem estar subindo, só que mais devagar.",
+     "ok": false
+    },
+    {
+     "f": "Mesmo texto. Afirmação: “Nos dois meses anteriores, a inflação de alimentos também tinha caído.”",
+     "nota": "Interpretação válida: “terceiro mês seguido” permite concluir isso, embora não esteja escrito.",
+     "ok": true
+    }
+   ],
+   "naProva": "Leia primeiro o **comando**. Se ele diz *segundo o texto*, procure o trecho que diz aquilo. Se diz *infere-se*, procure a conclusão que **decorre** do trecho, sem acrescentar nada. Nos dois casos, se você não consegue apontar o pedaço do texto que sustenta a alternativa, desconfie dela."
+  },
+  {
+   "h": "Os três erros: extrapolar, reduzir, contradizer",
+   "curto": "Três erros",
+   "conceito": "Quase toda alternativa errada cai em um destes três defeitos. Conhecê-los acelera muito a eliminação.\n\n- **Extrapolação**: vai além do texto. Acrescenta informação, generaliza ou tira conclusão que o autor não autorizou.\n- **Redução**: fica aquém do texto. Pega só um pedaço e o apresenta como se fosse a ideia toda.\n- **Contradição**: diz o oposto do texto, muitas vezes usando as mesmas palavras dele.\n\n==Diante de cada alternativa, pergunte: ela acrescenta, corta ou inverte algo?== Se a resposta for sim, é forte candidata a estar errada.",
+   "exemplos": [
+    {
+     "f": "Texto: “O trabalho remoto deixou de ser exceção em muitos órgãos públicos. Em vários deles, a produtividade medida por metas se manteve ou até subiu. Ainda assim, gestores apontam que a integração de novos servidores ficou mais lenta, já que boa parte do aprendizado acontecia nas conversas informais do escritório.” Alternativa: “O trabalho remoto deve ser adotado em todo o serviço público.”",
+     "nota": "Extrapolação: o texto descreve, não recomenda, e não fala em “todo” o serviço público.",
+     "ok": false
+    },
+    {
+     "f": "Mesmo texto. Alternativa: “O texto trata da integração de novos servidores.”",
+     "nota": "Redução: a integração é só um aspecto. O tema é o trabalho remoto, com ganhos e um problema.",
+     "ok": false
+    },
+    {
+     "f": "Mesmo texto. Alternativa: “O trabalho remoto reduziu a produtividade dos órgãos.”",
+     "nota": "Contradição: o texto diz que ela se manteve ou subiu.",
+     "ok": false
+    },
+    {
+     "f": "Mesmo texto. Alternativa: “Apesar dos bons resultados em metas, o modelo trouxe uma dificuldade.”",
+     "nota": "Correta: resume o texto sem acrescentar, cortar nem inverter.",
+     "ok": true
+    }
+   ],
+   "naProva": "A **redução** é a mais traiçoeira em questões de *ideia central* ou *título adequado*: a alternativa é verdadeira, mas parcial. Já a **extrapolação** costuma vir com cara de “frase sensata”, algo que você concorda pessoalmente. Lembre: concordar não basta, precisa estar no texto."
+  },
+  {
+   "h": "Pressuposto e subentendido",
+   "curto": "Implícitos",
+   "conceito": "Nem tudo que o texto comunica está dito. Há dois tipos de informação implícita, e as bancas cobram a diferença.\n\nO **pressuposto** vem marcado por palavras da própria frase (verbos como *continuar*, *voltar a*, *deixar de*, *parar de*; advérbios como *ainda*, *já*, *também*, *até*; adjetivos e orações que qualificam). Ele é uma informação que o autor dá como certa. Por isso, em regra, ==o pressuposto sobrevive à negação== e o autor não tem como desmenti-lo.\n\nO **subentendido** é uma insinuação. Não está marcado em nenhuma palavra; depende do contexto e de quem ouve. O autor pode se defender dizendo “eu não quis dizer isso”.",
+   "exemplos": [
+    {
+     "f": "“O candidato **deixou de** estudar à noite.”",
+     "nota": "Pressuposto: antes ele estudava à noite. Negando (“não deixou de estudar”), a ideia de que estudava continua."
+    },
+    {
+     "f": "“**Até** o diretor compareceu ao treinamento.”",
+     "nota": "Pressuposto: não se esperava a presença do diretor. A palavra *até* cria essa ideia de inclusão surpreendente."
+    },
+    {
+     "f": "Numa sala abafada, alguém diz: “Que calor faz aqui dentro.”",
+     "nota": "Subentendido: talvez seja um pedido para abrir a janela. Mas a frase não diz isso, e a pessoa pode negar a intenção."
+    }
+   ],
+   "naProva": "A banca pergunta “o emprego de X pressupõe que...” ou apresenta uma alternativa que transforma um **subentendido** em afirmação certa do texto. Use o **teste da negação**: se a informação continua valendo quando você nega a frase, é pressuposto e pode ser dada como certa. Se depende de contexto e intenção, é subentendido e a alternativa que a afirma categoricamente tende a estar errada."
+  },
+  {
+   "h": "As palavras que mudam tudo",
+   "curto": "Palavras-chave",
+   "conceito": "Em interpretação, uma palavra muda o gabarito. Os principais alvos são os **termos absolutos** e os **modalizadores**.\n\nTermos absolutos (*sempre*, *nunca*, *todos*, *nenhum*, *apenas*, *somente*, *exclusivamente*) generalizam. Se o texto fala em *muitos*, *frequentemente* ou *em geral*, a alternativa absoluta extrapola. Mas atenção: ==palavra absoluta não é erro automático==. Se o texto também é absoluto, a alternativa pode estar certa.\n\nModalizadores mostram o grau de certeza do autor: *talvez*, *possivelmente*, *é provável*, *pode* indicam dúvida; *certamente*, *é evidente* indicam certeza. Trocar um pelo outro altera o sentido.",
+   "exemplos": [
+    {
+     "f": "Texto: “O excesso de telas **pode** prejudicar o sono.” Alternativa: “O excesso de telas prejudica o sono.”",
+     "nota": "Errada: o texto fala em possibilidade; a alternativa transforma em certeza.",
+     "ok": false
+    },
+    {
+     "f": "Texto: “**Muitos** aprovados estudaram por mais de dois anos.” Alternativa: “Todos os aprovados estudaram mais de dois anos.”",
+     "nota": "Errada: “muitos” não é “todos”. Generalização indevida.",
+     "ok": false
+    },
+    {
+     "f": "Texto: “Nenhum servidor pode acessar o sistema sem senha.” Alternativa: “O acesso ao sistema exige senha de todos os servidores.”",
+     "nota": "Certa: aqui o texto também é absoluto, então a alternativa só reescreveu a ideia.",
+     "ok": true
+    }
+   ],
+   "naProva": "Quando estiver em dúvida entre duas alternativas, circule as palavras de **intensidade** e de **certeza** de cada uma e compare com o trecho do texto. Na maioria das vezes, a diferença entre a certa e a errada está num *apenas*, num *sempre* ou num *pode*."
+  },
+  {
+   "h": "Como cada banca cobra",
+   "curto": "Bancas",
+   "conceito": "Todas as bancas cobram as mesmas habilidades, mas com estilos diferentes. Conhecer o estilo ajuda a ler o enunciado com o olhar certo.\n\n- **Cebraspe**: itens de certo ou errado sobre trechos curtos. Adora **paráfrases** quase iguais ao texto com um detalhe trocado e itens que pedem inferência. Como um erro anula um acerto, não chute.\n- **FGV**: textos variados, às vezes curtos e cheios de implícitos. Gosta de perguntar o que um trecho **pressupõe**, o tipo de argumento usado e a intenção do autor.\n- **FCC**: mais objetiva e próxima do texto. Pergunta o que o autor **afirma** e pede o sentido de expressões no contexto.\n- **Vunesp**: textos jornalísticos e crônicas; pede a ideia principal, o sentido de palavras e a relação entre parágrafos.\n- **Cesgranrio**: próxima da FCC, com foco em ideia central e em reescritas que mantêm o sentido.",
+   "exemplos": [
+    {
+     "f": "Item estilo Cebraspe: “Infere-se do texto que a integração de novos servidores depende exclusivamente das conversas informais.”",
+     "nota": "Errado se o texto disser só que “boa parte” do aprendizado vinha dessas conversas: *exclusivamente* extrapola.",
+     "ok": false
+    },
+    {
+     "f": "Questão estilo FGV: “Ao dizer que o prefeito ‘finalmente’ entregou a obra, o autor deixa implícito que...”",
+     "nota": "Resposta esperada: houve demora ou atraso. A palavra *finalmente* carrega esse pressuposto.",
+     "ok": true
+    }
+   ],
+   "naProva": "No **Cebraspe**, leia o item duas vezes e compare cada palavra com o trecho citado: a pegadinha costuma ser uma só palavra. Na **FGV**, sublinhe os advérbios e verbos que geram pressuposto. Na **FCC** e na **Vunesp**, fique perto do texto: a alternativa certa costuma ser uma paráfrase fiel."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "O que fazer",
+   "Exemplo"
+  ],
+  [
+   "Comando “segundo o texto”",
+   "Procure o trecho que diz aquilo",
+   "Paráfrase fiel do 2º parágrafo"
+  ],
+  [
+   "Comando “infere-se”",
+   "Conclusão que decorre do texto, sem acrescentar",
+   "“Terceiro mês seguido” → caiu antes também"
+  ],
+  [
+   "Extrapolação",
+   "Vai além do texto: elimine",
+   "Texto descreve, alternativa recomenda"
+  ],
+  [
+   "Redução",
+   "Só uma parte do texto: elimine em ideia central",
+   "Título que cobre um detalhe"
+  ],
+  [
+   "Contradição",
+   "Diz o oposto: elimine",
+   "“Manteve-se” virou “caiu”"
+  ],
+  [
+   "Pressuposto",
+   "Marcado por palavra; resiste à negação",
+   "Voltou a, deixou de, ainda, até"
+  ],
+  [
+   "Subentendido",
+   "Insinuação; depende do contexto",
+   "“Que calor!” = abra a janela?"
+  ],
+  [
+   "Palavra absoluta",
+   "Compare com a intensidade do texto",
+   "Muitos ≠ todos; pode ≠ é"
+  ]
+ ],
+ "cartoes": [
+  {
+   "f": "Qual a diferença entre compreender e interpretar?",
+   "b": "Compreender é captar o que está escrito; interpretar é concluir o que o texto autoriza, sem estar escrito."
+  },
+  {
+   "f": "O que é extrapolação?",
+   "b": "Ir além do texto: acrescentar, generalizar ou concluir algo que o autor não autorizou."
+  },
+  {
+   "f": "O que é redução?",
+   "b": "Tomar uma parte do texto como se fosse o todo. Comum em questões de ideia central."
+  },
+  {
+   "f": "Como saber se algo é pressuposto?",
+   "b": "Teste da negação: se a informação continua valendo ao negar a frase, é pressuposto."
+  },
+  {
+   "f": "Palavra absoluta na alternativa é sempre erro?",
+   "b": "Não. Só é erro quando o texto não é igualmente absoluto."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "A pergunta “Segundo o texto, qual a causa do atraso?” exige principalmente:",
+   "alts": [
+    "Conhecimento de mundo",
+    "Compreensão do que está escrito",
+    "Identificação de subentendidos",
+    "Opinião do candidato"
+   ],
+   "ans": "B",
+   "exp": "“Segundo o texto” pede o que está escrito, ainda que com outras palavras."
+  },
+  {
+   "q": "Uma alternativa verdadeira na realidade, mas que o texto não menciona, deve ser:",
+   "alts": [
+    "Marcada, pois é verdadeira",
+    "Marcada se for a mais completa",
+    "Descartada, pois não tem apoio no texto",
+    "Marcada apenas no Cebraspe"
+   ],
+   "ans": "C",
+   "exp": "A resposta precisa ter base no texto. Verdade externa ao texto é extrapolação."
+  },
+  {
+   "q": "Uma alternativa que apresenta como ideia central apenas um detalhe do texto comete:",
+   "alts": [
+    "Extrapolação",
+    "Contradição",
+    "Paráfrase",
+    "Redução"
+   ],
+   "ans": "D",
+   "exp": "Redução é tomar a parte pelo todo."
+  },
+  {
+   "q": "Em “Ele parou de fumar”, o que é pressuposto?",
+   "alts": [
+    "Que ele fumava antes",
+    "Que ele nunca fumou",
+    "Que ele vai voltar a fumar",
+    "Que fumar faz mal"
+   ],
+   "ans": "A",
+   "exp": "O verbo *parar de* pressupõe que a ação acontecia antes; a ideia resiste à negação (“não parou de fumar”)."
+  },
+  {
+   "q": "Sobre o subentendido, é correto dizer que:",
+   "alts": [
+    "Vem sempre marcado por uma palavra",
+    "Resiste à negação da frase",
+    "É uma insinuação que depende do contexto",
+    "Nunca é cobrado em prova"
+   ],
+   "ans": "C",
+   "exp": "O subentendido depende do contexto e da intenção; o autor pode negá-lo."
+  },
+  {
+   "q": "Texto: “Em geral, os candidatos erram por falta de atenção.” Qual alternativa extrapola?",
+   "alts": [
+    "Muitos candidatos erram por falta de atenção.",
+    "A falta de atenção é causa comum de erro.",
+    "Todos os candidatos erram por falta de atenção.",
+    "A desatenção costuma levar a erros."
+   ],
+   "ans": "C",
+   "exp": "“Em geral” não equivale a “todos”: a generalização vai além do texto."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Texto: “O trabalho remoto deixou de ser exceção em muitos órgãos públicos. Em vários deles, a produtividade medida por metas se manteve ou até subiu. Ainda assim, gestores apontam que a integração de novos servidores ficou mais lenta, já que boa parte do aprendizado acontecia nas conversas informais do escritório.” Assinale a alternativa que expressa corretamente uma ideia do texto.",
+   "alts": [
+    "O trabalho remoto prejudicou a produtividade dos órgãos públicos.",
+    "As conversas informais eram a única forma de aprendizado nos órgãos.",
+    "Mesmo com bons resultados em metas, o trabalho remoto trouxe dificuldade para a integração de novatos.",
+    "Todos os órgãos públicos adotaram o trabalho remoto.",
+    "Os gestores defendem o fim do trabalho remoto."
+   ],
+   "ans": "C",
+   "exp": "C resume fielmente o texto. A contradiz (a produtividade se manteve ou subiu); B e D generalizam (“única”, “todos”); E extrapola: os gestores só apontam um problema."
+  },
+  {
+   "tipo": "me",
+   "q": "Texto: “Depois de anos de espera, a biblioteca municipal finalmente reabriu. Agora, além dos livros, oferece cursos gratuitos de informática.” A palavra “finalmente” permite inferir que:",
+   "alts": [
+    "A biblioteca nunca havia funcionado antes.",
+    "A reabertura demorou mais do que o esperado.",
+    "Os cursos de informática são os mais procurados.",
+    "A biblioteca fechará novamente em breve.",
+    "A prefeitura não investe em cultura."
+   ],
+   "ans": "B",
+   "exp": "*Finalmente* indica que algo aguardado demorou. A contradiz “reabriu” (que pressupõe funcionamento anterior); C, D e E extrapolam."
+  },
+  {
+   "tipo": "me",
+   "q": "Texto: “Pesquisas indicam que dormir menos de seis horas por noite pode reduzir a capacidade de concentração. Para quem estuda para concursos, isso significa que virar madrugadas talvez não seja a melhor estratégia.” Assinale a alternativa que NÃO pode ser inferida do texto.",
+   "alts": [
+    "Dormir pouco garante a reprovação em concursos.",
+    "O autor questiona o hábito de estudar de madrugada.",
+    "O sono tem relação com a capacidade de concentração.",
+    "O autor se apoia em pesquisas para argumentar.",
+    "O texto é dirigido, em parte, a quem estuda para concursos."
+   ],
+   "ans": "A",
+   "exp": "O texto usa modalizadores (*pode*, *talvez*). “Garante a reprovação” transforma possibilidade em certeza e extrapola o texto."
+  },
+  {
+   "tipo": "me",
+   "q": "Na frase “O servidor ainda não recebeu o reajuste prometido”, a palavra “ainda” cria o pressuposto de que:",
+   "alts": [
+    "O servidor nunca receberá o reajuste.",
+    "O reajuste foi cancelado.",
+    "O reajuste é maior que o de outros anos.",
+    "O servidor recebeu parte do reajuste.",
+    "Há expectativa de que o reajuste seja recebido."
+   ],
+   "ans": "E",
+   "exp": "*Ainda não* indica que algo esperado não aconteceu até agora, mas pode acontecer. As demais alternativas acrescentam informação."
+  },
+  {
+   "tipo": "me",
+   "q": "Texto: “O uso de aplicativos de transporte cresceu nas capitais. Para os motoristas, a renda extra é atraente; para as prefeituras, o desafio é regular um serviço que muda rápido.” O título que melhor expressa o tema do texto é:",
+   "alts": [
+    "A renda dos motoristas de aplicativo",
+    "O crescimento dos aplicativos de transporte e seus efeitos",
+    "Prefeituras proíbem aplicativos de transporte",
+    "A crise do transporte público nas capitais",
+    "Aplicativos substituem os táxis"
+   ],
+   "ans": "B",
+   "exp": "B abrange o crescimento e os dois efeitos citados. A é redução (só os motoristas); C contradiz (o texto fala em regular, não proibir); D e E extrapolam."
+  },
+  {
+   "tipo": "me",
+   "q": "Texto: “Segundo o secretário, a nova plataforma vai eliminar as filas nos postos de atendimento. Especialistas, porém, lembram que parte da população não tem acesso à internet.” Com base no texto, é correto afirmar que:",
+   "alts": [
+    "O autor do texto garante que as filas acabarão.",
+    "Os especialistas são contra a criação da plataforma.",
+    "A plataforma já eliminou as filas.",
+    "Há uma ressalva à expectativa do secretário quanto ao fim das filas.",
+    "Toda a população terá acesso à plataforma."
+   ],
+   "ans": "D",
+   "exp": "O *porém* introduz uma ressalva à fala do secretário. A confunde a opinião do citado com a do autor; B extrapola (lembrar um limite não é ser contra); C e E contradizem o texto."
+  },
+  {
+   "tipo": "ce",
+   "q": "Texto: “Grande parte dos acidentes domésticos com crianças ocorre na cozinha.” Infere-se do texto que a cozinha é o único cômodo da casa onde ocorrem acidentes domésticos com crianças.",
+   "ans": "E",
+   "exp": "“Grande parte” indica que há acidentes em outros cômodos. “Único” é extrapolação."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase “O órgão voltou a publicar os relatórios mensais”, está pressuposto que os relatórios já haviam sido publicados anteriormente.",
+   "ans": "C",
+   "exp": "*Voltar a* pressupõe que a ação já ocorria antes. O pressuposto resiste à negação: “não voltou a publicar” mantém a ideia de publicação anterior."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Gran Cursos – Interpretação de texto para concurso: técnicas e questões resolvidas",
+   "url": "https://blog.grancursosonline.com.br/interpretacao-de-texto-para-concurso-questoes/"
+  },
+  {
+   "titulo": "Direção Concursos – Bancas que mais cobram interpretação de texto",
+   "url": "https://www.direcaoconcursos.com.br/noticias/interpretacao-de-texto-bancas-organizadoras"
+  },
+  {
+   "titulo": "Nova Concursos – Compreensão e interpretação de textos para concursos",
+   "url": "https://www.novaconcursos.com.br/portal/teoria/concurso-publico-aprenda-como-fazer-uma-boa-interpretacao-de-texto/"
+  },
+  {
+   "titulo": "Toda Matéria – Pressuposto e subentendido: diferença e teste da negação",
+   "url": "https://www.todamateria.com.br/pressuposto-e-subentendido-diferenca-exemplos-e-teste-da-negacao/"
+  }
+ ],
+ "id": "lingua-portu-compreensao-e-interpretacao-de-textos",
+ "atualizado": "2026-12-16",
+ "autor": "Claude"
+}

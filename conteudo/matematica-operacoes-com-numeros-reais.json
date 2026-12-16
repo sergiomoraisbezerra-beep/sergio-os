@@ -1,0 +1,474 @@
+{
+ "nome": "Operações com números reais",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-operacoes-com-numeros-reais",
+ "atualizado": "2026-12-16",
+ "autor": "Claude",
+ "objetivos": [
+  "Classificar números em naturais, inteiros, racionais e irracionais",
+  "Resolver expressões numéricas respeitando sinais e a ordem das operações",
+  "Usar as propriedades de potências e raízes sem cair nas pegadinhas"
+ ],
+ "preTeste": {
+  "q": "Qual é o valor de −3² + 2·(−1)³?",
+  "alts": [
+   "7",
+   "11",
+   "−7",
+   "−11",
+   "−9"
+  ],
+  "ans": "D",
+  "exp": "Em −3², o expoente pega só o 3: −3² = −(3·3) = −9. Já (−1)³ = −1, então 2·(−1) = −2. Total: −9 − 2 = −11."
+ },
+ "abertura": "Operações com números reais é a base de **toda** a matemática da prova. Juros, porcentagem, regra de três e até estatística dependem de você fazer conta com sinal, potência e raiz sem tropeçar. As bancas sabem disso e cobram o tema de duas formas: questões diretas de expressão numérica e, principalmente, contas escondidas dentro de problemas maiores.\n\nNesta aula vamos montar a caixa de ferramentas: os conjuntos numéricos, as regras de sinais, a ordem certa de resolver uma expressão e as propriedades de potências e raízes. Em cada ponto, você vai ver onde a banca arma a pegadinha.",
+ "topicos": [
+  {
+   "h": "Os conjuntos numéricos",
+   "curto": "Conjuntos",
+   "conceito": "Os números foram “crescendo” conforme a gente precisou deles. Os **naturais** (ℕ = {0, 1, 2, 3...}) servem para contar. Para dívidas e temperaturas abaixo de zero vieram os **inteiros** (ℤ), que incluem os negativos. Para dividir coisas em partes vieram os **racionais** (ℚ): todo número que pode ser escrito como fração de inteiros, com denominador diferente de zero.\n\nSobram os números que **não** cabem em fração nenhuma: são os **irracionais** (𝕀), como √2, √3 e π. A decimal deles é infinita e nunca se repete. Juntando racionais e irracionais, temos os **reais** (ℝ).\n\nA relação que mais cai é esta: ==ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ, e os irracionais são os reais que não são racionais==. Por isso um número não pode ser racional e irracional ao mesmo tempo.",
+   "exemplos": [
+    {
+     "f": "√16 = 4",
+     "nota": "Parece irracional por causa da raiz, mas é natural. Sempre calcule antes de classificar.",
+     "ok": true
+    },
+    {
+     "f": "0,333... = 1/3",
+     "nota": "Dízima periódica vira fração, então é racional.",
+     "ok": true
+    },
+    {
+     "f": "√2 = 1,41421356...",
+     "nota": "Infinita e sem período: irracional."
+    },
+    {
+     "f": "“−5 é um número natural.”",
+     "nota": "Errado: negativos começam nos inteiros.",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe adora itens do tipo “toda dízima é irracional” (errado: a periódica é racional) ou “√25 é irracional” (errado: vale 5). A FCC e a Vunesp costumam pedir para marcar qual número de uma lista é irracional. O truque é sempre **simplificar primeiro** e só depois classificar."
+  },
+  {
+   "h": "Regras de sinais",
+   "curto": "Sinais",
+   "conceito": "Na **soma e subtração**, pense em saldo bancário. Sinais iguais: some e mantenha o sinal (−3 − 5 = −8, você ficou mais devedor). Sinais diferentes: subtraia e fique com o sinal do número de **maior valor absoluto** (−7 + 3 = −4, a dívida era maior).\n\nNa **multiplicação e divisão**, a regra é outra: ==sinais iguais dão positivo; sinais diferentes dão negativo==. Com vários fatores, conte os negativos: quantidade par dá resultado positivo, ímpar dá negativo.\n\nE um alerta: **dividir por zero não existe**. Já zero dividido por qualquer número diferente de zero dá zero.",
+   "exemplos": [
+    {
+     "f": "−7 + 3 = −4",
+     "nota": "Sinais diferentes: 7 − 3 = 4, e fica o sinal do 7, que é negativo."
+    },
+    {
+     "f": "−(−4) = +4",
+     "nota": "Menos com menos vira mais: tirar uma dívida é ganhar."
+    },
+    {
+     "f": "(−6) · (−4) = 24",
+     "nota": "Sinais iguais na multiplicação: positivo.",
+     "ok": true
+    },
+    {
+     "f": "(−2) · (−3) · (−5) = −30",
+     "nota": "Três fatores negativos (ímpar): resultado negativo.",
+     "ok": true
+    },
+    {
+     "f": "8 ÷ 0 = 0",
+     "nota": "Errado: divisão por zero não é definida. O certo seria 0 ÷ 8 = 0.",
+     "ok": false
+    }
+   ],
+   "naProva": "A armadilha clássica é misturar as regras: o aluno faz −3 − 5 = +8, aplicando a regra da multiplicação na soma. Outra é o **“menos antes do parêntese”**: em 10 − (4 − 7), o sinal de menos troca o sinal de tudo que está dentro: 10 − 4 + 7 = 13."
+  },
+  {
+   "h": "A ordem das operações",
+   "curto": "Ordem",
+   "conceito": "Uma expressão só tem **um** resultado certo porque todo mundo segue a mesma ordem. Primeiro os sinais de associação, de dentro para fora: **parênteses ( )**, depois **colchetes [ ]**, depois **chaves { }**.\n\nDentro de cada um, a hierarquia é: ==potências e raízes; depois multiplicação e divisão; por fim soma e subtração==. Multiplicação e divisão têm o **mesmo peso**: resolva na ordem em que aparecem, da esquerda para a direita. O mesmo vale entre soma e subtração.",
+   "exemplos": [
+    {
+     "f": "2 + 3 · 4 = 2 + 12 = 14",
+     "nota": "A multiplicação vem antes. Quem faz 5 · 4 = 20 erra.",
+     "ok": true
+    },
+    {
+     "f": "18 ÷ 3 · 2 = 6 · 2 = 12",
+     "nota": "Mesmo peso: da esquerda para a direita. Fazer 3 · 2 primeiro daria 3, errado.",
+     "ok": true
+    },
+    {
+     "f": "20 − 12 ÷ 4 · 2",
+     "nota": "12 ÷ 4 = 3; 3 · 2 = 6; 20 − 6 = 14."
+    },
+    {
+     "f": "10 − [8 − (5 − 2) · 2]",
+     "nota": "Parênteses: 5 − 2 = 3. Colchetes: 8 − 3 · 2 = 8 − 6 = 2. Fim: 10 − 2 = 8."
+    }
+   ],
+   "naProva": "Vunesp, FGV e bancas menores trazem expressões grandes com colchetes e chaves, e as alternativas erradas são exatamente os resultados de quem trocou a ordem. Escreva **uma linha por etapa** e não tente resolver tudo de cabeça. Cuidado redobrado com ÷ e · lado a lado."
+  },
+  {
+   "h": "Potenciação e suas propriedades",
+   "curto": "Potências",
+   "conceito": "Potência é multiplicação repetida: 2⁵ = 2 · 2 · 2 · 2 · 2 = 32. As propriedades nascem disso:\n\n- Mesma base multiplicando: **soma** os expoentes (aᵐ · aⁿ = aᵐ⁺ⁿ)\n- Mesma base dividindo: **subtrai** os expoentes (aᵐ ÷ aⁿ = aᵐ⁻ⁿ)\n- Potência de potência: **multiplica** os expoentes ((aᵐ)ⁿ = aᵐ·ⁿ)\n- Expoente zero: a⁰ = 1 (com a ≠ 0)\n- Expoente negativo: inverte a base (a⁻ⁿ = 1/aⁿ)\n\nO ponto que mais derruba candidato é o sinal: ==−2² = −4, mas (−2)² = 4==. Sem parênteses, o expoente pega só o número; o sinal fica de fora. Com base negativa entre parênteses, expoente par dá positivo e ímpar dá negativo.",
+   "exemplos": [
+    {
+     "f": "2³ · 2⁴ = 2⁷ = 128",
+     "nota": "Mesma base multiplicando: 3 + 4 = 7."
+    },
+    {
+     "f": "5⁻² = 1/5² = 1/25",
+     "nota": "O expoente negativo não deixa o número negativo: ele inverte.",
+     "ok": true
+    },
+    {
+     "f": "(−3)³ = −27",
+     "nota": "Base negativa com expoente ímpar: negativo."
+    },
+    {
+     "f": "(2³)² = 2⁶ = 64, mas 2^(3²) = 2⁹ = 512",
+     "nota": "Potência de potência multiplica; já a “torre” resolve o expoente de cima primeiro."
+    },
+    {
+     "f": "2³ + 2⁴ = 2⁷",
+     "nota": "Errado: a propriedade vale para multiplicação, não para soma. O certo é 8 + 16 = 24.",
+     "ok": false
+    }
+   ],
+   "naProva": "Expressões com −x² e (−x)² aparecem em quase toda prova de nível médio. Também é comum a banca pedir algo como 2¹⁰ · 4³ ÷ 8⁴: a saída é **pôr tudo na mesma base** (4 = 2², 8 = 2³) e depois usar as propriedades: 2¹⁰ · 2⁶ ÷ 2¹² = 2⁴ = 16."
+  },
+  {
+   "h": "Radiciação",
+   "curto": "Raízes",
+   "conceito": "A raiz é a operação inversa da potência: √25 = 5 porque 5² = 25. Toda raiz pode ser escrita como potência de expoente fracionário: ⁿ√aᵐ = a^(m/n). Isso ajuda muito: 8^(2/3) = (∛8)² = 2² = 4.\n\nA raiz se distribui na **multiplicação e na divisão**: √(a · b) = √a · √b. É assim que simplificamos: √50 = √(25 · 2) = 5√2. Mas ==a raiz não se distribui na soma: √(a + b) ≠ √a + √b==.\n\nSobre negativos: raiz de **índice par** de número negativo **não existe** nos reais (√−4 não é real). Já a de índice **ímpar** existe: ∛−8 = −2, porque (−2)³ = −8.",
+   "exemplos": [
+    {
+     "f": "√(9 + 16) = √25 = 5",
+     "nota": "Primeiro soma, depois tira a raiz.",
+     "ok": true
+    },
+    {
+     "f": "√9 + √16 = 3 + 4 = 7",
+     "nota": "É outra conta! Por isso √(9 + 16) ≠ √9 + √16."
+    },
+    {
+     "f": "√18 + √8 = 3√2 + 2√2 = 5√2",
+     "nota": "Só soma raiz com raiz depois de simplificar e chegar ao mesmo radical (√2)."
+    },
+    {
+     "f": "6/√3 = 6√3/3 = 2√3",
+     "nota": "Racionalizar: multiplique em cima e embaixo por √3 para tirar a raiz do denominador."
+    },
+    {
+     "f": "√−9 = −3",
+     "nota": "Errado: nenhum real ao quadrado dá negativo. √−9 não é real.",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe cobra itens conceituais (“a raiz quadrada de um número negativo é um número real negativo” está errado). FCC e Cesgranrio pedem para simplificar somas de radicais ou para comparar números como √10 e 3,2 (dica: eleve os dois ao quadrado: 10 < 10,24, então √10 < 3,2)."
+  }
+ ],
+ "esquema": [
+  [
+   "Caso",
+   "Regra",
+   "Exemplo"
+  ],
+  [
+   "Classificar número",
+   "Simplifique antes; fração de inteiros é racional",
+   "√16 = 4 ∈ ℕ"
+  ],
+  [
+   "Dízima periódica",
+   "É racional (vira fração)",
+   "0,454545... = 5/11"
+  ],
+  [
+   "Soma com sinais diferentes",
+   "Subtrai e fica o sinal do maior módulo",
+   "−9 + 4 = −5"
+  ],
+  [
+   "× ou ÷ de sinais",
+   "Iguais: +; diferentes: −",
+   "(−8) ÷ (−2) = 4"
+  ],
+  [
+   "Ordem das operações",
+   "( ) [ ] { } → potência/raiz → × ÷ → + −",
+   "2 + 3 · 4 = 14"
+  ],
+  [
+   "Base negativa",
+   "Par dá +, ímpar dá −",
+   "(−2)⁴ = 16; (−2)³ = −8"
+  ],
+  [
+   "Sem parênteses",
+   "O expoente não pega o sinal",
+   "−2² = −4"
+  ],
+  [
+   "Expoente negativo",
+   "Inverte a base",
+   "2⁻³ = 1/8"
+  ],
+  [
+   "Raiz de negativo",
+   "Índice par: não é real; ímpar: existe",
+   "∛−27 = −3"
+  ]
+ ],
+ "pegadinhas": [
+  "Calcular **−2²** como 4: sem parênteses, o resultado é −4",
+  "Achar que toda decimal infinita é irracional: a **dízima periódica** é racional",
+  "Resolver **18 ÷ 3 · 2** como 18 ÷ 6: com mesmo peso, vá da esquerda para a direita",
+  "Distribuir a raiz na soma: **√(9 + 16)** é 5, não 7",
+  "Aceitar divisão por zero ou raiz quadrada de negativo como números reais"
+ ],
+ "pontos": [
+  "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ; irracionais são os reais que não são racionais",
+  "Dízima periódica é racional",
+  "Na × e ÷: sinais iguais dão +, diferentes dão −",
+  "Ordem: parênteses → potência/raiz → × ÷ → + −",
+  "−2² = −4, mas (−2)² = 4",
+  "√(a + b) ≠ √a + √b"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Calcule −3 + 8 − (−4) − 2.",
+   "exp": "Primeiro tire o parêntese: −(−4) = +4.\n\nFica −3 + 8 + 4 − 2.\n\nDa esquerda para a direita: −3 + 8 = 5; 5 + 4 = 9; 9 − 2 = **7**."
+  },
+  {
+   "t": "(Fácil) Calcule 4 + 2 · (5 − 3)² − 10 ÷ 5.",
+   "exp": "Parênteses: 5 − 3 = 2.\n\nPotência: 2² = 4.\n\nMultiplicação e divisão: 2 · 4 = 8 e 10 ÷ 5 = 2.\n\nSoma e subtração: 4 + 8 − 2 = **10**."
+  },
+  {
+   "t": "(Médio) Simplifique (2³ · 2⁻¹) ÷ 2².",
+   "exp": "Multiplicação de mesma base: 2³ · 2⁻¹ = 2^(3 − 1) = 2².\n\nDivisão de mesma base: 2² ÷ 2² = 2⁰.\n\nResultado: 2⁰ = **1**."
+  },
+  {
+   "t": "(Médio) Calcule √12 + √27 − √3.",
+   "exp": "Simplifique cada raiz: √12 = √(4 · 3) = 2√3; √27 = √(9 · 3) = 3√3.\n\nAgora todas têm √3: 2√3 + 3√3 − 1√3 = **4√3**."
+  },
+  {
+   "t": "(Banca) Qual é o valor de 0,454545... × 2,2?",
+   "exp": "Transforme a dízima em fração. Chame x = 0,4545...\n\n100x = 45,4545... Subtraindo: 100x − x = 45, então 99x = 45 e x = 45/99 = 5/11.\n\n2,2 = 22/10 = 11/5.\n\n(5/11) · (11/5) = **1**."
+  },
+  {
+   "t": "(Banca) Calcule (−1)²⁰²⁶ + (−1)²⁰²⁷ − 1¹⁰⁰ + 0⁵.",
+   "exp": "Base −1 com expoente par dá 1; com expoente ímpar dá −1.\n\n1 elevado a qualquer coisa é 1; 0⁵ = 0.\n\nSoma: 1 + (−1) − 1 + 0 = **−1**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Qual afirmação sobre conjuntos numéricos está correta?",
+   "alts": [
+    "Todo racional é natural",
+    "Todo inteiro é racional",
+    "Todo real é racional",
+    "Todo irracional é inteiro"
+   ],
+   "ans": "B",
+   "exp": "Qualquer inteiro pode ser escrito como fração (5 = 5/1). A relação é ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ."
+  },
+  {
+   "q": "O número 0,272727... é:",
+   "alts": [
+    "Irracional",
+    "Inteiro",
+    "Racional",
+    "Não real"
+   ],
+   "ans": "C",
+   "exp": "É dízima periódica, então pode ser escrito como fração (27/99 = 3/11)."
+  },
+  {
+   "q": "Quanto vale (−12) ÷ (−3) · (−2)?",
+   "alts": [
+    "8",
+    "−8",
+    "2",
+    "−2"
+   ],
+   "ans": "B",
+   "exp": "(−12) ÷ (−3) = 4 (sinais iguais). Depois 4 · (−2) = −8."
+  },
+  {
+   "q": "Qual é o valor de 5 + 3 · 2²?",
+   "alts": [
+    "64",
+    "17",
+    "41",
+    "11"
+   ],
+   "ans": "B",
+   "exp": "Potência primeiro: 2² = 4. Depois 3 · 4 = 12. Por fim 5 + 12 = 17."
+  },
+  {
+   "q": "Qual é o valor de −2² + (−2)²?",
+   "alts": [
+    "0",
+    "8",
+    "−8",
+    "4"
+   ],
+   "ans": "A",
+   "exp": "−2² = −4 e (−2)² = 4. Somando: −4 + 4 = 0."
+  },
+  {
+   "q": "Quanto vale √(36 + 64)?",
+   "alts": [
+    "14",
+    "100",
+    "√14",
+    "10"
+   ],
+   "ans": "D",
+   "exp": "Soma primeiro: 36 + 64 = 100, e √100 = 10. Fazer √36 + √64 = 14 é o erro clássico."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "O valor da expressão 30 − 4 · [2 + (6 − 9)²] ÷ 11 é:",
+   "alts": [
+    "22",
+    "26",
+    "34",
+    "−14",
+    "18"
+   ],
+   "ans": "B",
+   "exp": "(6 − 9) = −3 e (−3)² = 9. Colchetes: 2 + 9 = 11. Depois 4 · 11 = 44 e 44 ÷ 11 = 4. Final: 30 − 4 = 26."
+  },
+  {
+   "tipo": "me",
+   "q": "Em uma lista de números, apenas um é irracional. Qual?",
+   "alts": [
+    "0,121212...",
+    "√49",
+    "−3/7",
+    "1,25",
+    "√20"
+   ],
+   "ans": "E",
+   "exp": "√20 = 2√5, que tem decimal infinita sem período. 0,1212... é dízima periódica (racional), √49 = 7, −3/7 é fração e 1,25 = 5/4."
+  },
+  {
+   "tipo": "me",
+   "q": "Simplificando (3⁵ · 3⁻²) ÷ (3²)², obtém-se:",
+   "alts": [
+    "3",
+    "9",
+    "1/3",
+    "1/9",
+    "27"
+   ],
+   "ans": "C",
+   "exp": "3⁵ · 3⁻² = 3³. (3²)² = 3⁴. Então 3³ ÷ 3⁴ = 3⁻¹ = 1/3."
+  },
+  {
+   "tipo": "me",
+   "q": "Em uma cidade serrana, o termômetro marcava −4 °C às 6h. Até o meio-dia a temperatura subiu 9 °C e, à noite, caiu 12 °C em relação ao meio-dia. A temperatura à noite e a diferença entre a maior e a menor temperatura registradas foram, respectivamente:",
+   "alts": [
+    "−7 °C e 12 °C",
+    "−7 °C e 9 °C",
+    "7 °C e 12 °C",
+    "−5 °C e 11 °C",
+    "−3 °C e 12 °C"
+   ],
+   "ans": "A",
+   "exp": "Meio-dia: −4 + 9 = 5 °C. Noite: 5 − 12 = −7 °C. Maior: 5; menor: −7. Diferença: 5 − (−7) = 12 °C."
+  },
+  {
+   "tipo": "me",
+   "q": "O valor de A = −2² + (−2)³ − (−3)² é:",
+   "alts": [
+    "5",
+    "−3",
+    "−13",
+    "−21",
+    "21"
+   ],
+   "ans": "D",
+   "exp": "−2² = −4; (−2)³ = −8; (−3)² = 9, e o menos na frente faz −9. Soma: −4 − 8 − 9 = −21."
+  },
+  {
+   "tipo": "me",
+   "q": "Um técnico registrou o fator 1,222... em uma planilha e precisa multiplicá-lo por 18. O resultado exato é:",
+   "alts": [
+    "21,6",
+    "21,996",
+    "22,4",
+    "22",
+    "20"
+   ],
+   "ans": "D",
+   "exp": "1,222... = 1 + 2/9 = 11/9. Então 11/9 · 18 = 11 · 2 = 22. Quem arredonda para 1,2 encontra 21,6."
+  },
+  {
+   "tipo": "ce",
+   "q": "O número 0,101010... é irracional, pois possui infinitas casas decimais.",
+   "ans": "E",
+   "exp": "Ter infinitas casas não basta. Como há período (10), é dízima periódica e vale 10/99: é racional."
+  },
+  {
+   "tipo": "ce",
+   "q": "O resultado da expressão 50 − 10 ÷ 2 × 5 é igual a 25.",
+   "ans": "C",
+   "exp": "Divisão e multiplicação, da esquerda para a direita: 10 ÷ 2 = 5; 5 × 5 = 25. Depois 50 − 25 = 25."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Dízima periódica é racional ou irracional?",
+   "b": "Racional: sempre pode ser escrita como fração (0,333... = 1/3)."
+  },
+  {
+   "f": "Quanto vale −3²? E (−3)²?",
+   "b": "−3² = −9; (−3)² = 9. Sem parênteses, o expoente não pega o sinal."
+  },
+  {
+   "f": "Qual a ordem de resolução de uma expressão?",
+   "b": "( ) [ ] { } → potências e raízes → × e ÷ (esquerda para direita) → + e −."
+  },
+  {
+   "f": "Quanto vale 2⁻³?",
+   "b": "1/8. Expoente negativo inverte a base."
+  },
+  {
+   "f": "√(a + b) = √a + √b?",
+   "b": "Não. A raiz só se distribui na multiplicação e na divisão."
+  },
+  {
+   "f": "Existe raiz cúbica de número negativo nos reais?",
+   "b": "Sim: ∛−8 = −2. O que não existe é raiz de índice par de negativo."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Toda Matéria – Conjuntos numéricos",
+   "url": "https://www.todamateria.com.br/conjuntos-numericos/"
+  },
+  {
+   "titulo": "Prepara Enem – Conjuntos numéricos",
+   "url": "https://www.preparaenem.com/matematica/conjuntos-numericos-suas-operacoes.htm"
+  },
+  {
+   "titulo": "Toda Matéria – Expressões numéricas: como resolver",
+   "url": "https://www.todamateria.com.br/expressoes-numericas/"
+  },
+  {
+   "titulo": "Toda Matéria – Propriedades da potenciação",
+   "url": "https://www.todamateria.com.br/propriedades-da-potenciacao/"
+  },
+  {
+   "titulo": "Gran Cursos – Questões de concurso sobre operações fundamentais",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-operacoes-fundamentais-425063"
+  }
+ ]
+}

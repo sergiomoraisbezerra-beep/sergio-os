@@ -1,0 +1,392 @@
+{
+ "nome": "Tipologia e gêneros textuais",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-tipologia-e-generos-textuais",
+ "atualizado": "2026-12-16",
+ "autor": "Claude",
+ "objetivos": [
+  "Distinguir tipo textual de gênero textual",
+  "Reconhecer cada tipo pelas marcas da linguagem",
+  "Identificar o tipo predominante em gêneros que misturam sequências"
+ ],
+ "abertura": "Toda prova de Português começa com um texto, e muitas questões perguntam **que texto é aquele**: uma notícia, um editorial, uma crônica? E, dentro dele, o trecho narra, descreve, argumenta ou dá instruções? Quem domina esse assunto ganha pontos fáceis e ainda lê melhor o resto da prova.\n\nNesta aula você vai entender a diferença entre **tipo** e **gênero**, aprender a reconhecer cada tipo pelas pistas da linguagem (tempo verbal, conectivos, imperativo) e ver como os gêneros mais cobrados misturam tipos.",
+ "topicos": [
+  {
+   "h": "Tipo e gênero não são a mesma coisa",
+   "curto": "Tipo × gênero",
+   "conceito": "Pense assim: o **tipo textual** é o “modo de organizar” um trecho, o jeito como as frases se encadeiam. O **gênero textual** é o texto pronto, com nome e função na vida real: bula, notícia, receita, e-mail.\n\nPor isso ==os tipos são poucos e fixos; os gêneros são quase infinitos==. A lista clássica de tipos (usada por Marcuschi, autor que as bancas seguem) tem cinco: **narração, descrição, exposição, argumentação e injunção**. Muitos manuais juntam exposição e argumentação sob o nome *dissertação* e falam em quatro tipos.\n\nAlguns autores acrescentam outros, como o **dialogal** (conversa, entrevista) e o **preditivo** (previsões, horóscopo). Não estranhe se uma banca citar esses nomes: a classificação varia conforme o autor.\n\nUm gênero se reconhece pela **função social**, pelo suporte e pelo formato. Já um tipo se reconhece pela **linguagem**: tempos verbais, conectivos, modo dos verbos.",
+   "exemplos": [
+    {
+     "f": "A bula de remédio é um gênero; o trecho “tome um comprimido a cada 8 horas” é do tipo injuntivo.",
+     "nota": "O gênero é o texto inteiro; o tipo é o modo de organizar aquele trecho.",
+     "ok": true
+    },
+    {
+     "f": "“O texto pertence ao gênero narrativo.”",
+     "nota": "Mistura de termos: “narrativo” é tipo. O gênero seria, por exemplo, conto ou crônica.",
+     "ok": false
+    },
+    {
+     "f": "Uma carta pessoal pode narrar uma viagem, descrever a cidade e pedir que o amigo responda logo.",
+     "nota": "Um gênero só (carta) com três tipos dentro dele."
+    }
+   ],
+   "naProva": "O Cebraspe gosta de afirmações como “o texto, quanto ao gênero, é dissertativo-argumentativo”, trocando os rótulos. Antes de marcar, pergunte: esse nome é de um **texto da vida real** (gênero) ou de um **modo de organizar** (tipo)?"
+  },
+  {
+   "h": "Narrar e descrever",
+   "curto": "Narração e descrição",
+   "conceito": "A **narração** conta fatos que se sucedem no tempo: há **ação, personagens, tempo, espaço e narrador**, e algo muda do começo ao fim. Por isso predominam os **verbos de ação no pretérito perfeito** (*saiu, encontrou, decidiu*) e os marcadores de tempo (*depois, no dia seguinte*).\n\nA **descrição** é como uma fotografia: ela para o tempo para mostrar **como algo é**. Ganham espaço os **adjetivos**, os **verbos de ligação** (*ser, estar, parecer*) e o **pretérito imperfeito** ou o presente (*a casa era velha, tinha janelas azuis*).\n\nO teste rápido é este: ==se dá para trocar a ordem das frases sem mudar a história, é descrição; se a ordem importa, é narração==.",
+   "exemplos": [
+    {
+     "f": "“Ele abriu a porta, viu o envelope e saiu correndo.”",
+     "nota": "Ações em sequência, pretérito perfeito: narração.",
+     "ok": true
+    },
+    {
+     "f": "“A sala era estreita, as paredes estavam úmidas e uma lâmpada fraca pendia do teto.”",
+     "nota": "Retrato estático, imperfeito, verbos de ligação e adjetivos: descrição.",
+     "ok": true
+    },
+    {
+     "f": "“O trecho é descritivo porque está no passado.”",
+     "nota": "Estar no passado não basta. A narração também usa passado; o que define é haver ou não progressão de ações.",
+     "ok": false
+    }
+   ],
+   "naProva": "FGV e Vunesp perguntam qual trecho do texto tem “caráter descritivo” ou “narrativo”. Olhe o **tempo verbal** e se há **mudança de situação**. Desconfie de alternativas que justificam o tipo só pela presença de um personagem ou de um adjetivo isolado."
+  },
+  {
+   "h": "Expor e argumentar",
+   "curto": "Dissertação",
+   "conceito": "Os dois tipos tratam de **ideias**, não de fatos em sequência, e por isso costumam ficar no **presente** com valor atemporal. A diferença está na intenção.\n\nO texto **expositivo** quer **informar ou explicar**: define, classifica, compara, dá dados, sem tomar partido. O **argumentativo** quer **convencer**: defende uma **tese** e a sustenta com argumentos (exemplos, dados, causa e consequência, autoridade).\n\nPistas de argumentação: ==opinião explícita, conectivos de conclusão e oposição (*portanto, logo, contudo*) e palavras avaliativas== (*infelizmente, é inaceitável, é preciso*). Um texto argumentativo pode usar dados, mas os dados estão a serviço da tese.",
+   "exemplos": [
+    {
+     "f": "“A fotossíntese é o processo pelo qual as plantas transformam luz em energia química.”",
+     "nota": "Definição neutra, presente atemporal: exposição.",
+     "ok": true
+    },
+    {
+     "f": "“É urgente ampliar a coleta seletiva, pois os aterros já estão no limite.”",
+     "nota": "Tese (“é urgente”) + argumento (“pois…”): argumentação.",
+     "ok": true
+    },
+    {
+     "f": "“O texto é expositivo, já que apresenta estatísticas.”",
+     "nota": "Estatísticas aparecem muito em textos argumentativos. O que importa é se elas servem para provar uma opinião.",
+     "ok": false
+    }
+   ],
+   "naProva": "É o tipo mais cobrado, porque a maioria dos textos de prova são artigos de opinião ou editoriais. A banca pede para **identificar a tese** ou diz que o texto “apenas informa, sem posicionamento”. Procure palavras avaliativas: se existem, há opinião."
+  },
+  {
+   "h": "Instruir: o tipo injuntivo",
+   "curto": "Injunção",
+   "conceito": "O texto **injuntivo** (ou instrucional) diz ao leitor **o que fazer** e, quase sempre, em que ordem. Aparece em receitas, manuais, editais, bulas, regulamentos e placas.\n\nSua marca principal é o ==verbo que dá ordem ou orientação==: **imperativo** (*misture, clique*), **infinitivo** (*misturar, clicar*) ou até o **futuro** com valor de obrigação (*o candidato deverá apresentar…*). O leitor costuma ser tratado diretamente.\n\nNão confunda com narração: a receita tem passos em sequência, mas eles não aconteceram; são instruções para o futuro.",
+   "exemplos": [
+    {
+     "f": "“Desligue o aparelho da tomada antes de limpar.”",
+     "nota": "Imperativo, orientação direta ao leitor: injunção.",
+     "ok": true
+    },
+    {
+     "f": "“O candidato deverá comparecer com uma hora de antecedência.”",
+     "nota": "Futuro com valor de ordem, típico de editais: também injunção.",
+     "ok": true
+    },
+    {
+     "f": "“Primeiro bata os ovos; depois acrescente o açúcar” é narração, porque há sequência temporal.",
+     "nota": "Sequência não basta: são ordens ao leitor, não fatos ocorridos.",
+     "ok": false
+    }
+   ],
+   "naProva": "Bancas apresentam trechos de manuais ou editais e perguntam a **finalidade** (“orientar o leitor”). Também cobram a forma verbal: se o enunciado diz que o imperativo “indica uma ordem ou instrução”, normalmente está certo."
+  },
+  {
+   "h": "Gêneros que mais caem e a mistura de tipos",
+   "curto": "Gêneros",
+   "conceito": "Quase nenhum gênero usa um tipo só. É a chamada **heterogeneidade tipológica**: ==o gênero mistura tipos, mas um deles predomina==. É o tipo predominante que a banca quer.\n\n- **Notícia**: relata um fato recente com linguagem impessoal; base narrativa e expositiva.\n- **Reportagem**: aprofunda o assunto com entrevistas e dados; pode deixar transparecer um ponto de vista.\n- **Editorial**: opinião do **próprio jornal**, em geral sem assinatura; argumentativo.\n- **Artigo de opinião**: opinião de um **autor assinado**; argumentativo.\n- **Crônica**: parte de um fato do cotidiano, linguagem leve; mistura narração e reflexão.\n- **Resenha**: resume e **avalia** uma obra; descrição + argumentação.\n- **Receita e manual**: injuntivos, com partes descritivas (lista de ingredientes ou de peças).\n- **Charge**: crítica bem-humorada a um fato **atual**; o **cartum** faz humor atemporal.",
+   "exemplos": [
+    {
+     "f": "Uma crônica conta que o autor perdeu o ônibus e termina refletindo sobre a pressa nas cidades.",
+     "nota": "Narração no começo, reflexão argumentativa no fim: exemplo clássico de mistura."
+    },
+    {
+     "f": "Um texto sem assinatura, na página 2 do jornal, critica o aumento de impostos.",
+     "nota": "Opinião da empresa jornalística: editorial.",
+     "ok": true
+    },
+    {
+     "f": "Uma resenha de filme que só resume o enredo, sem nenhum juízo de valor.",
+     "nota": "Resenha crítica pede avaliação; só resumo é sinopse.",
+     "ok": false
+    }
+   ],
+   "naProva": "A Vunesp costuma trazer charges e tirinhas e perguntar a crítica feita. A FCC e a FGV perguntam “o texto é predominantemente…”. Leia o texto inteiro: um parágrafo narrativo no início **não** faz de um artigo de opinião um texto narrativo."
+  }
+ ],
+ "esquema": [
+  [
+   "Tipo",
+   "Marcas da linguagem",
+   "Gêneros típicos"
+  ],
+  [
+   "Narrativo",
+   "Ações em sequência, pretérito perfeito, marcadores de tempo",
+   "Conto, notícia, crônica, romance"
+  ],
+  [
+   "Descritivo",
+   "Adjetivos, verbos de ligação, imperfeito ou presente, cena parada",
+   "Anúncio de imóvel, retrato, laudo, cardápio"
+  ],
+  [
+   "Expositivo",
+   "Presente atemporal, definição, classificação, neutralidade",
+   "Verbete, aula, texto didático, relatório"
+  ],
+  [
+   "Argumentativo",
+   "Tese, argumentos, conectivos lógicos, palavras avaliativas",
+   "Editorial, artigo de opinião, resenha crítica"
+  ],
+  [
+   "Injuntivo",
+   "Imperativo, infinitivo, futuro com valor de ordem",
+   "Receita, manual, bula, edital"
+  ],
+  [
+   "Dialogal (alguns autores)",
+   "Turnos de fala entre interlocutores",
+   "Entrevista, conversa, peça de teatro"
+  ],
+  [
+   "Preditivo (alguns autores)",
+   "Futuro, previsão",
+   "Horóscopo, previsão do tempo"
+  ]
+ ],
+ "pegadinhas": [
+  "Chamar um tipo de gênero: “o gênero narrativo” ou “o gênero dissertativo” são rótulos trocados",
+  "Achar que todo texto com **dados** é expositivo: dados também servem para sustentar uma tese",
+  "Classificar como narração uma **receita** só porque tem passos em ordem",
+  "Decidir o tipo por **um trecho** isolado, sem olhar qual predomina no texto todo",
+  "Confundir **editorial** (opinião do veículo, sem assinatura) com **artigo de opinião** (autor assinado)"
+ ],
+ "pontos": [
+  "Tipos são poucos e definidos pela linguagem; gêneros são muitos e definidos pela função",
+  "Narração tem ações em sequência; descrição retrata algo parado",
+  "Exposição informa; argumentação defende uma tese",
+  "Injunção orienta o leitor com imperativo, infinitivo ou futuro de ordem",
+  "Gêneros misturam tipos; a prova quer o predominante"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "Qual item é um gênero textual, e não um tipo?",
+   "alts": [
+    "Editorial",
+    "Narração",
+    "Injunção",
+    "Descrição"
+   ],
+   "ans": "A",
+   "exp": "Editorial é um texto concreto, com função social definida. Os demais são tipos."
+  },
+  {
+   "q": "“A rua era estreita e silenciosa, com casas baixas pintadas de branco.” O trecho é:",
+   "alts": [
+    "Narrativo",
+    "Descritivo",
+    "Injuntivo",
+    "Argumentativo"
+   ],
+   "ans": "B",
+   "exp": "Não há ações em sequência; há um retrato com adjetivos e pretérito imperfeito."
+  },
+  {
+   "q": "O que distingue o texto argumentativo do expositivo?",
+   "alts": [
+    "O uso do presente",
+    "A presença de dados",
+    "A defesa de uma tese",
+    "O tamanho dos parágrafos"
+   ],
+   "ans": "C",
+   "exp": "Os dois podem usar presente e dados; só o argumentativo quer convencer o leitor de uma opinião."
+  },
+  {
+   "q": "“Preencha o formulário e anexe os documentos.” A forma verbal indica um texto:",
+   "alts": [
+    "Narrativo",
+    "Expositivo",
+    "Descritivo",
+    "Injuntivo"
+   ],
+   "ans": "D",
+   "exp": "O imperativo dá instrução ao leitor, marca típica da injunção."
+  },
+  {
+   "q": "Uma crônica que conta um episódio e termina com uma reflexão crítica mostra:",
+   "alts": [
+    "Que crônica não é gênero",
+    "Heterogeneidade tipológica",
+    "Erro de construção do texto",
+    "Que o texto é só narrativo"
+   ],
+   "ans": "B",
+   "exp": "Gêneros costumam combinar tipos; a mistura é normal e tem nome."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Leia: “Os dados do último censo mostram que a população idosa cresceu. Ainda assim, o país insiste em tratar a previdência como tema secundário, o que é um erro grave.” O trecho é predominantemente:",
+   "alts": [
+    "Narrativo, pois relata o resultado do censo",
+    "Descritivo, pois caracteriza a população",
+    "Expositivo, pois apresenta dados oficiais",
+    "Argumentativo, pois usa dados para sustentar uma crítica",
+    "Injuntivo, pois orienta o governo"
+   ],
+   "ans": "D",
+   "exp": "Os dados estão a serviço de uma opinião explícita (“o que é um erro grave”), marcada pelo conectivo de oposição “ainda assim”."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um edital lê-se: “O candidato deverá apresentar documento oficial com foto e não poderá portar aparelhos eletrônicos.” A forma “deverá apresentar” tem, no contexto, valor de:",
+   "alts": [
+    "Previsão incerta",
+    "Fato já ocorrido",
+    "Instrução obrigatória",
+    "Hipótese",
+    "Descrição de um hábito"
+   ],
+   "ans": "C",
+   "exp": "O futuro do presente, em editais e regulamentos, funciona como ordem: é a marca injuntiva do gênero."
+  },
+  {
+   "tipo": "me",
+   "q": "Um texto publicado na seção de opinião de um jornal, sem assinatura, que expressa a posição da empresa sobre a reforma tributária, pertence ao gênero:",
+   "alts": [
+    "Notícia",
+    "Reportagem",
+    "Crônica",
+    "Editorial",
+    "Artigo de opinião"
+   ],
+   "ans": "D",
+   "exp": "O editorial traz a opinião do próprio veículo e normalmente não é assinado. O artigo de opinião tem autor identificado."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que o trecho é predominantemente NARRATIVO:",
+   "alts": [
+    "“O prédio tem doze andares, fachada de vidro e um jardim interno.”",
+    "“O servidor protocolou o pedido, aguardou a resposta e, dias depois, recorreu.”",
+    "“Reciclar é necessário, porque os recursos naturais são finitos.”",
+    "“Aperte o botão vermelho e aguarde o sinal sonoro.”",
+    "“Mamíferos são animais que amamentam seus filhotes.”"
+   ],
+   "ans": "B",
+   "exp": "Há ações encadeadas no tempo, no pretérito perfeito, com marcador temporal (“dias depois”). As demais são descrição, argumentação, injunção e exposição."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre os gêneros textuais, é CORRETO afirmar:",
+   "alts": [
+    "Definem-se pela função social e pela situação de comunicação",
+    "São em número limitado, como os tipos",
+    "Cada gênero usa um único tipo textual",
+    "Confundem-se com os tipos, sendo sinônimos",
+    "Só existem na modalidade escrita"
+   ],
+   "ans": "A",
+   "exp": "Gêneros são inúmeros, misturam tipos, existem também na fala (conversa, palestra) e se definem pelo uso social."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma tirinha mostra um servidor soterrado de papéis dizendo: “O sistema digital chegou para agilizar tudo!”. O efeito do texto se apoia principalmente em:",
+   "alts": [
+    "Descrição técnica do sistema digital",
+    "Instruções para usar o sistema",
+    "Narração neutra de um fato real",
+    "Definição de burocracia",
+    "Ironia entre a fala e a imagem"
+   ],
+   "ans": "E",
+   "exp": "A imagem contradiz a fala, criando ironia: recurso típico de tirinhas e charges, que fazem crítica pelo humor."
+  },
+  {
+   "tipo": "ce",
+   "q": "Considerando que um texto narra um episódio do cotidiano e, ao final, apresenta reflexão crítica do autor, é correto afirmar que ele pertence ao gênero narrativo-argumentativo.",
+   "ans": "E",
+   "exp": "“Narrativo” e “argumentativo” são tipos, não gêneros. O texto descrito seria, por exemplo, uma crônica que combina dois tipos."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em uma receita culinária, a lista de ingredientes apresenta traços descritivos, enquanto o modo de preparo é predominantemente injuntivo.",
+   "ans": "C",
+   "exp": "A receita é um bom exemplo de heterogeneidade tipológica: a lista caracteriza os itens, e o preparo instrui o leitor."
+  }
+ ],
+ "preTeste": {
+  "q": "“Misture a farinha com o leite e leve ao forno por 30 minutos.” Esse trecho é de qual tipo textual?",
+  "alts": [
+   "Narrativo",
+   "Descritivo",
+   "Expositivo",
+   "Argumentativo",
+   "Injuntivo"
+  ],
+  "ans": "E",
+  "exp": "Verbos no imperativo dando instruções ao leitor: tipo injuntivo, típico de receitas e manuais."
+ },
+ "cartoes": [
+  {
+   "f": "Tipo ou gênero: “editorial”?",
+   "b": "Gênero. O tipo predominante nele é o argumentativo."
+  },
+  {
+   "f": "Qual tempo verbal marca a narração?",
+   "b": "O pretérito perfeito, com ações em sequência."
+  },
+  {
+   "f": "Qual tempo verbal é típico da descrição no passado?",
+   "b": "O pretérito imperfeito (“a casa era…”)."
+  },
+  {
+   "f": "Exposição × argumentação?",
+   "b": "A exposição informa; a argumentação defende uma tese."
+  },
+  {
+   "f": "O que é heterogeneidade tipológica?",
+   "b": "A mistura de vários tipos dentro de um mesmo gênero."
+  },
+  {
+   "f": "Editorial × artigo de opinião?",
+   "b": "Editorial: opinião do veículo, sem assinatura. Artigo: opinião de autor assinado."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Gran Cursos – Tipologia textual e gêneros textuais: aprenda de uma vez por todas",
+   "url": "https://blog.grancursosonline.com.br/tipologia-textual-e-generos-textuais-aprenda-de-uma-vez-por-todas/amp/"
+  },
+  {
+   "titulo": "Gran Cursos – Tipologia textual: o que é, tipos e características",
+   "url": "https://blog.grancursosonline.com.br/tipologia-textual/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Gêneros textuais",
+   "url": "https://www.estrategiaconcursos.com.br/blog/generos-textuais-v2/"
+  },
+  {
+   "titulo": "Toda Matéria – Tipologia textual",
+   "url": "https://www.todamateria.com.br/tipologia-textual/"
+  }
+ ]
+}

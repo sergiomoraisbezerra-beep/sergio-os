@@ -1,0 +1,418 @@
+{
+ "nome": "Tabela-verdade",
+ "materia": "raciocinio-logico",
+ "nivel": "medio",
+ "objetivos": [
+  "Montar a tabela-verdade de qualquer proposição composta",
+  "Calcular o valor lógico de uma proposição a partir das simples",
+  "Reconhecer tautologia, contradição e contingência"
+ ],
+ "preTeste": {
+  "q": "Sabendo que p é verdadeira e q é falsa, qual o valor lógico de (p ∨ q) → q?",
+  "alts": [
+   "Verdadeiro",
+   "Falso",
+   "Depende do valor de uma terceira proposição",
+   "Verdadeiro e falso ao mesmo tempo",
+   "Não é possível saber"
+  ],
+  "ans": "B",
+  "exp": "Primeiro o parêntese: V ∨ F = V. Depois a condicional: V → F = F. É o único caso em que a condicional é falsa."
+ },
+ "abertura": "A tabela-verdade é a **ferramenta de trabalho** do Raciocínio Lógico. Com ela você testa qualquer proposição composta, linha por linha, e descobre quando ela é verdadeira ou falsa. Equivalências, negações e validade de argumentos, que vêm nas próximas aulas, são todas conferidas com ela.\n\nNa prova, a banca raramente pede a tabela inteira. Ela pergunta **quantas linhas** a tabela tem, **qual o valor** de uma proposição quando você já sabe o valor das simples, ou se a fórmula é uma **tautologia**. Nesta aula vamos montar a tabela passo a passo, ver a ordem em que os conectivos são resolvidos e aprender atalhos para não perder tempo.",
+ "topicos": [
+  {
+   "h": "Quantas linhas e como montar as colunas",
+   "curto": "Montagem",
+   "conceito": "Cada proposição simples só pode ser V ou F. Se há duas, são 2 × 2 = 4 combinações; se há três, 2 × 2 × 2 = 8. Por isso ==a tabela tem 2ⁿ linhas, em que n é o número de proposições simples diferentes==.\n\nPara não esquecer nenhuma combinação, use um padrão fixo. Na primeira coluna, coloque **metade V e metade F**. Na segunda, alterne pela metade da anterior. Na última, alterne de um em um. Assim todas as combinações aparecem uma única vez.\n\nDepois das colunas das simples, crie **uma coluna para cada parte da fórmula**, de dentro para fora, até chegar à proposição inteira.",
+   "exemplos": [
+    {
+     "f": "Monte as colunas de p, q e r.",
+     "nota": "São 2³ = 8 linhas.\n\n- p: V V V V F F F F\n- q: V V F F V V F F\n- r: V F V F V F V F"
+    },
+    {
+     "f": "Tabela de p → ~q (ordem das linhas: VV, VF, FV, FF).",
+     "nota": "Coluna ~q: F V F V.\n\nAgora p → ~q linha a linha: V→F = **F**; V→V = **V**; F→F = **V**; F→V = **V**. Resultado: F V V V."
+    },
+    {
+     "f": "Quantas linhas tem (p ∧ q) ∨ ~p?",
+     "nota": "Só há duas proposições diferentes, p e q. Então 2² = **4 linhas**. O ~p não conta como proposição nova."
+    }
+   ],
+   "naProva": "FCC, Vunesp e Cebraspe adoram perguntar só o **número de linhas**, às vezes com a fórmula escrita em português. Sublinhe cada ideia diferente no enunciado e conte. Repetições e negações não aumentam a conta."
+  },
+  {
+   "h": "Resolvendo os conectivos coluna a coluna",
+   "curto": "Conectivos",
+   "conceito": "Na montagem, cada coluna nova usa a regra de um conectivo. Vale lembrar só o **caso “especial”** de cada um:\n\n- **~p**: inverte o valor.\n- **p ∧ q**: só V quando as duas são V.\n- **p ∨ q**: só F quando as duas são F.\n- **p ⊻ q** (ou... ou): V quando os valores são diferentes.\n- **p → q**: ==só F quando é V → F==.\n- **p ↔ q**: V quando os valores são iguais.\n\nGuardando o caso especial, os outros três da coluna saem automaticamente. É bem mais rápido do que decorar quatro linhas por conectivo.",
+   "exemplos": [
+    {
+     "f": "Tabela de (p ⊻ q) ↔ p (linhas VV, VF, FV, FF).",
+     "nota": "Coluna p ⊻ q: F V V F (V só onde os valores diferem).\n\nAgora ↔ com p (V V F F): F↔V = F; V↔V = V; V↔F = F; F↔F = V. Resultado: **F V F V**."
+    },
+    {
+     "f": "Tabela de (p ∧ q) → r: em quantas linhas ela é falsa?",
+     "nota": "A condicional só é F em V → F. Então p ∧ q tem de ser V (p e q V) e r tem de ser F. Isso acontece em **1 linha** só; nas outras 7 ela é V."
+    }
+   ],
+   "naProva": "Muitas questões pedem “em quantas linhas a proposição é verdadeira”. Em vez de montar tudo, procure **as linhas do caso especial** (por exemplo, onde a condicional é falsa) e subtraia do total."
+  },
+  {
+   "h": "Ordem de precedência dos conectivos",
+   "curto": "Precedência",
+   "conceito": "Assim como na Matemática a multiplicação vem antes da soma, na lógica existe uma ordem para resolver os conectivos quando faltam parênteses. A convenção mais usada em apostilas de concurso é: ==parênteses primeiro; depois ~, ∧, ∨, → e, por último, ↔==.\n\nNa prática, as bancas quase sempre **colocam parênteses** para evitar recurso, justamente porque nem todo livro concorda sobre ∧ e ∨. Mas, se eles faltarem, siga essa ordem. A negação vale só para o que está logo à frente dela: ~p ∧ q é (~p) ∧ q, e não ~(p ∧ q).",
+   "exemplos": [
+    {
+     "f": "Como ler p ∨ q ∧ r?",
+     "nota": "O ∧ vem antes do ∨: p ∨ (q ∧ r)."
+    },
+    {
+     "f": "Como ler p → q ↔ r?",
+     "nota": "A condicional vem antes da bicondicional: (p → q) ↔ r. O ↔ é o conectivo principal."
+    },
+    {
+     "f": "~p ∧ q é o mesmo que ~(p ∧ q)?",
+     "nota": "Não. No primeiro, o ~ nega só p. No segundo, nega a conjunção inteira. Com p = F e q = F: (~p) ∧ q = V ∧ F = F, mas ~(p ∧ q) = ~F = V.",
+     "ok": false
+    }
+   ],
+   "naProva": "Identificar o **conectivo principal** (o último a ser resolvido) é meio caminho andado: ele decide quando a proposição inteira é V ou F. Em frases em português, a vírgula costuma separar as partes e mostrar qual é o conectivo principal."
+  },
+  {
+   "h": "Calculando o valor lógico de uma proposição",
+   "curto": "Valor lógico",
+   "conceito": "Nesse tipo de questão você **não monta a tabela**: a banca já entrega o valor das proposições simples (ou dá pistas para descobri-lo). Aí é só ==substituir cada letra pelo seu valor e resolver de dentro para fora==, um conectivo por vez.\n\nQuando o enunciado afirma que uma proposição composta é verdadeira ou falsa, use o caso especial para descobrir os valores. Uma condicional **falsa**, por exemplo, entrega de uma vez: antecedente V e consequente F. Uma conjunção **verdadeira** entrega as duas partes V.",
+   "exemplos": [
+    {
+     "f": "p = V, q = F, r = F. Quanto vale (p → q) ∨ ~r?",
+     "nota": "p → q = V → F = F.\n\n~r = V.\n\nF ∨ V = **V**."
+    },
+    {
+     "f": "Com os mesmos valores, quanto vale ~(p ∧ r) ↔ q?",
+     "nota": "p ∧ r = V ∧ F = F, então ~(p ∧ r) = V.\n\nV ↔ F = **F** (valores diferentes)."
+    },
+    {
+     "f": "“Se Lia viaja, então Rui fica” é falsa, e “Rui fica ou Teo sai” é verdadeira. Quanto vale “Lia viaja e Teo sai”?",
+     "nota": "Condicional falsa: Lia viaja (V) e Rui fica (F).\n\nNa disjunção, Rui fica é F, então Teo sai tem de ser V.\n\nV ∧ V = **V**."
+    }
+   ],
+   "naProva": "Comece **pela proposição que dá mais informação**: condicional falsa, conjunção verdadeira ou disjunção falsa. Cada uma fixa dois valores de uma vez. As proposições que admitem várias combinações ficam para o fim."
+  },
+  {
+   "h": "Tautologia, contradição e contingência",
+   "curto": "Tautologia",
+   "conceito": "Olhando a última coluna da tabela, toda proposição cai em um de três tipos:\n\n- **Tautologia**: dá V em todas as linhas.\n- **Contradição**: dá F em todas as linhas.\n- **Contingência**: tem pelo menos um V e pelo menos um F.\n\nO atalho mais útil é ==tentar tornar a proposição falsa==. Se não houver jeito de ela dar F, é tautologia. Se houver jeito de dar F e também de dar V, é contingência. Isso evita montar 8 ou 16 linhas.",
+   "exemplos": [
+    {
+     "f": "p ∨ ~p",
+     "nota": "Uma das duas partes é sempre V, então a disjunção nunca é F: **tautologia**."
+    },
+    {
+     "f": "p ∧ ~p",
+     "nota": "As duas partes nunca são V ao mesmo tempo: **contradição**."
+    },
+    {
+     "f": "(p ∧ q) → p",
+     "nota": "Para ser F, precisaria de p ∧ q = V e p = F. Mas se p ∧ q é V, p já é V. Impossível dar F: **tautologia**."
+    },
+    {
+     "f": "p → q",
+     "nota": "Dá F em V → F e V nas outras linhas: **contingência**."
+    }
+   ],
+   "naProva": "O Cebraspe costuma afirmar “a proposição tal é uma tautologia” para você julgar. Faça o teste da falsificação: suponha que ela é F e veja se chega a uma contradição. Se chegar, o item está certo."
+  }
+ ],
+ "esquema": [
+  [
+   "Ponto",
+   "Regra",
+   "Exemplo"
+  ],
+  [
+   "Número de linhas",
+   "2ⁿ (n = proposições simples diferentes)",
+   "p, q, r → 8 linhas"
+  ],
+  [
+   "Montagem",
+   "1ª coluna metade V/metade F; as próximas alternam pela metade",
+   "p: VVFF; q: VFVF"
+  ],
+  [
+   "Precedência",
+   "( ), ~, ∧, ∨, →, ↔",
+   "p ∨ q ∧ r = p ∨ (q ∧ r)"
+  ],
+  [
+   "Condicional",
+   "Só F em V → F",
+   "(p ∧ q) → r é F em 1 linha de 8"
+  ],
+  [
+   "Valor lógico",
+   "Substituir e resolver de dentro para fora",
+   "V → F = F"
+  ],
+  [
+   "Tautologia",
+   "Sempre V",
+   "p ∨ ~p"
+  ],
+  [
+   "Contradição",
+   "Sempre F",
+   "p ∧ ~p"
+  ],
+  [
+   "Contingência",
+   "Tem V e F",
+   "p → q"
+  ]
+ ],
+ "pegadinhas": [
+  "Contar a **negação** ou uma proposição repetida como nova na hora de calcular 2ⁿ",
+  "Ler ~p ∧ q como ~(p ∧ q): o ~ nega só o que vem logo depois dele",
+  "Esquecer que condicional com **antecedente falso** é sempre verdadeira",
+  "Achar que uma proposição que “parece óbvia” é tautologia sem testar: (p ∨ q) → p, por exemplo, é contingência",
+  "Confundir **contradição** (sempre F) com **contingência** (às vezes F)"
+ ],
+ "pontos": [
+  "A tabela tem 2ⁿ linhas, com n proposições simples diferentes",
+  "Primeira coluna metade V e metade F; as próximas alternam pela metade",
+  "Precedência: parênteses, ~, ∧, ∨, → e ↔",
+  "Para achar o valor, substitua e resolva de dentro para fora",
+  "Tautologia é sempre V; contradição, sempre F; contingência, mistura",
+  "Para testar tautologia, tente tornar a proposição falsa"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Quantas linhas tem a tabela-verdade de [~(p ∨ q) → (r ∧ ~s)] ∧ p?",
+   "exp": "Proposições diferentes: p, q, r, s. São 4.\n\n2⁴ = **16 linhas**."
+  },
+  {
+   "t": "(Fácil) Sabendo que p é F e q é V, qual o valor de (p ∨ q) ∧ ~p?",
+   "exp": "p ∨ q = F ∨ V = V.\n\n~p = V.\n\nV ∧ V = **V**."
+  },
+  {
+   "t": "(Médio) Monte a última coluna de (p ∨ q) → ~p, na ordem VV, VF, FV, FF.",
+   "exp": "p ∨ q: V V V F.\n\n~p: F F V V.\n\nCondicional: V→F = F; V→F = F; V→V = V; F→V = V.\n\nResultado: **F F V V**."
+  },
+  {
+   "t": "(Médio) Em quantas linhas a proposição (p ↔ q) ∨ r é falsa?",
+   "exp": "A disjunção só é F se as duas partes forem F: r = F e p ↔ q = F (p e q com valores diferentes).\n\np ↔ q é F em 2 combinações (VF e FV), e r = F fixa uma linha para cada.\n\n**2 linhas** falsas de 8."
+  },
+  {
+   "t": "(Banca) [(p → q) ∧ p] → q é tautologia, contradição ou contingência?",
+   "exp": "Tente torná-la F: precisaria de q = F e (p → q) ∧ p = V.\n\nIsso exige p = V e p → q = V. Mas com p = V e q = F, p → q = F. Não fecha.\n\nComo não há linha falsa, é **tautologia** (é o famoso *modus ponens*)."
+  },
+  {
+   "t": "(Banca) “Se o relatório atrasa, a chefe reclama” é falsa e “A chefe reclama ou o prazo é prorrogado” é verdadeira. Qual o valor de “O relatório atrasa e o prazo não é prorrogado”?",
+   "exp": "Condicional falsa: relatório atrasa = V e chefe reclama = F.\n\nNa disjunção, chefe reclama é F, então prazo prorrogado = V.\n\n“Atrasa e não é prorrogado” = V ∧ F = **F**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Uma proposição composta com as proposições simples p, q, r e s tem tabela-verdade com quantas linhas?",
+   "alts": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ],
+   "ans": "C",
+   "exp": "2⁴ = 16."
+  },
+  {
+   "q": "Numa tabela com p e q, montada pelo padrão usual, a coluna de p é:",
+   "alts": [
+    "V F V F",
+    "V V F F",
+    "V V V F",
+    "F F V V"
+   ],
+   "ans": "B",
+   "exp": "A primeira coluna tem metade V e metade F; a de q alterna de um em um (V F V F)."
+  },
+  {
+   "q": "Sem parênteses, p ∨ q ∧ r deve ser lida como:",
+   "alts": [
+    "p ∨ (q ∧ r)",
+    "(p ∨ q) ∧ r",
+    "~(p ∨ q) ∧ r",
+    "Não tem leitura possível"
+   ],
+   "ans": "A",
+   "exp": "Pela convenção mais usada, a conjunção é resolvida antes da disjunção. Como há livros que tratam ∧ e ∨ com o mesmo peso, as bancas costumam pôr parênteses."
+  },
+  {
+   "q": "Com p = V e q = F, o valor de ~p ∨ q é:",
+   "alts": [
+    "V",
+    "F",
+    "Depende de r",
+    "Indefinido"
+   ],
+   "ans": "B",
+   "exp": "~p = F; F ∨ F = F."
+  },
+  {
+   "q": "Uma proposição que tem V em algumas linhas e F em outras é:",
+   "alts": [
+    "Tautologia",
+    "Contradição",
+    "Contingência",
+    "Sentença aberta"
+   ],
+   "ans": "C",
+   "exp": "Contingência é a que mistura V e F na última coluna."
+  },
+  {
+   "q": "Para mostrar que uma proposição é tautologia, o melhor atalho é:",
+   "alts": [
+    "Achar uma linha em que ela é V",
+    "Contar as linhas da tabela",
+    "Negar todas as proposições simples",
+    "Tentar torná-la falsa e ver que é impossível"
+   ],
+   "ans": "D",
+   "exp": "Se não existe linha em que ela dá F, ela é sempre V: tautologia."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "(Estilo FCC) Considere a afirmação: “Se Ana estuda e Beto trabalha, então Carla viaja ou Ana não estuda”. A tabela-verdade dessa proposição tem:",
+   "alts": [
+    "4 linhas",
+    "6 linhas",
+    "8 linhas",
+    "16 linhas",
+    "32 linhas"
+   ],
+   "ans": "C",
+   "exp": "Há três proposições simples diferentes: Ana estuda, Beto trabalha, Carla viaja. “Ana não estuda” é a negação de uma delas. 2³ = 8."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo FGV) Sabe-se que p é verdadeira, q é falsa e r é verdadeira. Assinale a proposição VERDADEIRA:",
+   "alts": [
+    "(p ∧ q) ↔ r",
+    "(p → q) ∧ r",
+    "~p ∨ q",
+    "p ⊻ r",
+    "~p ∨ (q → r)"
+   ],
+   "ans": "E",
+   "exp": "~p = F e q → r = F → V = V; F ∨ V = V. As outras: (F ↔ V) = F; (F ∧ V) = F; (F ∨ F) = F; V ⊻ V = F."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Vunesp) Assinale a alternativa que apresenta uma tautologia:",
+   "alts": [
+    "p ∧ ~q",
+    "(p ∨ q) → p",
+    "p ↔ ~p",
+    "p → (p ∨ q)",
+    "(p → q) → p"
+   ],
+   "ans": "D",
+   "exp": "Para p → (p ∨ q) ser F, p teria de ser V e p ∨ q, F, o que é impossível. As demais: A e B e E são contingências; C é contradição."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Cebraspe) Na tabela-verdade da proposição (A ∧ B) → C, o número de linhas em que ela é falsa é:",
+   "alts": [
+    "0",
+    "1",
+    "2",
+    "4",
+    "7"
+   ],
+   "ans": "B",
+   "exp": "A condicional só é F em V → F: A e B verdadeiras e C falsa. Uma linha só."
+  },
+  {
+   "tipo": "me",
+   "q": "Em uma auditoria, constatou-se que é FALSA a afirmação “Se o servidor atrasa, então perde o bônus”. Assim, é verdadeira a afirmação:",
+   "alts": [
+    "O servidor perde o bônus ou não atrasa.",
+    "O servidor atrasa se e somente se perde o bônus.",
+    "O servidor não perde o bônus e atrasa.",
+    "Se o servidor não atrasa, então não perde o bônus, e perde o bônus.",
+    "O servidor não atrasa."
+   ],
+   "ans": "C",
+   "exp": "Condicional falsa: atrasa = V e perde o bônus = F. Então “não perde e atrasa” = V ∧ V = V. As outras dão F: F ∨ F; V ↔ F; (… ) ∧ F; ~V."
+  },
+  {
+   "tipo": "me",
+   "q": "Na ordem de linhas VV, VF, FV, FF para (p, q), a última coluna da tabela-verdade de (p ∨ q) → ~p é:",
+   "alts": [
+    "F F V V",
+    "V V F F",
+    "F V V V",
+    "V F V F",
+    "F F F V"
+   ],
+   "ans": "A",
+   "exp": "p ∨ q = V V V F; ~p = F F V V. Condicional: V→F = F; V→F = F; V→V = V; F→V = V."
+  },
+  {
+   "tipo": "ce",
+   "q": "(Estilo Cebraspe) A proposição (P → Q) ∨ P é uma tautologia.",
+   "ans": "C",
+   "exp": "Se P é V, a disjunção já é V. Se P é F, P → Q é V (antecedente falso). Não há linha falsa."
+  },
+  {
+   "tipo": "ce",
+   "q": "(Estilo Cebraspe) A tabela-verdade da proposição [P ∧ (Q ∨ R)] ∨ (S ∧ ~P) tem 32 linhas.",
+   "ans": "E",
+   "exp": "As proposições diferentes são P, Q, R e S. 2⁴ = 16 linhas. ~P não conta como nova."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Quantas linhas tem a tabela-verdade com n proposições simples?",
+   "b": "2ⁿ, contando só as proposições diferentes."
+  },
+  {
+   "f": "Qual a ordem de precedência dos conectivos?",
+   "b": "Parênteses, ~, ∧, ∨, → e, por último, ↔."
+  },
+  {
+   "f": "Quando a condicional p → q é falsa?",
+   "b": "Só quando p é V e q é F."
+  },
+  {
+   "f": "O que é tautologia?",
+   "b": "Proposição que é V em todas as linhas da tabela (ex.: p ∨ ~p)."
+  },
+  {
+   "f": "O que é contingência?",
+   "b": "Proposição que tem V em algumas linhas e F em outras (ex.: p → q)."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Tabela-verdade: entenda de uma vez por todas",
+   "url": "https://www.estrategiaconcursos.com.br/blog/tabela-verdade-entenda/"
+  },
+  {
+   "titulo": "Nova Concursos – Tautologia: como será cobrado na prova",
+   "url": "https://www.novaconcursos.com.br/portal/teoria/tautologia/"
+  },
+  {
+   "titulo": "TJSP / Escola Judicial – Apostila 3: Raciocínio Lógico (PDF)",
+   "url": "https://www.tjsp.jus.br/Download/EJUS/AVAS/Capacitacao/Apostila03RaciocinioLogico.pdf"
+  },
+  {
+   "titulo": "Toda Matéria – Tabela-verdade",
+   "url": "https://www.todamateria.com.br/tabela-verdade/"
+  }
+ ],
+ "id": "raciocinio-l-tabela-verdade",
+ "atualizado": "2026-12-16",
+ "autor": "Claude"
+}

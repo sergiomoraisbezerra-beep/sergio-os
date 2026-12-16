@@ -1,0 +1,431 @@
+{
+ "nome": "Windows e gerenciamento de arquivos",
+ "materia": "informatica",
+ "nivel": "medio",
+ "objetivos": [
+  "Entender pastas, caminhos e extensões no Explorador de Arquivos",
+  "Saber quando arrastar copia, move ou cria atalho",
+  "Dominar a Lixeira e os atalhos de teclado que mais caem"
+ ],
+ "preTeste": {
+  "q": "No Windows 10, um usuário arrasta com o mouse um arquivo da pasta Documentos (unidade C:) para um pen drive (unidade E:), sem pressionar nenhuma tecla. O resultado é:",
+  "alts": [
+   "O arquivo é movido para o pen drive.",
+   "O arquivo é copiado para o pen drive.",
+   "É criado um atalho no pen drive.",
+   "O arquivo vai para a Lixeira.",
+   "O Windows exibe erro, pois não se pode arrastar entre unidades."
+  ],
+  "ans": "B",
+  "exp": "Arrastar para uma unidade diferente faz uma cópia; o original continua em C:. Arrastar dentro da mesma unidade é que move."
+ },
+ "pontos": [
+  "Caminho: unidade, pastas e arquivo separados por barra invertida (\\)",
+  "Nome não pode ter \\ / : * ? \" < > |",
+  "Arrastar na mesma unidade move; para outra unidade copia",
+  "Ctrl + arrastar copia; Shift + arrastar move; Alt + arrastar cria atalho",
+  "Shift+Delete e arquivos de pen drive ou rede não passam pela Lixeira",
+  "Apagar o atalho (.lnk) não apaga o arquivo original"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Um servidor quer abrir o Explorador de Arquivos sem usar o mouse e, depois, renomear o arquivo selecionado. Quais teclas ele usa?",
+   "exp": "**Win + E** abre o Explorador de Arquivos.\n\nCom o arquivo selecionado, **F2** coloca o nome em modo de edição. Digite o novo nome e tecle Enter."
+  },
+  {
+   "t": "(Médio) No caminho C:\\Usuarios\\Ana\\Documentos\\Edital_2026.pdf, identifique a unidade, a pasta em que o arquivo está e a extensão.",
+   "exp": "Unidade: **C:**.\n\nO arquivo está na pasta **Documentos**, que fica dentro de Ana, que fica dentro de Usuarios.\n\nA extensão é **.pdf**, o trecho depois do último ponto, que indica o tipo do arquivo."
+  },
+  {
+   "t": "(Banca) Um usuário apaga, com a tecla Delete, um arquivo de um pen drive e outro do disco C:. Depois abre a Lixeira. O que ele encontra?",
+   "exp": "Apenas o arquivo do disco **C:**.\n\nO arquivo do pen drive (mídia removível) é excluído direto, sem passar pela Lixeira. Por isso não dá para restaurá-lo por ela."
+  }
+ ],
+ "pegadinhas": [
+  "Achar que arrastar **sempre move**: entre unidades diferentes, o padrão é **copiar**",
+  "Achar que tudo que se apaga vai para a Lixeira: **Shift+Delete**, pen drive e unidade de rede excluem direto",
+  "Confundir **Win+D** (mostra a área de trabalho) com **Win+L** (bloqueia o computador)",
+  "Pensar que excluir o **atalho** apaga o programa ou o arquivo original",
+  "Esquecer que o Windows **não diferencia maiúsculas de minúsculas** nos nomes: *Relatorio.txt* e *relatorio.txt* não podem ficar na mesma pasta"
+ ],
+ "videos": [],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um técnico precisa criar uma pasta chamada com a data e o setor da reunião. Qual dos nomes abaixo o Windows 10 ACEITA?",
+   "alts": [
+    "Reunião 12/03 – RH",
+    "Ata: RH 2026",
+    "Ata RH*2026",
+    "Ata RH 2026 (versão final)",
+    "Ata \"RH\" 2026"
+   ],
+   "ans": "D",
+   "exp": "Parênteses, espaços e acentos são permitidos. Os outros nomes usam caracteres proibidos: barra (/), dois-pontos (:), asterisco (*) e aspas (\")."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um órgão, um analista seleciona uma planilha na pasta C:\\Financeiro e a arrasta, mantendo a tecla Ctrl pressionada, para a pasta C:\\Backup. Qual o resultado?",
+   "alts": [
+    "A planilha é movida para C:\\Backup.",
+    "A planilha é copiada para C:\\Backup e o original permanece em C:\\Financeiro.",
+    "É criado um atalho para a planilha em C:\\Backup.",
+    "A planilha é enviada para a Lixeira.",
+    "A planilha é compactada em C:\\Backup."
+   ],
+   "ans": "B",
+   "exp": "Na mesma unidade, arrastar sozinho moveria. Com **Ctrl** pressionado, a ação vira **cópia**."
+  },
+  {
+   "tipo": "me",
+   "q": "A servidora saiu da mesa para um café e quer impedir que outras pessoas usem seu computador, mantendo os programas abertos. O atalho adequado é:",
+   "alts": [
+    "Win + L",
+    "Alt + F4",
+    "Win + D",
+    "Ctrl + Shift + Esc",
+    "Win + E"
+   ],
+   "ans": "A",
+   "exp": "**Win + L** bloqueia a sessão; para voltar, é preciso a senha. Win+D mostra a área de trabalho, Alt+F4 fecha a janela, Ctrl+Shift+Esc abre o Gerenciador de Tarefas e Win+E abre o Explorador."
+  },
+  {
+   "tipo": "me",
+   "q": "Um programa travou e não responde. Para abrir diretamente o Gerenciador de Tarefas e encerrá-lo, o usuário pode pressionar:",
+   "alts": [
+    "Ctrl + Alt + Tab",
+    "Ctrl + Shift + Esc",
+    "Alt + Tab",
+    "Win + Tab",
+    "Shift + F10"
+   ],
+   "ans": "B",
+   "exp": "**Ctrl + Shift + Esc** abre o Gerenciador de Tarefas direto. Ctrl+Alt+Del também leva até ele, mas passando por uma tela de opções."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre a Lixeira do Windows 10, assinale a afirmativa CORRETA.",
+   "alts": [
+    "Todo arquivo excluído pode ser restaurado pela Lixeira.",
+    "Arquivos excluídos de uma pasta compartilhada em rede vão para a Lixeira do computador local.",
+    "Ao excluir com Shift+Delete, o arquivo é apagado sem passar pela Lixeira.",
+    "A Lixeira não ocupa espaço em disco.",
+    "Esvaziar a Lixeira move os arquivos de volta para a pasta original."
+   ],
+   "ans": "C",
+   "exp": "Shift+Delete exclui de forma definitiva (o Windows só pede confirmação). Arquivos de rede e de mídia removível também não vão para a Lixeira, e ela ocupa espaço no disco."
+  },
+  {
+   "tipo": "me",
+   "q": "Na área de trabalho de um usuário há um ícone com uma pequena seta no canto, chamado “Relatório.docx – Atalho”. Se ele excluir esse ícone:",
+   "alts": [
+    "O arquivo Relatório.docx será excluído junto.",
+    "O Word será desinstalado.",
+    "O Windows impedirá a exclusão.",
+    "O arquivo original será movido para a área de trabalho.",
+    "Apenas o atalho será excluído; o arquivo original continua no lugar."
+   ],
+   "ans": "E",
+   "exp": "O atalho (.lnk) é só um ponteiro para o arquivo. Apagá-lo não afeta o original. O inverso é que causa problema: apagar o original deixa o atalho “quebrado”."
+  },
+  {
+   "tipo": "ce",
+   "q": "No Windows 10, ao arrastar um arquivo de uma pasta do disco C: para outra pasta do mesmo disco C:, sem pressionar nenhuma tecla, o arquivo é movido.",
+   "ans": "C",
+   "exp": "Dentro da mesma unidade, o comportamento padrão de arrastar e soltar é mover."
+  },
+  {
+   "tipo": "ce",
+   "q": "No Windows, é possível manter, na mesma pasta, os arquivos “Edital.pdf” e “edital.pdf”, pois o sistema diferencia letras maiúsculas de minúsculas nos nomes.",
+   "ans": "E",
+   "exp": "O Windows não diferencia maiúsculas de minúsculas em nomes de arquivos. Para ele, os dois nomes são iguais, e a segunda gravação pediria para substituir o primeiro."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Quais caracteres não podem aparecer em nome de arquivo no Windows?",
+   "b": "\\ / : * ? \" < > | (barra invertida, barra, dois-pontos, asterisco, interrogação, aspas, menor, maior e barra vertical)."
+  },
+  {
+   "f": "Arrastar de C: para um pen drive copia ou move?",
+   "b": "Copia. Entre unidades diferentes o padrão é copiar; na mesma unidade, mover."
+  },
+  {
+   "f": "Qual tecla, ao arrastar, cria um atalho?",
+   "b": "Alt (ou Ctrl + Shift)."
+  },
+  {
+   "f": "Shift + Delete faz o quê?",
+   "b": "Exclui o item definitivamente, sem mandá-lo para a Lixeira."
+  },
+  {
+   "f": "Win + D e Win + L?",
+   "b": "Win+D mostra/oculta a área de trabalho; Win+L bloqueia o computador."
+  },
+  {
+   "f": "Atalho para abrir o Gerenciador de Tarefas direto?",
+   "b": "Ctrl + Shift + Esc."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Suporte Microsoft – Atalhos de teclado no Windows",
+   "url": "https://support.microsoft.com/pt-BR/help/12445/windows-keyboard-shortcuts"
+  },
+  {
+   "titulo": "Gran Cursos – Atalhos do Windows: lista completa",
+   "url": "https://blog.grancursosonline.com.br/atalhos-windows-para-concursos/amp/"
+  },
+  {
+   "titulo": "Dell – Mover e copiar arquivos arrastando e soltando no Windows",
+   "url": "https://www.dell.com/support/kbdoc/pt-br/000147309/move-and-copy-files-using-drag-and-drop-in-microsoft-windows?lang=en"
+  },
+  {
+   "titulo": "uBackup – Arquivos apagados de um USB vão para a Lixeira?",
+   "url": "https://www.ubackup.com/pt/data-recovery-disk/do-deleted-files-from-usb-go-to-recycle-bin-0616.html"
+  }
+ ],
+ "id": "informatica-windows-e-gerenciamento-de-arquivos",
+ "atualizado": "2026-12-16",
+ "autor": "Claude",
+ "fixacao": [
+  {
+   "q": "No caminho C:\\Projetos\\2026\\plano.xlsx, o arquivo plano.xlsx está diretamente dentro de qual pasta?",
+   "alts": [
+    "C:",
+    "Projetos",
+    "2026",
+    "xlsx"
+   ],
+   "ans": "C",
+   "exp": "A última pasta antes do nome do arquivo é a que o contém: 2026."
+  },
+  {
+   "q": "Qual nome de arquivo é INVÁLIDO no Windows?",
+   "alts": [
+    "relatorio_final.docx",
+    "relatório final.docx",
+    "relatorio-final (2).docx",
+    "relatorio?final.docx"
+   ],
+   "ans": "D",
+   "exp": "O ponto de interrogação é um dos caracteres proibidos. Acentos, espaços, hífen, sublinhado e parênteses são aceitos."
+  },
+  {
+   "q": "Arrastar um arquivo da pasta C:\\A para a pasta C:\\B, sem teclas, faz o quê?",
+   "alts": [
+    "Copia",
+    "Move",
+    "Cria atalho",
+    "Exclui"
+   ],
+   "ans": "B",
+   "exp": "Mesma unidade (C:): o padrão é mover."
+  },
+  {
+   "q": "Para COPIAR um arquivo arrastando-o dentro da mesma unidade, segure:",
+   "alts": [
+    "Shift",
+    "Alt",
+    "Ctrl",
+    "Win"
+   ],
+   "ans": "C",
+   "exp": "Ctrl força a cópia; Shift força mover; Alt cria atalho."
+  },
+  {
+   "q": "Qual exclusão o usuário consegue desfazer pela Lixeira?",
+   "alts": [
+    "Arquivo do disco C: apagado com Delete",
+    "Arquivo apagado com Shift+Delete",
+    "Arquivo apagado de um pen drive",
+    "Arquivo apagado de uma pasta na rede"
+   ],
+   "ans": "A",
+   "exp": "Só o arquivo do disco local apagado com Delete vai para a Lixeira. Os outros casos são exclusões definitivas."
+  },
+  {
+   "q": "O usuário apagou o arquivo original de um documento, mas manteve o atalho na área de trabalho. Ao clicar no atalho:",
+   "alts": [
+    "O documento abre normalmente",
+    "O atalho não encontra o arquivo",
+    "O Windows recria o documento",
+    "O atalho vira o documento"
+   ],
+   "ans": "B",
+   "exp": "O atalho apenas aponta para o original. Sem o original, ele fica quebrado e o Windows avisa que o destino não foi encontrado."
+  }
+ ],
+ "abertura": "Windows é o assunto de **porta de entrada** da Informática nos concursos. Quase todo edital de nível médio traz “conceitos de organização e gerenciamento de arquivos e pastas”, e as bancas cobram situações do dia a dia: arrastar um arquivo, apagar algo do pen drive, usar um atalho de teclado. É matéria de pontos fáceis, desde que você conheça os detalhes que a banca adora testar.\n\nNesta aula vamos ver como o Explorador organiza pastas e caminhos, as regras para dar nome aos arquivos, quando arrastar copia ou move, o que a Lixeira guarda (e o que não guarda) e os atalhos de teclado que mais aparecem nas provas.",
+ "topicos": [
+  {
+   "h": "Explorador, pastas, caminhos e extensões",
+   "curto": "Explorador",
+   "conceito": "O **Explorador de Arquivos** é o programa que mostra o conteúdo do computador. Ele organiza tudo como uma árvore: as **unidades** (C:, D:, o pen drive E:), dentro delas as **pastas**, e dentro das pastas os **arquivos** e outras pastas.\n\nO **caminho** é o endereço completo de um arquivo, lido da unidade até o nome. No Windows, cada nível é separado pela ==barra invertida (\\)==, por exemplo *C:\\Usuarios\\Ana\\Documentos\\edital.pdf*. Por isso a barra invertida não pode fazer parte de um nome: ela tem função no caminho.\n\nA **extensão** é o trecho depois do último ponto (*.pdf*, *.docx*, *.xlsx*). É ela que diz ao Windows qual programa abre o arquivo. Por padrão, o Explorador **oculta as extensões** de tipos conhecidos, mas dá para exibi-las na guia Exibir.",
+   "exemplos": [
+    {
+     "f": "C:\\Usuarios\\Ana\\Documentos\\edital.pdf",
+     "nota": "Unidade C:, três pastas aninhadas e o arquivo edital.pdf, que fica dentro de Documentos."
+    },
+    {
+     "f": "orcamento.xlsx",
+     "nota": "A extensão .xlsx indica planilha do Excel; com dois cliques, o Windows abre no programa associado."
+    },
+    {
+     "f": "relatorio.pdf.exe",
+     "nota": "A extensão real é a última: .exe, um programa. Com extensões ocultas, o usuário vê só “relatorio.pdf” — truque comum de golpes.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca mostra um caminho e pergunta **em que pasta está o arquivo** ou qual é a extensão. Leia da direita para a esquerda: o último item é o arquivo, o anterior é a pasta que o contém. Cuidado também com **nomes com dois pontos finais**: só o último define o tipo."
+  },
+  {
+   "h": "Regras para nomear arquivos e pastas",
+   "curto": "Nomes",
+   "conceito": "O Windows aceita nomes longos, com espaços, acentos, hífen, sublinhado e parênteses. O que ele não aceita são nove caracteres que têm função especial no sistema: ==\\ / : * ? \" < > |==. As barras e os dois-pontos fazem parte dos caminhos; o asterisco e a interrogação são curingas de pesquisa; os sinais de maior, menor e a barra vertical são usados em comandos.\n\nOutros dois detalhes:\n\n- O Windows **não diferencia maiúsculas de minúsculas**: *Ata.docx* e *ata.docx* são o mesmo nome, e não podem ficar juntos na mesma pasta.\n- Há **nomes reservados** do sistema que não podem ser usados, como *CON*, *PRN*, *AUX* e *NUL*.",
+   "exemplos": [
+    {
+     "f": "Ata da reunião (versão 2).docx",
+     "nota": "Válido: espaços, acentos e parênteses são permitidos.",
+     "ok": true
+    },
+    {
+     "f": "Ata 12/03.docx",
+     "nota": "Inválido: a barra (/) é proibida. Uma saída é usar hífen: “Ata 12-03.docx”.",
+     "ok": false
+    },
+    {
+     "f": "Pendências: RH.txt",
+     "nota": "Inválido: dois-pontos não podem aparecer no nome.",
+     "ok": false
+    },
+    {
+     "f": "Ata.docx e ata.docx na mesma pasta",
+     "nota": "Não é possível: para o Windows é o mesmo nome.",
+     "ok": false
+    }
+   ],
+   "naProva": "É questão clássica de **FCC, Vunesp e bancas menores**: listar cinco nomes e pedir o válido (ou o inválido). Decore os nove proibidos. Um jeito de lembrar: são as **duas barras**, os **dois-pontos**, os **curingas** (* e ?), as **aspas** e os **três sinais de comando** (< > |)."
+  },
+  {
+   "h": "Arrastar: copiar, mover ou criar atalho",
+   "curto": "Arrastar",
+   "conceito": "Quando você arrasta um item com o botão esquerdo do mouse, o Windows decide sozinho o que fazer, olhando o destino. A lógica é simples: ==na mesma unidade, arrastar move; para outra unidade, arrastar copia==. Faz sentido: dentro do mesmo disco você está só reorganizando; para outro disco, o Windows protege o original.\n\nVocê pode mudar esse padrão segurando uma tecla enquanto solta o item:\n\n- **Ctrl**: força a **cópia**\n- **Shift**: força **mover**\n- **Alt** (ou Ctrl + Shift): cria um **atalho**\n\nArrastando com o **botão direito**, o Windows abre um menu perguntando o que você quer: copiar, mover ou criar atalho.",
+   "exemplos": [
+    {
+     "f": "C:\\Documentos → C:\\Backup (sem tecla)",
+     "nota": "Mesma unidade: o arquivo é movido."
+    },
+    {
+     "f": "C:\\Documentos → E:\\ (pen drive, sem tecla)",
+     "nota": "Unidades diferentes: o arquivo é copiado; o original fica em C:."
+    },
+    {
+     "f": "C:\\Documentos → E:\\ segurando Shift",
+     "nota": "Shift força mover, mesmo entre unidades: o arquivo sai de C:."
+    },
+    {
+     "f": "C:\\Documentos → C:\\Backup segurando Ctrl",
+     "nota": "Ctrl força a cópia, mesmo na mesma unidade."
+    }
+   ],
+   "naProva": "A **Cebraspe** gosta de afirmar que “arrastar um arquivo para outra pasta sempre o move” — **errado**, depende da unidade. FGV e FCC descrevem a cena (de onde para onde, qual tecla) e pedem o resultado. Monte o raciocínio em dois passos: **mesma unidade ou não?** Depois: **alguma tecla mudou o padrão?**"
+  },
+  {
+   "h": "Lixeira: o que vai e o que não vai para ela",
+   "curto": "Lixeira",
+   "conceito": "A **Lixeira** é uma área do disco onde o Windows guarda o que você exclui, para permitir **restaurar** depois. Ela ocupa espaço de verdade, e cada unidade tem a sua própria área reservada. Só ao **esvaziar** a Lixeira os itens somem de vez.\n\nO ponto central: ==nem toda exclusão passa pela Lixeira==. Vão direto para o apagamento definitivo:\n\n- itens excluídos com **Shift + Delete** (o Windows só pede confirmação);\n- itens de **mídias removíveis**, como pen drive e cartão de memória;\n- itens de **pastas na rede**;\n- itens **maiores que o espaço** configurado para a Lixeira (o Windows avisa).",
+   "exemplos": [
+    {
+     "f": "Arquivo do disco C: excluído com Delete",
+     "nota": "Vai para a Lixeira e pode ser restaurado ao local original.",
+     "ok": true
+    },
+    {
+     "f": "Arquivo excluído com Shift + Delete",
+     "nota": "Não vai para a Lixeira: exclusão definitiva.",
+     "ok": false
+    },
+    {
+     "f": "Foto apagada direto do pen drive",
+     "nota": "Não vai para a Lixeira do computador.",
+     "ok": false
+    }
+   ],
+   "naProva": "Cebraspe e Vunesp cobram muito a frase “todo arquivo excluído pode ser recuperado pela Lixeira” — é **falsa**. Outra armadilha é dizer que a Lixeira “não ocupa espaço”. Lembre também: **Restaurar** devolve o item à pasta de onde saiu."
+  },
+  {
+   "h": "Atalhos de teclado e atalhos de arquivo",
+   "curto": "Atalhos",
+   "conceito": "A palavra **atalho** tem dois sentidos na prova. O primeiro é o **atalho de teclado**, uma combinação de teclas que faz uma ação rápida. O segundo é o **ícone de atalho** (arquivo *.lnk*, com uma setinha no canto), que só **aponta** para o arquivo ou programa original. ==Apagar o atalho não apaga o original==; já apagar o original deixa o atalho quebrado.\n\nOs atalhos de teclado que mais caem:\n\n- **Win + E**: abre o Explorador de Arquivos\n- **Win + D**: mostra ou oculta a área de trabalho\n- **Win + L**: bloqueia o computador\n- **Win + R**: abre o Executar\n- **Alt + Tab**: alterna entre janelas abertas\n- **Alt + F4**: fecha a janela ativa\n- **Ctrl + Shift + Esc**: abre o Gerenciador de Tarefas\n- **F2**: renomeia o item selecionado\n- **Ctrl + Shift + N**: cria uma nova pasta no Explorador\n- **Shift + Delete**: exclui sem passar pela Lixeira",
+   "exemplos": [
+    {
+     "f": "Selecionar o arquivo e teclar F2",
+     "nota": "O nome fica editável para renomear."
+    },
+    {
+     "f": "Win + D com várias janelas abertas",
+     "nota": "Todas somem e aparece a área de trabalho; repetindo, elas voltam."
+    },
+    {
+     "f": "Excluir o ícone “Chrome” com setinha da área de trabalho",
+     "nota": "Só o atalho sai; o navegador continua instalado.",
+     "ok": true
+    }
+   ],
+   "naProva": "A FGV e a FCC costumam trocar a função de dois atalhos parecidos nas alternativas, como **Win+D** e **Win+L**, ou **Alt+Tab** e **Win+Tab** (este abre a Visão de Tarefas). Associe a letra à palavra: **E** de *Explorer*, **L** de *Lock* (bloquear), **D** de *Desktop*, **R** de *Run* (executar)."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "O que acontece",
+   "Exemplo"
+  ],
+  [
+   "Arrastar na mesma unidade",
+   "Move",
+   "C:\\A → C:\\B"
+  ],
+  [
+   "Arrastar para outra unidade",
+   "Copia",
+   "C: → pen drive E:"
+  ],
+  [
+   "Arrastar com Ctrl",
+   "Copia sempre",
+   "C:\\A → C:\\B com Ctrl"
+  ],
+  [
+   "Arrastar com Shift",
+   "Move sempre",
+   "C: → E: com Shift"
+  ],
+  [
+   "Arrastar com Alt",
+   "Cria atalho",
+   "Atalho na área de trabalho"
+  ],
+  [
+   "Delete em disco local",
+   "Vai para a Lixeira",
+   "Arquivo em C:"
+  ],
+  [
+   "Shift+Delete, pen drive ou rede",
+   "Exclusão definitiva",
+   "Foto apagada do pen drive"
+  ],
+  [
+   "Nome com \\ / : * ? \" < > |",
+   "Recusado",
+   "“Ata 12/03.docx”"
+  ],
+  [
+   "Apagar atalho (.lnk)",
+   "Original intacto",
+   "Ícone com setinha"
+  ]
+ ]
+}
