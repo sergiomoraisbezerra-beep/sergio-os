@@ -7125,17 +7125,19 @@ let bankBusy = false;
 async function bankSync(quiet) {
   if (!bankOk() || bankBusy) return;
   if (!Cloud.email()) { if (!quiet) { toast('Entre com o Google em Ajustes › Sincronização primeiro'); push('ajustes'); } return; }
-  bankBusy = true; const b = bk(); if (!quiet) toast('Buscando no banco…');
+  bankBusy = true; let b = bk(); if (!quiet) toast('Buscando no banco…');
   try {
     bankCatsEnsure();
     if ((b.v || 1) < 3) { const keep = new Set(S.transactions.map(x => x.bankId).filter(Boolean)); for (const k in b.seen) if (!keep.has(k)) delete b.seen[k]; b.hist = false; b.v = 3; } // entra tudo, e o histórico do cartão
     const monthStart = todayISO().slice(0, 8) + '01', from = !b.hist ? addDaysISO(-95, todayISO()) : addDaysISO(-10, todayISO());
     const r = await fetch(BANK_URL, { method: 'POST', body: JSON.stringify({ idToken: await Cloud.idToken(), from }) });
     const j = await r.json();
+    b = bk(); bankDedupe(); // o estado pode ter sido trocado pela sincronização durante a busca: usa o atual
+    const have = new Set(S.transactions.map(x => x.bankId).filter(Boolean));
     if (j.error) throw new Error(j.error === 'nao autorizado' ? 'Conta não autorizada para ver o banco.' : j.error);
     let n = 0;
     for (const t of j.tx.sort((x, y) => x.date < y.date ? -1 : 1)) {
-      if (b.seen[t.id]) continue;
+      if (b.seen[t.id] || have.has(t.id)) { b.seen[t.id] = b.seen[t.id] || t.date; continue; }
       if (t.accType !== 'CREDIT' && t.date < monthStart && !b.hist) continue;          // conta: só do mês atual em diante
       b.seen[t.id] = t.date;
       const amount = Math.round(Math.abs(t.amount) * 100) / 100, d = t.date; if (!(amount > 0)) continue;
@@ -7286,6 +7288,24 @@ A.ruleSave = el => {
   toast(n ? `Lembrado. ${n} ${n === 1 ? 'lançamento mudou' : 'lançamentos mudaram'} também.` : 'Lembrado para os próximos.');
 };
 
+/* tira lançamentos repetidos: o mesmo lançamento do banco (bankId) ou o mesmo id entrando mais de uma vez */
+function bankDedupe() {
+  const T = S.transactions, keep = new Map(), seenId = new Set(), drop = new Set();
+  const score = t => (t.via !== 'bank' ? 10 : 0) + (t.billId || t.friendId ? 4 : 0) + (t.pairId ? 1 : 0);
+  T.forEach((t, i) => {
+    const sig = `${t.id}|${t.desc}|${t.amount}|${t.dateISO}`; if (seenId.has(sig)) { drop.add(i); return; } seenId.add(sig);
+    if (!t.bankId) return;
+    const k = keep.get(t.bankId); if (k === undefined) { keep.set(t.bankId, i); return; }
+    const o = T[k], better = score(t) > score(o) || (score(t) === score(o) && t.id < o.id);
+    drop.add(better ? k : i); if (better) keep.set(t.bankId, i);
+  });
+  if (!drop.size) return 0;
+  S.finance.dedupBackup = { at: Date.now(), tx: [...drop].map(i => T[i]).slice(0, 400) }; // cópia do que saiu, por segurança
+  S.transactions = T.filter((t, i) => !drop.has(i));
+  return drop.size;
+}
+setTimeout(() => { try { const n = bankDedupe(); if (n) { if (typeof bankReconcile === 'function') bankReconcile(); save(); render(); toast(`${n} lançamentos repetidos do banco foram removidos`); } } catch (e) {} }, 2500);
+
 /* ============================ início ============================ */
 (function start() {
   main = $('#main'); nav = $('#nav'); tabbar = $('#tabbar');
@@ -7297,7 +7317,7 @@ A.ruleSave = el => {
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797368529';
+const BUILD = '1797418514';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
