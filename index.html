@@ -1338,6 +1338,16 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 
 @media (prefers-color-scheme:dark){.lesson mark{background:linear-gradient(transparent 45%,rgba(255,214,10,.30) 45%)}}
 
+/* plano 2027 */
+.p27-it{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--sep);font-size:15px}
+.p27-it.base{color:var(--label2);font-size:14px}.p27-it.base span{flex:1}.p27-it small{display:block;color:var(--label2);font-size:12px}
+.p27-it b{flex:none;font-weight:700}.p27-it b.pos{color:var(--green)}.p27-it b.neg,.pill.neg{color:var(--red)}
+.p27-ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--sep);background:none;display:grid;place-items:center;color:#fff;cursor:pointer}
+.p27-ck[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.p27-tx{flex:1;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer;min-width:0}
+.p27-it.done .p27-tx span{text-decoration:line-through;color:var(--label2)}
+.p27-now{outline:2px solid var(--accent);outline-offset:-2px}.p27-note{font-size:13px;line-height:1.45;margin:8px 2px 0}
+
 </style>
 </head>
 <body>
@@ -2819,9 +2829,9 @@ SCREENS.pessoal = {
   render() {
     const s = ui.seg.pessoal;
     const right = s === 'financas' ? plusBtn('newTx', 'Novo lançamento') : s === 'habitos' ? plusBtn('newHabit', 'Novo hábito') : gearBtn;
-    const sub = s === 'saude' ? 'Água, treino, corpo e bem-estar' : s === 'financas' ? 'Caixa, plano e dívidas' : 'Rotina com data e hora';
-    const body = s === 'saude' ? saudeBody() : s === 'financas' ? finBody() : habitosBody();
-    return { title: 'Pessoal', sub, right, body: seg('pessoal', [['financas', 'Finanças'], ['saude', 'Saúde'], ['habitos', 'Hábitos']], s) + body };
+    const sub = s === 'saude' ? 'Água, treino, corpo e bem-estar' : s === 'financas' ? 'Caixa, plano e dívidas' : s === 'plano27' ? 'O ano mês a mês: entradas, quitações e sobra' : 'Rotina com data e hora';
+    const body = s === 'saude' ? saudeBody() : s === 'financas' ? finBody() : s === 'plano27' ? plano27Body() : habitosBody();
+    return { title: 'Pessoal', sub, right: s === 'plano27' ? '' : right, body: seg('pessoal', [['financas', 'Finanças'], ['plano27', '2027'], ['saude', 'Saúde'], ['habitos', 'Hábitos']], s) + body };
   }
 };
 
@@ -4149,6 +4159,106 @@ LIVE.rp = el => { S.routinePrefs = S.routinePrefs || {}; S.routinePrefs[el.datas
 A.rotBuild = async el => { const d = el.dataset.d; el.disabled = true; const g = gs(); const r = await buildRoutine(d, g.on && GOOGLE_ORIGIN_OK); ui.rdraft = { date: d, ...r }; render(); };
 A.rotSave = el => { const d = el.dataset.d, dr = ui.rdraft; if (!dr) return; S.routine = (S.routine || []).filter(r => r.date !== d && r.date >= isoBack(7)).concat(dr.blocks.map(({ id, date, time, mins, title, icon, why, kind }) => ({ id, date, time, mins, title, icon, why, kind }))); ui.rdraft = null; commit(); toast(gs().on ? 'Rotina salva. Indo para a Google Agenda…' : 'Rotina salva'); if (gs().on && GOOGLE_ORIGIN_OK) gSync(true); };
 A.rotDel = el => { const id = Number(el.dataset.id); if (ui.rdraft) ui.rdraft.blocks = ui.rdraft.blocks.filter(b => b.id !== id); else S.routine = (S.routine || []).filter(b => b.id !== id); commit(); };
+
+/* ============ Plano 2027: o ano mês a mês, separado das Finanças ============
+   Cada mês: sobra do mês (renda − gastos fixos − consórcio + parcelas que já sumiram) e o que entra/sai/quita.
+   Uma quitação ou fim de contrato libera a parcela no salário a partir do mês seguinte. */
+const P27_MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+function p27() {
+  if (!S.plan27) S.plan27 = {
+    base: { renda: 2852.45, gastos: 2297, consorcio: 600, semConsorcio: [1, 7] },
+    items: [
+      { id: 1, m: 1, tipo: 'entra', desc: 'Recebe o consórcio', valor: 3000 },
+      { id: 2, m: 1, tipo: 'sai', desc: 'Devolver empréstimo do amigo (R$ 850 + 20%)', valor: 1020 },
+      { id: 3, m: 1, tipo: 'quita', desc: 'Quitar C6 Consignado (4,93%)', valor: 1237, libera: 93.39 },
+      { id: 4, m: 1, tipo: 'quita', desc: 'Quitar Pan Financeira (4,50%)', valor: 629, libera: 36.46 },
+      { id: 5, m: 1, tipo: 'sai', desc: 'Show da Anitta em SP, 31/01 (estimativa)', valor: 1600 },
+      { id: 6, m: 4, tipo: 'entra', desc: 'PLR (estimativa, R$ 3 a 4 mil)', valor: 3500 },
+      { id: 7, m: 4, tipo: 'quita', desc: 'Quitar Pan Financeira (4,97%)', valor: 2218, libera: 136.44 },
+      { id: 8, m: 4, tipo: 'quita', desc: 'Quitar Pan Financeira (4,50%)', valor: 293, libera: 17.19 },
+      { id: 9, m: 4, tipo: 'marco', desc: 'Última parcela da Caixa', valor: 0, libera: 154.25 },
+      { id: 10, m: 7, tipo: 'entra', desc: 'Recebe o consórcio', valor: 3000 },
+      { id: 11, m: 6, tipo: 'marco', desc: 'Dissídio (~4,89% pelo INPC, estimativa)', valor: 0, libera: 115 },
+      { id: 12, m: 7, tipo: 'quita', desc: 'Quitar C6 Consignado (4,93%)', valor: 1249, libera: 94.3 },
+      { id: 13, m: 7, tipo: 'quita', desc: 'Quitar Novo Consig (3,19%)', valor: 1000, libera: 62.04 }
+    ]
+  };
+  return S.plan27;
+}
+/* projeção: sobra de cada mês e o acumulado do ano */
+function p27Calc() {
+  const P = p27(), b = P.base, out = []; let acc = 0, liberado = 0;
+  for (let m = 1; m <= 12; m++) {
+    const its = P.items.filter(i => i.m === m);
+    const cons = (b.semConsorcio || []).includes(m) ? 0 : (b.consorcio || 0);
+    const mes = r2(b.renda - b.gastos + liberado - cons);
+    const extra = r2(its.reduce((s, i) => s + (i.tipo === 'entra' ? i.valor : i.tipo === 'marco' ? 0 : -i.valor), 0));
+    acc = r2(acc + mes + extra);
+    out.push({ m, its, cons, mes, extra, acc, liberado });
+    liberado = r2(liberado + its.reduce((s, i) => s + (i.libera || 0), 0)); // vale a partir do mês seguinte
+  }
+  return out;
+}
+function plano27Body() {
+  const P = p27(), C = p27Calc(), cur = new Date().getFullYear() === 2027 ? new Date().getMonth() + 1 : 1;
+  const quit = P.items.filter(i => i.tipo === 'quita'), feitas = quit.filter(i => i.feito);
+  const libTotal = r2(P.items.reduce((s, i) => s + (i.libera || 0), 0)), libFeito = r2(P.items.filter(i => i.feito).reduce((s, i) => s + (i.libera || 0), 0));
+  const fim = C[11].acc, menor = C.reduce((a, c) => c.acc < a.acc ? c : a, C[0]);
+  const hero = card(`
+    <div class="card-h"><h3>2027 no papel</h3><button type="button" class="pill" data-act="p27Base">Base ✎</button></div>
+    <div class="kpis k3">
+      <div class="kpi"><span class="k">Dívidas quitadas</span><span class="v num">${feitas.length} de ${quit.length}</span></div>
+      <div class="kpi"><span class="k">Libera no salário</span><span class="v num pos">+${shortBrl(libTotal)}</span></div>
+      <div class="kpi"><span class="k">Fim do ano</span><span class="v num ${fim < 0 ? 'neg' : 'pos'}">${shortBrl(fim)}</span></div>
+    </div>
+    ${bar(libTotal ? libFeito / libTotal * 100 : 0, 'var(--green)')}
+    <p class="muted p27-note">${libFeito ? `${brl(libFeito)} por mês já liberados. ` : ''}${menor.acc < 0 ? `Ponto mais apertado: <b>${P27_MESES[menor.m - 1]}</b>, com ${brl(menor.acc)} no acumulado.` : 'O acumulado fica positivo o ano todo.'}</p>`);
+  const months = C.map(c => {
+    const rows = [
+      `<div class="p27-it base"><span>Sobra do mês${c.liberado ? ` <small>(+${brl(c.liberado)} de parcelas que sumiram)</small>` : ''}</span><b class="num ${c.mes < 0 ? 'neg' : ''}">${brlSigned(c.mes)}</b></div>`,
+      c.cons ? `<div class="p27-it base"><span>Consórcio já descontado acima</span><b class="num muted">−${brl(c.cons)}</b></div>` : `<div class="p27-it base"><span>Sem parcela do consórcio neste mês</span><b class="num muted">—</b></div>`,
+      ...c.its.map(i => `<div class="p27-it ${i.feito ? 'done' : ''}">
+        <button type="button" class="p27-ck" data-act="p27Done" data-id="${i.id}" aria-pressed="${!!i.feito}" aria-label="Marcar como feito">${i.feito ? ico('check') : ''}</button>
+        <button type="button" class="p27-tx" data-act="p27Edit" data-id="${i.id}"><span>${esc(i.desc)}</span>${i.libera ? `<small>libera ${brl(i.libera)}/mês</small>` : ''}</button>
+        <b class="num ${i.tipo === 'entra' ? 'pos' : ''}">${i.tipo === 'marco' ? '' : (i.tipo === 'entra' ? '+' : '−') + brl(i.valor)}</b></div>`)
+    ].join('');
+    return card(`<div class="card-h"><h3>${P27_MESES[c.m - 1]}</h3><span class="pill ${c.acc < 0 ? 'neg' : ''}">Acumulado ${brl(c.acc)}</span></div>${rows}
+      <button type="button" class="linkish" data-act="p27New" data-m="${c.m}">${ico('plus')} Adicionar neste mês</button>`, c.m === cur ? 'p27-now' : '');
+  }).join('');
+  return hero + months + `<p class="muted p27-note">Os valores de quitação são estimativas; peça a cada banco o valor de quitação antecipada. Toque num item para mudar o valor.</p>`;
+}
+A.p27Done = el => { const i = p27().items.find(x => x.id === Number(el.dataset.id)); if (!i) return; i.feito = !i.feito; commit(); };
+function p27Form(i, m) {
+  openForm({
+    title: i ? 'Editar item' : 'Novo item', fields: [
+      { name: 'desc', label: 'Descrição', type: 'text', value: i ? i.desc : '' },
+      { name: 'tipo', label: 'Tipo', type: 'select', value: i ? i.tipo : 'sai', options: [['entra', 'Entra dinheiro'], ['sai', 'Sai dinheiro'], ['quita', 'Quitar dívida'], ['marco', 'Marco (sem valor)']] },
+      { name: 'valor', label: 'Valor (R$)', type: 'number', value: i ? i.valor : '' },
+      { name: 'libera', label: 'Libera por mês (R$)', type: 'number', value: i && i.libera ? i.libera : '' },
+      { name: 'm', label: 'Mês', type: 'select', value: String(i ? i.m : m), options: P27_MESES.map((n, k) => [String(k + 1), n]) }
+    ],
+    onSubmit: v => {
+      if (!v.desc) return 'Escreva uma descrição.';
+      const d = { desc: v.desc, tipo: v.tipo, valor: Number(v.valor) || 0, libera: Number(v.libera) || 0, m: Number(v.m) || 1 };
+      if (i) Object.assign(i, d); else p27().items.push({ id: Date.now(), ...d });
+      commit();
+    },
+    onDelete: i ? () => { const P = p27(); P.items = P.items.filter(x => x !== i); commit(); } : null
+  });
+}
+A.p27Edit = el => p27Form(p27().items.find(x => x.id === Number(el.dataset.id)));
+A.p27New = el => p27Form(null, Number(el.dataset.m) || 1);
+A.p27Base = () => {
+  const b = p27().base;
+  openForm({
+    title: 'Base do mês', intro: 'Renda = salário líquido + vale. Gastos = contas fixas + mercado + dia a dia.', fields: [
+      { name: 'renda', label: 'Renda do mês (R$)', type: 'number', value: b.renda },
+      { name: 'gastos', label: 'Gastos do mês (R$)', type: 'number', value: b.gastos },
+      { name: 'consorcio', label: 'Parcela do consórcio (R$)', type: 'number', value: b.consorcio }
+    ],
+    onSubmit: v => { b.renda = Number(v.renda) || 0; b.gastos = Number(v.gastos) || 0; b.consorcio = Number(v.consorcio) || 0; commit(); }
+  });
+};
 
 /* ============================ NOTAS: dados, lista (hub), menus e exportação ============================ */
 Object.assign(ICONS, {
@@ -7317,7 +7427,7 @@ setTimeout(() => { try { const n = bankDedupe(); if (n) { if (typeof bankReconci
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797418514';
+const BUILD = '1797516479';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
