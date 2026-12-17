@@ -1,0 +1,435 @@
+{
+ "nome": "Frações e decimais",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-fracoes-e-decimais",
+ "atualizado": "2026-12-17",
+ "autor": "Claude",
+ "objetivos": [
+  "Fazer as quatro operações com frações e decimais",
+  "Converter decimal em fração, inclusive dízimas periódicas",
+  "Resolver problemas de “fração do restante”"
+ ],
+ "preTeste": {
+  "q": "Quanto vale 3/4 de 2/3 de 60?",
+  "alts": [
+   "20",
+   "25",
+   "30",
+   "40",
+   "45"
+  ],
+  "ans": "C",
+  "exp": "“De” significa multiplicação: 3/4 × 2/3 = 6/12 = 1/2. Metade de 60 é 30."
+ },
+ "abertura": "Fração e número decimal aparecem em quase toda prova de Matemática, às vezes sozinhos e quase sempre escondidos dentro de outros assuntos: porcentagem, razão, juros, probabilidade. Quem tropeça na conta de fração perde pontos em matérias inteiras. As bancas de nível médio (Vunesp, FGV, Cesgranrio, Consulplan e as de prefeitura) adoram problemas do tipo “gastou 1/3 do salário e depois 2/5 do que sobrou”.\n\nNesta aula vamos rever o que é uma fração, as quatro operações, as contas com vírgula, a transformação de dízima em fração (a famosa geratriz) e, por fim, o tipo de problema que mais derruba candidato: a fração do restante.",
+ "topicos": [
+  {
+   "h": "O que a fração diz e como simplificar",
+   "curto": "Frações",
+   "conceito": "Uma fração a/b é uma **divisão**: o todo foi cortado em *b* partes iguais (o **denominador**) e estamos pegando *a* delas (o **numerador**). Por isso 3/4 é o mesmo que 3 ÷ 4 = 0,75.\n\nSe você multiplicar ou dividir o numerador e o denominador pelo mesmo número, o valor não muda. É assim que surgem as **frações equivalentes** (1/2 = 2/4 = 50/100) e é assim que se **simplifica**: divida os dois termos pelo maior divisor comum até não dar mais.\n\nPara **comparar** frações, a saída mais segura é deixá-las com o mesmo denominador (ou transformar em decimal). ==Com denominadores iguais, a maior fração é a que tem o maior numerador.==",
+   "exemplos": [
+    {
+     "f": "Simplifique 18/24.",
+     "nota": "18 e 24 são divisíveis por 6: 18 ÷ 6 = 3 e 24 ÷ 6 = 4. Resultado: **3/4**."
+    },
+    {
+     "f": "Qual é maior: 3/5 ou 5/8?",
+     "nota": "Denominador comum 40: 3/5 = 24/40 e 5/8 = 25/40. Logo **5/8 é maior**, por pouco."
+    },
+    {
+     "f": "“7/7 é maior que 1.”",
+     "nota": "Errado: numerador igual ao denominador é exatamente 1 inteiro.",
+     "ok": false
+    }
+   ],
+   "naProva": "Questões de ordenação (“coloque em ordem crescente 2/3, 0,6 e 5/8”) são comuns. Transforme tudo em decimal com duas ou três casas: 0,666..., 0,6 e 0,625. Assim a ordem fica óbvia: 0,6 < 5/8 < 2/3."
+  },
+  {
+   "h": "As quatro operações com frações",
+   "curto": "Operações",
+   "conceito": "**Soma e subtração:** só dá para somar pedaços do mesmo tamanho. Por isso os denominadores precisam ser iguais. Se não forem, use o **MMC** dos denominadores, ajuste cada numerador e só então some os numeradores.\n\n**Multiplicação:** é a mais fácil. Numerador vezes numerador, denominador vezes denominador. Dá para simplificar “em cruz” antes de multiplicar, o que deixa a conta menor.\n\n**Divisão:** ==conserve a primeira fração e multiplique pelo inverso da segunda==. Dividir por 1/2 é perguntar “quantas metades cabem aqui?”, e a resposta é sempre o dobro. Por isso inverter funciona.",
+   "exemplos": [
+    {
+     "f": "2/3 + 1/4",
+     "nota": "MMC(3, 4) = 12. 2/3 = 8/12 e 1/4 = 3/12. Soma: **11/12**."
+    },
+    {
+     "f": "3/4 × 2/9",
+     "nota": "Multiplicando direto: 6/36 = **1/6**. Simplificando antes: o 3 com o 9 vira 1 e 3; o 2 com o 4 vira 1 e 2. Fica 1/(2 × 3) = 1/6."
+    },
+    {
+     "f": "2/5 ÷ 4/15",
+     "nota": "Inverte a segunda: 2/5 × 15/4 = 30/20 = **3/2** (ou 1,5)."
+    },
+    {
+     "f": "1/2 + 1/3 = 2/5",
+     "nota": "Errado: não se somam denominadores. O certo é 3/6 + 2/6 = 5/6.",
+     "ok": false
+    }
+   ],
+   "naProva": "A armadilha favorita é a alternativa com numeradores e denominadores somados direto (1/2 + 1/3 = 2/5). Outra é inverter a fração errada na divisão: inverta **sempre a segunda**. Em expressões, a ordem continua a de sempre: parênteses, multiplicação e divisão, depois soma e subtração."
+  },
+  {
+   "h": "Números decimais: conversões e contas",
+   "curto": "Decimais",
+   "conceito": "Decimal finito vira fração com **denominador 10, 100, 1000...**: são tantos zeros quantas forem as casas depois da vírgula. Depois é só simplificar. O caminho inverso é a divisão do numerador pelo denominador.\n\nNas contas, cada operação tem seu macete:\n\n- **Somar e subtrair:** vírgula embaixo de vírgula.\n- **Multiplicar:** multiplique como se não houvesse vírgula e, no fim, o resultado tem **tantas casas quanto a soma das casas** dos fatores.\n- **Dividir:** iguale o número de casas dos dois números (completando com zeros) e corte as vírgulas. A divisão não muda, porque os dois foram multiplicados pela mesma potência de 10.\n\n==Multiplicar por um decimal menor que 1 diminui o número; dividir por ele aumenta.== Isso ajuda a conferir a resposta.",
+   "exemplos": [
+    {
+     "f": "0,35 em fração",
+     "nota": "Duas casas → 35/100. Dividindo por 5: **7/20**."
+    },
+    {
+     "f": "3/8 em decimal",
+     "nota": "3 ÷ 8 = **0,375**."
+    },
+    {
+     "f": "1,2 × 0,03",
+     "nota": "12 × 3 = 36. Casas: 1 + 2 = 3. Resultado: **0,036**."
+    },
+    {
+     "f": "4,5 ÷ 0,15",
+     "nota": "Iguale as casas: 4,50 ÷ 0,15. Corte as vírgulas: 450 ÷ 15 = **30**. Faz sentido: dividir por algo menor que 1 aumentou o número."
+    }
+   ],
+   "naProva": "As bancas colocam como alternativas o resultado com a vírgula no lugar errado (0,36 ou 3,6 em vez de 0,036). Conte as casas com calma. E lembre: uma fração irredutível só vira decimal **finito** se o denominador tiver apenas os fatores 2 e/ou 5 (como 8, 20, 25). Com 3, 7, 9, 11... vira dízima."
+  },
+  {
+   "h": "Dízimas periódicas e fração geratriz",
+   "curto": "Geratriz",
+   "conceito": "Dízima periódica é o decimal infinito em que um grupo de algarismos (o **período**) se repete para sempre. Como ela pode ser escrita como fração, é um número **racional**. A fração que a gera é a **geratriz**.\n\n**Dízima simples** (o período começa logo após a vírgula): o numerador é o período e o denominador tem **um 9 para cada algarismo do período**. Ex.: 0,777... = 7/9.\n\n**Dízima composta** (há uma parte que não se repete antes do período): ==numerador = (tudo até o fim do primeiro período, sem vírgula) − (tudo o que vem antes do período, também sem vírgula); denominador = um 9 para cada algarismo do período, seguido de um 0 para cada algarismo que não se repete==.\n\nSe houver parte inteira, ela entra no numerador pela mesma regra, ou você separa: 1,333... = 1 + 1/3 = 4/3.",
+   "exemplos": [
+    {
+     "f": "0,4545... (período 45)",
+     "nota": "Dois algarismos no período → 45/99. Simplificando por 9: **5/11**."
+    },
+    {
+     "f": "1,2333... (parte inteira 1, não periódica 2, período 3)",
+     "nota": "Numerador: 123 − 12 = 111. Denominador: um 9 (período) e um 0 (não periódica) = 90. 111/90 = **37/30**."
+    },
+    {
+     "f": "0,999... = 1",
+     "nota": "Pela regra: 9/9 = 1. Pela álgebra: x = 0,999...; 10x = 9,999...; subtraindo, 9x = 9 e x = 1.",
+     "ok": true
+    },
+    {
+     "f": "“Toda dízima é um número irracional.”",
+     "nota": "Errado: dízima **periódica** é racional. Irracional é o decimal infinito **sem** período, como π.",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe cobra a natureza do número (“dízima periódica é racional”) e afirmações como “0,999... é menor que 1” (errado). FCC, Vunesp e bancas de prefeitura pedem a geratriz ou usam a dízima no meio de uma expressão: transforme em fração **antes** de fazer qualquer conta."
+  },
+  {
+   "h": "Fração de quantidade e fração do restante",
+   "curto": "Do restante",
+   "conceito": "“Fração **de** um número” é multiplicação: 2/5 de 300 = 2/5 × 300 = 120. Na prática, divida pelo denominador e multiplique pelo numerador.\n\nO problema clássico tem duas etapas: “gastou 1/3 do salário e **2/5 do restante**”. A segunda fração não é do salário inteiro, é do que sobrou. ==Sempre pergunte: essa fração é do total ou do que restou?== Errar a base é o erro número um nesse tipo de questão.\n\nQuando o problema dá o valor final e pede o total, monte a conta com o total como incógnita (ou como uma “unidade” que você vai fracionando) e iguale ao valor conhecido.",
+   "exemplos": [
+    {
+     "f": "Salário de R$ 3.000: gasta 1/3 com aluguel e 2/5 do restante com comida. Quanto sobra?",
+     "nota": "Aluguel: 1.000. Restante: 2.000. Comida: 2/5 de 2.000 = 800. Sobra: 2.000 − 800 = **R$ 1.200**."
+    },
+    {
+     "f": "Um tanque está com 3/8 da capacidade. Com mais 150 L, chega a 5/8. Qual a capacidade?",
+     "nota": "Os 150 L correspondem a 5/8 − 3/8 = 2/8 = 1/4 do tanque. Capacidade: 4 × 150 = **600 L**."
+    },
+    {
+     "f": "Gastou 1/3 e depois 2/5 → gastou 1/3 + 2/5 = 11/15 do salário.",
+     "nota": "Errado se os 2/5 forem do restante: o total gasto seria 1/3 + 2/5 × 2/3 = 1/3 + 4/15 = 9/15 = 3/5.",
+     "ok": false
+    }
+   ],
+   "naProva": "É o formato preferido das bancas de nível médio e de prefeitura (Vunesp, Consulplan, Fundatec, Objetiva). As alternativas erradas costumam ser exatamente o resultado de quem aplicou a segunda fração sobre o total. Leia a palavra **restante** (ou “do que sobrou”) com lupa."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "Regra",
+   "Exemplo"
+  ],
+  [
+   "Simplificar",
+   "Divida os dois termos pelo mesmo número",
+   "18/24 = 3/4"
+  ],
+  [
+   "Somar/subtrair",
+   "MMC dos denominadores, depois some os numeradores",
+   "2/3 + 1/4 = 11/12"
+  ],
+  [
+   "Multiplicar",
+   "Numerador × numerador; denominador × denominador",
+   "3/4 × 2/9 = 1/6"
+  ],
+  [
+   "Dividir",
+   "Conserva a 1ª e multiplica pelo inverso da 2ª",
+   "2/5 ÷ 4/15 = 3/2"
+  ],
+  [
+   "Decimal → fração",
+   "Denominador 10, 100, 1000... e simplifica",
+   "0,35 = 7/20"
+  ],
+  [
+   "Multiplicar decimais",
+   "Soma as casas dos fatores",
+   "1,2 × 0,03 = 0,036"
+  ],
+  [
+   "Dividir decimais",
+   "Iguala as casas e corta as vírgulas",
+   "4,5 ÷ 0,15 = 30"
+  ],
+  [
+   "Dízima simples",
+   "Período sobre tantos 9 quantos algarismos",
+   "0,45... = 45/99 = 5/11"
+  ],
+  [
+   "Dízima composta",
+   "(até o período − não periódica) / 9...90...",
+   "1,2333... = 111/90 = 37/30"
+  ]
+ ],
+ "pegadinhas": [
+  "Somar numeradores **e** denominadores (1/2 + 1/3 ≠ 2/5).",
+  "Na divisão, inverter a primeira fração em vez da segunda.",
+  "Aplicar a segunda fração sobre o **total** quando o enunciado diz “do restante”.",
+  "Errar a posição da vírgula na multiplicação de decimais: conte as casas.",
+  "Dizer que dízima periódica é irracional ou que 0,999... é menor que 1."
+ ],
+ "pontos": [
+  "Fração é divisão: a/b = a ÷ b",
+  "Soma e subtração exigem o mesmo denominador (MMC)",
+  "Divisão: conserva a primeira e inverte a segunda",
+  "Multiplicação de decimais: some as casas",
+  "Dízima periódica é racional e tem geratriz",
+  "“Do restante” muda a base do cálculo"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Calcule 5/6 − 1/4.",
+   "exp": "MMC(6, 4) = 12.\n\n5/6 = 10/12 e 1/4 = 3/12.\n\n10/12 − 3/12 = **7/12**."
+  },
+  {
+   "t": "(Fácil) Calcule 2,4 + 0,36 − 1,5.",
+   "exp": "Vírgula embaixo de vírgula: 2,40 + 0,36 = 2,76.\n\n2,76 − 1,50 = **1,26**."
+  },
+  {
+   "t": "(Médio) Encontre a fração geratriz de 2,0555...",
+   "exp": "Parte inteira 2, parte não periódica 0 (um algarismo), período 5 (um algarismo).\n\nNumerador: tudo até o fim do primeiro período, sem vírgula (205), menos a parte que não se repete (20): 205 − 20 = 185.\n\nDenominador: um 9 (período) e um 0 (não periódica) = 90.\n\n185/90, simplificando por 5 = **37/18**.\n\nConferindo: 37 ÷ 18 = 2,0555... ✓"
+  },
+  {
+   "t": "(Médio) Calcule (0,5 + 1/3) ÷ 0,8333...",
+   "exp": "0,5 = 1/2, então 1/2 + 1/3 = 3/6 + 2/6 = 5/6.\n\n0,8333... é dízima composta: (83 − 8)/90 = 75/90 = 5/6.\n\n5/6 ÷ 5/6 = **1**."
+  },
+  {
+   "t": "(Banca) Uma herança foi dividida entre três irmãos. O primeiro recebeu 1/4 do total, o segundo 2/5 do restante e o terceiro ficou com os R$ 18.000 que sobraram. Qual era o valor da herança?",
+   "exp": "Depois do primeiro, sobram 3/4 do total.\n\nO segundo recebe 2/5 × 3/4 = 6/20 = 3/10 do total.\n\nO terceiro fica com 3/4 − 3/10 = 15/20 − 6/20 = 9/20 do total.\n\n9/20 do total = 18.000 → 1/20 = 2.000 → total = **R$ 40.000**.\n\nConferindo: 10.000 + 12.000 + 18.000 = 40.000 ✓"
+  },
+  {
+   "t": "(Banca) Em uma repartição, 1/4 dos servidores trabalha remotamente, 2/3 dos demais ficam no prédio e os 30 restantes fazem trabalho de campo. Quantos servidores há?",
+   "exp": "Remoto: T/4. Demais: 3T/4.\n\nNo prédio: 2/3 × 3T/4 = T/2.\n\nCampo: 3T/4 − T/2 = T/4.\n\nT/4 = 30 → **T = 120** servidores."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "A fração 3/4 é igual a:",
+   "alts": [
+    "0,34",
+    "0,75",
+    "1,33",
+    "0,43"
+   ],
+   "ans": "B",
+   "exp": "3 ÷ 4 = 0,75."
+  },
+  {
+   "q": "Quanto é 1/2 + 1/3?",
+   "alts": [
+    "2/5",
+    "1/6",
+    "5/6",
+    "2/6"
+   ],
+   "ans": "C",
+   "exp": "MMC 6: 3/6 + 2/6 = 5/6."
+  },
+  {
+   "q": "Quanto é 3/4 ÷ 3/8?",
+   "alts": [
+    "9/32",
+    "2",
+    "1/2",
+    "6/4"
+   ],
+   "ans": "B",
+   "exp": "3/4 × 8/3 = 24/12 = 2."
+  },
+  {
+   "q": "Quanto é 0,4 × 0,02?",
+   "alts": [
+    "0,08",
+    "0,8",
+    "0,008",
+    "0,0008"
+   ],
+   "ans": "C",
+   "exp": "4 × 2 = 8 com três casas decimais (1 + 2): 0,008."
+  },
+  {
+   "q": "A geratriz de 0,333... é:",
+   "alts": [
+    "3/10",
+    "1/3",
+    "33/100",
+    "3/99"
+   ],
+   "ans": "B",
+   "exp": "3/9 = 1/3."
+  },
+  {
+   "q": "Tinha 60 reais, gastou 1/3 e depois 1/2 do restante. Sobrou:",
+   "alts": [
+    "R$ 10",
+    "R$ 20",
+    "R$ 30",
+    "R$ 40"
+   ],
+   "ans": "B",
+   "exp": "Gastou 20, restaram 40. Metade de 40 = 20 gastos; sobram 20."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "(Estilo Vunesp) O valor de 1/2 + 1/3 + 1/6 é:",
+   "alts": [
+    "3/11",
+    "1/2",
+    "5/6",
+    "1",
+    "7/6"
+   ],
+   "ans": "D",
+   "exp": "MMC 6: 3/6 + 2/6 + 1/6 = 6/6 = 1."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Consulplan) Marta leu 2/5 de um livro de 300 páginas no sábado e 1/3 do restante no domingo. Quantas páginas faltam?",
+   "alts": [
+    "60",
+    "100",
+    "120",
+    "140",
+    "180"
+   ],
+   "ans": "C",
+   "exp": "Sábado: 2/5 × 300 = 120. Restam 180. Domingo: 1/3 × 180 = 60. Faltam 180 − 60 = 120."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo FCC) A fração geratriz irredutível de 0,1666... é:",
+   "alts": [
+    "1/6",
+    "16/99",
+    "1/60",
+    "15/99",
+    "1/9"
+   ],
+   "ans": "A",
+   "exp": "Dízima composta: (16 − 1)/90 = 15/90 = 1/6."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Cesgranrio) O resultado de 0,25 × 0,4 ÷ 0,05 é:",
+   "alts": [
+    "0,2",
+    "0,5",
+    "2",
+    "5",
+    "20"
+   ],
+   "ans": "C",
+   "exp": "0,25 × 0,4 = 0,1. Depois 0,1 ÷ 0,05 = 10 ÷ 5 = 2."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo FGV) Colocando em ordem crescente os números 2/3, 0,6 e 5/8, obtém-se:",
+   "alts": [
+    "0,6 < 2/3 < 5/8",
+    "5/8 < 0,6 < 2/3",
+    "0,6 < 5/8 < 2/3",
+    "2/3 < 5/8 < 0,6",
+    "5/8 < 2/3 < 0,6"
+   ],
+   "ans": "C",
+   "exp": "2/3 = 0,666..., 5/8 = 0,625. Logo 0,6 < 0,625 < 0,666..."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Vunesp) Um reservatório estava com 2/5 da capacidade. Após receber 360 litros, passou a ter 4/5 da capacidade. A capacidade total é:",
+   "alts": [
+    "450 L",
+    "720 L",
+    "900 L",
+    "1.080 L",
+    "1.200 L"
+   ],
+   "ans": "C",
+   "exp": "360 L correspondem a 4/5 − 2/5 = 2/5. Então 1/5 = 180 L e a capacidade é 5 × 180 = 900 L."
+  },
+  {
+   "tipo": "ce",
+   "q": "(Estilo Cebraspe) O número 0,999... é igual a 1.",
+   "ans": "C",
+   "exp": "A geratriz é 9/9 = 1. Não é “quase 1”: é exatamente 1."
+  },
+  {
+   "tipo": "ce",
+   "q": "(Estilo Cebraspe) A soma de duas dízimas periódicas é sempre uma dízima periódica.",
+   "ans": "E",
+   "exp": "Contraexemplo: 0,333... + 0,666... = 1/3 + 2/3 = 1, que é inteiro."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Como somar frações com denominadores diferentes?",
+   "b": "Tire o MMC dos denominadores, ajuste os numeradores e some só os numeradores."
+  },
+  {
+   "f": "Como dividir frações?",
+   "b": "Conserve a primeira e multiplique pelo inverso da segunda."
+  },
+  {
+   "f": "Quantas casas tem 1,25 × 0,4?",
+   "b": "Três (2 + 1): 125 × 4 = 500 → 0,500 = 0,5."
+  },
+  {
+   "f": "Geratriz de 0,ababab...?",
+   "b": "ab/99 (um 9 para cada algarismo do período)."
+  },
+  {
+   "f": "Dízima periódica é racional ou irracional?",
+   "b": "Racional: sempre pode ser escrita como fração."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Toda Matéria – Fração geratriz",
+   "url": "https://www.todamateria.com.br/fracao-geratriz/"
+  },
+  {
+   "titulo": "Gran Cursos – Questões de concurso de Matemática: frações",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-fracoes-408559"
+  },
+  {
+   "titulo": "Gran Cursos – Questões de concurso de Matemática: dízima periódica",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-dizima-periodica-425053"
+  }
+ ]
+}

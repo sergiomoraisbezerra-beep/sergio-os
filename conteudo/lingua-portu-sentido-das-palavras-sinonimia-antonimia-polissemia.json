@@ -1,0 +1,391 @@
+{
+ "nome": "Sentido das palavras (sinonímia, antonímia, polissemia)",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-sentido-das-palavras-sinonimia-antonimia-polissemia",
+ "atualizado": "2026-12-17",
+ "autor": "Claude",
+ "objetivos": [
+  "Trocar palavras por sinônimos sem mudar o sentido do texto",
+  "Diferenciar polissemia, homonímia e paronímia",
+  "Reconhecer o sentido denotativo e o conotativo"
+ ],
+ "preTeste": {
+  "q": "Assinale a frase em que a palavra destacada está empregada corretamente:",
+  "alts": [
+   "O juiz expediu um **mandato** de prisão.",
+   "O risco de desabamento era **eminente**.",
+   "O motorista **infligiu** as leis de trânsito.",
+   "O prefeito foi eleito para um **mandato** de quatro anos.",
+   "A secretária agiu com muita **descrição**."
+  ],
+  "ans": "D",
+  "exp": "*Mandato* é o período de exercício de um cargo eletivo. Nas outras: mandado (ordem judicial), iminente (prestes a acontecer), infringiu (violou) e discrição (reserva, prudência)."
+ },
+ "abertura": "Questões de sentido das palavras aparecem em quase toda prova de Português, normalmente dentro da interpretação de texto. O formato mais comum é: “a palavra *X* pode ser substituída, sem prejuízo do sentido, por...”. Também caem pares de palavras parecidas (como *ratificar* e *retificar*) e perguntas sobre sentido literal e figurado.\n\nNesta aula vamos ver sinônimos e antônimos, a diferença entre polissemia e homonímia, os parônimos que mais caem e, por fim, denotação e conotação. O fio condutor de tudo é um só: **o sentido depende do contexto**.",
+ "topicos": [
+  {
+   "h": "Sinônimos e antônimos: o contexto manda",
+   "curto": "Sinônimos",
+   "conceito": "**Sinônimos** são palavras de sentido parecido; **antônimos**, de sentido oposto. Até aqui, nada de novo. O ponto que a banca cobra é outro: sinônimos **perfeitos**, que trocam de lugar em qualquer frase, são raríssimos. Quase sempre a troca só funciona **naquele contexto**.\n\nVeja *grave*: em “doença grave” ela significa *séria*; em “voz grave”, *profunda*. Por isso uma palavra pode ter vários sinônimos e vários antônimos, conforme o sentido em que foi usada.\n\nAlém disso, existe a relação entre um termo **geral** (o **hiperônimo**, como *veículo*) e os termos **específicos** que ele engloba (os **hipônimos**, como *carro*, *ônibus*, *moto*). Ela é muito usada para retomar palavras no texto sem repeti-las. ==Na troca de palavras, o teste é sempre o mesmo: a frase nova diz exatamente a mesma coisa naquele contexto?==",
+   "exemplos": [
+    {
+     "f": "“O servidor **ratificou** a decisão.” → “O servidor **confirmou** a decisão.”",
+     "nota": "Troca correta: *ratificar* é confirmar.",
+     "ok": true
+    },
+    {
+     "f": "“A situação é **grave**.” → “A situação é **séria**.” / “Ele tem voz **grave**.” → “Ele tem voz **séria**.”",
+     "nota": "Na primeira, a troca funciona; na segunda, muda o sentido. O sinônimo depende do contexto.",
+     "ok": false
+    },
+    {
+     "f": "“A greve atrasou os **ônibus**. Os **veículos** só voltaram à noite.”",
+     "nota": "*Veículos* (hiperônimo) retoma *ônibus* (hipônimo) sem repetição."
+    }
+   ],
+   "naProva": "FGV, FCC e Vunesp perguntam qual palavra pode substituir outra “sem alteração de sentido”. A banca coloca como alternativa errada um sinônimo que existe no dicionário, mas **não serve naquele contexto**. Volte ao texto, encaixe cada opção na frase e leia de novo."
+  },
+  {
+   "h": "Polissemia x homonímia",
+   "curto": "Polissemia",
+   "conceito": "**Polissemia** é quando **uma mesma palavra** tem vários sentidos que guardam alguma ligação entre si. *Pé* da pessoa, *pé* da mesa e *pé* da montanha são sentidos diferentes, mas todos lembram “a parte de baixo, a base”. A palavra é uma só.\n\n**Homonímia** é quando **palavras diferentes** coincidem na forma por acaso. Há três tipos:\n\n- **Homófonas:** mesmo som, grafia diferente: *conserto* (reparo) e *concerto* (apresentação musical); *cessão*, *sessão* e *seção*\n- **Homógrafas:** mesma grafia, som diferente: *o gosto* (ô) e *eu gosto* (ó)\n- **Perfeitas:** mesma grafia e mesmo som: *são* (sadio), *são* (santo) e *são* (verbo ser)\n\n==Polissemia é uma palavra com vários sentidos ligados; homonímia são palavras diferentes que só se parecem na forma.==",
+   "exemplos": [
+    {
+     "f": "“O **banco** da praça” / “o **banco** onde recebo o salário”",
+     "nota": "Caso com duas leituras aceitas: muitas apostilas classificam como polissemia (ligação com a ideia de “assento, balcão”); outros gramáticos preferem homonímia. Na prova, o que costuma valer é identificar o sentido no contexto."
+    },
+    {
+     "f": "“A **sessão** do tribunal começa às 14h.”",
+     "nota": "*Sessão* = reunião, tempo de duração de um evento.",
+     "ok": true
+    },
+    {
+     "f": "“A **cessão** de servidores para outro órgão foi aprovada.”",
+     "nota": "*Cessão* = ato de ceder. Homófona de *sessão* e *seção* (setor, divisão).",
+     "ok": true
+    },
+    {
+     "f": "“Vou **cassar** o pato no lago.”",
+     "nota": "Errado: *caçar* é perseguir animais; *cassar* é anular (cassar um mandato).",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe costuma pedir para julgar se a troca entre homófonas mantém a correção (“*sessão* poderia ser substituída por *seção*” — errado). A polissemia aparece em questões que pedem o sentido de uma palavra **no texto**: a resposta certa é o sentido daquele trecho, mesmo que não seja o mais comum."
+  },
+  {
+   "h": "Parônimos: as palavras quase iguais",
+   "curto": "Parônimos",
+   "conceito": "**Parônimos** são palavras **parecidas** na escrita e na pronúncia, mas **não idênticas**, e com sentidos diferentes. Eles são a fonte de muitos erros em documentos oficiais, e por isso caem tanto. Os pares que você precisa dominar:\n\n- **ratificar** (confirmar) x **retificar** (corrigir)\n- **eminente** (ilustre, destacado) x **iminente** (prestes a acontecer)\n- **infligir** (aplicar pena, castigo) x **infringir** (violar uma regra)\n- **mandato** (período de um cargo, procuração) x **mandado** (ordem judicial)\n- **deferir** (conceder, atender) x **diferir** (adiar; ser diferente)\n- **descrição** (ato de descrever) x **discrição** (reserva, prudência)\n- **tráfego** (trânsito) x **tráfico** (comércio ilegal)\n- **comprimento** (medida) x **cumprimento** (saudação; ato de cumprir)\n- **flagrante** (evidente) x **fragrante** (perfumado)\n\n==Um truque útil: *retificar* tem o “re” de refazer, corrigir; *iminente* tem o “i” de “ir acontecer”; *infringir* lembra “infração”.==",
+   "exemplos": [
+    {
+     "f": "O diretor **deferiu** o pedido de férias.",
+     "nota": "Correto: *deferir* = atender, conceder. O contrário é *indeferir*.",
+     "ok": true
+    },
+    {
+     "f": "O edital foi **retificado** para corrigir a data da prova.",
+     "nota": "Correto: retificar = corrigir.",
+     "ok": true
+    },
+    {
+     "f": "O tribunal **infringiu** uma multa ao réu.",
+     "nota": "Errado: quem aplica pena **inflige**. *Infringir* é violar.",
+     "ok": false
+    },
+    {
+     "f": "O **tráfego** de drogas foi combatido.",
+     "nota": "Errado: comércio ilegal é *tráfico*. *Tráfego* é trânsito de veículos.",
+     "ok": false
+    }
+   ],
+   "naProva": "Esses pares caem em questões de correção gramatical (“assinale a frase sem erro de emprego vocabular”) e em itens de reescrita de documentos oficiais. Ao ver uma palavra de um par conhecido, pare e confira o sentido: a banca troca só uma letra e conta com a leitura apressada."
+  },
+  {
+   "h": "Denotação e conotação",
+   "curto": "Conotação",
+   "conceito": "**Denotação** é o sentido **literal**, aquele do dicionário, usado em textos técnicos, leis e notícias. **Conotação** é o sentido **figurado**, que nasce do contexto e de associações. É o que acontece nas metáforas, na publicidade, na poesia e em muitas expressões do dia a dia.\n\nEm “o vidro da janela quebrou”, *quebrou* está no sentido literal. Em “a empresa quebrou”, significa *faliu*: sentido figurado. A palavra é a mesma; o que muda é o uso.\n\n==Para saber o sentido, pergunte: a palavra está nomeando a coisa de verdade ou fazendo uma comparação implícita?== Se for comparação, é conotação.",
+   "exemplos": [
+    {
+     "f": "“O cachorro **mordeu** o carteiro.”",
+     "nota": "Denotação: morder no sentido literal."
+    },
+    {
+     "f": "“A crítica **mordeu** a reputação do candidato.”",
+     "nota": "Conotação: *mordeu* significa *atingiu, feriu*."
+    },
+    {
+     "f": "“Aquela professora é um **poço** de paciência.”",
+     "nota": "Conotação: *poço* indica grande quantidade, profundidade."
+    },
+    {
+     "f": "“Na frase ‘o setor está **pegando fogo**’, a expressão tem sentido denotativo.”",
+     "nota": "Errado: em geral indica agitação, muito trabalho; só seria literal se houvesse incêndio.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca pede para classificar o sentido de uma palavra no texto ou para indicar a reescrita que mantém o sentido figurado. Em textos literários e crônicas, o sentido conotativo é frequente; em textos técnicos e normativos, predomina o denotativo. O contexto sempre decide."
+  }
+ ],
+ "esquema": [
+  [
+   "Relação",
+   "O que é",
+   "Exemplo"
+  ],
+  [
+   "Sinonímia",
+   "Sentido semelhante (depende do contexto)",
+   "ratificar = confirmar"
+  ],
+  [
+   "Antonímia",
+   "Sentido oposto",
+   "deferir x indeferir"
+  ],
+  [
+   "Hiperonímia / hiponímia",
+   "Termo geral x termo específico",
+   "veículo → ônibus"
+  ],
+  [
+   "Polissemia",
+   "Uma palavra, vários sentidos ligados",
+   "pé (da mesa, da montanha)"
+  ],
+  [
+   "Homófonas",
+   "Mesmo som, grafia diferente",
+   "sessão / cessão / seção"
+  ],
+  [
+   "Homógrafas",
+   "Mesma grafia, som diferente",
+   "o gosto (ô) / eu gosto (ó)"
+  ],
+  [
+   "Parônimos",
+   "Formas parecidas, sentidos diferentes",
+   "eminente x iminente"
+  ],
+  [
+   "Denotação / conotação",
+   "Sentido literal / figurado",
+   "o vidro quebrou / a empresa quebrou"
+  ]
+ ],
+ "pegadinhas": [
+  "Aceitar um sinônimo de dicionário que **não serve no contexto** da frase.",
+  "Confundir **ratificar** (confirmar) com **retificar** (corrigir).",
+  "Trocar **mandato** (período do cargo) por **mandado** (ordem judicial).",
+  "Achar que **sessão**, **seção** e **cessão** são intercambiáveis.",
+  "Classificar como literal uma expressão usada em sentido figurado."
+ ],
+ "pontos": [
+  "Sinônimo perfeito é raro: o contexto decide",
+  "Polissemia: uma palavra com vários sentidos",
+  "Homônimas: palavras diferentes com a mesma forma",
+  "Parônimos: palavras parecidas com sentidos diferentes",
+  "Denotação é literal; conotação é figurada"
+ ],
+ "exemplos": [
+  {
+   "t": "Substitua sem mudar o sentido: “A reunião foi **adiada** para março.”",
+   "exp": "Um bom sinônimo é *postergada* ou *transferida*. Atenção: *diferida* também serve (diferir = adiar), mas *deferida* não, porque deferir é conceder."
+  },
+  {
+   "t": "Complete: “O ministro, figura ______, alertou que o colapso do sistema era ______.”",
+   "exp": "Primeiro, *eminente* (ilustre); depois, *iminente* (prestes a acontecer). A ordem inversa é o erro que a banca espera."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Em “O tratamento foi **suspenso**”, a troca que mantém o sentido é:",
+   "alts": [
+    "acelerado",
+    "pendurado",
+    "elevado",
+    "interrompido"
+   ],
+   "ans": "D",
+   "exp": "No contexto, *suspenso* significa interrompido. *Pendurado* é outro sentido da palavra, que não serve aqui."
+  },
+  {
+   "q": "“Pé da mesa” e “pé da serra” são exemplos de:",
+   "alts": [
+    "paronímia",
+    "polissemia",
+    "antonímia",
+    "homofonia"
+   ],
+   "ans": "B",
+   "exp": "A mesma palavra com sentidos diferentes, mas relacionados (base, parte inferior)."
+  },
+  {
+   "q": "*Conserto* e *concerto* são:",
+   "alts": [
+    "sinônimos",
+    "homógrafos",
+    "antônimos",
+    "homófonos"
+   ],
+   "ans": "D",
+   "exp": "Têm o mesmo som e grafias diferentes."
+  },
+  {
+   "q": "“O juiz ______ uma pena severa a quem ______ a lei.”",
+   "alts": [
+    "infligiu / infringiu",
+    "infringiu / infligiu",
+    "infligiu / infligiu",
+    "infringiu / infringiu"
+   ],
+   "ans": "A",
+   "exp": "Quem aplica pena inflige; quem viola a lei infringe."
+  },
+  {
+   "q": "Em “Ele tem um coração de **pedra**”, a palavra destacada está em sentido:",
+   "alts": [
+    "denotativo",
+    "técnico",
+    "conotativo",
+    "literal"
+   ],
+   "ans": "C",
+   "exp": "*Pedra* indica frieza, insensibilidade: sentido figurado."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "(Estilo FGV) “A diretoria **ratificou** a escolha feita pela comissão.” O vocábulo destacado pode ser substituído, sem alteração de sentido, por:",
+   "alts": [
+    "corrigiu",
+    "anulou",
+    "confirmou",
+    "adiou",
+    "questionou"
+   ],
+   "ans": "C",
+   "exp": "*Ratificar* é confirmar. *Corrigir* corresponde a *retificar*, o parônimo."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo FCC) Assinale a frase em que o vocábulo destacado está empregado de acordo com a norma-padrão:",
+   "alts": [
+    "O oficial de justiça cumpriu o **mandato** de busca.",
+    "O **tráfico** na avenida ficou lento após o acidente.",
+    "O pedido foi **diferido**, isto é, atendido pela chefia.",
+    "A **cessão** do imóvel ao município foi formalizada.",
+    "A **seção** plenária durou três horas."
+   ],
+   "ans": "D",
+   "exp": "*Cessão* é o ato de ceder. Correções: mandado (ordem judicial), tráfego (trânsito), deferido (atendido), sessão (reunião)."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Vunesp) Em “A notícia **caiu como uma bomba** na repartição”, a expressão destacada foi empregada em sentido:",
+   "alts": [
+    "conotativo, indicando forte impacto",
+    "denotativo, indicando explosão real",
+    "denotativo, indicando queda",
+    "técnico, indicando perigo",
+    "literal, indicando destruição"
+   ],
+   "ans": "A",
+   "exp": "É uma comparação: a notícia causou grande impacto. Sentido figurado (conotativo)."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Cesgranrio) No trecho “A empresa precisa **enxugar** os gastos”, o verbo destacado tem sentido equivalente a:",
+   "alts": [
+    "secar",
+    "esconder",
+    "ampliar",
+    "registrar",
+    "reduzir"
+   ],
+   "ans": "E",
+   "exp": "No contexto, *enxugar* é usado em sentido figurado: diminuir, reduzir. *Secar* seria o sentido literal, que não cabe."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo FGV) A relação entre as palavras *eminente* e *iminente* é de:",
+   "alts": [
+    "paronímia",
+    "antonímia",
+    "sinonímia",
+    "polissemia",
+    "hiperonímia"
+   ],
+   "ans": "A",
+   "exp": "São palavras parecidas na forma e no som, mas com sentidos diferentes: parônimos."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo FCC) Em “Os **equipamentos** chegaram ontem; os **computadores** serão instalados hoje e as **impressoras**, amanhã”, a palavra *equipamentos* funciona, em relação às outras duas, como:",
+   "alts": [
+    "sinônimo perfeito",
+    "antônimo",
+    "homônimo",
+    "parônimo",
+    "hiperônimo"
+   ],
+   "ans": "E",
+   "exp": "*Equipamentos* é o termo geral que engloba *computadores* e *impressoras* (hipônimos)."
+  },
+  {
+   "tipo": "ce",
+   "q": "(Estilo Cebraspe) No trecho “O plenário reuniu-se em **sessão** extraordinária”, o termo destacado poderia ser substituído por *seção*, sem prejuízo da correção gramatical e do sentido.",
+   "ans": "E",
+   "exp": "*Sessão* é reunião; *seção* é setor ou divisão. A troca altera o sentido."
+  },
+  {
+   "tipo": "ce",
+   "q": "(Estilo Cebraspe) Em “O servidor agiu com **discrição** ao tratar do caso”, a substituição do termo destacado por *reserva* preserva o sentido original do texto.",
+   "ans": "C",
+   "exp": "*Discrição* significa reserva, prudência. Já *descrição*, o parônimo, é o ato de descrever."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Ratificar x retificar?",
+   "b": "Ratificar = confirmar. Retificar = corrigir."
+  },
+  {
+   "f": "Eminente x iminente?",
+   "b": "Eminente = ilustre. Iminente = prestes a acontecer."
+  },
+  {
+   "f": "Mandato x mandado?",
+   "b": "Mandato = período de cargo / procuração. Mandado = ordem judicial."
+  },
+  {
+   "f": "Diferença entre polissemia e homonímia?",
+   "b": "Polissemia: uma palavra com vários sentidos ligados. Homonímia: palavras diferentes com a mesma forma."
+  },
+  {
+   "f": "Sessão, seção e cessão?",
+   "b": "Sessão = reunião; seção = setor; cessão = ato de ceder."
+  },
+  {
+   "f": "Denotação x conotação?",
+   "b": "Denotação: sentido literal. Conotação: sentido figurado."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Nova Concursos – Significação das palavras",
+   "url": "https://www.novaconcursos.com.br/portal/teoria/significacao-das-palavras"
+  },
+  {
+   "titulo": "Concursos no Brasil – Significação das palavras: sinônimos, antônimos, homônimos e parônimos",
+   "url": "https://concursosnobrasil.com/escola/portugues/significacao-das-palavras-sinonimos-antonimos-homonimos-e-paronimos.html"
+  },
+  {
+   "titulo": "Direção Concursos – O que é antônimo? Conheça suas aplicações",
+   "url": "https://www.direcaoconcursos.com.br/artigos/o-que-e-antonimo-conheca-suas-aplicacoes"
+  }
+ ]
+}

@@ -1,0 +1,393 @@
+{
+ "nome": "Editor de texto (Word/Writer)",
+ "materia": "informatica",
+ "nivel": "medio",
+ "id": "informatica-editor-de-texto-word-writer",
+ "atualizado": "2026-12-17",
+ "autor": "Claude",
+ "objetivos": [
+  "Diferenciar os atalhos do Word em português e do Writer",
+  "Conhecer os formatos de arquivo de cada editor",
+  "Saber onde ficam os recursos que mais caem (sumário, quebras, revisão, mala direta)"
+ ],
+ "preTeste": {
+  "q": "No Microsoft Word em português, o atalho Ctrl + N aplica:",
+  "alts": [
+   "novo documento",
+   "negrito",
+   "numeração",
+   "nova página",
+   "sublinhado"
+  ],
+  "ans": "B",
+  "exp": "No Word em português, Ctrl + N é negrito. Novo documento é Ctrl + O. No LibreOffice Writer é o contrário: Ctrl + N cria um documento novo e Ctrl + B aplica negrito."
+ },
+ "abertura": "Editor de texto é presença garantida em editais de Informática, de nível médio a superior. A banca quer saber se você usa o programa no dia a dia: qual atalho faz o quê, em que guia fica um recurso e qual extensão o arquivo recebe. O assunto parece fácil, mas é cheio de detalhes, e os detalhes mudam de um programa para o outro.\n\nNesta aula vamos comparar o **Microsoft Word** (versão em português) com o **LibreOffice Writer**, que é o editor gratuito e aparece muito em provas de órgãos que usam software livre. Você vai ver formatos de arquivo, atalhos, os recursos que mais caem e as diferenças que a banca adora explorar.",
+ "topicos": [
+  {
+   "h": "Formatos de arquivo e salvar",
+   "curto": "Formatos",
+   "conceito": "Cada editor tem o seu formato **padrão**. O Word salva em **.docx** desde a versão 2007 (antes era .doc), e os modelos são **.dotx**. O Writer usa o **ODF**, formato aberto: documento **.odt** e modelo **.ott**.\n\nOs dois programas conversam entre si: o Writer abre e salva .docx, e as versões atuais do Word abrem e salvam .odt. Ambos também **exportam para PDF**. A diferença é só qual formato cada um usa se você não escolher nada.\n\nSobre salvar: **Salvar** grava as alterações no mesmo arquivo; **Salvar como** cria uma cópia, permitindo mudar nome, pasta ou formato. ==Na primeira vez que você salva um documento novo, o “Salvar” abre a janela do “Salvar como”==, porque o arquivo ainda não tem nome nem lugar.",
+   "exemplos": [
+    {
+     "f": "Relatório.docx",
+     "nota": "Formato padrão do Word 2007 em diante."
+    },
+    {
+     "f": "Ata.odt",
+     "nota": "Formato padrão do Writer (OpenDocument Text)."
+    },
+    {
+     "f": "“O Writer não consegue abrir arquivos .docx.”",
+     "nota": "Errado: ele abre e salva .docx normalmente.",
+     "ok": false
+    },
+    {
+     "f": "Ofício.dotx / Ofício.ott",
+     "nota": "Modelos (templates) do Word e do Writer: servem de base para novos documentos."
+    }
+   ],
+   "naProva": "As bancas trocam as extensões (“o formato nativo do Writer é .docx”) ou dizem que um programa “não abre” o arquivo do outro. Grave a dupla **.docx / .odt** e lembre que **.pdf** é exportação nos dois."
+  },
+  {
+   "h": "Atalhos do Word em português",
+   "curto": "Atalhos Word",
+   "conceito": "No Word em português, muitos atalhos usam a **inicial da palavra em português**. É por isso que eles são diferentes dos que você vê em sites em inglês. Os que mais caem:\n\n- **Ctrl + N** negrito; **Ctrl + I** itálico; **Ctrl + S** sublinhado\n- **Ctrl + O** novo documento; **Ctrl + A** abrir; **Ctrl + B** salvar; **F12** salvar como\n- **Ctrl + T** selecionar tudo\n- **Ctrl + E** centralizar; **Ctrl + J** justificar; **Ctrl + Q** alinhar à esquerda; **Ctrl + G** alinhar à direita\n- **Ctrl + L** localizar; **Ctrl + U** substituir\n- **Ctrl + P** imprimir; **Ctrl + Z** desfazer; **Ctrl + R** refazer/repetir\n- **Ctrl + Enter** quebra de página; **Ctrl + K** inserir link; **F7** ortografia e gramática\n\n==No Word em português: N de negrito, S de sublinhado, B de salvar (o “S” já estava ocupado), T de tudo.== Associar a letra à palavra é a forma mais fácil de memorizar.",
+   "exemplos": [
+    {
+     "f": "Ctrl + B no Word em português",
+     "nota": "Salva o documento (e não aplica negrito).",
+     "ok": true
+    },
+    {
+     "f": "Ctrl + S no Word em português",
+     "nota": "Sublinha o texto selecionado."
+    },
+    {
+     "f": "Ctrl + A no Word em português seleciona todo o texto.",
+     "nota": "Errado: Ctrl + A abre um documento; selecionar tudo é Ctrl + T.",
+     "ok": false
+    }
+   ],
+   "naProva": "Quase toda questão de atalho do Word em prova brasileira considera a **versão em português**. Atenção: a página de ajuda da Microsoft e muitos sites listam os atalhos da versão em inglês (Ctrl + B negrito, Ctrl + S salvar...), o que confunde. Se o enunciado não disser nada, pense no Word em português, que é o padrão das bancas."
+  },
+  {
+   "h": "Atalhos do Writer: onde ele difere",
+   "curto": "Atalhos Writer",
+   "conceito": "O Writer usa os atalhos “internacionais”, baseados nas palavras em inglês, **mesmo na versão em português**. É aqui que mora a confusão com o Word.\n\n- **Ctrl + B** negrito (*bold*); **Ctrl + I** itálico; **Ctrl + U** sublinhado (*underline*)\n- **Ctrl + N** novo; **Ctrl + O** abrir (*open*); **Ctrl + S** salvar (*save*); **Ctrl + Shift + S** salvar como\n- **Ctrl + A** selecionar tudo (*all*)\n- **Ctrl + E** centralizar; **Ctrl + J** justificar; **Ctrl + L** alinhar à esquerda (*left*); **Ctrl + R** alinhar à direita (*right*)\n- **Ctrl + H** localizar e substituir; **Ctrl + F** barra de localizar\n- **Ctrl + Enter** quebra de página; **F7** ortografia; **Ctrl + Shift + J** tela inteira\n- **F12** lista numerada; **Shift + F12** lista com marcadores; **Ctrl + 1, 2, 3** aplicam os estilos Título 1, 2, 3\n\n==Iguais nos dois: Ctrl + I (itálico), Ctrl + E (centralizar), Ctrl + J (justificar), Ctrl + P (imprimir), Ctrl + Enter (quebra de página) e F7 (ortografia).== O resto, desconfie.",
+   "exemplos": [
+    {
+     "f": "Ctrl + S",
+     "nota": "No Writer, salva. No Word em português, sublinha."
+    },
+    {
+     "f": "Ctrl + L",
+     "nota": "No Writer, alinha à esquerda. No Word em português, localiza."
+    },
+    {
+     "f": "F12",
+     "nota": "No Writer, ativa a numeração. No Word, abre o Salvar como."
+    },
+    {
+     "f": "“No Writer, Ctrl + N aplica negrito.”",
+     "nota": "Errado: no Writer Ctrl + N cria documento novo; negrito é Ctrl + B.",
+     "ok": false
+    }
+   ],
+   "naProva": "A pegadinha clássica é apresentar o atalho de um programa como se fosse do outro. FCC, Cebraspe e bancas estaduais costumam montar a questão com uma tabela de atalhos e um item trocado. Antes de responder, pergunte: **é Word ou Writer?** Depois veja se a letra vem do português (Word) ou do inglês (Writer)."
+  },
+  {
+   "h": "Recursos que mais caem",
+   "curto": "Recursos",
+   "conceito": "No Word, os comandos ficam organizados em **guias** na faixa de opções. As que a banca mais pergunta:\n\n- **Página Inicial:** fonte, parágrafo, estilos, pincel de formatação, localizar e substituir\n- **Inserir:** tabela, imagem, quebra de página, cabeçalho e rodapé, número de página, link\n- **Layout:** margens, orientação, tamanho, colunas, **quebras de seção**\n- **Referências:** **sumário**, notas de rodapé, legendas, citações\n- **Correspondências:** **mala direta**, envelopes e etiquetas\n- **Revisão:** ortografia, comentários, **controlar alterações**, proteger documento\n- **Exibir:** modos de exibição, régua, zoom\n\nNo Writer, os recursos estão em **menus** (Arquivo, Editar, Exibir, Inserir, Formatar, Estilos, Tabela...). O sumário fica em Inserir > Sumário e índice, e a mala direta no menu Ferramentas.\n\nDois conceitos sempre aparecem. O **sumário automático** só funciona se os títulos usarem os **estilos de título** (Título 1, 2...). E ==a quebra de página só começa uma nova página; a quebra de seção permite mudar a formatação (orientação, margens, cabeçalho) a partir dali==.",
+   "exemplos": [
+    {
+     "f": "Quero que só a página 5 fique na horizontal.",
+     "nota": "Use **quebras de seção** antes e depois dela e mude a orientação só naquela seção (guia Layout)."
+    },
+    {
+     "f": "Quero gerar 200 cartas com o nome de cada destinatário.",
+     "nota": "Use a **mala direta** (guia Correspondências) com uma lista de dados."
+    },
+    {
+     "f": "Quero que o chefe veja tudo o que mudei no texto.",
+     "nota": "Ative **Controlar alterações** (guia Revisão). As inclusões e exclusões ficam marcadas."
+    }
+   ],
+   "naProva": "Questões de “em qual guia está o recurso” são comuns no Cebraspe e na FCC. A mais trocada é **Sumário**, que fica em **Referências** (e não em Inserir). Outra é a **mala direta**, em **Correspondências**. Itens do tipo “o sumário é atualizado automaticamente a cada edição” estão errados: é preciso mandar atualizar o sumário."
+  }
+ ],
+ "esquema": [
+  [
+   "Ação",
+   "Word (português)",
+   "Writer"
+  ],
+  [
+   "Negrito",
+   "Ctrl + N",
+   "Ctrl + B"
+  ],
+  [
+   "Sublinhado",
+   "Ctrl + S",
+   "Ctrl + U"
+  ],
+  [
+   "Salvar / Salvar como",
+   "Ctrl + B / F12",
+   "Ctrl + S / Ctrl + Shift + S"
+  ],
+  [
+   "Novo / Abrir",
+   "Ctrl + O / Ctrl + A",
+   "Ctrl + N / Ctrl + O"
+  ],
+  [
+   "Selecionar tudo",
+   "Ctrl + T",
+   "Ctrl + A"
+  ],
+  [
+   "Alinhar esquerda / direita",
+   "Ctrl + Q / Ctrl + G",
+   "Ctrl + L / Ctrl + R"
+  ],
+  [
+   "Localizar / Substituir",
+   "Ctrl + L / Ctrl + U",
+   "Ctrl + F / Ctrl + H"
+  ],
+  [
+   "Iguais nos dois",
+   "Ctrl + I, E, J, P; Ctrl + Enter; F7",
+   "Ctrl + I, E, J, P; Ctrl + Enter; F7"
+  ],
+  [
+   "Formato padrão",
+   ".docx (modelo .dotx)",
+   ".odt (modelo .ott)"
+  ]
+ ],
+ "pegadinhas": [
+  "Aplicar ao Word em português os atalhos do Writer (ou do Word em inglês): Ctrl + B no Word salva, não deixa em negrito.",
+  "Achar que **Ctrl + A** seleciona tudo no Word em português: ali ele abre; selecionar tudo é Ctrl + T.",
+  "Dizer que o **sumário** fica na guia Inserir: ele está em Referências.",
+  "Confundir quebra de **página** com quebra de **seção**.",
+  "Dizer que o formato padrão do Writer é .docx: é .odt."
+ ],
+ "pontos": [
+  "Word salva em .docx; Writer em .odt",
+  "Word em português: Ctrl + N negrito, Ctrl + S sublinhado, Ctrl + B salvar",
+  "Writer: Ctrl + B negrito, Ctrl + U sublinhado, Ctrl + S salvar",
+  "Iguais: Ctrl + I, Ctrl + E, Ctrl + J, Ctrl + P, Ctrl + Enter e F7",
+  "Sumário: guia Referências e exige estilos de título",
+  "Quebra de seção permite mudar a formatação de parte do documento"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "O formato padrão de documento do LibreOffice Writer é:",
+   "alts": [
+    ".docx",
+    ".odt",
+    ".txt",
+    ".pdf"
+   ],
+   "ans": "B",
+   "exp": "O Writer usa o formato aberto ODF, com extensão .odt."
+  },
+  {
+   "q": "No Word em português, o atalho para salvar é:",
+   "alts": [
+    "Ctrl + S",
+    "Ctrl + B",
+    "Ctrl + G",
+    "F7"
+   ],
+   "ans": "B",
+   "exp": "Ctrl + B salva; Ctrl + S sublinha."
+  },
+  {
+   "q": "No Writer, o atalho para negrito é:",
+   "alts": [
+    "Ctrl + N",
+    "Ctrl + G",
+    "Ctrl + B",
+    "Ctrl + T"
+   ],
+   "ans": "C",
+   "exp": "Ctrl + B (*bold*)."
+  },
+  {
+   "q": "Qual atalho faz a mesma coisa no Word em português e no Writer?",
+   "alts": [
+    "Ctrl + S",
+    "Ctrl + B",
+    "Ctrl + A",
+    "Ctrl + J"
+   ],
+   "ans": "D",
+   "exp": "Ctrl + J justifica o texto nos dois."
+  },
+  {
+   "q": "No Word, o recurso Sumário fica na guia:",
+   "alts": [
+    "Referências",
+    "Layout",
+    "Inserir",
+    "Revisão"
+   ],
+   "ans": "A",
+   "exp": "Sumário, notas de rodapé e legendas estão em Referências."
+  },
+  {
+   "q": "Para colocar só uma página na orientação paisagem, usa-se:",
+   "alts": [
+    "quebra de página",
+    "quebra de seção",
+    "quebra de linha",
+    "mala direta"
+   ],
+   "ans": "B",
+   "exp": "A quebra de seção permite formatação diferente em cada parte."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "(Estilo FCC) Um servidor, usando o Microsoft Word em português, selecionou um parágrafo e pressionou Ctrl + S. O efeito foi:",
+   "alts": [
+    "salvar o documento",
+    "sublinhar o parágrafo",
+    "abrir a janela Salvar como",
+    "selecionar todo o texto",
+    "substituir o parágrafo"
+   ],
+   "ans": "B",
+   "exp": "No Word em português, Ctrl + S aplica sublinhado. Salvar é Ctrl + B, e Salvar como é F12."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Cebraspe adaptado) No LibreOffice Writer, a combinação de teclas que abre a ferramenta Localizar e substituir é:",
+   "alts": [
+    "Ctrl + L",
+    "Ctrl + U",
+    "Ctrl + H",
+    "Ctrl + R",
+    "Ctrl + T"
+   ],
+   "ans": "C",
+   "exp": "No Writer, Ctrl + H abre Localizar e substituir. Ctrl + L e Ctrl + R alinham à esquerda e à direita; Ctrl + U sublinha."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Vunesp) No Word em português, para selecionar todo o conteúdo do documento e, em seguida, justificá-lo, usam-se, respectivamente:",
+   "alts": [
+    "Ctrl + A e Ctrl + J",
+    "Ctrl + T e Ctrl + J",
+    "Ctrl + T e Ctrl + E",
+    "Ctrl + A e Ctrl + E",
+    "Ctrl + S e Ctrl + J"
+   ],
+   "ans": "B",
+   "exp": "Ctrl + T seleciona tudo e Ctrl + J justifica. Ctrl + E centraliza; Ctrl + A abre um documento."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo FGV) Um assistente precisa produzir um relatório em que apenas os anexos fiquem em orientação paisagem, com cabeçalho diferente. O recurso adequado do Word é:",
+   "alts": [
+    "quebra de página",
+    "quebra de coluna",
+    "quebra de seção",
+    "estilo Título 1",
+    "controlar alterações"
+   ],
+   "ans": "C",
+   "exp": "A quebra de seção divide o documento em partes com orientação, margens e cabeçalhos próprios."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Cesgranrio) Para inserir um sumário automático no Word, é necessário que os títulos do documento:",
+   "alts": [
+    "estejam em negrito",
+    "estejam em caixa alta",
+    "tenham numeração manual",
+    "estejam centralizados",
+    "usem estilos de título"
+   ],
+   "ans": "E",
+   "exp": "O sumário automático é montado a partir dos estilos de título (Título 1, Título 2...). Formatação manual não é reconhecida."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo FCC) Um documento criado no LibreOffice Writer e salvo no formato padrão do programa terá a extensão:",
+   "alts": [
+    ".doc",
+    ".docx",
+    ".odt",
+    ".ods",
+    ".rtf"
+   ],
+   "ans": "C",
+   "exp": ".odt é o documento de texto do OpenDocument. .ods é planilha (Calc)."
+  },
+  {
+   "tipo": "ce",
+   "q": "(Estilo Cebraspe) No LibreOffice Writer, a combinação Ctrl + Enter insere uma quebra de página manual, assim como no Microsoft Word.",
+   "ans": "C",
+   "exp": "Ctrl + Enter é um dos atalhos que funcionam igual nos dois programas."
+  },
+  {
+   "tipo": "ce",
+   "q": "(Estilo Cebraspe) No Microsoft Word, o recurso mala direta, usado para gerar várias cartas personalizadas a partir de uma lista, está localizado na guia Revisão.",
+   "ans": "E",
+   "exp": "A mala direta fica na guia Correspondências. A guia Revisão reúne ortografia, comentários e controle de alterações."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Negrito: Word (PT) x Writer?",
+   "b": "Word: Ctrl + N. Writer: Ctrl + B."
+  },
+  {
+   "f": "Salvar: Word (PT) x Writer?",
+   "b": "Word: Ctrl + B (Salvar como: F12). Writer: Ctrl + S (Salvar como: Ctrl + Shift + S)."
+  },
+  {
+   "f": "Selecionar tudo: Word (PT) x Writer?",
+   "b": "Word: Ctrl + T. Writer: Ctrl + A."
+  },
+  {
+   "f": "Formato padrão do Word e do Writer?",
+   "b": "Word: .docx. Writer: .odt."
+  },
+  {
+   "f": "Em que guia do Word fica o Sumário?",
+   "b": "Referências (e depende dos estilos de título)."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "LibreOffice Ajuda – Teclas de atalho do LibreOffice Writer",
+   "url": "https://help.libreoffice.org/latest/pt/text/swriter/04/01020000.html"
+  },
+  {
+   "titulo": "Microsoft Suporte – Atalhos de teclado do Word",
+   "url": "https://support.microsoft.com/pt-BR/Accessibility/word/keyboard-shortcuts-in-word"
+  },
+  {
+   "titulo": "Qconcursos – Resumo: editor de textos Microsoft Word e Writer",
+   "url": "https://www.qconcursos.com/resumos/editor-de-textos-microsoft-word-e-broffice-org-writer"
+  },
+  {
+   "titulo": "Nova Concursos – Informática para concursos: Word",
+   "url": "https://www.novaconcursos.com.br/portal/artigos/informatica-para-concursos-tudo-o-que-voce-precisa-saber-sobre-word/"
+  },
+  {
+   "titulo": "Quero Bolsa – Qual é o atalho para selecionar tudo no Word",
+   "url": "https://querobolsa.com.br/revista/qual-e-o-atalho-para-selecionar-tudo-no-word"
+  }
+ ]
+}

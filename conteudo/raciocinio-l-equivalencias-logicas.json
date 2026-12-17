@@ -1,0 +1,408 @@
+{
+ "nome": "Equivalências lógicas",
+ "materia": "raciocinio-logico",
+ "nivel": "medio",
+ "id": "raciocinio-l-equivalencias-logicas",
+ "atualizado": "2026-12-17",
+ "autor": "Claude",
+ "objetivos": [
+  "Reconhecer quando duas proposições dizem a mesma coisa",
+  "Aplicar a contrapositiva e a troca do “se... então” pelo “ou”",
+  "Não confundir equivalência com recíproca, inversa ou negação"
+ ],
+ "preTeste": {
+  "q": "Uma proposição equivalente a “Se Pedro é aprovado, então ele comemora” é:",
+  "alts": [
+   "Se Pedro comemora, então ele é aprovado.",
+   "Se Pedro não é aprovado, então ele não comemora.",
+   "Se Pedro não comemora, então ele não é aprovado.",
+   "Pedro é aprovado e não comemora.",
+   "Pedro é aprovado ou comemora."
+  ],
+  "ans": "C",
+  "exp": "É a contrapositiva: inverte a ordem e nega as duas partes (p → q ≡ ~q → ~p). A alternativa A é a recíproca, B é a inversa (nenhuma equivale), D é a negação e E troca o conectivo sem negar a primeira."
+ },
+ "abertura": "Equivalência lógica é um dos assuntos mais cobrados de Raciocínio Lógico. O formato quase não muda: a banca dá uma frase e pergunta qual alternativa “é equivalente” a ela. Quem sabe três ou quatro transformações resolve a maioria das questões em segundos. Quem não sabe cai na alternativa que “parece” igual.\n\nNesta aula você vai entender o que significa ser equivalente, aprender as duas equivalências da condicional (as campeãs de prova), ver as do bicondicional e as Leis de De Morgan, e treinar para não confundir equivalência com recíproca, inversa e negação.",
+ "topicos": [
+  {
+   "h": "O que é ser equivalente",
+   "curto": "Conceito",
+   "conceito": "Duas proposições são **equivalentes** (símbolo ≡ ou ⇔) quando têm **exatamente a mesma tabela-verdade**: em toda combinação de valores, uma é verdadeira se e somente se a outra também é. Elas dizem a mesma coisa com palavras diferentes.\n\nNão confunda com **negação**. A negação tem a tabela **oposta**: onde a original é V, a negação é F. Equivalência mantém o valor; negação inverte.\n\n==Na dúvida, monte a tabela-verdade das duas: se as colunas finais forem idênticas, são equivalentes.== É o teste definitivo, e funciona até quando você esqueceu a regra.",
+   "exemplos": [
+    {
+     "f": "p → q e ~p ∨ q",
+     "nota": "Linhas (p, q): VV → V e V; VF → F e F; FV → V e V; FF → V e V. Colunas iguais: **equivalentes**.",
+     "ok": true
+    },
+    {
+     "f": "p → q e q → p",
+     "nota": "Na linha p = V, q = F: p → q é F, mas q → p é V. Colunas diferentes: **não** são equivalentes.",
+     "ok": false
+    },
+    {
+     "f": "~(~p) ≡ p",
+     "nota": "Dupla negação: “não é verdade que não choveu” = “choveu”."
+    }
+   ],
+   "naProva": "Em itens do Cebraspe (“a proposição X é equivalente a Y”), se nenhuma regra decorada resolver, monte a tabela. Com duas proposições simples são só 4 linhas. FGV e FCC costumam colocar a **negação** entre as alternativas de uma questão de equivalência, justamente para pegar quem confunde as duas ideias."
+  },
+  {
+   "h": "Condicional: contrapositiva",
+   "curto": "Contrapositiva",
+   "conceito": "A condicional **p → q** (“se p, então q”) só é falsa quando p é verdadeira e q é falsa. Pense em “se chove, a rua molha”: se a rua **não** está molhada, com certeza **não** choveu. Isso é a contrapositiva.\n\n==p → q ≡ ~q → ~p: inverte a ordem e nega as duas partes.==\n\nAgora o cuidado: a **recíproca** (q → p, só inverte) e a **inversa** (~p → ~q, só nega) **não** são equivalentes à original. A rua pode estar molhada porque alguém lavou a calçada, sem chuva nenhuma. Por isso “se a rua molhou, choveu” não decorre de “se chove, a rua molha”.",
+   "exemplos": [
+    {
+     "f": "“Se Ana é servidora, então ela é concursada.” ≡ “Se Ana não é concursada, então ela não é servidora.”",
+     "nota": "Contrapositiva: inverteu e negou as duas.",
+     "ok": true
+    },
+    {
+     "f": "“Se Ana é concursada, então ela é servidora.”",
+     "nota": "Recíproca: só inverteu. **Não** é equivalente.",
+     "ok": false
+    },
+    {
+     "f": "“Se Ana não é servidora, então ela não é concursada.”",
+     "nota": "Inversa: só negou. **Não** é equivalente.",
+     "ok": false
+    }
+   ],
+   "naProva": "A recíproca e a inversa são as alternativas-armadilha mais comuns. Quando a alternativa mantiver o “se... então”, confira as duas coisas ao mesmo tempo: **a ordem foi invertida?** e **as duas partes foram negadas?** Só vale se as duas respostas forem sim."
+  },
+  {
+   "h": "Condicional virando “ou” (e vice-versa)",
+   "curto": "Se → ou",
+   "conceito": "A segunda equivalência da condicional troca o conectivo: ==p → q ≡ ~p ∨ q: nega a primeira, troca por “ou” e mantém a segunda==. Um macete muito usado nos cursinhos é **“NeYMa”**: **Ne**ga a primeira, troca pelo **Y** (ou), **Ma**ntém a segunda.\n\nPor que funciona? A condicional só é falsa quando p é V e q é F. A disjunção ~p ∨ q também só é falsa quando ~p é F (ou seja, p é V) e q é F. Mesma situação, mesma tabela.\n\nO caminho inverso também cai muito: **p ∨ q ≡ ~p → q**. Para transformar um “ou” em “se... então”, negue a primeira parte e mantenha a segunda.",
+   "exemplos": [
+    {
+     "f": "“Se estudo, então passo.” ≡ “Não estudo ou passo.”",
+     "nota": "Negou a primeira, trocou por “ou”, manteve a segunda.",
+     "ok": true
+    },
+    {
+     "f": "“Marcelo é inocente ou Alice é culpada.” ≡ “Se Marcelo não é inocente, então Alice é culpada.”",
+     "nota": "Do “ou” para o “se”: nega a primeira e mantém a segunda (formato já cobrado pela Vunesp).",
+     "ok": true
+    },
+    {
+     "f": "“Se estudo, então passo.” ≡ “Estudo ou passo.”",
+     "nota": "Errado: faltou negar a primeira parte.",
+     "ok": false
+    }
+   ],
+   "naProva": "As questões costumam oferecer a contrapositiva **e** a forma com “ou” em alternativas diferentes, e só uma delas está escrita certo. Outras vezes a banca escreve a forma com “ou” começando pela segunda parte (q ∨ ~p): está certo também, porque o “ou” é comutativo. Atenção: em português, palavras como **quando, sempre que, caso** e **toda vez que** também indicam condicional."
+  },
+  {
+   "h": "Bicondicional e Leis de De Morgan",
+   "curto": "Bicondicional",
+   "conceito": "O **bicondicional** p ↔ q (“p se e somente se q”) é verdadeiro quando as duas partes têm o **mesmo valor**. Ele equivale a duas condicionais juntas: **p ↔ q ≡ (p → q) ∧ (q → p)**. Também vale **p ↔ q ≡ ~p ↔ ~q** (negar as duas não muda nada, porque continuam com valores iguais entre si) e p ↔ q ≡ (p ∧ q) ∨ (~p ∧ ~q).\n\nAs **Leis de De Morgan** mostram como negar “e” e “ou”: ==~(p ∧ q) ≡ ~p ∨ ~q e ~(p ∨ q) ≡ ~p ∧ ~q: nega as partes e troca o conectivo==. Elas aparecem tanto em questões de negação quanto em questões de equivalência com “não é verdade que...”.\n\nOutras equivalências úteis: comutativa (p ∧ q ≡ q ∧ p; p ∨ q ≡ q ∨ p) e distributiva (p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)).",
+   "exemplos": [
+    {
+     "f": "“Passo se e somente se estudo.” ≡ “Se passo, estudo, e se estudo, passo.”",
+     "nota": "Bicondicional = condicional nos dois sentidos."
+    },
+    {
+     "f": "“Passo se e somente se estudo.” ≡ “Não passo se e somente se não estudo.”",
+     "nota": "Negar as duas partes do bicondicional mantém a equivalência.",
+     "ok": true
+    },
+    {
+     "f": "“Não é verdade que Ana é alta e magra.” ≡ “Ana não é alta ou não é magra.”",
+     "nota": "De Morgan: negou as partes e trocou “e” por “ou”.",
+     "ok": true
+    },
+    {
+     "f": "“Não é verdade que Ana é alta e magra.” ≡ “Ana não é alta e não é magra.”",
+     "nota": "Errado: faltou trocar o conectivo.",
+     "ok": false
+    }
+   ],
+   "naProva": "Repare no contraste: na **condicional**, negar as duas partes sem inverter (inversa) **não** dá equivalência; no **bicondicional**, dá. As bancas exploram exatamente essa diferença. Em De Morgan, o erro clássico é negar as partes e esquecer de trocar o conectivo."
+  }
+ ],
+ "esquema": [
+  [
+   "Proposição",
+   "Equivalente a",
+   "Macete"
+  ],
+  [
+   "p → q",
+   "~q → ~p",
+   "Inverte e nega as duas"
+  ],
+  [
+   "p → q",
+   "~p ∨ q",
+   "NeYMa: nega, troca por “ou”, mantém"
+  ],
+  [
+   "p ∨ q",
+   "~p → q",
+   "Nega a 1ª, vira “se... então”"
+  ],
+  [
+   "p ↔ q",
+   "(p → q) ∧ (q → p)",
+   "Condicional nos dois sentidos"
+  ],
+  [
+   "p ↔ q",
+   "~p ↔ ~q",
+   "Nega as duas e continua igual"
+  ],
+  [
+   "~(p ∧ q)",
+   "~p ∨ ~q",
+   "Nega as partes, troca “e” por “ou”"
+  ],
+  [
+   "~(p ∨ q)",
+   "~p ∧ ~q",
+   "Nega as partes, troca “ou” por “e”"
+  ],
+  [
+   "q → p (recíproca)",
+   "NÃO equivale a p → q",
+   "Armadilha"
+  ]
+ ],
+ "pegadinhas": [
+  "Achar que a **recíproca** (q → p) ou a **inversa** (~p → ~q) equivale a p → q.",
+  "Escrever p → q como “p ou q”, esquecendo de negar a primeira parte.",
+  "Confundir equivalência (mesmo valor) com **negação** (valor oposto).",
+  "Em De Morgan, negar as partes e esquecer de trocar o conectivo.",
+  "Esquecer que “quando”, “sempre que” e “caso” também são condicionais."
+ ],
+ "pontos": [
+  "Equivalentes têm a mesma tabela-verdade",
+  "p → q ≡ ~q → ~p (contrapositiva)",
+  "p → q ≡ ~p ∨ q (NeYMa)",
+  "Recíproca e inversa não são equivalentes",
+  "p ↔ q ≡ (p → q) ∧ (q → p)",
+  "De Morgan: nega as partes e troca e/ou"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Escreva a contrapositiva de “Se o processo está completo, então ele é arquivado”.",
+   "exp": "Inverta a ordem: “ele é arquivado” vem primeiro.\n\nNegue as duas partes: “não é arquivado” e “não está completo”.\n\nResposta: **“Se o processo não é arquivado, então ele não está completo.”**"
+  },
+  {
+   "t": "(Fácil) Reescreva com “ou”: “Se o servidor atrasa, então perde o bônus”.",
+   "exp": "Nega a primeira: “o servidor não atrasa”.\n\nTroca por “ou” e mantém a segunda: “perde o bônus”.\n\nResposta: **“O servidor não atrasa ou perde o bônus.”**"
+  },
+  {
+   "t": "(Médio) Transforme em condicional: “Carla viaja ou Bruno trabalha”.",
+   "exp": "Use p ∨ q ≡ ~p → q.\n\nNegue a primeira (“Carla não viaja”) e mantenha a segunda.\n\nResposta: **“Se Carla não viaja, então Bruno trabalha.”** Também vale começar pela outra parte: “Se Bruno não trabalha, então Carla viaja”."
+  },
+  {
+   "t": "(Médio) Verifique pela tabela se ~(p ∨ q) e ~p ∧ ~q são equivalentes.",
+   "exp": "VV: p ∨ q = V → negação F; ~p ∧ ~q = F ∧ F = F.\n\nVF: p ∨ q = V → F; ~p ∧ ~q = F ∧ V = F.\n\nFV: p ∨ q = V → F; ~p ∧ ~q = V ∧ F = F.\n\nFF: p ∨ q = F → V; ~p ∧ ~q = V ∧ V = V.\n\nColunas iguais (F, F, F, V): **são equivalentes** (Lei de De Morgan)."
+  },
+  {
+   "t": "(Banca) Qual é equivalente a “Se não chove, então vou à praia”?",
+   "exp": "Contrapositiva: inverte e nega → “Se não vou à praia, então chove”.\n\nForma com “ou”: nega a primeira (“não chove” vira “chove”) e mantém a segunda → “Chove ou vou à praia”.\n\nAs duas estão corretas. Repare na dupla negação: negar “não chove” dá “chove”."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Duas proposições são equivalentes quando:",
+   "alts": [
+    "têm os mesmos conectivos",
+    "uma é a negação da outra",
+    "têm a mesma tabela-verdade",
+    "têm as mesmas proposições simples"
+   ],
+   "ans": "C",
+   "exp": "Equivalência é ter o mesmo valor lógico em todas as linhas."
+  },
+  {
+   "q": "A contrapositiva de p → q é:",
+   "alts": [
+    "q → p",
+    "~q → ~p",
+    "~p → ~q",
+    "p ∧ ~q"
+   ],
+   "ans": "B",
+   "exp": "Inverte a ordem e nega as duas partes."
+  },
+  {
+   "q": "p → q é equivalente a:",
+   "alts": [
+    "p ∨ q",
+    "~p ∧ q",
+    "p ∨ ~q",
+    "~p ∨ q"
+   ],
+   "ans": "D",
+   "exp": "Nega a primeira, troca por “ou” e mantém a segunda."
+  },
+  {
+   "q": "A recíproca de “Se faço a prova, fico nervoso” é:",
+   "alts": [
+    "equivalente à original",
+    "“Se fico nervoso, faço a prova” e não é equivalente",
+    "“Se não fico nervoso, não faço a prova”",
+    "a negação da original"
+   ],
+   "ans": "B",
+   "exp": "A recíproca só inverte a ordem e não equivale à original."
+  },
+  {
+   "q": "p ↔ q é equivalente a:",
+   "alts": [
+    "~p ∨ q",
+    "(p → q) ∨ (q → p)",
+    "p ∧ q",
+    "(p → q) ∧ (q → p)"
+   ],
+   "ans": "D",
+   "exp": "O bicondicional é a condicional nos dois sentidos, ligadas por “e”."
+  },
+  {
+   "q": "~(p ∧ q) é equivalente a:",
+   "alts": [
+    "~p ∨ ~q",
+    "~p ∧ ~q",
+    "p ∨ q",
+    "~p → ~q"
+   ],
+   "ans": "A",
+   "exp": "De Morgan: nega as partes e troca “e” por “ou”."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "(Estilo FCC) Uma afirmação equivalente a “Se o relatório foi aprovado, então a verba foi liberada” é:",
+   "alts": [
+    "Se a verba foi liberada, então o relatório foi aprovado.",
+    "Se o relatório não foi aprovado, então a verba não foi liberada.",
+    "O relatório foi aprovado e a verba não foi liberada.",
+    "Se a verba não foi liberada, então o relatório não foi aprovado.",
+    "O relatório foi aprovado ou a verba foi liberada."
+   ],
+   "ans": "D",
+   "exp": "Contrapositiva: inverte e nega. A é recíproca, B é inversa, C é a negação e E esqueceu de negar a primeira parte."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Vunesp) Uma afirmação equivalente a “Lucas é aprovado ou Rita não é nomeada” é:",
+   "alts": [
+    "Se Lucas é aprovado, então Rita não é nomeada.",
+    "Se Lucas não é aprovado, então Rita não é nomeada.",
+    "Se Rita não é nomeada, então Lucas é aprovado.",
+    "Lucas não é aprovado e Rita é nomeada.",
+    "Se Lucas não é aprovado, então Rita é nomeada."
+   ],
+   "ans": "B",
+   "exp": "p ∨ q ≡ ~p → q: nega a primeira (“Lucas não é aprovado”) e mantém a segunda (“Rita não é nomeada”)."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo FGV) Considere: “Se Júlia não estuda, então ela não passa”. Uma frase logicamente equivalente é:",
+   "alts": [
+    "Se Júlia estuda, então ela passa.",
+    "Júlia estuda ou não passa.",
+    "Júlia não estuda ou passa.",
+    "Se Júlia passa, então ela não estuda.",
+    "Júlia não estuda e não passa."
+   ],
+   "ans": "B",
+   "exp": "NeYMa: nega a primeira (“não estuda” vira “estuda”), troca por “ou” e mantém a segunda (“não passa”). A alternativa A é a inversa, que não é equivalente."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Cesgranrio) A proposição “Não é verdade que o sistema está lento ou fora do ar” equivale a:",
+   "alts": [
+    "O sistema não está lento ou não está fora do ar.",
+    "Se o sistema está lento, então está fora do ar.",
+    "O sistema está lento e fora do ar.",
+    "O sistema não está lento e não está fora do ar.",
+    "O sistema está lento ou não está fora do ar."
+   ],
+   "ans": "D",
+   "exp": "De Morgan: ~(p ∨ q) ≡ ~p ∧ ~q. Nega as partes e troca “ou” por “e”."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo FCC) “Fico em casa se e somente se chove” é equivalente a:",
+   "alts": [
+    "Se chove, fico em casa.",
+    "Fico em casa ou chove.",
+    "Não fico em casa se e somente se não chove.",
+    "Fico em casa e chove.",
+    "Se fico em casa, não chove."
+   ],
+   "ans": "C",
+   "exp": "p ↔ q ≡ ~p ↔ ~q. A alternativa A é só uma das metades do bicondicional, que não basta."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Vunesp) Qual das proposições abaixo NÃO é equivalente a “Se a obra atrasa, a multa é aplicada”?",
+   "alts": [
+    "Se a multa não é aplicada, a obra não atrasa.",
+    "A obra não atrasa ou a multa é aplicada.",
+    "A multa é aplicada ou a obra não atrasa.",
+    "Se a multa é aplicada, a obra atrasa.",
+    "Não ocorre de a obra atrasar e a multa não ser aplicada."
+   ],
+   "ans": "D",
+   "exp": "D é a recíproca. A é a contrapositiva; B e C são a forma com “ou” (em qualquer ordem); E nega “p ∧ ~q”, que é justamente a negação da condicional; negar a negação devolve a original: ~(p ∧ ~q) ≡ p → q."
+  },
+  {
+   "tipo": "ce",
+   "q": "(Estilo Cebraspe) A proposição “Se o candidato é aprovado, então é nomeado” é equivalente a “Se o candidato não é aprovado, então não é nomeado”.",
+   "ans": "E",
+   "exp": "Essa é a inversa (~p → ~q), que não é equivalente. Na linha p = F e q = V, a original é V e a inversa é F."
+  },
+  {
+   "tipo": "ce",
+   "q": "(Estilo Cebraspe) A proposição “Se Paulo é fiscal, então Paulo é concursado” é equivalente a “Paulo não é fiscal ou Paulo é concursado”.",
+   "ans": "C",
+   "exp": "p → q ≡ ~p ∨ q: negou a primeira, trocou por “ou” e manteve a segunda."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Contrapositiva de p → q?",
+   "b": "~q → ~p (inverte e nega as duas)."
+  },
+  {
+   "f": "p → q com “ou”?",
+   "b": "~p ∨ q (NeYMa: nega a 1ª, troca por ou, mantém a 2ª)."
+  },
+  {
+   "f": "p ∨ q como condicional?",
+   "b": "~p → q."
+  },
+  {
+   "f": "A recíproca (q → p) equivale a p → q?",
+   "b": "Não. Nem a inversa (~p → ~q)."
+  },
+  {
+   "f": "~(p ∨ q) equivale a quê?",
+   "b": "~p ∧ ~q (De Morgan)."
+  },
+  {
+   "f": "p ↔ q equivale a quê?",
+   "b": "(p → q) ∧ (q → p), e também ~p ↔ ~q."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Equivalências lógicas",
+   "url": "https://www.estrategiaconcursos.com.br/blog/equivalencias-logicas/"
+  },
+  {
+   "titulo": "Gran Cursos – Equivalência lógica: regras e conectivos explicados",
+   "url": "https://blog.grancursosonline.com.br/equivalencia-logica/"
+  },
+  {
+   "titulo": "Direção Concursos – Entendendo a equivalência lógica",
+   "url": "https://www.direcaoconcursos.com.br/artigos/entendendo-a-equivalencia-logica"
+  }
+ ]
+}

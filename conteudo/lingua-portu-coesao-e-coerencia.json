@@ -1,0 +1,394 @@
+{
+ "nome": "Coesão e coerência",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-coesao-e-coerencia",
+ "atualizado": "2026-12-17",
+ "autor": "Claude",
+ "objetivos": [
+  "Diferenciar coesão de coerência",
+  "Identificar a quem um pronome ou expressão se refere",
+  "Trocar conectivos sem mudar o sentido do texto"
+ ],
+ "preTeste": {
+  "q": "No trecho “O servidor entregou o relatório no prazo; **por isso**, foi elogiado pela chefia”, a expressão destacada pode ser substituída, sem alterar o sentido, por:",
+  "alts": [
+   "entretanto",
+   "embora",
+   "portanto",
+   "porque",
+   "à medida que"
+  ],
+  "ans": "C",
+  "exp": "“Por isso” introduz a consequência (conclusão) do fato anterior. “Portanto” tem o mesmo valor. “Entretanto” é oposição, “embora” é concessão, “porque” é causa e “à medida que” é proporção."
+ },
+ "abertura": "Coesão e coerência estão por trás de boa parte das questões de interpretação. Quando a banca pergunta “a quem se refere o pronome *ele*?” ou “qual conectivo pode substituir *contudo* sem mudar o sentido?”, ela está cobrando exatamente isso. Cebraspe, FGV, FCC e Vunesp cobram esse assunto em praticamente toda prova de Português.\n\nNesta aula vamos separar bem as duas ideias. Primeiro a coesão, com seus dois braços (a referência e a sequência). Depois a coerência, que é o sentido do todo. No fim, você vai ver por que um texto pode ser bem amarrado e, mesmo assim, não fazer sentido nenhum.",
+ "topicos": [
+  {
+   "h": "Coesão x coerência: a diferença",
+   "curto": "Diferença",
+   "conceito": "Pense no texto como uma casa. A **coesão** são os pregos, as dobradiças e o cimento: as palavras que ligam uma parte à outra (pronomes, conjunções, sinônimos). Ela aparece na **superfície** do texto e dá para apontar com o dedo.\n\nA **coerência** é a casa ficar em pé: as ideias combinam entre si, não se contradizem e fazem sentido com o que sabemos do mundo. Ela está no **sentido**, não em uma palavra específica.\n\nA regra central é esta: ==coesão é a ligação entre as partes; coerência é o sentido do todo==. Por isso uma não garante a outra. Um texto cheio de conectivos pode ser absurdo, e um texto sem conectivos pode ser perfeitamente claro.",
+   "exemplos": [
+    {
+     "f": "Cheguei cedo. Abri a sala. Liguei o computador. Comecei o trabalho.",
+     "nota": "Quase não há conectivos, mas a sequência faz todo o sentido: é coerente.",
+     "ok": true
+    },
+    {
+     "f": "Ana estudou muito para a prova; **portanto**, decidiu pintar a cozinha de azul.",
+     "nota": "Há conectivo (coesão), mas a conclusão não decorre do que foi dito: falta coerência.",
+     "ok": false
+    },
+    {
+     "f": "Ele nunca sai de casa e todo dia corre no parque.",
+     "nota": "Contradição interna: as duas ideias não podem ser verdade ao mesmo tempo. O texto é incoerente.",
+     "ok": false
+    }
+   ],
+   "naProva": "Itens do Cebraspe costumam afirmar que “a presença de conectivos garante a coerência” ou que “coesão e coerência são a mesma coisa”. Os dois estão **errados**. Lembre-se: conectivo é ferramenta de coesão; sentido é coerência."
+  },
+  {
+   "h": "Coesão referencial: retomar e antecipar",
+   "curto": "Referencial",
+   "conceito": "A coesão referencial serve para **não repetir** palavras o tempo todo. Em vez de dizer “o diretor” cinco vezes, o autor usa *ele*, *o gestor*, *o qual*, *esse profissional*... Cada uma dessas formas aponta para o mesmo ser, chamado de **referente**.\n\nQuando a palavra retoma algo que já apareceu, temos **anáfora** (o mais comum). Quando ela antecipa algo que ainda vai aparecer, temos **catáfora**. Há também a **elipse**: o termo simplesmente some, porque o leitor consegue recuperá-lo pelo contexto.\n\nOs principais recursos são: pronomes (*ele, este, isso, o qual, cujo*), sinônimos e expressões equivalentes, palavras mais gerais (*o animal* para *o cachorro*) e a elipse. ==Para achar o referente, pergunte: “essa palavra está no lugar de quem?”== e teste a substituição.",
+   "exemplos": [
+    {
+     "f": "O ministro chegou atrasado. **Ele** pediu desculpas à imprensa.",
+     "nota": "Anáfora: *ele* retoma “o ministro”."
+    },
+    {
+     "f": "**Isto** é o que importa: estudar todos os dias.",
+     "nota": "Catáfora: *isto* antecipa “estudar todos os dias”, que vem depois."
+    },
+    {
+     "f": "Comprei um notebook novo. **O aparelho** é bem rápido.",
+     "nota": "Substituição por uma palavra de sentido mais geral: *o aparelho* retoma “notebook”."
+    },
+    {
+     "f": "João gosta de Português; Maria, de Matemática.",
+     "nota": "Elipse do verbo *gosta* na segunda oração. A vírgula marca o termo omitido."
+    }
+   ],
+   "naProva": "A pergunta clássica é “o termo *X* refere-se a...”. A banca coloca como alternativa a palavra **mais próxima**, que quase nunca é a resposta. Volte no texto, substitua o pronome pelo candidato e veja se a frase continua com o mesmo sentido. Atenção especial a *o qual/a qual* e *cujo*, que concordam com o referente e ajudam a achá-lo."
+  },
+  {
+   "h": "Coesão sequencial: os conectivos",
+   "curto": "Conectivos",
+   "conceito": "Os conectivos (conjunções, advérbios e locuções) mostram **que tipo de relação** existe entre duas ideias. Eles são as placas de trânsito do texto: avisam se vem uma soma, uma oposição, uma causa ou uma conclusão.\n\nOs grupos que mais caem:\n\n- **Adição:** e, além disso, também, não só... mas também\n- **Oposição:** mas, porém, contudo, todavia, entretanto, no entanto\n- **Concessão:** embora, ainda que, mesmo que, apesar de\n- **Causa:** porque, já que, visto que, uma vez que\n- **Conclusão:** portanto, logo, por isso, assim, pois (depois do verbo)\n- **Condição:** se, caso, desde que\n- **Finalidade:** para que, a fim de que\n\n==Na troca de conectivos, o que importa é manter a mesma relação de sentido==, e não achar uma palavra “parecida”. E cuidado: oposição e concessão parecem iguais, mas a estrutura da frase muda. *Mas* liga duas orações independentes; *embora* introduz uma oração subordinada e pede o verbo no subjuntivo.",
+   "exemplos": [
+    {
+     "f": "O prazo era curto, **mas** a equipe entregou. → O prazo era curto; **contudo**, a equipe entregou.",
+     "nota": "Troca correta: os dois são de oposição.",
+     "ok": true
+    },
+    {
+     "f": "O prazo era curto, **mas** a equipe entregou. → **Embora** o prazo fosse curto, a equipe entregou.",
+     "nota": "Também correto: virou concessão, mas a frase foi reescrita e o verbo foi para o subjuntivo (*fosse*).",
+     "ok": true
+    },
+    {
+     "f": "Choveu muito; **logo**, o evento foi adiado. → Choveu muito; **entretanto**, o evento foi adiado.",
+     "nota": "Errado: troca conclusão por oposição e muda o sentido.",
+     "ok": false
+    },
+    {
+     "f": "Ele faltou, **pois** estava doente. / Ele estudou; deve, **pois**, passar.",
+     "nota": "O mesmo *pois* é causa/explicação antes do verbo e conclusão quando vem depois dele, entre vírgulas."
+    }
+   ],
+   "naProva": "FGV e FCC adoram a pergunta “o conectivo *X* pode ser substituído, sem prejuízo do sentido, por...”. Classifique o original **antes** de olhar as alternativas. Depois elimine as que trazem outra relação. Se a alternativa troca *mas* por *embora*, confira se a frase reescrita ficou correta, porque a concessão exige outra construção."
+  },
+  {
+   "h": "Coerência: o sentido que se sustenta",
+   "curto": "Coerência",
+   "conceito": "Um texto é coerente quando o leitor consegue montar um sentido único e lógico a partir dele. Para isso, ele precisa respeitar alguns princípios:\n\n- **Não contradição:** uma parte não pode desmentir a outra.\n- **Continuidade:** o texto mantém o tema, sem saltos sem explicação.\n- **Progressão:** cada parte acrescenta algo novo, sem ficar repetindo a mesma ideia.\n- **Relação com o mundo:** os fatos precisam ser compatíveis com o que sabemos da realidade (ou com as regras do mundo criado, no caso de ficção).\n\nA coerência também depende do leitor: usamos nosso **conhecimento de mundo** e fazemos **inferências** para preencher o que o texto não diz. ==Coerência é sentido, e sentido não depende de uma palavra só, mas da lógica do conjunto.==",
+   "exemplos": [
+    {
+     "f": "Como estava de férias, foi ao escritório todos os dias para bater o ponto.",
+     "nota": "Incoerente: quem está de férias não bate ponto. A causa contradiz a consequência.",
+     "ok": false
+    },
+    {
+     "f": "Faltou luz no prédio. Os elevadores pararam e o atendimento foi suspenso.",
+     "nota": "Coerente: o leitor infere, pelo conhecimento de mundo, que os elevadores e o sistema dependem de energia.",
+     "ok": true
+    },
+    {
+     "f": "Há dez anos atrás o setor era menor.",
+     "nota": "Redundância: *há* já indica tempo passado. Prefira “há dez anos” ou “dez anos atrás”.",
+     "ok": false
+    }
+   ],
+   "naProva": "A coerência aparece em questões de **reescrita** (“a nova versão mantém o sentido e a correção?”), de **ordenação de parágrafos** e em itens que pedem para identificar a ideia que “contradiz” o texto. Ao reescrever, a banca muitas vezes troca a relação lógica sem que você perceba: leia a versão nova perguntando “isso ainda quer dizer a mesma coisa?”."
+  }
+ ],
+ "esquema": [
+  [
+   "Recurso",
+   "O que faz",
+   "Exemplo"
+  ],
+  [
+   "Anáfora",
+   "Retoma termo já dito",
+   "O juiz chegou. **Ele** abriu a sessão."
+  ],
+  [
+   "Catáfora",
+   "Antecipa termo que vem depois",
+   "**Isto** é certo: o prazo acabou."
+  ],
+  [
+   "Elipse",
+   "Omite termo recuperável",
+   "Eu fiquei; ela, não."
+  ],
+  [
+   "Substituição lexical",
+   "Troca por sinônimo ou termo geral",
+   "o cão → o animal"
+  ],
+  [
+   "Oposição",
+   "Contraria a expectativa",
+   "mas, porém, contudo, todavia"
+  ],
+  [
+   "Concessão",
+   "Admite um obstáculo que não impede",
+   "embora, ainda que, apesar de"
+  ],
+  [
+   "Causa / Conclusão",
+   "Motivo / consequência lógica",
+   "porque, já que / portanto, logo"
+  ],
+  [
+   "Coerência",
+   "Sentido lógico do todo",
+   "sem contradição, com progressão"
+  ]
+ ],
+ "pegadinhas": [
+  "Achar que o pronome se refere à palavra **mais próxima**: sempre teste a substituição.",
+  "Trocar conectivo de **oposição** por um de **conclusão** (ou o contrário) só porque os dois “ligam frases”.",
+  "Trocar *mas* por *embora* sem ajustar a frase: a concessão pede oração subordinada e verbo no subjuntivo.",
+  "Acreditar que um texto com muitos conectivos é, por isso, coerente.",
+  "Esquecer que o *pois* muda de valor conforme a posição: antes do verbo é causa/explicação; depois, entre vírgulas, é conclusão."
+ ],
+ "pontos": [
+  "Coesão é ligação; coerência é sentido",
+  "Anáfora retoma; catáfora antecipa",
+  "Elipse omite termo recuperável pelo contexto",
+  "Na troca de conectivos, mantenha a relação de sentido",
+  "Mas, porém, contudo, todavia, entretanto: oposição",
+  "Texto coeso pode ser incoerente"
+ ],
+ "exemplos": [
+  {
+   "t": "Identifique o referente: “Os candidatos aprovados receberam o edital de convocação, **cujas** regras foram explicadas na reunião.”",
+   "exp": "*Cujas* indica posse e concorda com a coisa possuída (“regras”). O possuidor é “o edital”: as regras são do edital. Portanto, o referente é **o edital de convocação**."
+  },
+  {
+   "t": "Reescreva sem mudar o sentido: “Apesar de o sistema estar lento, os pedidos foram registrados.”",
+   "exp": "*Apesar de* é concessão. Uma reescrita correta com oposição: “O sistema estava lento, **mas** os pedidos foram registrados.” Outra com concessão: “**Embora** o sistema estivesse lento, os pedidos foram registrados.”"
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "A diferença entre coesão e coerência é que:",
+   "alts": [
+    "coesão é o sentido e coerência é a ligação",
+    "coerência depende apenas dos conectivos",
+    "as duas são sinônimas",
+    "coesão é a ligação entre as partes e coerência é o sentido do todo"
+   ],
+   "ans": "D",
+   "exp": "Coesão está nos elementos que ligam o texto; coerência está na lógica do conjunto."
+  },
+  {
+   "q": "Em “**Isso** eu garanto: ninguém sairá prejudicado”, o pronome destacado:",
+   "alts": [
+    "antecipa o que vem depois (catáfora)",
+    "retoma um termo anterior (anáfora)",
+    "é uma elipse",
+    "não tem referente"
+   ],
+   "ans": "A",
+   "exp": "*Isso* aponta para “ninguém sairá prejudicado”, que aparece depois: catáfora."
+  },
+  {
+   "q": "Em “Eu levei o bolo; ela, os refrigerantes”, há:",
+   "alts": [
+    "catáfora",
+    "substituição por sinônimo",
+    "elipse do verbo",
+    "erro de coesão"
+   ],
+   "ans": "C",
+   "exp": "O verbo *levou* foi omitido na segunda oração, e a vírgula marca a omissão."
+  },
+  {
+   "q": "Qual conectivo mantém o sentido de “Estudou; **portanto**, passou”?",
+   "alts": [
+    "contudo",
+    "logo",
+    "embora",
+    "porque"
+   ],
+   "ans": "B",
+   "exp": "*Portanto* e *logo* são conclusivos."
+  },
+  {
+   "q": "Qual grupo reúne apenas conectivos de oposição?",
+   "alts": [
+    "se, caso, desde que",
+    "porque, pois, já que",
+    "embora, logo, assim",
+    "mas, porém, todavia"
+   ],
+   "ans": "D",
+   "exp": "*Mas, porém, todavia* (e contudo, entretanto, no entanto) indicam oposição."
+  },
+  {
+   "q": "“Mário odeia viajar, por isso passa todas as férias conhecendo países novos.” O problema do trecho é de:",
+   "alts": [
+    "concordância",
+    "coerência",
+    "ortografia",
+    "regência"
+   ],
+   "ans": "B",
+   "exp": "A consequência contradiz a causa: o texto tem conectivo, mas não faz sentido."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "(Estilo FGV) “A prefeitura ampliou o horário dos postos de saúde. **Contudo**, as filas continuaram longas.” O conectivo destacado pode ser substituído, sem alteração de sentido, por:",
+   "alts": [
+    "No entanto",
+    "Porque",
+    "Portanto",
+    "Assim",
+    "Desde que"
+   ],
+   "ans": "A",
+   "exp": "*Contudo* indica oposição, assim como *no entanto*. *Portanto* e *assim* são conclusão; *porque*, causa; *desde que*, condição."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo FCC) “Os técnicos revisaram os contratos e encontraram falhas graves. **Essas** irregularidades foram enviadas ao tribunal.” O termo “Essas irregularidades” retoma:",
+   "alts": [
+    "os técnicos",
+    "os contratos",
+    "a revisão",
+    "o tribunal",
+    "falhas graves"
+   ],
+   "ans": "E",
+   "exp": "“Irregularidades” é uma forma de retomar “falhas graves” sem repetir as palavras: coesão por substituição lexical (anáfora)."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Vunesp) Assinale a alternativa em que a reescrita de “O servidor estava cansado, mas concluiu a tarefa” mantém o sentido e a correção:",
+   "alts": [
+    "Como o servidor estava cansado, concluiu a tarefa.",
+    "Embora o servidor estivesse cansado, concluiu a tarefa.",
+    "O servidor estava cansado, portanto concluiu a tarefa.",
+    "Se o servidor estava cansado, concluiu a tarefa.",
+    "O servidor estava cansado porque concluiu a tarefa."
+   ],
+   "ans": "B",
+   "exp": "A relação original é de oposição; a concessiva com *embora* + subjuntivo mantém a ideia de que o cansaço não impediu a conclusão. As demais trocam por causa, conclusão ou condição."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo Cesgranrio) No trecho “O relatório foi entregue ontem. Nele, constam todos os gastos do trimestre”, a palavra “Nele” é um recurso de:",
+   "alts": [
+    "coesão sequencial de adição",
+    "coesão referencial anafórica",
+    "coesão referencial catafórica",
+    "elipse do sujeito",
+    "conclusão"
+   ],
+   "ans": "B",
+   "exp": "*Nele* (em + ele) retoma “o relatório”, que já foi dito: anáfora."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo FGV) Assinale o trecho que apresenta problema de COERÊNCIA:",
+   "alts": [
+    "Choveu forte e, por isso, a rua alagou.",
+    "Embora estivesse com sono, terminou o processo.",
+    "Como o voo foi cancelado, chegou mais cedo ao destino.",
+    "O setor cresceu; logo, contratou mais pessoas.",
+    "Saiu cedo para não pegar trânsito."
+   ],
+   "ans": "C",
+   "exp": "O cancelamento do voo não pode ser a causa de chegar mais cedo. Há conectivo de causa, mas a relação é absurda."
+  },
+  {
+   "tipo": "me",
+   "q": "(Estilo FCC) Em “Não só aumentou as vendas, **como também** reduziu os custos”, a expressão destacada estabelece relação de:",
+   "alts": [
+    "oposição",
+    "conclusão",
+    "causa",
+    "adição",
+    "concessão"
+   ],
+   "ans": "D",
+   "exp": "*Não só... como também* (ou *mas também*) soma duas informações: adição."
+  },
+  {
+   "tipo": "ce",
+   "q": "(Estilo Cebraspe) A presença de conectivos adequados entre as orações é condição suficiente para que um texto seja coerente.",
+   "ans": "E",
+   "exp": "Conectivos garantem coesão, não coerência. Um texto pode ter conectivos e ainda assim ser contraditório ou sem sentido."
+  },
+  {
+   "tipo": "ce",
+   "q": "(Estilo Cebraspe) Em “A comissão analisou os recursos e, após debatê-los, decidiu indeferi-los”, os pronomes oblíquos retomam o termo “os recursos”.",
+   "ans": "C",
+   "exp": "Nas duas ocorrências, *-los* substitui “os recursos”, evitando repetição: coesão referencial anafórica."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Qual a diferença entre coesão e coerência?",
+   "b": "Coesão: ligação entre as partes (pronomes, conectivos). Coerência: sentido lógico do todo."
+  },
+  {
+   "f": "O que é anáfora?",
+   "b": "Termo que retoma algo já dito. Ex.: “O juiz chegou. Ele...”"
+  },
+  {
+   "f": "O que é catáfora?",
+   "b": "Termo que antecipa algo que vem depois. Ex.: “Isto é certo: ...”"
+  },
+  {
+   "f": "Contudo, todavia, entretanto e no entanto indicam o quê?",
+   "b": "Oposição (adversidade), como *mas* e *porém*."
+  },
+  {
+   "f": "Um texto pode ser coeso e incoerente?",
+   "b": "Sim. Ter conectivos não garante que as ideias façam sentido."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Gran Cursos – Coesão e coerência: diferenças, exemplos e exercícios",
+   "url": "https://blog.grancursosonline.com.br/coesao-e-coerencia-diferencas-exemplos-e-exercicios/"
+  },
+  {
+   "titulo": "Concursos no Brasil – Coesão e coerência textual",
+   "url": "https://concursosnobrasil.com/escola/portugues/coesao-e-coerencia-textual.html"
+  },
+  {
+   "titulo": "Educa Mais Brasil – Coesão sequencial",
+   "url": "https://www.educamaisbrasil.com.br/enem/lingua-portuguesa/coesao-sequencial"
+  }
+ ]
+}

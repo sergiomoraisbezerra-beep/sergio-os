@@ -1,1 +1,18 @@
-{"updated": "2026-12-16", "aulas": ["lingua-portu-concordancia-verbal", "matematica-f-juros-simples", "raciocinio-l-proposicoes-e-conectivos", "lingua-portu-compreensao-e-interpretacao-de-textos", "matematica-operacoes-com-numeros-reais", "raciocinio-l-tabela-verdade", "informatica-windows-e-gerenciamento-de-arquivos", "lingua-portu-tipologia-e-generos-textuais"]}
+{
+ "updated": "2026-12-17",
+ "aulas": [
+  "lingua-portu-concordancia-verbal",
+  "matematica-f-juros-simples",
+  "raciocinio-l-proposicoes-e-conectivos",
+  "lingua-portu-compreensao-e-interpretacao-de-textos",
+  "matematica-operacoes-com-numeros-reais",
+  "raciocinio-l-tabela-verdade",
+  "informatica-windows-e-gerenciamento-de-arquivos",
+  "lingua-portu-tipologia-e-generos-textuais",
+  "lingua-portu-coesao-e-coerencia",
+  "matematica-fracoes-e-decimais",
+  "raciocinio-l-equivalencias-logicas",
+  "informatica-editor-de-texto-word-writer",
+  "lingua-portu-sentido-das-palavras-sinonimia-antonimia-polissemia"
+ ]
+}
