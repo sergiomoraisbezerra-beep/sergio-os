@@ -1,1 +1,782 @@
-{"updated":"","items":[]}
+{
+ "updated": "2026-12-17",
+ "items": [
+  {
+   "id": "receita-federal-2026",
+   "titulo": "Receita Federal: FGV contratada e edital de 146 vagas é iminente",
+   "resumo": "A FGV foi oficializada como banca para 30 vagas de Auditor-Fiscal e 116 de Analista-Tributário. O edital é esperado até o fim de dezembro, pois a autorização vence em 3 de janeiro.",
+   "orgao": "Receita Federal do Brasil",
+   "banca": "FGV",
+   "uf": "DF",
+   "esfera": "federal",
+   "area": [
+    "fiscal",
+    "contábil"
+   ],
+   "status": "banca definida",
+   "publicado": "2026-12-16",
+   "datas": {},
+   "vagas": 146,
+   "salario": "R$ 22.921,71 (auditor, vencimento)",
+   "escolaridade": "Superior",
+   "fonte": "Estratégia Concursos",
+   "url": "https://concursos.estrategia.com/portal/concurso-receita-federal/",
+   "tags": [
+    "federal",
+    "financeira"
+   ]
+  },
+  {
+   "id": "trt3-mg-2026",
+   "titulo": "TRT3 (MG): Órgão Especial autoriza novo concurso",
+   "resumo": "O tribunal aprovou em outubro a abertura de concurso para técnico e analista e criou grupo de trabalho. A banca deve ser contratada até março de 2027.",
+   "orgao": "Tribunal Regional do Trabalho da 3ª Região",
+   "banca": "",
+   "uf": "MG",
+   "esfera": "federal",
+   "area": [
+    "jurídica",
+    "administrativa"
+   ],
+   "status": "autorizado",
+   "publicado": "2026-12-14",
+   "datas": {},
+   "salario": "até R$ 16.040,85",
+   "escolaridade": "Superior",
+   "fonte": "Nova Concursos",
+   "url": "https://www.novaconcursos.com.br/portal/noticias/concursos-2026/",
+   "tags": [
+    "federal"
+   ]
+  },
+  {
+   "id": "cofen-2026",
+   "titulo": "Cofen: 450 vagas de nível superior com inscrições até 11/1",
+   "resumo": "O Conselho Federal de Enfermagem abriu concurso com 6 vagas imediatas e 444 de reserva em 13 cargos. As provas serão em 28 de fevereiro.",
+   "orgao": "Conselho Federal de Enfermagem (Cofen)",
+   "banca": "Quadrix",
+   "uf": "DF",
+   "esfera": "federal",
+   "area": [
+    "administrativa",
+    "saúde"
+   ],
+   "status": "inscrições abertas",
+   "publicado": "2026-12-14",
+   "datas": {
+    "edital": "2026-11-25",
+    "inscIni": "2026-11-26",
+    "inscFim": "2027-01-11",
+    "prova": "2027-02-28"
+   },
+   "vagas": 450,
+   "salario": "R$ 18.950,52",
+   "escolaridade": "Superior",
+   "fonte": "Nova Concursos",
+   "url": "https://www.novaconcursos.com.br/portal/noticias/concursos-2026/",
+   "tags": [
+    "federal"
+   ]
+  },
+  {
+   "id": "confef-2026",
+   "titulo": "Confef: 1.000 vagas com inscrições abertas até 11/1",
+   "resumo": "O Conselho Federal de Educação Física oferece 32 vagas imediatas e 968 de reserva em 18 cargos de nível médio, técnico e superior. A prova será em Brasília em 7 de março.",
+   "orgao": "Conselho Federal de Educação Física (Confef)",
+   "banca": "Quadrix",
+   "uf": "DF",
+   "esfera": "federal",
+   "area": [
+    "administrativa"
+   ],
+   "status": "inscrições abertas",
+   "publicado": "2026-12-14",
+   "datas": {
+    "edital": "2026-12-01",
+    "inscIni": "2026-12-02",
+    "inscFim": "2027-01-11",
+    "prova": "2027-03-07"
+   },
+   "vagas": 1000,
+   "salario": "até R$ 9.350",
+   "escolaridade": "Médio",
+   "fonte": "Nova Concursos",
+   "url": "https://www.novaconcursos.com.br/portal/noticias/concursos-2026/",
+   "tags": [
+    "federal"
+   ]
+  },
+  {
+   "id": "tj-pb-analista-2026",
+   "titulo": "TJ-PB: prova para analista (inclui Contabilidade) em 24 de janeiro",
+   "resumo": "O concurso oferece 50 vagas e cadastro de reserva para analista nas áreas de Direito, TI e Contabilidade. As inscrições já terminaram.",
+   "orgao": "Tribunal de Justiça da Paraíba",
+   "banca": "FGV",
+   "uf": "PB",
+   "esfera": "estadual",
+   "area": [
+    "jurídica",
+    "contábil",
+    "ti"
+   ],
+   "status": "inscrições encerradas",
+   "publicado": "2026-12-14",
+   "datas": {
+    "prova": "2027-01-24"
+   },
+   "vagas": 50,
+   "salario": "R$ 7.526,14 + auxílios",
+   "escolaridade": "Superior",
+   "fonte": "Nova Concursos",
+   "url": "https://www.novaconcursos.com.br/portal/noticias/concursos-2026/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "stc-ma-auditor-unificado",
+   "titulo": "Maranhão: TCE suspende concurso unificado que inclui auditor da STC",
+   "resumo": "O TCE-MA suspendeu em 11/12 os dois editais do concurso unificado, que inclui 20 vagas de auditor da Secretaria de Transparência e Controle. O governo diz que vai recorrer.",
+   "orgao": "Secretaria de Transparência e Controle do Maranhão",
+   "banca": "FCC",
+   "uf": "MA",
+   "esfera": "estadual",
+   "area": [
+    "controle",
+    "contábil"
+   ],
+   "status": "edital publicado",
+   "publicado": "2026-12-12",
+   "datas": {
+    "edital": "2026-11-17"
+   },
+   "vagas": 20,
+   "salario": "R$ 14.950,78",
+   "escolaridade": "Superior",
+   "fonte": "Folha Dirigida (Qconcursos)",
+   "url": "https://folha.qconcursos.com/n/concurso-unificado-ma-suspensao-edital-tce-2026",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "cgu-auditor-2026",
+   "titulo": "CGU: provas para Auditor Federal de Finanças e Controle aplicadas em 13/12",
+   "resumo": "As provas objetiva e discursiva da CGU ocorreram em 13 de dezembro, com 60 vagas imediatas. Os gabaritos preliminares saem nesta semana.",
+   "orgao": "Controladoria-Geral da União",
+   "banca": "Cebraspe",
+   "uf": "DF",
+   "esfera": "federal",
+   "area": [
+    "controle",
+    "financeira",
+    "ti"
+   ],
+   "status": "prova realizada",
+   "publicado": "2026-12-10",
+   "datas": {
+    "edital": "2026-10-09",
+    "inscIni": "2026-10-10",
+    "inscFim": "2026-11-04",
+    "prova": "2026-12-13"
+   },
+   "vagas": 60,
+   "salario": "R$ 20.000",
+   "escolaridade": "Superior",
+   "fonte": "Guruja",
+   "url": "https://guruja.com.br/concursos-controle-dezembro-2026-cgu-tce-go-stc-ma/",
+   "tags": [
+    "federal",
+    "financeira"
+   ]
+  },
+  {
+   "id": "tce-go-tecnico-2026",
+   "titulo": "TCE-GO: prova para Técnico de Controle Externo em 17 de janeiro",
+   "resumo": "O concurso tem 16 vagas de nível médio nas áreas administrativa e de TI. A prova será aplicada em Goiânia.",
+   "orgao": "Tribunal de Contas do Estado de Goiás",
+   "banca": "FCC",
+   "uf": "GO",
+   "esfera": "estadual",
+   "area": [
+    "controle",
+    "ti"
+   ],
+   "status": "inscrições encerradas",
+   "publicado": "2026-12-10",
+   "datas": {
+    "inscIni": "2026-10-05",
+    "inscFim": "2026-11-06",
+    "prova": "2027-01-17"
+   },
+   "vagas": 16,
+   "salario": "R$ 11.862,19",
+   "escolaridade": "Médio",
+   "fonte": "Guruja",
+   "url": "https://guruja.com.br/concursos-controle-dezembro-2026-cgu-tce-go-stc-ma/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "sefaz-rs-2026",
+   "titulo": "Sefaz-RS: FCC escolhida, mas edital pode ficar para 2027",
+   "resumo": "A FCC foi definida como banca em setembro para cargos da Receita Estadual. A nova gestão sinalizou que pode adiar o edital para 2027.",
+   "orgao": "Secretaria da Fazenda do Rio Grande do Sul",
+   "banca": "FCC",
+   "uf": "RS",
+   "esfera": "estadual",
+   "area": [
+    "fiscal"
+   ],
+   "status": "banca definida",
+   "publicado": "2026-12-10",
+   "datas": {},
+   "salario": "até R$ 45 mil",
+   "escolaridade": "Superior",
+   "fonte": "Guruja",
+   "url": "https://guruja.com.br/concursos-fiscais-e-controle-2026-inscricoes-abertas-e-provas-proximas-guruja/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "tj-to-servidores",
+   "titulo": "TJ-TO: concurso para técnico e analista em preparação",
+   "resumo": "O Tribunal de Justiça do Tocantins tem comissão formada para concurso de técnico e analista judiciário. Ainda não há banca nem edital.",
+   "orgao": "Tribunal de Justiça do Tocantins",
+   "banca": "",
+   "uf": "TO",
+   "esfera": "estadual",
+   "area": [
+    "jurídica",
+    "administrativa"
+   ],
+   "status": "previsto",
+   "publicado": "2026-12-09",
+   "datas": {},
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concursos-tribunais/",
+   "tags": [
+    "TO"
+   ]
+  },
+  {
+   "id": "trf3-2026",
+   "titulo": "TRF3: prova para técnico e analista será em 31 de janeiro",
+   "resumo": "As inscrições do concurso do TRF da 3ª Região (SP e MS) terminaram em 23/11. São 11 vagas imediatas mais cadastro de reserva.",
+   "orgao": "Tribunal Regional Federal da 3ª Região",
+   "banca": "Vunesp",
+   "uf": "SP",
+   "esfera": "federal",
+   "area": [
+    "jurídica",
+    "administrativa"
+   ],
+   "status": "inscrições encerradas",
+   "publicado": "2026-12-09",
+   "datas": {
+    "inscIni": "2026-11-04",
+    "inscFim": "2026-11-23",
+    "prova": "2027-01-31"
+   },
+   "vagas": 11,
+   "salario": "até R$ 20.013,11",
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concursos-tribunais/",
+   "tags": [
+    "federal"
+   ]
+  },
+  {
+   "id": "trt4-2026",
+   "titulo": "TRT4 (RS): prova em 31 de janeiro para cadastro de reserva",
+   "resumo": "O concurso do TRT da 4ª Região oferece cadastro de reserva em 23 cargos e especialidades. As inscrições terminaram em 25/11.",
+   "orgao": "Tribunal Regional do Trabalho da 4ª Região",
+   "banca": "FCC",
+   "uf": "RS",
+   "esfera": "federal",
+   "area": [
+    "jurídica",
+    "administrativa"
+   ],
+   "status": "inscrições encerradas",
+   "publicado": "2026-12-09",
+   "datas": {
+    "inscIni": "2026-10-26",
+    "inscFim": "2026-11-25",
+    "prova": "2027-01-31"
+   },
+   "salario": "até R$ 16.040,88",
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concursos-tribunais/",
+   "tags": [
+    "federal"
+   ]
+  },
+  {
+   "id": "trt8-2026",
+   "titulo": "TRT8 (PA/AP): prova marcada para 17 de janeiro",
+   "resumo": "O concurso do TRT da 8ª Região é para cadastro de reserva de técnico e analista. As inscrições encerraram em 5/11.",
+   "orgao": "Tribunal Regional do Trabalho da 8ª Região",
+   "banca": "FCC",
+   "uf": "PA",
+   "esfera": "federal",
+   "area": [
+    "jurídica",
+    "administrativa"
+   ],
+   "status": "inscrições encerradas",
+   "publicado": "2026-12-09",
+   "datas": {
+    "inscIni": "2026-10-05",
+    "inscFim": "2026-11-05",
+    "prova": "2027-01-17"
+   },
+   "salario": "até R$ 16.040,88",
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concursos-tribunais/",
+   "tags": [
+    "federal"
+   ]
+  },
+  {
+   "id": "bacen-2026",
+   "titulo": "Banco Central: FGV contratada para 150 vagas de auditor e técnico",
+   "resumo": "A FGV foi contratada em novembro e o BC prevê o edital até 30 de dezembro. A lei sancionada manteve o cargo de técnico em nível médio; procurador segue em seleção à parte.",
+   "orgao": "Banco Central do Brasil",
+   "banca": "FGV",
+   "uf": "DF",
+   "esfera": "federal",
+   "area": [
+    "bancária",
+    "financeira",
+    "controle"
+   ],
+   "status": "banca definida",
+   "publicado": "2026-12-07",
+   "datas": {},
+   "vagas": 150,
+   "salario": "R$ 8.300 a R$ 18.033,52",
+   "escolaridade": "Superior",
+   "fonte": "Folha Dirigida (Qconcursos)",
+   "url": "https://folha.qconcursos.com/n/concurso-bacen-2026-banca-contratada",
+   "tags": [
+    "federal",
+    "financeira"
+   ]
+  },
+  {
+   "id": "cnu-3",
+   "titulo": "CNU 3: decisão sobre nova edição fica para o início de 2027",
+   "resumo": "A ministra da Gestão disse que o governo decide no começo do ano se fará nova edição do Concurso Nacional Unificado. A estimativa é de até 3 mil vagas, a depender do orçamento de 2027.",
+   "orgao": "Ministério da Gestão e da Inovação (MGI)",
+   "banca": "",
+   "uf": "DF",
+   "esfera": "federal",
+   "area": [
+    "administrativa"
+   ],
+   "status": "previsto",
+   "publicado": "2026-12-04",
+   "datas": {},
+   "escolaridade": "Superior",
+   "fonte": "JC Concursos",
+   "url": "https://jcconcursos.com.br/noticia/concursos/concurso-nacional-unificado-definicao-sobre-proximo-exame-deve-ocorrer-no-inicio-do-ano-diz-dweck-146937",
+   "tags": [
+    "federal"
+   ]
+  },
+  {
+   "id": "pc-to-2026",
+   "titulo": "PC-TO: Cebraspe contratada, edital de 452 vagas é aguardado",
+   "resumo": "O contrato com o Cebraspe saiu no Diário Oficial em 16/11 e o governo prometeu o edital para dezembro. São vagas de delegado, perito e oficial investigador, todas de nível superior.",
+   "orgao": "Polícia Civil do Tocantins",
+   "banca": "Cebraspe",
+   "uf": "TO",
+   "esfera": "estadual",
+   "area": [
+    "policial"
+   ],
+   "status": "banca definida",
+   "publicado": "2026-11-27",
+   "datas": {},
+   "vagas": 452,
+   "salario": "até R$ 21.901,70",
+   "escolaridade": "Superior",
+   "fonte": "Folha Dirigida (Qconcursos)",
+   "url": "https://folha.qconcursos.com/n/concurso-pc-to-2026-ldo-2027-aprovada",
+   "tags": [
+    "TO"
+   ]
+  },
+  {
+   "id": "cge-to-analista-controle-interno",
+   "titulo": "CGE-TO: comissão formada para concurso de Analista de Controle Interno",
+   "resumo": "A Controladoria-Geral do Tocantins já tem comissão para o concurso, com 40 vagas previstas de nível superior. A banca ainda não foi escolhida.",
+   "orgao": "Controladoria-Geral do Estado do Tocantins",
+   "banca": "",
+   "uf": "TO",
+   "esfera": "estadual",
+   "area": [
+    "controle",
+    "contábil"
+   ],
+   "status": "previsto",
+   "publicado": "2026-11-26",
+   "datas": {},
+   "vagas": 40,
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concursos-tocantins-to/",
+   "tags": [
+    "TO",
+    "financeira"
+   ]
+  },
+  {
+   "id": "previpalmas-2026",
+   "titulo": "Previpalmas: projeto de lei prevê 40 vagas no instituto de previdência",
+   "resumo": "Um projeto na Câmara de Palmas cria 40 vagas no Previpalmas, abrindo caminho para concurso. Cargos, banca e cronograma ainda não foram divulgados.",
+   "orgao": "Instituto de Previdência de Palmas (Previpalmas)",
+   "banca": "",
+   "uf": "TO",
+   "esfera": "municipal",
+   "area": [
+    "administrativa",
+    "financeira"
+   ],
+   "status": "previsto",
+   "publicado": "2026-11-26",
+   "datas": {},
+   "vagas": 40,
+   "escolaridade": "",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concursos-tocantins-to/",
+   "tags": [
+    "TO",
+    "financeira"
+   ]
+  },
+  {
+   "id": "camara-paraiso-do-tocantins-2026",
+   "titulo": "Câmara de Paraíso do Tocantins: inscrições vão até 18 de dezembro",
+   "resumo": "O edital tem 14 vagas imediatas, do nível fundamental ao superior, incluindo Agente de Contratação. A prova objetiva está marcada para 17 de janeiro.",
+   "orgao": "Câmara Municipal de Paraíso do Tocantins",
+   "banca": "Instituto ICAP",
+   "uf": "TO",
+   "esfera": "municipal",
+   "area": [
+    "administrativa"
+   ],
+   "status": "inscrições abertas",
+   "publicado": "2026-11-14",
+   "datas": {
+    "inscIni": "2026-11-18",
+    "inscFim": "2026-12-18",
+    "prova": "2027-01-17"
+   },
+   "vagas": 14,
+   "salario": "até R$ 6.244,07",
+   "escolaridade": "Superior",
+   "fonte": "Ache Concursos",
+   "url": "https://www.acheconcursos.com.br/concursos-tocantins/concurso-camara-de-paraiso-do-tocantins-to-lanca-edital-com-14-vagas-imediatas-94645",
+   "tags": [
+    "TO"
+   ]
+  },
+  {
+   "id": "sefaz-to-auditor-fiscal",
+   "titulo": "Sefaz-TO: concurso de auditor fiscal autorizado, sem banca ainda",
+   "resumo": "O governo autorizou 200 vagas de Auditor Fiscal da Receita Estadual (100 imediatas e 100 de reserva). Banca, edital e cronograma ainda não foram definidos.",
+   "orgao": "Secretaria da Fazenda do Tocantins",
+   "banca": "",
+   "uf": "TO",
+   "esfera": "estadual",
+   "area": [
+    "fiscal",
+    "contábil"
+   ],
+   "status": "autorizado",
+   "publicado": "2026-11-09",
+   "datas": {},
+   "vagas": 200,
+   "salario": "até R$ 39 mil (topo da carreira)",
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concurso-sefaz-to/",
+   "tags": [
+    "TO",
+    "financeira"
+   ]
+  },
+  {
+   "id": "sefaz-sp-apofp-2026",
+   "titulo": "Sefaz-SP: prova para analista de orçamento e finanças em 20/12",
+   "resumo": "O concurso de APOFP tem 60 vagas de nível superior, com provas objetiva e discursiva no domingo, 20 de dezembro.",
+   "orgao": "Secretaria da Fazenda e Planejamento de São Paulo",
+   "banca": "FCC",
+   "uf": "SP",
+   "esfera": "estadual",
+   "area": [
+    "financeira",
+    "fiscal"
+   ],
+   "status": "inscrições encerradas",
+   "publicado": "2026-11-04",
+   "datas": {
+    "inscIni": "2026-10-05",
+    "prova": "2026-12-20"
+   },
+   "vagas": 60,
+   "salario": "até R$ 11.359,50",
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concursos-fiscais/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "sefaz-df-auditor",
+   "titulo": "Sefaz-DF: Cebraspe definido e minuta do edital em revisão",
+   "resumo": "O concurso de Auditor Fiscal da Receita do DF já tem banca e a minuta do edital está em ajustes finais. Ainda não há data de publicação.",
+   "orgao": "Secretaria de Economia do Distrito Federal",
+   "banca": "Cebraspe",
+   "uf": "DF",
+   "esfera": "estadual",
+   "area": [
+    "fiscal"
+   ],
+   "status": "banca definida",
+   "publicado": "2026-11-04",
+   "datas": {},
+   "salario": "até R$ 37 mil",
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concursos-fiscais/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "iss-goiania-auditor",
+   "titulo": "ISS Goiânia: concurso de auditor com banca em definição",
+   "resumo": "A prefeitura prepara concurso com 43 vagas imediatas e 100 de reserva para auditor de tributos. A banca ainda está sendo escolhida.",
+   "orgao": "Prefeitura de Goiânia",
+   "banca": "",
+   "uf": "GO",
+   "esfera": "municipal",
+   "area": [
+    "fiscal"
+   ],
+   "status": "previsto",
+   "publicado": "2026-11-04",
+   "datas": {},
+   "vagas": 43,
+   "salario": "até R$ 28.980,00",
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concursos-fiscais/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "santa-luzia-mg-2026",
+   "titulo": "Santa Luzia (MG): 454 vagas, incluindo auditor e controlador interno",
+   "resumo": "As inscrições começam em 17/12 e vão até 15 de janeiro, com prova em março. Há cargos de todos os níveis.",
+   "orgao": "Prefeitura de Santa Luzia",
+   "banca": "Cotec/Fadenor",
+   "uf": "MG",
+   "esfera": "municipal",
+   "area": [
+    "controle",
+    "administrativa"
+   ],
+   "status": "inscrições abertas",
+   "publicado": "2026-11-03",
+   "datas": {
+    "inscIni": "2026-12-17",
+    "inscFim": "2027-01-15",
+    "prova": "2027-03-14"
+   },
+   "vagas": 454,
+   "salario": "até R$ 8.461,51",
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concursos-controle/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "birigui-sp-2026",
+   "titulo": "Birigui (SP): concurso com vaga de controlador interno, prova em fevereiro",
+   "resumo": "O edital tem 171 vagas de vários níveis, entre elas controlador interno. As inscrições terminaram em 10 de dezembro.",
+   "orgao": "Prefeitura de Birigui",
+   "banca": "Instituto Access",
+   "uf": "SP",
+   "esfera": "municipal",
+   "area": [
+    "controle",
+    "administrativa"
+   ],
+   "status": "inscrições encerradas",
+   "publicado": "2026-11-03",
+   "datas": {
+    "inscIni": "2026-10-22",
+    "inscFim": "2026-12-10",
+    "prova": "2027-02-14"
+   },
+   "vagas": 171,
+   "salario": "até R$ 13.881,85",
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concursos-controle/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "ipam-porto-velho-2026",
+   "titulo": "Ipam Porto Velho: 71 vagas de técnico e analista, prova em fevereiro",
+   "resumo": "O instituto de previdência de Porto Velho oferece vagas de nível médio, técnico e superior, incluindo área de controle. As inscrições encerraram em 7/12.",
+   "orgao": "Instituto de Previdência de Porto Velho (Ipam)",
+   "banca": "Ibade",
+   "uf": "RO",
+   "esfera": "municipal",
+   "area": [
+    "controle",
+    "financeira",
+    "administrativa"
+   ],
+   "status": "inscrições encerradas",
+   "publicado": "2026-11-03",
+   "datas": {
+    "inscIni": "2026-11-03",
+    "inscFim": "2026-12-07",
+    "prova": "2027-02-21"
+   },
+   "vagas": 71,
+   "salario": "até R$ 5.000",
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concursos-controle/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "sefaz-al-auditor-2026",
+   "titulo": "Sefaz-AL: prova de Auditor Fiscal em 20 de dezembro",
+   "resumo": "São 40 vagas imediatas e 60 de reserva para auditor fiscal. A discursiva está prevista para janeiro.",
+   "orgao": "Secretaria da Fazenda de Alagoas",
+   "banca": "Cebraspe",
+   "uf": "AL",
+   "esfera": "estadual",
+   "area": [
+    "fiscal"
+   ],
+   "status": "inscrições encerradas",
+   "publicado": "2026-10-27",
+   "datas": {
+    "inscIni": "2026-09-17",
+    "inscFim": "2026-10-21",
+    "prova": "2026-12-20"
+   },
+   "vagas": 40,
+   "salario": "R$ 25.270,68",
+   "escolaridade": "Superior",
+   "fonte": "Guruja",
+   "url": "https://guruja.com.br/concursos-fiscais-e-controle-2026-inscricoes-abertas-e-provas-proximas-guruja/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "sefaz-sc-auditor-2026",
+   "titulo": "Sefaz-SC: prova de auditor de finanças públicas já aplicada",
+   "resumo": "A prova para 50 vagas de Auditor Estadual de Finanças Públicas ocorreu em 22 de novembro. Próximas etapas seguem o edital.",
+   "orgao": "Secretaria da Fazenda de Santa Catarina",
+   "banca": "FCC",
+   "uf": "SC",
+   "esfera": "estadual",
+   "area": [
+    "fiscal",
+    "financeira"
+   ],
+   "status": "prova realizada",
+   "publicado": "2026-10-27",
+   "datas": {
+    "inscFim": "2026-10-05",
+    "prova": "2026-11-22"
+   },
+   "vagas": 50,
+   "salario": "R$ 25.337,61",
+   "escolaridade": "Superior",
+   "fonte": "Guruja",
+   "url": "https://guruja.com.br/concursos-fiscais-e-controle-2026-inscricoes-abertas-e-provas-proximas-guruja/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "iss-manaus-auditor-2026",
+   "titulo": "ISS Manaus: discursiva de auditor fiscal em 24 de janeiro",
+   "resumo": "A prova objetiva para 20 vagas de Auditor Fiscal de Tributos Municipais foi em 1º de novembro. A etapa discursiva está marcada para janeiro.",
+   "orgao": "Prefeitura de Manaus",
+   "banca": "FCC",
+   "uf": "AM",
+   "esfera": "municipal",
+   "area": [
+    "fiscal"
+   ],
+   "status": "prova realizada",
+   "publicado": "2026-10-27",
+   "datas": {
+    "inscFim": "2026-08-27",
+    "prova": "2026-11-01"
+   },
+   "vagas": 20,
+   "salario": "R$ 27.270,61",
+   "escolaridade": "Superior",
+   "fonte": "Guruja",
+   "url": "https://guruja.com.br/concursos-fiscais-e-controle-2026-inscricoes-abertas-e-provas-proximas-guruja/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "iss-curitiba-auditor-2026",
+   "titulo": "ISS Curitiba: prova de auditor fiscal aplicada em 6/12",
+   "resumo": "O concurso oferece 10 vagas de Auditor Fiscal de Tributos Municipais. A prova ocorreu no início de dezembro.",
+   "orgao": "Prefeitura de Curitiba",
+   "banca": "Fafipa",
+   "uf": "PR",
+   "esfera": "municipal",
+   "area": [
+    "fiscal"
+   ],
+   "status": "prova realizada",
+   "publicado": "2026-10-27",
+   "datas": {
+    "inscIni": "2026-10-07",
+    "inscFim": "2026-11-05",
+    "prova": "2026-12-06"
+   },
+   "vagas": 10,
+   "salario": "R$ 18.352,33",
+   "escolaridade": "Superior",
+   "fonte": "Guruja",
+   "url": "https://guruja.com.br/concursos-fiscais-e-controle-2026-inscricoes-abertas-e-provas-proximas-guruja/",
+   "tags": [
+    "financeira"
+   ]
+  }
+ ]
+}
