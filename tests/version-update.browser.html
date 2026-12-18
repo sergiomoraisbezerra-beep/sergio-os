@@ -1,0 +1,139 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>App update browser regression tests</title>
+<body>
+<h1>App update browser regression tests</h1>
+<pre id="results">Running…</pre>
+<script src="../app-update.js"></script>
+<script>
+(async () => {
+  const out = document.getElementById('results');
+  const results = [];
+  let syntheticFetches = 0;
+  let reloads = 0;
+  let flushes = 0;
+  const originalFetch = async () => {
+    syntheticFetches++;
+    return { ok: true, text: async () => "<script>const BUILD = '24';<\\/script>" };
+  };
+  const create = (extra = {}) => window.SergioAppUpdate.create({
+    window, document, build: '23', fetchImpl: originalFetch,
+    reload: () => { reloads++; }, flushLocal: () => { flushes++; return true; },
+    start: false, monitor: false, ...extra
+  });
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  const clean = () => { document.getElementById('app-update-notice')?.remove(); document.getElementById('test-controls')?.remove(); document.getElementById('sheets')?.remove(); document.activeElement?.blur?.(); };
+  const test = async (name, fn) => {
+    clean();
+    try { await fn(); results.push('PASS ' + name); }
+    catch (e) { results.push('FAIL ' + name + ': ' + e.message); }
+    finally { clean(); }
+  };
+
+  // Only synthetic data in this disposable test origin; no app credentials or user records.
+  localStorage.setItem('synthetic-update-test', 'must-survive');
+  let cacheDeletes = 0;
+  try { Object.defineProperty(window, 'caches', { configurable: true, value: { keys: async () => ['synthetic-cache'], delete: async () => { cacheDeletes++; } } }); } catch (_) {}
+
+  await test('v23 detects v24 and waits for an explicit tap', async () => {
+    const manager = create();
+    assert(await manager.check(true), 'newer build was not detected');
+    assert(manager.availableBuild === '24', 'detected build is wrong');
+    assert(reloads === 0, 'detection must not reload');
+    assert(!document.getElementById('app-update-notice').hidden, 'update notice should be visible');
+    document.querySelector('[data-update-reload]').click();
+    assert(reloads === 1 && flushes === 1, 'tap should flush and reload once');
+  });
+
+  await test('open form blocks reload', async () => {
+    const controls = document.createElement('div'); controls.id = 'test-controls';
+    controls.innerHTML = '<form data-form="draft"><input aria-label="draft"></form>';
+    document.body.appendChild(controls); controls.querySelector('input').focus();
+    const manager = create(); await manager.check(true);
+    assert(!manager.safeToReload(), 'form/input must be unsafe');
+    assert(document.querySelector('[data-update-reload]').disabled, 'update button must be disabled');
+    document.querySelector('[data-update-reload]').click();
+    assert(reloads === 1, 'blocked form must not reload');
+  });
+
+  await test('passive empty Agenda search form does not block update', async () => {
+    const controls = document.createElement('div'); controls.id = 'test-controls';
+    controls.innerHTML = '<form class="ag-search" data-form="agendaSearch"><input type="search" value="" aria-label="Agenda search"></form>';
+    document.body.appendChild(controls);
+    const manager = create(); await manager.check(true);
+    assert(manager.safeToReload(), 'passive Agenda search should be safe');
+    assert(!document.querySelector('[data-update-reload]').disabled, 'passive search should leave update enabled');
+    document.querySelector('[data-update-reload]').click();
+    assert(reloads === 2, 'passive Agenda search should allow an explicit update');
+  });
+
+  await test('active Agenda search edit blocks update', async () => {
+    const controls = document.createElement('div'); controls.id = 'test-controls';
+    controls.innerHTML = '<form class="ag-search" data-form="agendaSearch"><input type="search" value="draft query" aria-label="Agenda search"></form>';
+    document.body.appendChild(controls); controls.querySelector('input').focus();
+    const manager = create(); await manager.check(true);
+    assert(!manager.safeToReload(), 'focused Agenda search should be unsafe');
+    assert(document.querySelector('[data-update-reload]').disabled, 'focused search should disable update');
+    document.querySelector('[data-update-reload]').click();
+    assert(reloads === 2, 'active Agenda search must not reload');
+  });
+
+  await test('open sheet blocks reload', async () => {
+    const sheets = document.createElement('div'); sheets.id = 'sheets';
+    sheets.innerHTML = '<section class="sheet" role="dialog" aria-modal="true">Draft sheet</section>';
+    document.body.appendChild(sheets);
+    const manager = create(); await manager.check(true);
+    assert(!manager.safeToReload(), 'open sheet must be unsafe');
+    assert(document.querySelector('[data-update-reload]').disabled, 'sheet should disable update');
+    document.querySelector('[data-update-reload]').click();
+    assert(reloads === 2, 'open sheet must not reload');
+  });
+
+  await test('an open rich-text editor blocks reload even without focus', async () => {
+    const controls = document.createElement('div'); controls.id = 'test-controls';
+    controls.innerHTML = '<div contenteditable="true" aria-label="draft note">synthetic draft</div>';
+    document.body.appendChild(controls);
+    const manager = create(); await manager.check(true);
+    assert(!manager.safeToReload(), 'open content editor must be unsafe');
+    assert(document.querySelector('[data-update-reload]').disabled, 'editor should disable update');
+    document.querySelector('[data-update-reload]').click();
+    assert(reloads === 2, 'open editor must not reload');
+  });
+
+  await test('pending sync blocks reload and re-enables after settlement', async () => {
+    let syncSafe = false;
+    const manager = create({ syncSafe: () => syncSafe }); await manager.check(true);
+    assert(document.querySelector('[data-update-reload]').disabled, 'pending sync should disable update');
+    assert(document.getElementById('app-update-notice').textContent.toLowerCase().includes('sincronização'), 'sync status should be explained: ' + document.getElementById('app-update-notice').textContent);
+    syncSafe = true; await manager.check(true);
+    assert(!document.querySelector('[data-update-reload]').disabled, 'settled sync should enable update');
+    document.querySelector('[data-update-reload]').click();
+    assert(reloads === 3, 'settled sync may reload on explicit tap');
+  });
+
+  await test('return from background forces a fresh build check', async () => {
+    let count = 0;
+    const manager = window.SergioAppUpdate.create({ window, document, build: '23', fetchImpl: async () => { count++; return { ok: true, text: async () => "const BUILD = '24';" }; }, reload: () => {}, start: true, monitor: false });
+    manager.start(); await new Promise(resolve => setTimeout(resolve, 20)); const before = count;
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+    document.dispatchEvent(new Event('visibilitychange'));
+    await new Promise(resolve => setTimeout(resolve, 30));
+    assert(count > before, 'foreground should trigger another network check');
+    manager.stop();
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+  });
+
+  await test('update never clears app data or caches', async () => {
+    const manager = create(); await manager.check(true);
+    assert(localStorage.getItem('synthetic-update-test') === 'must-survive', 'synthetic data changed');
+    assert(cacheDeletes === 0, 'update checker must not delete caches');
+    assert(syntheticFetches > 0, 'test did not exercise the build fetch');
+  });
+  localStorage.removeItem('synthetic-update-test');
+  out.textContent = results.join('\n');
+  document.documentElement.dataset.result = results.some(x => x.startsWith('FAIL')) ? 'fail' : 'pass';
+})();
+</script>
+</body>

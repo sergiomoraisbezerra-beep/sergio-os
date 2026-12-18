@@ -88,7 +88,8 @@ test('expiração invalida sessão, eventos em memória e intervalo carregado', 
 
     Date.now = () => start + 3600 * 1000;
     assert.deepEqual(reader.events, [], 'event getter deve expurgar cache ao expirar o token');
-    assert.equal(reader.connected, false);
+    assert.equal(reader.connected, true, 'continua reconhecida como sessão expirada, não desconectada');
+    assert.equal(reader.expired, true);
     assert.equal(reader.authorized, false);
     assert.equal(reader.rangeKey, '');
     assert.equal(reader.loading, false);
@@ -111,12 +112,23 @@ test('resposta 401 invalida sessão e descarta eventos previamente carregados', 
   assert.equal(reader.events.length, 1);
 
   await assert.rejects(reader.load(range, true), /Token expirado no mock/);
-  assert.equal(reader.connected, false);
+  assert.equal(reader.connected, true, '401 indica expiração, não desconexão voluntária');
+  assert.equal(reader.expired, true);
   assert.equal(reader.authorized, false);
   assert.deepEqual(reader.events, []);
   assert.equal(reader.rangeKey, '');
   assert.equal(reader.loading, false);
   assert.match(reader.error, /Token expirado no mock/);
+});
+
+test('403 de permissão mantém a sessão ativa e informa erro sem chamar de expiração', async () => {
+  const reader = api.createReader({ fetchImpl: async () => fail(403, 'Permissão negada') });
+  reader.connect('mock-token');
+  await assert.rejects(reader.load({ start: '2026-12-18', end: '2026-12-19' }), /Permissão negada/);
+  assert.equal(reader.connected, true);
+  assert.equal(reader.authorized, true);
+  assert.equal(reader.expired, false);
+  assert.match(reader.error, /Permissão negada/);
 });
 
 test('erro da API é exposto e desconectar elimina token e eventos em memória', async () => {
@@ -130,6 +142,15 @@ test('erro da API é exposto e desconectar elimina token e eventos em memória',
   assert.equal(reader.authorized, false);
   assert.deepEqual(reader.events, []);
   assert.equal(reader.error, '');
+  assert.equal(reader.expired, false);
+});
+
+test('reload inicia desconectado pois token de acesso não é persistido', () => {
+  const priorTab = api.createReader();
+  priorTab.connect('mock-only-token');
+  const afterReload = api.createReader();
+  assert.equal(afterReload.connected, false);
+  assert.equal(afterReload.authorized, false);
 });
 
 test('desconectar aborta a requisição em voo e não repopula a sessão', async () => {
@@ -180,8 +201,10 @@ test('aba conecta a leitura e oferece edição Google com autorização incremen
   assert.match(html, /SergioGoogleCalendarEdit\.WRITE_SCOPE/);
   const editor = fs.readFileSync(path.join(__dirname, '..', 'google-calendar-edit.js'), 'utf8');
   assert.match(editor, /If-Match/);
-  assert.match(html, /a cada minuto enquanto esta aba está visível/);
+  assert.match(html, /a cada minuto enquanto a Agenda está visível/);
   assert.match(html, /data-act="agendaGoogleRefresh"/);
   assert.match(html, /agendaGoogleReader\.scope/);
+  assert.doesNotMatch(html.slice(html.indexOf('async function gToken'), html.indexOf('async function gApi')), /requestAccessToken\(\).*?interactive/s);
+  assert.doesNotMatch(html.slice(html.indexOf('async function agendaGoogleRequestToken'), html.indexOf('async function agendaGoogleRequestWriteToken')), /prompt:\s*'consent'/);
   assert.equal(api.READONLY_SCOPE, 'https://www.googleapis.com/auth/calendar.events.readonly');
 });

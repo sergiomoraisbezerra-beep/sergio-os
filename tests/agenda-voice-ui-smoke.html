@@ -8,11 +8,29 @@
  const pass=msg=>{out.textContent='PASS: '+msg;document.documentElement.dataset.test='pass'};
  let waitCall=0;const wait=async(fn,ms=5000)=>{const call=++waitCall,end=Date.now()+ms;while(Date.now()<end){try{const v=fn();if(v)return v}catch{} await new Promise(r=>setTimeout(r,25));}throw Error('timeout waiting for UI #'+call);};
  try {
-  await wait(()=>frame.contentDocument?.readyState==='complete' && frame.contentWindow.location.pathname==='/index.html');
+  await wait(()=>frame.contentWindow.location.pathname==='/index.html' && frame.contentDocument?.readyState==='complete',15000);
   const w=frame.contentWindow,d=frame.contentDocument;
   await wait(()=>d.body.textContent.includes('Hoje'));
   if(!w.SergioAgendaVoice)throw Error('voice parser script not available');
-  d.querySelector('#tabbar [data-tab="agenda"]').click();
+  const fab=d.querySelector('#voice-fab'); if(!fab)throw Error('global voice button missing');
+  for(const width of [320,360,390,430,768,1024]){
+   frame.style.width=width+'px'; await new Promise(r=>setTimeout(r,80));
+   const r=fab.getBoundingClientRect(), bar=d.querySelector('#tabbar').getBoundingClientRect();
+   if(r.width<44||r.left<0||r.right>w.innerWidth)throw Error('voice button clipped at '+width+'px');
+   if(width<820&&r.bottom>bar.top)throw Error('voice button overlaps bottom navigation at '+width+'px');
+  }
+  for(const tab of ['hoje','agenda','pessoal','trabalho','faculdade']){
+   d.querySelector('#tabbar [data-tab="'+tab+'"]').click(); await new Promise(r=>setTimeout(r,30));
+   if(getComputedStyle(fab).visibility!=='visible')throw Error('voice button not visible on '+tab);
+  }
+  fab.click(); await wait(()=>d.querySelector('#voiceTranscript'));
+  if(getComputedStyle(fab).visibility!=='hidden')throw Error('voice button covers an open sheet');
+  d.querySelector('.sov').click(); await wait(()=>getComputedStyle(fab).visibility==='visible');
+  w.push('ajustes'); await new Promise(r=>setTimeout(r,40));
+  d.querySelector('[data-act="integracoes"]').click(); await new Promise(r=>setTimeout(r,40));
+  if(!d.querySelector('#personalAgendaHeading')||!d.querySelector('[data-act="agendaGoogleConnect"]'))throw Error('Google Agenda controls missing from settings integrations');
+  d.querySelector('#tabbar [data-tab="agenda"]').click(); await new Promise(r=>setTimeout(r,40));
+  if(d.querySelector('#main .ag-google-box'))throw Error('Google connection controls duplicated in Agenda');
   await wait(()=>d.querySelector('button[data-act="voiceAgenda"]'));
   d.querySelector('button[data-act="voiceAgenda"]').click();
   await wait(()=>d.querySelector('#voiceTranscript'));

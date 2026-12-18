@@ -1387,13 +1387,15 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 @media(min-width:820px){#tabbar{grid-template-columns:1fr}.lens{width:auto;left:5px;right:5px;top:5px;bottom:auto;height:66px;transform:translateY(calc(var(--i,0)*100%))}.ag-week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ag-toolbar{position:sticky;top:0;z-index:5;padding:10px 0;background:var(--bg)}}
 .voice-info{padding:12px;border-radius:16px;background:var(--fill);color:var(--label2);font-size:13px;line-height:1.45}.voice-transcript{min-height:92px;resize:vertical}.voice-actions{display:flex;flex-wrap:wrap;gap:8px}.voice-questions{margin:0;padding:10px 14px 10px 30px;border-radius:14px;background:color-mix(in srgb,var(--accent) 12%,var(--fill));color:var(--label);font-size:14px;line-height:1.5}.voice-preview-title{font-size:14px;color:var(--label2);margin:4px 2px}.voice-alert{font-size:13px;line-height:1.4;color:var(--red);min-height:18px}.voice-all-day{display:flex;gap:10px;align-items:center;min-height:40px;font-size:14px}.voice-all-day input{width:22px;height:22px;accent-color:var(--accent)}
 
+#voice-fab{position:fixed;z-index:39;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 84px);min-height:48px;padding:0 16px;border:1px solid var(--edge-top);border-radius:24px;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--label);background:var(--glass-strong);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 6px 20px rgba(0,0,0,.20);font-size:14px;font-weight:700;touch-action:manipulation;transition:opacity .18s,transform .18s}#voice-fab .voice-fab-ic{font-size:19px;line-height:1}#voice-fab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#voice-fab:active{transform:scale(.96)}body.voice-hidden #voice-fab{opacity:0;visibility:hidden;pointer-events:none}@media(min-width:820px){#voice-fab{right:28px;bottom:28px}}
 </style>
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
 <div id="app" data-tab="hoje"><header id="nav"></header><main id="main"></main><nav id="tabbar" class="glass" aria-label="Seções"></nav></div>
+<button type="button" id="voice-fab" data-act="voiceAgenda" aria-label="Criar compromisso por voz"><span class="voice-fab-ic" aria-hidden="true">🎙️</span><span>Voz</span></button>
 <div id="sheets"></div>
-<script src="google-calendar-read.js"></script><script src="google-calendar-edit.js"></script><script src="agenda-voice.js"></script>
+<script src="google-calendar-read.js"></script><script src="google-calendar-edit.js"></script><script src="agenda-voice.js"></script><script src="app-update.js"></script>
 <script>
 'use strict';
 /* ============================ utilidades ============================ */
@@ -2366,6 +2368,7 @@ function openSheet(html, { onClose } = {}) {
   closeSheet(true);
   const root = $('#sheets');
   root.innerHTML = `<div class="sov" data-act="closeSheet"></div>${html}`;
+  document.body.classList.add('voice-hidden');
   sheetEl = root.querySelector('.sheet'); sheetEl.__onClose = onClose;
   requestAnimationFrame(() => { $('.sov', root).classList.add('show'); sheetEl.classList.add('show'); });
   let y0 = null, dy = 0;
@@ -2383,7 +2386,19 @@ function closeSheet(instant) {
     setTimeout(() => { if (!sheetEl) root.innerHTML = ''; }, 380);
   }
   if (cb) cb();
+  updateVoiceFabVisibility();
 }
+function updateVoiceFabVisibility() {
+  const active = document.activeElement;
+  const editing = !!(active && active.matches && active.matches('input,textarea,select,[contenteditable="true"]'));
+  const viewport = window.visualViewport;
+  const keyboard = !!(viewport && window.innerHeight - viewport.height > 120);
+  document.body.classList.toggle('voice-hidden', !!sheetEl || editing || keyboard);
+}
+document.addEventListener('focusin', updateVoiceFabVisibility);
+document.addEventListener('focusout', () => setTimeout(updateVoiceFabVisibility, 0));
+if (window.visualViewport) window.visualViewport.addEventListener('resize', updateVoiceFabVisibility);
+window.addEventListener('resize', updateVoiceFabVisibility);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetEl) closeSheet(); });
 
 function fieldHTML(f) {
@@ -2829,7 +2844,9 @@ SCREENS.ajustes = {
       ${IS_ARTIFACT ? grp('Sincronização', `<div id="syncRow">${syncRowHTML()}</div>`, 'Seus dados ficam numa área privada da sua conta. Só você lê. Muda na hora nos outros aparelhos abertos pelo mesmo link do Claude.') : cloudSettingsHTML()}
       ${lockSettingsHTML()}
       ${grp('Você', row({ title: 'Nome', trail: esc(S.settings.name || 'Sem nome'), act: 'editName', chev: true }))}
-      ${grp('Integrações', row({ lead: `<span class="row-ic" style="background:#4285f4">${ico('calendar')}</span>`, title: 'Google Agenda e Lembretes do iPhone', sub: (S.gsync && S.gsync.on) ? 'Google conectado' : 'Avisos no seu celular', act: 'integracoes', chev: true }))}${grp('Aparência', `<div class="row">${seg('theme', [['dark', 'Preto'], ['auto', 'Automático'], ['light', 'Claro']].map(([v, l]) => [v === 'auto' ? 'auto' : v, l]), S.settings.theme || 'dark')}</div>`, 'Preto de verdade, ideal para tela OLED do iPhone. No automático, segue o tema do aparelho.')}
+      ${grp('Integrações', row({ lead: `<span class="row-ic" style="background:#4285f4">${ico('calendar')}</span>`, title: 'Google Agenda e Lembretes do iPhone', sub: gSyncActive() ? 'Google conectado' : Gx.status === 'expired' ? 'Google precisa reconectar' : 'Avisos no seu celular', act: 'integracoes', chev: true }))}
+      ${(() => { const range = agendaGoogleRange(); if (agendaGoogleReader.connected && agendaGoogleReader.authorized && agendaGoogleReader.rangeKey !== `${range.start}/${range.end}` && agendaGooglePendingKey !== `${range.start}/${range.end}`) agendaGoogleLoadRange(range); return grp('Google Agenda · eventos pessoais', agendaGooglePanel(range)); })()}
+      ${grp('Aparência', `<div class="row">${seg('theme', [['dark', 'Preto'], ['auto', 'Automático'], ['light', 'Claro']].map(([v, l]) => [v === 'auto' ? 'auto' : v, l]), S.settings.theme || 'dark')}</div>`, 'Preto de verdade, ideal para tela OLED do iPhone. No automático, segue o tema do aparelho.')}
       ${!IS_ARTIFACT ? grp('Calendário', row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('calendar')}</span>`, title: 'Enviar ao Calendário do iPhone', sub: 'Hábitos, demandas, provas e contas com data', act: 'exportIcs', chev: true }), 'Cada vez que exportar, apague os eventos antigos do Sérgio OS no Calendário para não duplicar.') : ''}
       ${grp('Seus dados', row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('share')}</span>`, title: 'Exportar backup', sub: 'Arquivo .json com tudo', act: 'exportBackup', chev: true }) + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('doc')}</span>`, title: 'Importar backup', sub: 'Do app antigo ou de outro aparelho', act: 'importBackup', chev: true }) + row({ title: '<span class="neg">Apagar tudo</span>', act: 'resetAll' }))}
       ${!standalone ? grp('Instalar como app', row({ lead: `<span class="row-ic" style="background:var(--accent-f)">${ico('plus')}</span>`, title: 'Tela de Início do iPhone', sub: 'No Safari: toque em Compartilhar, depois em “Adicionar à Tela de Início”.' })) : ''}
@@ -3317,7 +3334,7 @@ function finBody() {
     <button type="button" class="hero-bal" data-act="push" data-to="extrato"><span class="muted">Saldo em caixa</span><div class="num big ${led.balance < 0 ? 'neg' : ''}">${brl(led.balance)}</div>${typeof bankCashLine === 'function' ? bankCashLine(led.balance) : ''}</button>
     ${typeof balanceSpark === 'function' ? balanceSpark(ym) : ''}
     <div class="kpis k3"><button type="button" class="kpi tap" data-act="finReport" data-k="debito"><span class="k">Entrou</span><span class="v num pos">${shortBrl(mIn)}</span></button><button type="button" class="kpi tap" data-act="finReport" data-k="debito"><span class="k">Gastou</span><span class="v num">${shortBrl(mOut)}</span></button>${co && co.limit ? `<button type="button" class="kpi tap" data-act="finReport" data-k="credito"><span class="k">Cartão usado</span><span class="v num ${co.used >= co.limit * .9 ? 'neg' : ''}">${Math.round(co.used / co.limit * 100)}%</span></button>` : `<button type="button" class="kpi tap" data-act="finReport" data-k="credito"><span class="k">No crédito</span><span class="v num">${shortBrl(r2(mtx.filter(t => t.card && t.type === 'expense').reduce((a, t) => a + t.amount, 0)))}</span></button>`}</div>
-    <div class="btns">${btn(`${ico('plus')} Lançar`, 'newTx', {}, 'btn-primary')}${btn('Extrato', 'push', { to: 'extrato' }, 'btn-glass')}</div>${S.gsync && S.gsync.on ? `<button type="button" class="paybtn" data-act="payPull"><span class="intg-ic pay sm"></span>Buscar compras do Apple Pay</button>` : `<button type="button" class="paybtn" data-act="integracoes"><span class="intg-ic pay sm"></span>Lançar compras do Apple Pay sozinho</button>`}`);
+    <div class="btns">${btn(`${ico('plus')} Lançar`, 'newTx', {}, 'btn-primary')}${btn('Extrato', 'push', { to: 'extrato' }, 'btn-glass')}</div>${gSyncActive() ? `<button type="button" class="paybtn" data-act="payPull"><span class="intg-ic pay sm"></span>Buscar compras do Apple Pay</button>` : `<button type="button" class="paybtn" data-act="integracoes"><span class="intg-ic pay sm"></span>Lançar compras do Apple Pay sozinho</button>`}`);
   const quick = card(`<div class="card-h"><h3>Lançar rápido</h3><button type="button" class="linkish" data-act="quickManage">Editar</button></div><div class="qchips">${quickList().map(q => `<button type="button" class="qchip" data-act="quickTx" data-id="${q.id}"><span>${esc(q.icon)}</span><b>${esc(q.label)}</b><small>${q.amount ? brl(q.amount) : 'valor'}</small></button>`).join('')}</div>`);
   const tetos = finTetos(5);
   const rows = row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('target')}</span>`, title: 'Plano Dez → Jan', sub: `Dezembro fecha em ${brlSigned(res.endingDec)}`, trail: `<span class="num ${res.janEnding < 0 ? 'neg' : 'pos'}">${brlSigned(res.janEnding)}</span>`, act: 'push', data: { to: 'plano' }, chev: true })
@@ -6746,14 +6763,17 @@ const GOOGLE_CLIENT_ID = '475983625069-7bpogrpmtcetfjq0ocratiaegcejua54.apps.goo
 const GOOGLE_ORIGIN_OK = /^https:\/\/sergiomoraisbezerra-beep\.github\.io$/.test(location.origin) || /^http:\/\/localhost(:\d+)?$/.test(location.origin);
 const GSCOPES = 'https://www.googleapis.com/auth/calendar.app.created https://www.googleapis.com/auth/calendar.freebusy';
 const GCAL = 'https://www.googleapis.com/calendar/v3';
-const Gx = { token: null, exp: 0, client: null, busy: false };
+const Gx = { token: null, exp: 0, client: null, busy: false, status: 'disconnected', error: '' };
 /* Leitura Google em memória; escrita por escopo incremental quando o usuário salva. */
 const agendaGoogleReader = window.SergioGoogleCalendarRead.createReader();
 let agendaGoogleOAuthClient = null, agendaGooglePendingKey = '';
 let agendaGoogleWriteToken = null, agendaGoogleWriteExpiresAt = 0, agendaGoogleWriteOAuthClient = null;
 const agendaGoogleEditSnapshots = new Map();
 const GKINDS = [['study', 'Provas e entregas'], ['work', 'Demandas de trabalho'], ['bill', 'Contas a pagar'], ['rot', 'Rotina inteligente'], ['habit', 'Hábitos do dia']];
-const gs = () => { const g = S.gsync || (S.gsync = { on: false, calId: '', map: {}, last: 0, err: '' }); if (!g.kinds) g.kinds = { study: true, work: true, bill: true, rot: true, habit: false }; return g; };
+const gs = () => { const g = S.gsync || (S.gsync = { on: false, calId: '', map: {}, last: 0, err: '' }); if (!g.kinds) g.kinds = { study: true, work: true, bill: true, rot: true, habit: false }; if (g.on && (!Gx.token || Date.now() >= Gx.exp - 60000)) { g.wasConnected = true; g.on = false; Gx.status = 'expired'; } else if (g.wasConnected && Gx.status === 'disconnected') Gx.status = 'expired'; return g; };
+/* O campo persistido `on` não representa autenticação: GIS entrega access tokens apenas em memória. */
+if (S.gsync) { if (S.gsync.on) S.gsync.wasConnected = true; S.gsync.on = false; if (S.gsync.wasConnected) Gx.status = 'expired'; }
+const gSyncActive = () => gs().on;
 function loadGis() {
   return new Promise((res, rej) => {
     if (window.google && google.accounts && google.accounts.oauth2) return res();
@@ -6763,12 +6783,20 @@ function loadGis() {
 }
 async function gToken(interactive) {
   if (Gx.token && Date.now() < Gx.exp - 60000) return Gx.token;
+  if (Gx.token) { Gx.token = null; Gx.exp = 0; Gx.status = 'expired'; }
+  if (!interactive) {
+    const e = new Error('A autorização do Google expirou. Toque em Reconectar para continuar.');
+    e.code = 'AUTH_EXPIRED'; Gx.error = e.message; throw e;
+  }
   await loadGis();
   return new Promise((res, rej) => {
     Gx.client = google.accounts.oauth2.initTokenClient({
-      client_id: GOOGLE_CLIENT_ID, scope: GSCOPES, prompt: interactive ? 'consent' : '',
-      callback: r => { if (r && r.access_token) { Gx.token = r.access_token; Gx.exp = Date.now() + (Number(r.expires_in) || 3500) * 1000; res(Gx.token); } else rej(new Error((r && r.error) || 'Autorização cancelada')); },
-      error_callback: e => rej(new Error(e && e.type === 'popup_closed' ? 'Janela do Google fechada' : (e && e.message) || 'Não autorizado'))
+      client_id: GOOGLE_CLIENT_ID, scope: GSCOPES,
+      callback: r => {
+        if (r && r.access_token) { Gx.token = r.access_token; Gx.exp = Date.now() + (Number(r.expires_in) || 3500) * 1000; Gx.status = 'connected'; Gx.error = ''; res(Gx.token); }
+        else { Gx.status = r && r.error === 'access_denied' ? 'denied' : 'error'; Gx.error = (r && (r.error_description || r.error)) || 'Autorização cancelada'; rej(new Error(Gx.error)); }
+      },
+      error_callback: e => { Gx.status = e && e.type === 'popup_closed' ? 'denied' : 'error'; Gx.error = e && e.type === 'popup_closed' ? 'Janela do Google fechada' : (e && e.message) || 'Não autorizado'; rej(new Error(Gx.error)); }
     });
     Gx.client.requestAccessToken();
   });
@@ -6778,7 +6806,7 @@ async function gApi(path, opt = {}) {
   const r = await fetch(GCAL + path, { ...opt, headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json', ...(opt.headers || {}) } });
   if (r.status === 204) return null;
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error((j.error && j.error.message) || ('Erro ' + r.status)); e.status = r.status; throw e; }
+  if (!r.ok) { const e = new Error((j.error && j.error.message) || ('Erro ' + r.status)); e.status = r.status; if (r.status === 401) { Gx.token = null; Gx.exp = 0; Gx.status = 'expired'; Gx.error = 'A autorização do Google expirou. Reconecte para continuar.'; e.code = 'AUTH_EXPIRED'; } else if (r.status === 403) e.message = 'O Google negou a permissão solicitada. Confira a conta e as permissões autorizadas.'; throw e; }
   return j;
 }
 const TZ = 'America/Sao_Paulo';
@@ -6811,6 +6839,7 @@ async function gEnsureCal(interactive) {
 async function gSync(quiet, interactive) {
   if (Gx.busy) return; Gx.busy = true; const g = gs();
   try {
+    if (interactive) await gToken(true);
     const cal = await gEnsureCal(interactive); const imp = await gImportPayments(cal);
     const want = gEvents(), keys = new Set(want.map(x => x[0])); let made = 0, upd = 0, del = 0;
     for (const [key, ev] of want) {
@@ -6820,10 +6849,10 @@ async function gSync(quiet, interactive) {
       const r = await gApi(`/calendars/${encodeURIComponent(cal)}/events`, { method: 'POST', body: JSON.stringify(ev) }); g.map[key] = { id: r.id, h }; made++;
     }
     for (const key of Object.keys(g.map)) if (!keys.has(key)) { try { await gApi(`/calendars/${encodeURIComponent(cal)}/events/${g.map[key].id}`, { method: 'DELETE' }); } catch (e) { if (![404, 410].includes(e.status)) throw e; } delete g.map[key]; del++; }
-    g.last = Date.now(); g.err = ''; save();
+    g.last = Date.now(); g.err = ''; Gx.status = 'connected'; Gx.error = ''; save();
     if (imp) toast(`${imp} ${imp === 1 ? 'gasto do Apple Pay importado' : 'gastos do Apple Pay importados'} para Finanças`);
     if (!quiet || made + upd + del) toast(made + upd + del ? `Google Agenda atualizada: ${made} novos, ${upd} alterados, ${del} removidos` : 'Google Agenda já estava em dia');
-  } catch (e) { g.err = e.message; save(); if (!quiet) toast('Google Agenda: ' + e.message); }
+  } catch (e) { g.err = e.message; Gx.error = e.message; if (e.code === 'AUTH_EXPIRED' || e.status === 401) { g.on = false; Gx.status = 'expired'; } else if (e.status === 403) Gx.status = 'denied'; save(); if (!quiet) toast('Google Agenda: ' + e.message); }
   finally { Gx.busy = false; if (['ajustes', 'integracoes'].includes(ui.lastKey)) render(); }
 }
 async function gFreeBusy(dateISO) { // horários ocupados no Google (agenda principal)
@@ -6833,11 +6862,11 @@ async function gFreeBusy(dateISO) { // horários ocupados no Google (agenda prin
 }
 A.gConnect = async () => {
   if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; }
-  try { await gToken(true); gs().on = true; save(); toast('Google conectado'); await gSync(false, true); } catch (e) { toast(e.message); }
+  try { await gToken(true); gs().on = true; gs().wasConnected = true; save(); toast('Google autorizado nesta aba'); await gSync(false, false); } catch (e) { Gx.error = e.message; toast(e.message); render(); }
 };
 A.gSyncNow = () => { if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; } gSync(false, true); render(); };
 A.gKind = el => { const g = gs(); g.kinds[el.dataset.k] = !g.kinds[el.dataset.k]; save(); render(); if (g.on && GOOGLE_ORIGIN_OK) gSync(false); };
-A.gDisconnect = () => { const g = gs(); g.on = false; Gx.token = null; save(); try { google.accounts.oauth2.revoke && Gx.token && google.accounts.oauth2.revoke(Gx.token); } catch (e) {} toast('Google desconectado. A agenda "Sérgio OS" continua na sua conta.'); render(); };
+A.gDisconnect = () => { const g = gs(), previousToken = Gx.token; g.on = false; g.wasConnected = false; try { if (previousToken && window.google && google.accounts.oauth2.revoke) google.accounts.oauth2.revoke(previousToken, () => {}); } catch (e) {} Gx.token = null; Gx.exp = 0; Gx.status = 'disconnected'; Gx.error = ''; save(); toast('Google desconectado. A agenda "Sérgio OS" continua na sua conta.'); render(); };
 /* Google Calendar API nesta aba: leitura em memória; escrita só após consentimento explícito. */
 async function agendaGoogleRequestToken() {
   await loadGis();
@@ -6845,7 +6874,6 @@ async function agendaGoogleRequestToken() {
     agendaGoogleOAuthClient = google.accounts.oauth2.initTokenClient({
       client_id: GOOGLE_CLIENT_ID,
       scope: agendaGoogleReader.scope,
-      prompt: 'consent',
       callback: response => response && response.access_token ? resolve(response) : reject(new Error((response && response.error_description) || (response && response.error) || 'Autorização Google cancelada.')),
       error_callback: error => reject(new Error(error && (error.message || error.type) || 'Não foi possível abrir a autorização Google.'))
     });
@@ -6860,7 +6888,6 @@ async function agendaGoogleRequestWriteToken() {
       client_id: GOOGLE_CLIENT_ID,
       scope: window.SergioGoogleCalendarEdit.WRITE_SCOPE,
       include_granted_scopes: 'true',
-      prompt: 'consent',
       callback: response => {
         const granted = String(response && response.scope || '').split(/\s+/);
         if (!response || !response.access_token) return reject(new Error((response && (response.error_description || response.error)) || 'Autorização Google cancelada.'));
@@ -6886,25 +6913,28 @@ async function agendaGoogleLoadRange(range, force = false) {
   catch (error) { /* surfaced in the Agenda status panel */ }
   finally {
     if (agendaGooglePendingKey === key) agendaGooglePendingKey = '';
-    if (ui.tab === 'agenda' && !ui.stack.length) render();
+    if (currentKey() === 'agenda' || currentKey() === 'integracoes' || currentKey() === 'ajustes') render();
   }
   return loaded;
 }
 function agendaGooglePanel(range) {
   const connected = agendaGoogleReader.connected, authorized = agendaGoogleReader.authorized;
   const label = !connected ? 'Não conectado' : !authorized ? 'Autorização expirada' : agendaGoogleReader.loading ? 'Carregando eventos da agenda principal…' : agendaGoogleReader.error ? 'Falha ao ler os eventos' : `Agenda principal · ${range.start} a ${range.end} (fim exclusivo)`;
-  const buttons = connected ? `${authorized ? '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleRefresh">Atualizar</button>' : '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleConnect">Reconectar</button>'}<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleDisconnect">Desconectar</button>` : '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleConnect">Conectar Google</button>';
-  const error = agendaGoogleReader.error ? `<small class="ag-google-error">${esc(agendaGoogleReader.error)}</small>` : '';
-  return `<section class="ag-google-box" aria-label="Google Agenda"><div class="ag-google-copy"><b>Google Agenda <span>· eventos editáveis</span></b><small>${esc(label)}. A lista atualiza sozinha a cada minuto enquanto esta aba está visível. Eventos não entram nos dados ou backups locais do Sérgio OS.</small>${error}</div><div class="ag-google-actions">${buttons}</div></section>`;
+  const buttons = connected ? `${authorized ? '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleRefresh">Atualizar eventos</button>' : '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleConnect">Reconectar</button>'}<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleDisconnect">Desconectar acesso</button>` : '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleConnect">Conectar Google Agenda</button>';
+  const errorText = agendaGoogleReader.error || agendaGoogleConnectError;
+  const error = errorText ? `<small class="ag-google-error" role="alert">${esc(errorText)}</small>` : '';
+  return `<section class="ag-google-box" aria-label="Conexão de eventos da Google Agenda"><div class="ag-google-copy"><b>Google Agenda <span>· eventos pessoais na visualização da Agenda</span></b><small>${esc(label)}. Esta conexão é separada do login Google usado para sincronizar atividades do Sérgio OS. Permite ler eventos e editar os eventos Google exibidos na seção Agenda. A lista atualiza sozinha a cada minuto enquanto a Agenda está visível. Eventos não entram nos dados ou backups locais do Sérgio OS.</small>${error}</div><div class="ag-google-actions">${buttons}</div></section>`;
 }
+let agendaGoogleConnectError = '';
 A.agendaGoogleConnect = async () => {
   if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; }
   try {
     const grant = await agendaGoogleRequestToken();
+    agendaGoogleConnectError = '';
     agendaGoogleReader.connect(grant.access_token, grant.expires_in);
     agendaGooglePendingKey = '';
     await agendaGoogleLoadRange(agendaGoogleRange(), true);
-  } catch (error) { toast(error.message || 'Não foi possível conectar ao Google Agenda.'); render(); }
+  } catch (error) { agendaGoogleConnectError = error.message || 'Autorização não concluída.'; toast(agendaGoogleConnectError); render(); }
 };
 A.agendaGoogleRefresh = () => { if (!agendaGoogleReader.authorized) { toast('Reconecte para renovar a autorização.'); return; } agendaGoogleLoadRange(agendaGoogleRange(), true); };
 A.agendaGoogleDisconnect = () => {
@@ -6917,7 +6947,7 @@ A.agendaGoogleDisconnect = () => {
   render();
 };
 setInterval(() => {
-  if (document.visibilityState !== 'visible' || ui.tab !== 'agenda' || !agendaGoogleReader.authorized || agendaGooglePendingKey) return;
+  if (document.visibilityState !== 'visible' || !['agenda', 'integracoes'].includes(currentKey()) || !agendaGoogleReader.authorized || agendaGooglePendingKey) return;
   agendaGoogleLoadRange(agendaGoogleRange(), true);
 }, 60000);
 const SITE_URL = 'https://sergiomoraisbezerra-beep.github.io/sergio-os/';
@@ -6967,9 +6997,9 @@ SCREENS.integracoes = {
   label: 'Integrações',
   render() {
     const g = gs(), when = g.last ? new Date(g.last) : null, n = Object.keys(g.map || {}).length;
-    const google = card(`<div class="intg-h"><span class="intg-ic gcal">31</span><div><b>Google Agenda</b><span>${g.on ? (g.err ? `<i class="bad">Erro: ${esc(g.err)}</i>` : `Conectado · ${n} ${n === 1 ? 'evento' : 'eventos'}${when ? ` · ${pad(when.getHours())}:${pad(when.getMinutes())}` : ''}`) : 'Não conectado'}</span></div></div>
-      <p class="intg-p">Provas, entregas, demandas, contas e a rotina do dia vão para a agenda <b>Sérgio OS</b> na sua conta Google, com lembrete. Como o Google já está no seu iPhone e no tablet, tudo aparece no app Calendário e avisa como notificação normal.</p>
-      ${g.on ? `<div class="btns"><button type="button" class="btn btn-primary" data-act="gSyncNow">${Gx.busy ? 'Sincronizando…' : 'Sincronizar agora'}</button><button type="button" class="btn btn-glass" data-act="gDisconnect">Desconectar</button></div>` : `<button type="button" class="btn btn-primary btn-block" data-act="gConnect">Conectar Google</button>`}
+    const google = card(`<div class="intg-h"><span class="intg-ic gcal">31</span><div><b>Sincronização do Sérgio OS no Google Agenda</b><span>${g.on ? (g.err ? `<i class="bad">Erro: ${esc(g.err)}</i>` : `Conectado · ${n} ${n === 1 ? 'evento' : 'eventos'}${when ? ` · ${pad(when.getHours())}:${pad(when.getMinutes())}` : ''}`) : Gx.status === 'expired' ? 'Sessão anterior indisponível · reconecte' : Gx.status === 'denied' ? 'Permissão negada · não sincronizado' : 'Não conectado'}</span></div></div>
+      <p class="intg-p">Esta é a conexão da conta Google usada para enviar atividades do Sérgio OS à agenda <b>Sérgio OS</b>, com lembrete. É separada da conexão de eventos pessoais, disponível diretamente em Ajustes.</p>
+      ${g.on ? `<div class="btns"><button type="button" class="btn btn-primary" data-act="gSyncNow">${Gx.busy ? 'Sincronizando…' : 'Sincronizar agora'}</button><button type="button" class="btn btn-glass" data-act="gDisconnect">Desconectar</button></div>` : `<button type="button" class="btn btn-primary btn-block" data-act="gConnect">${Gx.status === 'expired' ? 'Reconectar Google' : 'Conectar conta Google'}</button>`}
       <p class="intg-h2">O que vai para a agenda</p><div class="glass-flat list inset">${GKINDS.map(([k, l]) => `<button type="button" class="ptoggle intg-t" data-act="gKind" data-k="${k}" aria-pressed="${!!g.kinds[k]}"><span><b>${l}</b></span><i></i></button>`).join('')}</div>
       <p class="intg-s">Desmarcar um tipo tira esses eventos da agenda na próxima sincronização. Se a agenda não aparecer no iPhone: Ajustes do iPhone → Calendário → Contas → Gmail → ative Calendários. No app Calendário, toque em Calendários e marque "Sérgio OS".</p>`);
     const icloud = card(`<div class="intg-h"><span class="intg-ic rem">${ico('ckl')}</span><div><b>Lembretes do iPhone (iCloud)</b><span>Pelo app Atalhos</span></div></div>
@@ -7240,7 +7270,7 @@ const Sync = (() => {
     if (state === 'connecting') set('ok', hhmm());
   }
   function stop() { if (unsub) { try { unsub(); } catch (e) {} unsub = null; } db = null; set('off'); }
-  return { init, info, push, check, start, stop };
+  return { init, info, push, check, start, stop, canReload: () => !busy && !pending && !dirty };
 })();
 window.Sync = Sync;
 
@@ -7705,7 +7735,7 @@ function agendaRender() {
     const grouped=days.map(x=>({date:x,...agendaItemSet(x,q)})).filter(x=>x.events.length||x.tasks.length);
     content=grouped.length?`<div class="ag-list">${grouped.map(x=>`<section class="ag-day-block"><button type="button" class="ag-day-head" data-act="agendaPickDate" data-date="${x.date}"><b>${agendaDateLabel(x.date)}</b>${x.date===todayISO()?'<i>Hoje</i>':''}</button><div class="ag-items">${x.events.map(e=>agendaEventCard(e)).join('')}${x.tasks.map(agendaTaskCard).join('')}</div></section>`).join('')}</div>`:`<div class="ag-empty">Nenhum evento ou tarefa encontrado neste período.</div>`;
   }
-  return {title:'Agenda',navTitle:'Agenda',sub:'Seus eventos e atividades em um só lugar.',right:`<span style="display:flex;gap:8px"><button type="button" class="nbtn" data-act="voiceAgenda" aria-label="Criar compromisso por voz">🎙️</button><button type="button" class="nbtn accent" data-act="agendaNew" aria-label="Novo evento">${ico('plus')}</button></span>`,body:`<section class="ag-toolbar"><div class="ag-nav-controls"><button type="button" class="ag-icon-btn" data-act="agendaPrev" aria-label="Período anterior">${ico('back')}</button><button type="button" class="btn btn-glass ag-today" data-act="agendaToday">Hoje</button><button type="button" class="ag-icon-btn" data-act="agendaNext" aria-label="Próximo período">${ico('chev')}</button><h2>${esc(title)}</h2></div><div class="ag-modes" role="group" aria-label="Visualização">${[['month','Mês'],['week','Semana'],['day','Dia'],['list','Lista']].map(([v,l])=>`<button type="button" data-act="agendaMode" data-mode="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')}</div><form class="ag-search" data-form="agendaSearch"><input type="search" name="q" value="${esc(ui.agendaSearch||'')}" placeholder="Buscar evento, local ou tarefa" aria-label="Buscar na agenda"><button type="submit" class="ag-icon-btn" aria-label="Buscar">${ico('search')}</button>${q?`<button type="button" class="ag-icon-btn" data-act="agendaClearSearch" aria-label="Limpar busca">${ico('x')}</button>`:''}</form></section>${agendaGooglePanel(googleRange)}${content}<div class="ag-legend"><span><i class="ag-dot"></i>Evento editável</span><span>Google · edição sincronizada</span><span>Atividades existentes aparecem sem cópia; conclua-as na seção de origem.</span></div>`};
+  return {title:'Agenda',navTitle:'Agenda',sub:'Seus eventos e atividades em um só lugar.',right:`<button type="button" class="nbtn accent" data-act="agendaNew" aria-label="Novo evento">${ico('plus')}</button>`,body:`<section class="ag-toolbar"><div class="ag-nav-controls"><button type="button" class="ag-icon-btn" data-act="agendaPrev" aria-label="Período anterior">${ico('back')}</button><button type="button" class="btn btn-glass ag-today" data-act="agendaToday">Hoje</button><button type="button" class="ag-icon-btn" data-act="agendaNext" aria-label="Próximo período">${ico('chev')}</button><h2>${esc(title)}</h2></div><div class="ag-modes" role="group" aria-label="Visualização">${[['month','Mês'],['week','Semana'],['day','Dia'],['list','Lista']].map(([v,l])=>`<button type="button" data-act="agendaMode" data-mode="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')}</div><form class="ag-search" data-form="agendaSearch"><input type="search" name="q" value="${esc(ui.agendaSearch||'')}" placeholder="Buscar evento, local ou tarefa" aria-label="Buscar na agenda"><button type="submit" class="ag-icon-btn" aria-label="Buscar">${ico('search')}</button>${q?`<button type="button" class="ag-icon-btn" data-act="agendaClearSearch" aria-label="Limpar busca">${ico('x')}</button>`:''}</form></section>${content}<div class="ag-legend"><span><i class="ag-dot"></i>Evento editável</span><span>Google · edição sincronizada</span><span>Atividades existentes aparecem sem cópia; conclua-as na seção de origem. Conexão de eventos pessoais: Ajustes → Google Agenda.</span></div>`};
 }
 SCREENS.agenda={label:'Agenda',render:agendaRender};
 let voiceAgendaRecognition = null, voiceAgendaTimer = null, voiceAgendaBusy = false, voiceAgendaSaved = false, voiceAgendaPreviewTranscript = null, voiceAgendaAutoFields = {};
@@ -7871,27 +7901,24 @@ A.tab = el => go(el.dataset.tab);
   Sync.init();
 })();
 
-/* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797597301';
+/* ---- atualização do site: detecta build novo, mas só recarrega após ação explícita e segura ---- */
+const BUILD = '1797604594';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
-  let last = 0;
-  const editing = () => { const a = document.activeElement; return !!(a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) || !!document.querySelector('.sheet') || !!document.getElementById('lock'); };
-  async function check(force) {
-    if (!force && Date.now() - last < 60000) return; last = Date.now();
-    try {
-      const txt = await fetch('./index.html?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '');
-      const m = txt.match(/const BUILD = '(\d+)'/); if (!m || m[1] === BUILD || Number(m[1]) < Number(BUILD)) return;
-      if (navigator.serviceWorker) { try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update())); } catch (e) {} }
-      if (window.caches) { try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) {} }
-      if (editing()) { toast('Tem versão nova do app. Ela entra quando você terminar.'); setTimeout(() => check(true), 30000); return; }
-      try { save(); } catch (e) {}
-      location.reload();
-    } catch (e) {}
-  }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
-  window.addEventListener('focus', () => check());
-  setTimeout(() => check(true), 5000);
+  const updater = window.SergioAppUpdate.create({
+    window, document, build: BUILD,
+    syncSafe: () => !window.Sync || window.Sync.canReload(),
+    flushLocal: () => !saveTimer || writeNow(),
+    onAvailable: async () => {
+      // Atualiza o worker em segundo plano; não recarrega a página nem apaga caches/dados.
+      try {
+        const reg = await navigator.serviceWorker?.getRegistration();
+        if (reg) await reg.update();
+      } catch (e) { /* a versão continua disponível no aviso; tentar de novo ao reabrir */ }
+    }
+  });
+  updater.start();
+  window.SergioUpdate = updater;
 })();
 
 </script>
