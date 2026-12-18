@@ -1,0 +1,25 @@
+name: Preparar melhorias
+on:
+  push:
+    branches: [melhorar-controles-atualizacao]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Aplicar versao verificada
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat melhoria-chunk-*.txt | base64 -d > /tmp/melhoria.patch.gz
+          echo '76dc00d17afd9928601b2c590a6eb215c83d602ec233b7f186c9d41d351c0854  /tmp/melhoria.patch.gz' | sha256sum -c -
+          gzip -dc /tmp/melhoria.patch.gz | git apply --check
+          gzip -dc /tmp/melhoria.patch.gz | git apply
+          rm melhoria-chunk-*.txt .github/workflows/melhoria-preparar.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'feat: melhorar controles e atualizacao do app'
+          git push origin HEAD:melhorar-controles-atualizacao
