@@ -1362,7 +1362,7 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 #app[data-tab="agenda"]{--accent:var(--sky);--accent-f:var(--sky-f)}
 .ag-toolbar{display:flex;flex-direction:column;gap:12px}
 .ag-google-box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid color-mix(in srgb,#4285f4 45%,var(--edge-top));border-radius:16px;background:color-mix(in srgb,#4285f4 8%,var(--glass));}
-.ag-google-copy{min-width:0;display:flex;flex-direction:column;gap:4px}.ag-google-copy>b{font-size:14px}.ag-google-copy>b span,.ag-google-copy>small{font-weight:400;color:var(--label2);font-size:12px;line-height:1.4}.ag-google-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;flex:none}.ag-google-error{color:var(--red)!important;overflow-wrap:anywhere}.ag-event.google{cursor:default}.ag-event.google .tag{color:#4285f4;background:color-mix(in srgb,#4285f4 14%,transparent)}
+.ag-google-copy{min-width:0;display:flex;flex-direction:column;gap:4px}.ag-google-copy>b{font-size:14px}.ag-google-copy>b span,.ag-google-copy>small{font-weight:400;color:var(--label2);font-size:12px;line-height:1.4}.ag-google-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;flex:none}.ag-google-error{color:var(--red)!important;overflow-wrap:anywhere}.ag-event.google{cursor:pointer}.ag-event.google .tag{color:#4285f4;background:color-mix(in srgb,#4285f4 14%,transparent)}.ag-google-edit-status{color:var(--label2);font-size:13px;line-height:1.45}.ag-google-edit-status.error{color:var(--red)}
 .ag-nav-controls{display:grid;grid-template-columns:44px auto 44px 1fr;align-items:center;gap:8px}
 .ag-nav-controls h2{font-size:19px;text-align:right;text-transform:capitalize;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ag-icon-btn{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:var(--fill);color:var(--label2)}
@@ -1392,7 +1392,7 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 <div id="bg" aria-hidden="true"></div>
 <div id="app" data-tab="hoje"><header id="nav"></header><main id="main"></main><nav id="tabbar" class="glass" aria-label="Seções"></nav></div>
 <div id="sheets"></div>
-<script src="google-calendar-read.js"></script>
+<script src="google-calendar-read.js"></script><script src="google-calendar-edit.js"></script>
 <script>
 'use strict';
 /* ============================ utilidades ============================ */
@@ -6746,9 +6746,11 @@ const GOOGLE_ORIGIN_OK = /^https:\/\/sergiomoraisbezerra-beep\.github\.io$/.test
 const GSCOPES = 'https://www.googleapis.com/auth/calendar.app.created https://www.googleapis.com/auth/calendar.freebusy';
 const GCAL = 'https://www.googleapis.com/calendar/v3';
 const Gx = { token: null, exp: 0, client: null, busy: false };
-/* Integração separada: escopo somente leitura, sem persistência ou sincronização. */
+/* Leitura Google em memória; escrita por escopo incremental quando o usuário salva. */
 const agendaGoogleReader = window.SergioGoogleCalendarRead.createReader();
 let agendaGoogleOAuthClient = null, agendaGooglePendingKey = '';
+let agendaGoogleWriteToken = null, agendaGoogleWriteExpiresAt = 0, agendaGoogleWriteOAuthClient = null;
+const agendaGoogleEditSnapshots = new Map();
 const GKINDS = [['study', 'Provas e entregas'], ['work', 'Demandas de trabalho'], ['bill', 'Contas a pagar'], ['rot', 'Rotina inteligente'], ['habit', 'Hábitos do dia']];
 const gs = () => { const g = S.gsync || (S.gsync = { on: false, calId: '', map: {}, last: 0, err: '' }); if (!g.kinds) g.kinds = { study: true, work: true, bill: true, rot: true, habit: false }; return g; };
 function loadGis() {
@@ -6835,7 +6837,7 @@ A.gConnect = async () => {
 A.gSyncNow = () => { if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; } gSync(false, true); render(); };
 A.gKind = el => { const g = gs(); g.kinds[el.dataset.k] = !g.kinds[el.dataset.k]; save(); render(); if (g.on && GOOGLE_ORIGIN_OK) gSync(false); };
 A.gDisconnect = () => { const g = gs(); g.on = false; Gx.token = null; save(); try { google.accounts.oauth2.revoke && Gx.token && google.accounts.oauth2.revoke(Gx.token); } catch (e) {} toast('Google desconectado. A agenda "Sérgio OS" continua na sua conta.'); render(); };
-/* Google Calendar API nesta aba: somente GET, token nunca persistido e eventos fora de S/backup. */
+/* Google Calendar API nesta aba: leitura em memória; escrita só após consentimento explícito. */
 async function agendaGoogleRequestToken() {
   await loadGis();
   return new Promise((resolve, reject) => {
@@ -6849,25 +6851,50 @@ async function agendaGoogleRequestToken() {
     agendaGoogleOAuthClient.requestAccessToken();
   });
 }
+async function agendaGoogleRequestWriteToken() {
+  if (agendaGoogleWriteToken && Date.now() < agendaGoogleWriteExpiresAt - 30000) return agendaGoogleWriteToken;
+  await loadGis();
+  return new Promise((resolve, reject) => {
+    agendaGoogleWriteOAuthClient = google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID,
+      scope: window.SergioGoogleCalendarEdit.WRITE_SCOPE,
+      include_granted_scopes: 'true',
+      prompt: 'consent',
+      callback: response => {
+        const granted = String(response && response.scope || '').split(/\s+/);
+        if (!response || !response.access_token) return reject(new Error((response && (response.error_description || response.error)) || 'Autorização Google cancelada.'));
+        if (!granted.includes(window.SergioGoogleCalendarEdit.WRITE_SCOPE)) return reject(new Error('O Google não confirmou o escopo de edição solicitado; nenhuma alteração foi enviada.'));
+        agendaGoogleWriteToken = response.access_token;
+        agendaGoogleWriteExpiresAt = Date.now() + (Number(response.expires_in) || 3500) * 1000;
+        resolve(agendaGoogleWriteToken);
+      },
+      error_callback: error => reject(new Error(error && (error.message || error.type) || 'Não foi possível abrir a autorização de edição Google.'))
+    });
+    agendaGoogleWriteOAuthClient.requestAccessToken();
+  });
+}
+const agendaGoogleEditor = window.SergioGoogleCalendarEdit.createEditor({ getToken: agendaGoogleRequestWriteToken });
 function agendaGoogleRange(date = agendaDate(), mode = ui.agendaMode || 'month') { return window.SergioGoogleCalendarRead.visibleRange(date, mode); }
 async function agendaGoogleLoadRange(range, force = false) {
-  if (!agendaGoogleReader.connected) return;
+  if (!agendaGoogleReader.connected) return false;
   const key = `${range.start}/${range.end}`;
   if (!force && (agendaGoogleReader.rangeKey === key || agendaGooglePendingKey === key)) return;
   agendaGooglePendingKey = key;
-  try { await agendaGoogleReader.load(range, force); }
+  let loaded = false;
+  try { await agendaGoogleReader.load(range, force); loaded = true; }
   catch (error) { /* surfaced in the Agenda status panel */ }
   finally {
     if (agendaGooglePendingKey === key) agendaGooglePendingKey = '';
     if (ui.tab === 'agenda' && !ui.stack.length) render();
   }
+  return loaded;
 }
 function agendaGooglePanel(range) {
   const connected = agendaGoogleReader.connected, authorized = agendaGoogleReader.authorized;
   const label = !connected ? 'Não conectado' : !authorized ? 'Autorização expirada' : agendaGoogleReader.loading ? 'Carregando eventos da agenda principal…' : agendaGoogleReader.error ? 'Falha ao ler os eventos' : `Agenda principal · ${range.start} a ${range.end} (fim exclusivo)`;
   const buttons = connected ? `${authorized ? '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleRefresh">Atualizar</button>' : '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleConnect">Reconectar</button>'}<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleDisconnect">Desconectar</button>` : '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleConnect">Conectar Google</button>';
   const error = agendaGoogleReader.error ? `<small class="ag-google-error">${esc(agendaGoogleReader.error)}</small>` : '';
-  return `<section class="ag-google-box" aria-label="Google Agenda somente leitura"><div class="ag-google-copy"><b>Google Agenda <span>· somente leitura</span></b><small>${esc(label)}. Eventos vêm da agenda principal e não são salvos no Sérgio OS nem incluídos em backups.</small>${error}</div><div class="ag-google-actions">${buttons}</div></section>`;
+  return `<section class="ag-google-box" aria-label="Google Agenda"><div class="ag-google-copy"><b>Google Agenda <span>· eventos editáveis</span></b><small>${esc(label)}. A lista atualiza sozinha a cada minuto enquanto esta aba está visível. Eventos não entram nos dados ou backups locais do Sérgio OS.</small>${error}</div><div class="ag-google-actions">${buttons}</div></section>`;
 }
 A.agendaGoogleConnect = async () => {
   if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; }
@@ -6880,11 +6907,18 @@ A.agendaGoogleConnect = async () => {
 };
 A.agendaGoogleRefresh = () => { if (!agendaGoogleReader.authorized) { toast('Reconecte para renovar a autorização.'); return; } agendaGoogleLoadRange(agendaGoogleRange(), true); };
 A.agendaGoogleDisconnect = () => {
+  const writeToken = agendaGoogleWriteToken;
   agendaGoogleReader.disconnect(token => { try { if (window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(token, () => {}); } catch (e) {} });
+  if (writeToken) { try { if (window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(writeToken, () => {}); } catch (e) {} }
+  agendaGoogleWriteToken = null; agendaGoogleWriteExpiresAt = 0; agendaGoogleEditSnapshots.clear();
   agendaGooglePendingKey = '';
   toast('Sessão Google removida; eventos externos apagados desta tela.');
   render();
 };
+setInterval(() => {
+  if (document.visibilityState !== 'visible' || ui.tab !== 'agenda' || !agendaGoogleReader.authorized || agendaGooglePendingKey) return;
+  agendaGoogleLoadRange(agendaGoogleRange(), true);
+}, 60000);
 const SITE_URL = 'https://sergiomoraisbezerra-beep.github.io/sergio-os/';
 const gWhereSheet = () => `<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Google Agenda"><div class="grab"></div><div class="sh-h"><span></span><h2>Google Agenda</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">OK</button></div><p class="phint" style="font-size:15px">A conexão com o Google funciona no seu app instalado pelo site:</p><a class="btn btn-tint btn-block" href="${SITE_URL}" target="_blank" rel="noopener">Abrir sergiomoraisbezerra-beep.github.io/sergio-os</a><p class="phint">Lá, vá em Ajustes → Integrações e toque em Conectar Google.</p></div>`;
 /* sincroniza sozinho quando você abre o app (se já estiver conectado e com autorização válida) */
@@ -7542,9 +7576,9 @@ function agendaEventTime(e) { return e.allDay ? 'Dia inteiro' : `${e.startTime}$
 function agendaDateLabel(iso) { const d = parseISO(iso); return `${WEEKDAYS[d.getDay()]}, ${d.getDate()} de ${MONTHS[d.getMonth()]}`; }
 function agendaEventCard(e, compact = false) {
   const meta = [agendaEventTime(e), e.location].filter(Boolean).join(' · ');
-  const search = esc([e.title,e.location,e.description,e.category,e.source === 'google' ? 'Google somente leitura' : ''].join(' ').toLocaleLowerCase('pt-BR'));
-  const detail = `<span class="ag-dot"></span><span class="ag-event-main"><b>${esc(e.title)}</b><small>${esc(meta || e.category)}</small></span>${e.source === 'google' ? '<span class="tag">Google · somente leitura</span>' : compact ? '' : `<span class="tag">${esc(e.category)}</span>`}`;
-  if (e.source === 'google') return `<div class="ag-event google ${compact ? 'compact' : ''}" role="group" aria-label="${esc(e.title)}, Google Agenda, somente leitura" style="--event-color:${esc(e.color)}" data-searchable="${search}">${detail}</div>`;
+  const search = esc([e.title,e.location,e.description,e.category,e.source === 'google' ? 'Google Agenda editar' : ''].join(' ').toLocaleLowerCase('pt-BR'));
+  const detail = `<span class="ag-dot"></span><span class="ag-event-main"><b>${esc(e.title)}</b><small>${esc(meta || e.category)}</small></span>${e.source === 'google' ? '<span class="tag">Google · editar</span>' : compact ? '' : `<span class="tag">${esc(e.category)}</span>`}`;
+  if (e.source === 'google') return `<button type="button" class="ag-event google ${compact ? 'compact' : ''}" data-act="agendaEdit" data-id="${esc(e.id)}" aria-label="Editar ${esc(e.title)} no Google Agenda" style="--event-color:${esc(e.color)}" data-searchable="${search}">${detail}</button>`;
   return `<button type="button" class="ag-event ${compact ? 'compact' : ''}" style="--event-color:${esc(e.color)}" data-act="agendaEdit" data-id="${esc(e.id)}" data-searchable="${search}">${detail}</button>`;
 }
 function agendaTaskCard(it) {
@@ -7577,28 +7611,67 @@ function agendaSaveEvent(form) {
   if (old) S.agendaEvents = S.agendaEvents.map(e => e === old ? item : e); else S.agendaEvents.push(item);
   agendaSetDate(startDate); ui.agendaMode = 'day'; closeSheet(); commit({top:false}); toast(old ? 'Evento atualizado.' : 'Evento criado.');
 }
+async function agendaSaveGoogleEvent(form) {
+  const fd = new FormData(form), id = String(fd.get('id') || ''), event = agendaGoogleEditSnapshots.get(id);
+  const status = form.querySelector('.ag-google-edit-status');
+  const say = (message, isError = false) => { if (status) { status.textContent = message; status.classList.toggle('error', isError); status.setAttribute('role', isError ? 'alert' : 'status'); } };
+  if (!event) { say('Não encontrei a versão do evento que foi aberta. Feche e atualize a agenda antes de editar.', true); return; }
+  const fields = {
+    title: String(fd.get('title') || '').trim(), startDate: String(fd.get('startDate') || ''), endDate: String(fd.get('endDate') || ''),
+    allDay: fd.get('allDay') === 'on', startTime: String(fd.get('startTime') || ''), endTime: String(fd.get('endTime') || ''),
+    location: String(fd.get('location') || ''), description: String(fd.get('description') || '')
+  };
+  const submitButtons = [...document.querySelectorAll('button[form="agendaEventForm"], form[data-form="agendaGoogleSave"] button[type="submit"]')];
+  submitButtons.forEach(button => { button.disabled = true; });
+  say('Ao continuar, o Google solicitará autorização específica para editar eventos. Nenhuma alteração foi enviada ainda.');
+  try {
+    await agendaGoogleEditor.updateOccurrence(event, fields);
+    agendaGoogleEditSnapshots.delete(id);
+    agendaSetDate(fields.startDate); ui.agendaMode = 'day';
+    closeSheet();
+    const refreshed = await agendaGoogleLoadRange(agendaGoogleRange(), true);
+    toast(refreshed ? 'Evento salvo no Google.' : 'Evento salvo no Google, mas a lista não atualizou. Toque em Atualizar.');
+  } catch (error) {
+    if (error && error.code === 'AUTH_EXPIRED') { agendaGoogleWriteToken = null; agendaGoogleWriteExpiresAt = 0; }
+    const message = error && error.code === 'EDIT_CONFLICT'
+      ? `${error.message} A edição não foi salva.`
+      : error && error.status === 403
+        ? 'O Google negou permissão para editar. Nada foi salvo; confirme a conta e a autorização e tente de novo.'
+        : error && error.status === 401
+          ? 'A autorização de edição expirou. Nada foi salvo; toque em Salvar para autorizar novamente.'
+          : error && error.message || 'Falha ao salvar no Google. Nada foi salvo.';
+    say(message, true);
+    if (error && error.code === 'EDIT_CONFLICT') agendaGoogleLoadRange(agendaGoogleRange(), true);
+  } finally { submitButtons.forEach(button => { button.disabled = false; }); }
+}
 function agendaOpenForm(eventId, date = agendaDate()) {
-  const e = S.agendaEvents.find(x => String(x.id) === String(eventId)) || null;
+  const localEvent = S.agendaEvents.find(x => String(x.id) === String(eventId)) || null;
+  const googleEvent = !localEvent && agendaGoogleReader.events.find(x => String(x.id) === String(eventId)) || null;
+  const e = localEvent || googleEvent, isGoogle = !!googleEvent;
+  const formEndDate = isGoogle && !e.allDay ? e.formEndDate : e && e.endDate || date;
+  if (isGoogle) agendaGoogleEditSnapshots.set(String(e.id), { ...e });
   const val = (k, fallback='') => e ? e[k] : fallback;
+  const recurrenceNote = isGoogle && e.recurringEventId ? '<p class="ag-note">Esta ocorrência pertence a uma série. Só esta ocorrência será alterada; a série e as outras ocorrências ficam intactas.</p>' : '';
+  const googleNote = isGoogle ? `<p class="ag-note">Salvar envia a edição ao Google, não aos dados locais. A autorização adicional será pedida agora, somente para editar eventos. Convidados, lembretes, recorrência, videoconferência e outros detalhes que não aparecem aqui serão preservados.</p>${recurrenceNote}<p class="ag-google-edit-status" aria-live="polite"></p>` : '<p class="ag-note">Eventos desta agenda ficam salvos no Sérgio OS e entram nos backups. Esta versão não envia lembretes automáticos nem sincroniza em duas vias com calendários externos; recorrência não está habilitada.</p>';
   const html = `<div class="sheet glass glass-strong ag-sheet" role="dialog" aria-modal="true" aria-label="${e ? 'Editar evento' : 'Novo evento'}"><div class="grab"></div><div class="sh-h"><button type="button" class="nbtn" data-act="closeSheet" aria-label="Fechar">${ico('x')}</button><h2>${e ? 'Editar evento' : 'Novo evento'}</h2><button type="submit" form="agendaEventForm" class="nbtn accent" aria-label="Salvar">${ico('check')}</button></div>
-  <form id="agendaEventForm" data-form="agendaSave" class="ag-form"><input type="hidden" name="id" value="${esc(val('id'))}">
+  <form id="agendaEventForm" data-form="${isGoogle ? 'agendaGoogleSave' : 'agendaSave'}" class="ag-form"><input type="hidden" name="id" value="${esc(val('id'))}">
   <label class="ag-field"><span>Título</span><input name="title" maxlength="120" required placeholder="Ex.: consulta, reunião…" value="${esc(val('title'))}"></label>
-  <div class="ag-form-grid"><label class="ag-field"><span>Começa</span><input name="startDate" type="date" required value="${esc(val('startDate',date))}"></label><label class="ag-field"><span>Termina</span><input name="endDate" type="date" required value="${esc(val('endDate',date))}"></label></div>
+  <div class="ag-form-grid"><label class="ag-field"><span>Começa</span><input name="startDate" type="date" required value="${esc(val('startDate',date))}"></label><label class="ag-field"><span>Termina</span><input name="endDate" type="date" required value="${esc(formEndDate)}"></label></div>
   <label class="ag-all-day"><input type="checkbox" name="allDay"${val('allDay',false) ? ' checked' : ''}><span>Dia inteiro</span></label>
   <div class="ag-form-grid ag-times"><label class="ag-field"><span>Horário inicial</span><input name="startTime" type="time" value="${esc(val('startTime','09:00'))}"></label><label class="ag-field"><span>Horário final</span><input name="endTime" type="time" value="${esc(val('endTime','10:00'))}"></label></div>
   <label class="ag-field"><span>Local</span><input name="location" maxlength="160" placeholder="Opcional" value="${esc(val('location'))}"></label>
-  <label class="ag-field"><span>Categoria</span><select name="category">${AGENDA_CATEGORIES.map(c=>`<option${val('category','Pessoal')===c?' selected':''}>${c}</option>`).join('')}</select></label>
-  <fieldset class="ag-color"><legend>Cor do evento</legend><div>${AGENDA_COLORS.map(c=>`<label aria-label="${c}"><input type="radio" name="color" value="${c}"${val('color',AGENDA_COLORS[0])===c?' checked':''}><i style="--event-color:${c}"></i></label>`).join('')}</div></fieldset>
+  ${isGoogle ? '' : `<label class="ag-field"><span>Categoria</span><select name="category">${AGENDA_CATEGORIES.map(c=>`<option${val('category','Pessoal')===c?' selected':''}>${c}</option>`).join('')}</select></label>
+  <fieldset class="ag-color"><legend>Cor do evento</legend><div>${AGENDA_COLORS.map(c=>`<label aria-label="${c}"><input type="radio" name="color" value="${c}"${val('color',AGENDA_COLORS[0])===c?' checked':''}><i style="--event-color:${c}"></i></label>`).join('')}</div></fieldset>`}
   <label class="ag-field"><span>Descrição</span><textarea name="description" rows="3" maxlength="2000" placeholder="Detalhes opcionais">${esc(val('description'))}</textarea></label>
-  <p class="ag-note">Eventos desta agenda ficam salvos no Sérgio OS e entram nos backups. Esta versão não envia lembretes automáticos nem sincroniza em duas vias com calendários externos; recorrência não está habilitada.</p>
-  <button type="submit" class="btn btn-primary btn-block">${e ? 'Salvar alterações' : 'Criar evento'}</button>${e ? `<button type="button" class="btn btn-glass btn-block danger" data-act="agendaDelete" data-id="${esc(e.id)}">Excluir evento</button>` : ''}</form></div>`;
+  ${googleNote}
+  <button type="submit" class="btn btn-primary btn-block">${e ? 'Salvar alterações' : 'Criar evento'}</button>${e && !isGoogle ? `<button type="button" class="btn btn-glass btn-block danger" data-act="agendaDelete" data-id="${esc(e.id)}">Excluir evento</button>` : ''}</form></div>`;
   openSheet(html);
 }
 function agendaMonthGrid(date, q) {
   const first = parseISO(date); first.setDate(1); const offset = (first.getDay()+6)%7; first.setDate(first.getDate()-offset);
   const month = Number(date.slice(5,7))-1, selected = agendaDate();
   const cells = Array.from({length:42},(_,i)=>{ const d=new Date(first); d.setDate(first.getDate()+i); const iso=isoOf(d), inMonth=d.getMonth()===month; const {events,tasks}=agendaItemSet(iso,q);
-    const chips=[...events.slice(0,2).map(e=>`<span class="ag-cal-chip" title="${e.source === 'google' ? 'Google · somente leitura · ' : ''}${esc(e.title)}" style="--event-color:${esc(e.color)}">${e.source === 'google' ? 'Google · ' : ''}${esc(e.title)}</span>`),...tasks.slice(0,1).map(t=>`<span class="ag-cal-task">${esc(t.title)}</span>`)];
+    const chips=[...events.slice(0,2).map(e=>`<span class="ag-cal-chip" title="${e.source === 'google' ? 'Google · editar · ' : ''}${esc(e.title)}" style="--event-color:${esc(e.color)}">${e.source === 'google' ? 'Google · ' : ''}${esc(e.title)}</span>`),...tasks.slice(0,1).map(t=>`<span class="ag-cal-task">${esc(t.title)}</span>`)];
     return `<button type="button" class="ag-cell ${inMonth?'':'outside'} ${iso===selected?'selected':''} ${iso===todayISO()?'today':''}" data-act="agendaPickDate" data-date="${iso}" aria-label="${agendaDateLabel(iso)}"><span class="ag-cell-day">${d.getDate()}</span>${chips.join('')}${events.length+tasks.length>chips.length?`<small>+${events.length+tasks.length-chips.length}</small>`:''}</button>`;
   }).join('');
   return `<div class="ag-month"><div class="ag-weekdays">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<span>${x}</span>`).join('')}</div><div class="ag-month-grid">${cells}</div></div>`;
@@ -7618,7 +7691,7 @@ function agendaRender() {
     const grouped=days.map(x=>({date:x,...agendaItemSet(x,q)})).filter(x=>x.events.length||x.tasks.length);
     content=grouped.length?`<div class="ag-list">${grouped.map(x=>`<section class="ag-day-block"><button type="button" class="ag-day-head" data-act="agendaPickDate" data-date="${x.date}"><b>${agendaDateLabel(x.date)}</b>${x.date===todayISO()?'<i>Hoje</i>':''}</button><div class="ag-items">${x.events.map(e=>agendaEventCard(e)).join('')}${x.tasks.map(agendaTaskCard).join('')}</div></section>`).join('')}</div>`:`<div class="ag-empty">Nenhum evento ou tarefa encontrado neste período.</div>`;
   }
-  return {title:'Agenda',navTitle:'Agenda',sub:'Seus eventos e atividades em um só lugar.',right:`<button type="button" class="nbtn accent" data-act="agendaNew" aria-label="Novo evento">${ico('plus')}</button>`,body:`<section class="ag-toolbar"><div class="ag-nav-controls"><button type="button" class="ag-icon-btn" data-act="agendaPrev" aria-label="Período anterior">${ico('back')}</button><button type="button" class="btn btn-glass ag-today" data-act="agendaToday">Hoje</button><button type="button" class="ag-icon-btn" data-act="agendaNext" aria-label="Próximo período">${ico('chev')}</button><h2>${esc(title)}</h2></div><div class="ag-modes" role="group" aria-label="Visualização">${[['month','Mês'],['week','Semana'],['day','Dia'],['list','Lista']].map(([v,l])=>`<button type="button" data-act="agendaMode" data-mode="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')}</div><form class="ag-search" data-form="agendaSearch"><input type="search" name="q" value="${esc(ui.agendaSearch||'')}" placeholder="Buscar evento, local ou tarefa" aria-label="Buscar na agenda"><button type="submit" class="ag-icon-btn" aria-label="Buscar">${ico('search')}</button>${q?`<button type="button" class="ag-icon-btn" data-act="agendaClearSearch" aria-label="Limpar busca">${ico('x')}</button>`:''}</form></section>${agendaGooglePanel(googleRange)}${content}<div class="ag-legend"><span><i class="ag-dot"></i>Evento editável</span><span>Google · somente leitura</span><span>Atividades existentes aparecem sem cópia; conclua-as na seção de origem.</span></div>`};
+  return {title:'Agenda',navTitle:'Agenda',sub:'Seus eventos e atividades em um só lugar.',right:`<button type="button" class="nbtn accent" data-act="agendaNew" aria-label="Novo evento">${ico('plus')}</button>`,body:`<section class="ag-toolbar"><div class="ag-nav-controls"><button type="button" class="ag-icon-btn" data-act="agendaPrev" aria-label="Período anterior">${ico('back')}</button><button type="button" class="btn btn-glass ag-today" data-act="agendaToday">Hoje</button><button type="button" class="ag-icon-btn" data-act="agendaNext" aria-label="Próximo período">${ico('chev')}</button><h2>${esc(title)}</h2></div><div class="ag-modes" role="group" aria-label="Visualização">${[['month','Mês'],['week','Semana'],['day','Dia'],['list','Lista']].map(([v,l])=>`<button type="button" data-act="agendaMode" data-mode="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')}</div><form class="ag-search" data-form="agendaSearch"><input type="search" name="q" value="${esc(ui.agendaSearch||'')}" placeholder="Buscar evento, local ou tarefa" aria-label="Buscar na agenda"><button type="submit" class="ag-icon-btn" aria-label="Buscar">${ico('search')}</button>${q?`<button type="button" class="ag-icon-btn" data-act="agendaClearSearch" aria-label="Limpar busca">${ico('x')}</button>`:''}</form></section>${agendaGooglePanel(googleRange)}${content}<div class="ag-legend"><span><i class="ag-dot"></i>Evento editável</span><span>Google · edição sincronizada</span><span>Atividades existentes aparecem sem cópia; conclua-as na seção de origem.</span></div>`};
 }
 SCREENS.agenda={label:'Agenda',render:agendaRender};
 A.agendaNew=el=>agendaOpenForm(null,el && el.dataset.today ? todayISO() : agendaDate());
@@ -7631,6 +7704,7 @@ A.agendaNext=()=>{const d=parseISO(agendaDate()),m=ui.agendaMode||'month';if(m==
 A.agendaClearSearch=()=>{ui.agendaSearch='';render();};
 A.agendaDelete=el=>{const id=el.dataset.id;if(!confirm('Excluir este evento? Essa ação não pode ser desfeita.'))return;S.agendaEvents=S.agendaEvents.filter(e=>String(e.id)!==String(id));closeSheet();commit();toast('Evento excluído.');};
 F.agendaSave=agendaSaveEvent;
+F.agendaGoogleSave=agendaSaveGoogleEvent;
 F.agendaSearch=(form)=>{ui.agendaSearch=String(new FormData(form).get('q')||'').trim();render({top:true});};
 
 /* Compromissos de Hoje: só itens datados para hoje; usa as mesmas linhas e ações existentes. */
@@ -7649,8 +7723,8 @@ function todayCommitmentsSection(todayItems) {
       const time = agendaEventTime(item), google = item.source === 'google';
       const meta = [item.location, google ? '' : item.category].filter(Boolean).join(' · ');
       return row({
-        title: esc(item.title), sub: [meta, google ? 'Google · somente leitura' : ''].filter(Boolean).map(esc).join(' · '),
-        act: google ? '' : 'agendaEdit', data: google ? {} : { id: item.id },
+        title: esc(item.title), sub: [meta, google ? 'Google · editar' : ''].filter(Boolean).map(esc).join(' · '),
+        act: 'agendaEdit', data: { id: item.id },
         trail: `<span class="today-event-time">${esc(time)}</span>`
       });
     }
