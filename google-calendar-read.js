@@ -50,7 +50,7 @@
   function toEvent(item, timeZone = DEFAULT_TIME_ZONE) {
     if (!item || !item.id || !item.start || !item.end) return null;
     const start = item.start, end = item.end;
-    let startDate, endDate, startTime = '', endTime = '', allDay = false;
+    let startDate, endDate, formEndDate = '', startTime = '', endTime = '', allDay = false;
     if (start.date && end.date) {
       allDay = true;
       startDate = start.date;
@@ -60,21 +60,25 @@
       if (!Number.isFinite(a.getTime()) || !Number.isFinite(b.getTime())) return null;
       startDate = dateISO(a, timeZone);
       endDate = dateISO(new Date(b.getTime() - 1), timeZone);
+      // endDate is the last calendar day on which the event is visible; the edit
+      // form needs the actual local date of Google's exclusive end instant.
+      formEndDate = dateISO(b, timeZone);
       const clock = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
       startTime = clock.format(a);
       endTime = clock.format(b);
     } else return null;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !/^\d{4}-\d{2}-\d{2}$/.test(endDate)) return null;
     return {
-      id: `google:${item.id}`, googleId: String(item.id), source: 'google', readOnly: true,
-      title: String(item.summary || '(Sem título)'), startDate, endDate, allDay, startTime, endTime,
+      id: `google:${item.id}`, googleId: String(item.id), source: 'google', readOnly: false,
+      etag: String(item.etag || ''), recurringEventId: String(item.recurringEventId || ''),
+      title: String(item.summary || '(Sem título)'), startDate, endDate, formEndDate, allDay, startTime, endTime,
       location: String(item.location || ''), description: String(item.description || ''),
       category: 'Google', color: '#4285f4'
     };
   }
   function matchesEvent(event, query) {
     const q = String(query || '').trim().toLocaleLowerCase('pt-BR');
-    return !q || [event.title, event.location, event.description, event.category, event.source === 'google' ? 'Google somente leitura' : ''].join(' ').toLocaleLowerCase('pt-BR').includes(q);
+    return !q || [event.title, event.location, event.description, event.category, event.source === 'google' ? 'Google Agenda' : ''].join(' ').toLocaleLowerCase('pt-BR').includes(q);
   }
   function createReader(options = {}) {
     const fetchImpl = options.fetchImpl || ((...args) => fetch(...args));

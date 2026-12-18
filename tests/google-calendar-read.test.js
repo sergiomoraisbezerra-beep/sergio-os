@@ -40,12 +40,27 @@ test('lê páginas da agenda principal e normaliza eventos de dia inteiro e hor�
   }
   assert.equal(new URL(calls[1].url).searchParams.get('pageToken'), 'p2');
   const [day, meeting, midnight] = events;
-  assert.deepEqual([day.source, day.readOnly, day.category, day.startDate, day.endDate, day.allDay], ['google', true, 'Google', '2026-12-18', '2026-12-19', true]);
+  assert.deepEqual([day.source, day.readOnly, day.category, day.startDate, day.endDate, day.allDay], ['google', false, 'Google', '2026-12-18', '2026-12-19', true]);
   assert.deepEqual([meeting.startTime, meeting.endTime, meeting.startDate, meeting.endDate], ['09:15', '10:45', '2026-12-18', '2026-12-18']);
   assert.deepEqual([midnight.startDate, midnight.endDate], ['2026-12-18', '2026-12-18']);
-  assert.equal(api.matchesEvent(day, 'somente leitura'), true);
+  assert.equal(midnight.formEndDate, '2026-12-19', 'edição deve usar a data local real do fim exclusivo');
+  assert.equal(api.matchesEvent(day, 'Google agenda'), true);
   assert.equal(api.matchesEvent(meeting, 'reunião'), true);
   assert.equal(api.matchesEvent(meeting, 'ausente'), false);
+});
+
+test('separa o último dia visível da data final do formulário em fins à meia-noite', () => {
+  const overnight = api.toEvent(timed('overnight', '2026-12-18T23:00:00-03:00', '2026-12-19T00:00:00-03:00'));
+  assert.deepEqual([overnight.startDate, overnight.endDate, overnight.formEndDate, overnight.startTime, overnight.endTime],
+    ['2026-12-18', '2026-12-18', '2026-12-19', '23:00', '00:00']);
+
+  const multiday = api.toEvent(timed('multiday', '2026-12-18T23:00:00-03:00', '2026-12-21T00:00:00-03:00'));
+  assert.deepEqual([multiday.startDate, multiday.endDate, multiday.formEndDate, multiday.startTime, multiday.endTime],
+    ['2026-12-18', '2026-12-20', '2026-12-21', '23:00', '00:00']);
+  assert.equal(api.toEvent(allDay('all-day', '2026-12-18', '2026-12-20')).formEndDate, '', 'dia inteiro mantém o fim exibido/inclusivo');
+
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(html, /isGoogle && !e\.allDay \? e\.formEndDate/);
 });
 
 test('busca novo intervalo em vez de reutilizar cache de outro período', async () => {
@@ -157,11 +172,15 @@ test('desconectar durante response.json interrompe paginação mesmo após recon
   assert.equal(reader.loading, false);
 });
 
-test('aba apresenta botão explícito e identificação Google não editável', () => {
+test('aba conecta a leitura e oferece edição Google com autorização incremental', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /data-act="agendaGoogleConnect">Conectar Google/);
-  assert.match(html, /Google · somente leitura/);
+  assert.match(html, /Google · editar/);
   assert.match(html, /class="ag-event google/);
+  assert.match(html, /SergioGoogleCalendarEdit\.WRITE_SCOPE/);
+  const editor = fs.readFileSync(path.join(__dirname, '..', 'google-calendar-edit.js'), 'utf8');
+  assert.match(editor, /If-Match/);
+  assert.match(html, /a cada minuto enquanto esta aba está visível/);
   assert.match(html, /data-act="agendaGoogleRefresh"/);
   assert.match(html, /agendaGoogleReader\.scope/);
   assert.equal(api.READONLY_SCOPE, 'https://www.googleapis.com/auth/calendar.events.readonly');
