@@ -79,24 +79,36 @@
     return found.sort((a, b) => a.start - b.start);
   }
   function parseTimeMentions(text) {
-    const re = /\b(?:[01]?\d|2[0-3])(?:\s*:\s*[0-5]\d|\s*h\s*[0-5]?\d?)\b/giu, found = [];
-    for (const match of text.matchAll(re)) {
-      const raw = match[0].toLowerCase().replace(/\s/g, '').replace('h', ':');
+    const re = /\b(?:[01]?\d|2[0-3])(?:\s*:\s*[0-5]\d|\s*h\s*[0-5]?\d?|\s+horas?)?\b/giu;
+    const found = [];
+    const add = (match, index) => {
+      const raw = match.toLowerCase().replace(/\s/g, '').replace(/horas?$/, '').replace('h', ':');
       const parts = raw.split(':');
       const value = `${pad(parts[0])}:${pad(parts[1] || '00')}`;
-      if (!found.some(x => x.start === match.index)) found.push({ raw: match[0], start: match.index, end: match.index + match[0].length, value });
+      if (!found.some(x => x.start === index)) found.push({ raw: match, start: index, end: index + match.length, value });
+    };
+    for (const match of text.matchAll(re)) {
+      if (/[h:]|horas?/i.test(match[0])) add(match[0], match.index);
     }
-    return found;
+    // Bare hour numbers are unambiguous when joined as a spoken time range: “14 às 15”.
+    const range = /\b((?:[01]?\d|2[0-3]))\s*(?:às|as|a|até|ate)\s*((?:[01]?\d|2[0-3]))\b/giu;
+    for (const match of text.matchAll(range)) {
+      const firstIndex = match.index, secondIndex = match.index + match[0].lastIndexOf(match[2]);
+      add(match[1], firstIndex);
+      add(match[2], secondIndex);
+    }
+    return found.sort((a, b) => a.start - b.start);
   }
   function extractTitle(text, dates, times) {
     let title = String(text || '');
     [...dates, ...times].sort((a, b) => b.start - a.start).forEach(x => { title = title.slice(0, x.start) + ' ' + title.slice(x.end); });
-    title = normalize(title)
-      .replace(/\b(?:crie|criar|marque|marcar|agende|agendar|adicione|adicionar|coloque|colocar|registre|registrar)\b/g, ' ')
-      .replace(/\b(?:um|uma|o|a|meu|minha)\s+(?:compromisso|evento)\b/g, ' ')
-      .replace(/\b(?:compromisso|evento)\b/g, ' ')
-      .replace(/\b(?:para|no dia|dia|as|às|de|das|ate|até|entre|e|no|na)\b/g, ' ')
-      .replace(/[,:;.!?]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(?:um|uma|o|a)\s+/, '');
+    // Only discard command/filler words at the beginning; preserve the user's title verbatim.
+    title = title
+      .replace(/(^|\s)(?:às|as|das|até|ate|entre)(?=\s|$)/giu, '$1')
+      .replace(/^\s*(?:crie|criar|marque|marcar|agende|agendar|adicione|adicionar|coloque|colocar|registre|registrar)\b\s*/iu, '')
+      .replace(/^\s*(?:(?:um|uma|o|a|meu|minha)\s+)?(?:compromisso|evento)\b\s*/iu, '')
+      .replace(/^\s*(?:um|uma|o|a)\s+/iu, '')
+      .replace(/^[,:;.!?]+|[,:;.!?]+$/g, '').replace(/\s+/g, ' ').trim();
     return title;
   }
   function validateFields(input) {

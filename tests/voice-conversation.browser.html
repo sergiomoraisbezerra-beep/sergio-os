@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><title>Voice conversation browser integration tests</title>
+<pre id="result">RUNNING</pre>
+<script>
+(async()=>{
+ const out=document.getElementById('result'), wait=async(fn,ms=6000,label='UI/mock')=>{const end=Date.now()+ms;while(Date.now()<end){try{const x=fn();if(x)return x}catch{}await new Promise(r=>setTimeout(r,20));}throw Error('timeout waiting for '+label+'; frames='+[...document.querySelectorAll('iframe')].map(f=>JSON.stringify({ready:f.contentDocument?.readyState,title:f.contentDocument?.title,voice:!!f.contentWindow?.SergioAgendaVoice,mocks:!!f.contentWindow?.__voiceMocks,instances:f.contentWindow?.__voiceMocks?.instances?.length,spoken:f.contentWindow?.__voiceMocks?.spoken?.map(x=>x.text),status:f.contentDocument?.querySelector('#voiceAgendaStatus')?.textContent,btn:!!f.contentDocument?.querySelector('#voice-fab'),body:f.contentDocument?.body?.innerText?.slice(-200)})).join('|'))};
+ const fail=e=>{document.documentElement.dataset.test='fail';out.textContent='FAIL: '+String(e&&e.stack||e)};
+ const load=async({recognition=true}={})=>{
+   localStorage.removeItem('sergio_os_v16_loans_fixed');
+   const frame=document.createElement('iframe');frame.style='width:390px;height:844px;border:0';document.body.appendChild(frame);
+   let html=await (await fetch('/index.html?voice-test='+Date.now())).text();
+   const mockScript=`
+    window.__voiceMocks={instances:[],spoken:[],recognitionEnabled:${recognition}};
+    class MockSpeechRecognition{constructor(){window.__voiceMocks.instances.push(this)}start(){this.started=true}stop(){this.stopped=true;if(this.onend)this.onend()}abort(){this.aborted=true;if(!window.__voiceMocks.suppressAbortEnd&&this.onend)this.onend()}emit(text,{duplicate=false,error=null}={}){if(error){this.onerror&&this.onerror({error});this.onend&&this.onend();return}const ev={resultIndex:0,results:[{isFinal:true,0:{transcript:text}}]};this.onresult&&this.onresult(ev);if(duplicate)this.onresult&&this.onresult(ev);this.onend&&this.onend();if(duplicate)this.onresult&&this.onresult(ev)}}
+    window.SpeechRecognition=window.webkitSpeechRecognition=window.__voiceMocks.recognitionEnabled?MockSpeechRecognition:undefined;
+    Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text;this.lang=''}}});
+    Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{cancel(){},speak(u){window.__voiceMocks.spoken.push(u)}}});
+   `;
+   const mocks='<script>'+mockScript+String.fromCharCode(60,47)+'script>';
+   html=html.replace('</head>',mocks+'</head>');
+   frame.srcdoc='<base href="'+location.origin+'/">'+html;
+   await wait(()=>frame.contentDocument?.readyState==='complete'&&frame.contentWindow.SergioAgendaVoice);
+   return frame;
+ };
+ const speechEnd=w=>{const s=w.__voiceMocks.spoken.at(-1);if(s&&s.onend)s.onend()};
+ const hear=async(frame,text,opts)=>{const w=frame.contentWindow,rec=w.__voiceMocks.instances.at(-1);if(!rec)throw Error('no recognition active');rec.emit(text,opts);await new Promise(r=>setTimeout(r,20));return rec};
+ const noSaved=frame=>{const s=JSON.parse(frame.contentWindow.localStorage.getItem('sergio_os_v16_loans_fixed')||'{}');return !(s.agendaEvents||[]).length};
+ try{
+  // One tap immediately calls native recognition; decorative icon has accessible name only.
+  let f=await load(),w=f.contentWindow,d=f.contentDocument;const fab=d.querySelector('#voice-fab');
+  if(!fab||fab.getAttribute('aria-label')!=='Iniciar assistente de voz para compromissos'||fab.textContent.trim())throw Error('FAB is not icon-only/accessibly named');
+  fab.click();await wait(()=>w.__voiceMocks.instances.length===1&&w.__voiceMocks.instances[0].started);
+  // Duplicate onresult callback must not become two date mentions.
+  await hear(f,'Reunião amanhã às 14h',{duplicate:true});
+  await wait(()=>w.__voiceMocks.spoken.length>0);
+  if(!d.querySelector('#voiceAgendaStatus')?.textContent.toLowerCase().includes('termina')&&!w.__voiceMocks.spoken.at(-1).text.toLowerCase().includes('termina'))throw Error('missing end-time question');
+  speechEnd(w);await wait(()=>w.__voiceMocks.instances.length>=2);
+  // Continue navigating while a required answer is pending, without ending the conversation.
+  await hear(f,'abrir agenda');await wait(()=>d.querySelector('#app').dataset.tab==='agenda'&&w.__voiceMocks.spoken.length>=2);
+  speechEnd(w);await wait(()=>w.__voiceMocks.instances.length>=3);
+  await hear(f,'15h');await wait(()=>w.__voiceMocks.spoken.at(-1).text.toLowerCase().includes('confirmo'));
+  if(!noSaved(f))throw Error('event persisted before confirmation');
+  speechEnd(w);await wait(()=>w.__voiceMocks.instances.length>=4);
+  await hear(f,'sim');await wait(()=>w.__voiceMocks.spoken.at(-1).text.toLowerCase().includes('inequívoca'));
+  if(!noSaved(f))throw Error('ambiguous yes saved event');
+  speechEnd(w);await wait(()=>w.__voiceMocks.instances.length>=5);
+  await hear(f,'confirmo');
+  await wait(()=>!d.querySelector('#voiceAgendaSheet')&&JSON.parse(w.localStorage.getItem('sergio_os_v16_loans_fixed')||'{}').agendaEvents?.length===1);
+  if(!w.__voiceMocks.spoken.at(-1).text.includes('salvo localmente'))throw Error('success spoken without confirmed local persistence');
+  f.remove();
+  // Voice cancellation leaves no event and closes the assistant.
+  f=await load();w=f.contentWindow;d=f.contentDocument;d.querySelector('#voice-fab').click();await wait(()=>w.__voiceMocks.instances.length===1);
+  await hear(f,'cancelar');await wait(()=>!d.querySelector('#voiceAgendaSheet'));if(!noSaved(f))throw Error('cancel created event');f.remove();
+  // Permission and network errors terminate capture safely and expose manual fallback.
+  for(const code of ['not-allowed','network']){f=await load();w=f.contentWindow;d=f.contentDocument;d.querySelector('#voice-fab').click();await wait(()=>w.__voiceMocks.instances.length===1);await hear(f,'',{error:code});await wait(()=>!d.querySelector('#voiceAgendaSheet')||d.querySelector('#voiceAgendaStatus')?.textContent.toLowerCase().includes(code==='network'?'rede':'permissão'));if(!noSaved(f))throw Error(code+' error saved an event');f.remove();}
+  // A completed form still requires spoken, unambiguous confirmation.
+  f=await load();w=f.contentWindow;d=f.contentDocument;d.querySelector('#voice-fab').click();await wait(()=>w.__voiceMocks.instances.length===1);d.querySelector('[data-act="voiceAgendaStop"]').click();
+  const form=d.querySelector('#voiceAgendaFields'),tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);const date=`${tomorrow.getFullYear()}-${String(tomorrow.getMonth()+1).padStart(2,'0')}-${String(tomorrow.getDate()).padStart(2,'0')}`;
+  form.elements.title.value='Consulta manual';form.elements.startDate.value=date;form.elements.endDate.value=date;form.elements.startTime.value='14:00';form.elements.endTime.value='15:00';d.querySelector('[data-act="voiceAgendaReview"]').click();await wait(()=>d.querySelector('[data-act="voiceAgendaConfirm"]'));
+  d.querySelector('[data-act="voiceAgendaConfirm"]').click();await wait(()=>w.__voiceMocks.spoken.length>0);if(!noSaved(f))throw Error('manual review saved before spoken confirmation');speechEnd(w);await wait(()=>w.__voiceMocks.instances.length>=2);await hear(f,'confirmo');await wait(()=>JSON.parse(w.localStorage.getItem('sergio_os_v16_loans_fixed')||'{}').agendaEvents?.length===1);f.remove();
+  // Unsupported recognition keeps manual fields but cannot bypass spoken confirmation.
+  f=await load({recognition:false});w=f.contentWindow;d=f.contentDocument;d.querySelector('#voice-fab').click();await wait(()=>d.querySelector('#voiceAgendaFields'));if(w.__voiceMocks.instances.length||!d.querySelector('#voiceAgendaFields input[name="title"]'))throw Error('no-recognition fallback failed');
+  const unsupportedForm=d.querySelector('#voiceAgendaFields');unsupportedForm.elements.title.value='Consulta local';unsupportedForm.elements.startDate.value='2030-12-01';unsupportedForm.elements.endDate.value='2030-12-01';unsupportedForm.elements.startTime.value='14:00';unsupportedForm.elements.endTime.value='15:00';d.querySelector('[data-act="voiceAgendaReview"]').click();await wait(()=>d.querySelector('[data-act="voiceAgendaConfirm"]'));d.querySelector('[data-act="voiceAgendaConfirm"]').click();if(!noSaved(f)||!d.querySelector('#voiceAgendaStatus').textContent.includes('não oferece confirmação por voz'))throw Error('unsupported browser bypassed vocal confirmation');
+  // Editing any preview field after its spoken readback invalidates that confirmation; retain the edit and require a fresh readback/confirmation.
+  f=await load();w=f.contentWindow;d=f.contentDocument;d.querySelector('#voice-fab').click();await wait(()=>w.__voiceMocks.instances.length===1);await hear(f,'Consulta amanhã às 14h');await wait(()=>w.__voiceMocks.spoken.length>0);speechEnd(w);await wait(()=>w.__voiceMocks.instances.length>=2);await hear(f,'15h');await wait(()=>w.__voiceMocks.spoken.at(-1).text.toLowerCase().includes('confirmo'));speechEnd(w);await wait(()=>w.__voiceMocks.instances.length>=3);
+  const editedTitle=d.querySelector('#voiceAgendaFields').elements.title;editedTitle.value='Título editado';editedTitle.dispatchEvent(new Event('input',{bubbles:true}));const firstConfirmAt=Date.now();await hear(f,'confirmo');await wait(()=>w.__voiceMocks.spoken.at(-1).text.includes('Título editado'));
+  if(!noSaved(f)||d.querySelector('#voiceAgendaFields').elements.title.value!=='Título editado')throw Error('edited preview was overwritten or saved without fresh readback');speechEnd(w);await wait(()=>w.__voiceMocks.instances.length>=4);await hear(f,'confirmo');if(Date.now()-firstConfirmAt>=2500)throw Error('test did not exercise two legitimate confirmations within 2.5 seconds');await wait(()=>JSON.parse(w.localStorage.getItem('sergio_os_v16_loans_fixed')||'{}').agendaEvents?.[0]?.title==='Título editado');f.remove();
+  // After network failure, restarting capture retains the outstanding question field (endTime, not title).
+  f=await load();w=f.contentWindow;d=f.contentDocument;d.querySelector('#voice-fab').click();await wait(()=>w.__voiceMocks.instances.length===1);await hear(f,'Consulta amanhã às 14h');await wait(()=>w.__voiceMocks.spoken.length>0);speechEnd(w);await wait(()=>w.__voiceMocks.instances.length>=2);await hear(f,'',{error:'network'});await wait(()=>d.querySelector('#voiceAgendaStatus').textContent.toLowerCase().includes('rede'));d.querySelector('[data-act="voiceAgendaStart"]').click();await wait(()=>w.__voiceMocks.instances.length>=3);await hear(f,'15h');await wait(()=>w.__voiceMocks.spoken.at(-1).text.toLowerCase().includes('confirmo'));if(d.querySelector('#voiceAgendaFields').elements.title.value!=='Consulta'||!noSaved(f))throw Error('network resume corrupted pending end-time answer');f.remove();
+  // Timeout aborts capture and reports the limit even if the engine never emits onend.
+  f=await load();w=f.contentWindow;d=f.contentDocument;w.__voiceMocks.suppressAbortEnd=true;const nativeTimeout=w.setTimeout.bind(w);w.setTimeout=(fn,ms,...args)=>nativeTimeout(fn,ms===30000?5:ms,...args);d.querySelector('#voice-fab').click();await wait(()=>w.__voiceMocks.instances.length===1);await wait(()=>w.__voiceMocks.instances[0].aborted&&d.querySelector('#voiceAgendaStatus').textContent.toLowerCase().includes('limite'),3000,'timeout cancellation and status');if(!w.__voiceMocks.instances[0].aborted||!noSaved(f))throw Error('timeout did not cancel capture safely');f.remove();
+  // Scheduled payment language is clarified; choosing payment never performs anything.
+  f=await load();w=f.contentWindow;d=f.contentDocument;d.querySelector('#voice-fab').click();await wait(()=>w.__voiceMocks.instances.length===1);await hear(f,'pagar boleto amanhã às 8h');await wait(()=>w.__voiceMocks.spoken.at(-1).text.toLowerCase().includes('pagamento'));if(!/compromisso/i.test(w.__voiceMocks.spoken.at(-1).text)||!noSaved(f))throw Error('ambiguous payment was not clarified safely');speechEnd(w);await wait(()=>w.__voiceMocks.instances.length>=2);await hear(f,'pagamento');await wait(()=>d.querySelector('#voiceAgendaStatus').textContent.toLowerCase().includes('não realizo pagamentos'));if(!noSaved(f))throw Error('payment choice caused a side effect');f.remove();
+  document.documentElement.dataset.test='pass';out.textContent='PASS: immediate listen, duplicate result, navigation mid-question, verbal readback and confirmation, ambiguous yes rejected, local-only persistence, cancellation, permission/network failures, manual review gated by speech, unsupported browser cannot save, edited preview requires reread and reconfirmation, network resume preserves pending field, timeout aborts without onend, ambiguous scheduled payment is clarified and never executed';
+ }catch(e){fail(e)}
+})();
+</script>
