@@ -1202,9 +1202,9 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .studygo{white-space:normal;height:auto;min-height:48px;text-align:center}
 .focus-r{min-width:min(200px,100%)}
 .focuscard .card-h,.card-h:has(.pill[data-act="envEdit"]){flex-wrap:wrap;gap:6px}
-/* ---- 6 abas (Concurso) ---- */
-#tabbar{grid-template-columns:repeat(6,1fr)}
-.lens{width:calc((100% - 10px)/6)}
+/* ---- cinco abas principais ---- */
+#tabbar{grid-template-columns:repeat(5,1fr)}
+.lens{width:calc((100% - 10px)/5)}
 @media (max-width:819px){#tabbar .tb{font-size:10px}#tabbar{width:min(calc(100% - 16px),480px)}}
 @media (min-width:820px){#tabbar{grid-template-columns:1fr}.lens{width:auto}}
 /* ---- Concurso: notícias, concursos acompanhados, simulado ---- */
@@ -1348,17 +1348,56 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .p27-it.done .p27-tx span{text-decoration:line-through;color:var(--label2)}
 .p27-now{outline:2px solid var(--accent);outline-offset:-2px}.p27-note{font-size:13px;line-height:1.45;margin:8px 2px 0}
 
+/* Compromissos de Hoje: estrutura empilhada, usando a lista, linhas e tema já existentes. */
+.today-commitments .grp-h{align-items:center}
+.today-commitments-count{display:block;color:var(--label2);font-size:12px;font-weight:500;margin-top:2px}
+.today-commitments-actions{display:flex;align-items:center;gap:8px;flex:none}
+.today-commitments-actions .more{white-space:nowrap}
+.today-event-time{font-size:12px;font-weight:650;color:var(--label2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.today-commitments .row.done{opacity:.72}
+.today-commitments .row.done .row-t{text-decoration:line-through;color:var(--label2)}
+@media(max-width:420px){.today-commitments-actions{gap:5px}.today-commitments-actions .more{font-size:12px}}
+
+/* Agenda responsiva */
+#app[data-tab="agenda"]{--accent:var(--sky);--accent-f:var(--sky-f)}
+.ag-toolbar{display:flex;flex-direction:column;gap:12px}
+.ag-google-box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid color-mix(in srgb,#4285f4 45%,var(--edge-top));border-radius:16px;background:color-mix(in srgb,#4285f4 8%,var(--glass));}
+.ag-google-copy{min-width:0;display:flex;flex-direction:column;gap:4px}.ag-google-copy>b{font-size:14px}.ag-google-copy>b span,.ag-google-copy>small{font-weight:400;color:var(--label2);font-size:12px;line-height:1.4}.ag-google-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;flex:none}.ag-google-error{color:var(--red)!important;overflow-wrap:anywhere}.ag-event.google{cursor:default}.ag-event.google .tag{color:#4285f4;background:color-mix(in srgb,#4285f4 14%,transparent)}
+.ag-nav-controls{display:grid;grid-template-columns:44px auto 44px 1fr;align-items:center;gap:8px}
+.ag-nav-controls h2{font-size:19px;text-align:right;text-transform:capitalize;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ag-icon-btn{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:var(--fill);color:var(--label2)}
+.ag-today{min-height:40px}
+.ag-modes{display:grid;grid-template-columns:repeat(4,1fr);padding:4px;border-radius:16px;background:var(--fill);gap:3px}
+.ag-modes button{min-height:38px;text-align:center;font-size:14px;font-weight:600;border-radius:12px;color:var(--label2)}
+.ag-modes button[aria-pressed="true"]{background:var(--glass-strong);color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.ag-search{display:flex;gap:6px;align-items:center}.ag-search input{flex:1;min-height:44px}
+.ag-month{border-radius:22px;background:var(--glass);padding:10px;box-shadow:inset 0 1px 0 var(--edge-top)}
+.ag-weekdays,.ag-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.ag-weekdays{margin-bottom:4px}.ag-weekdays span{text-align:center;color:var(--label2);font-size:11px;font-weight:700;padding:5px 0}
+.ag-cell{height:76px;min-width:0;border-radius:10px;background:var(--fill);padding:4px;text-align:left;overflow:hidden;display:flex;flex-direction:column;gap:2px;border:1px solid transparent}
+.ag-cell.outside{opacity:.42}.ag-cell.today{border-color:var(--accent)}.ag-cell.selected{background:color-mix(in srgb,var(--accent) 16%,var(--fill));}
+.ag-cell-day{font-size:12px;font-weight:700;line-height:16px}.ag-cal-chip,.ag-cal-task{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9px;line-height:13px;border-radius:4px;padding:0 3px;background:color-mix(in srgb,var(--event-color,var(--accent)) 24%,transparent)}
+.ag-cal-chip{--event-color:var(--accent)}.ag-cal-task{background:var(--fill-strong);color:var(--label2)}.ag-cell>small{font-size:9px;color:var(--label2);padding-left:3px}
+.ag-day-block{border-radius:20px;padding:12px;background:var(--fill);display:flex;flex-direction:column;gap:8px}.ag-week,.ag-list{display:flex;flex-direction:column;gap:10px}.ag-day-focus{background:var(--glass);padding:16px}
+.ag-day-head{min-height:42px;display:flex;align-items:center;gap:10px;text-align:left;color:var(--label);font-size:15px}.ag-day-head b{font-weight:700}.ag-day-head span{font-size:19px;font-weight:800}.ag-day-head i{font-size:12px;font-style:normal;color:var(--accent);font-weight:700;margin-left:auto}.ag-day-head.static{pointer-events:none}
+.ag-items{display:flex;flex-direction:column;gap:7px}.ag-event,.ag-task{width:100%;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--glass);text-align:left}.ag-event{border-left:3px solid var(--event-color,var(--accent))}.ag-event.compact{border:0;border-left:3px solid var(--event-color,var(--accent));border-radius:0;background:transparent;padding:8px 12px}.ag-event-main,.ag-task>span:last-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ag-event b,.ag-task b{font-size:15px;overflow-wrap:anywhere}.ag-event small,.ag-task small{font-size:12px;color:var(--label2);overflow-wrap:anywhere}.ag-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--event-color,var(--accent))}.ag-task-mark{width:20px;height:20px;border:1.5px solid var(--label3);border-radius:50%;display:grid;place-items:center;color:var(--label2);font-size:12px;flex:none}.ag-task.done{opacity:.65}.ag-task.done b{text-decoration:line-through}.ag-empty{padding:20px 14px;text-align:center;color:var(--label2);font-size:14px;line-height:1.45}.ag-legend{display:flex;flex-direction:column;gap:6px;color:var(--label2);font-size:12px;padding:0 4px}.ag-legend span{display:flex;align-items:center;gap:7px}.ag-legend .ag-dot{--event-color:var(--accent)}
+.ag-sheet{max-height:min(92vh,900px);overflow:auto}.ag-form{display:flex;flex-direction:column;gap:12px;padding:0 4px 14px}.ag-field{display:flex;flex-direction:column;gap:5px}.ag-field>span,.ag-color legend{font-size:13px;font-weight:600;color:var(--label2)}.ag-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ag-all-day{display:flex;align-items:center;gap:10px;min-height:38px;font-size:15px}.ag-all-day input{width:22px;height:22px;min-height:22px;accent-color:var(--accent)}.ag-color{border:0;padding:0;margin:0}.ag-color>div{display:flex;flex-wrap:wrap;gap:10px;padding:8px 2px}.ag-color label{width:32px;height:32px;position:relative}.ag-color input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0}.ag-color i{display:block;width:30px;height:30px;border-radius:50%;background:var(--event-color);border:2px solid transparent}.ag-color input:checked+i{outline:3px solid var(--accent);outline-offset:2px}.ag-note{font-size:12px;line-height:1.45;color:var(--label2);padding:2px}.danger{color:var(--red)!important}
+.ag-today-list{background:var(--fill);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.ag-today-list::before{display:none}
+@media(max-width:420px){.ag-google-box{align-items:stretch;flex-direction:column}.ag-google-actions{justify-content:flex-start}#tabbar .tb{font-size:9px}#tabbar .tb .ic{width:22px;height:22px}.ag-cell{height:66px;padding:3px}.ag-cal-chip,.ag-cal-task{font-size:8px}.ag-nav-controls{grid-template-columns:40px auto 40px 1fr;gap:5px}.ag-nav-controls .ag-icon-btn{width:40px;height:40px}.ag-nav-controls h2{font-size:16px}}
+@media(min-width:820px){#tabbar{grid-template-columns:1fr}.lens{width:auto;left:5px;right:5px;top:5px;bottom:auto;height:66px;transform:translateY(calc(var(--i,0)*100%))}.ag-week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ag-toolbar{position:sticky;top:0;z-index:5;padding:10px 0;background:var(--bg)}}
+
 </style>
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
 <div id="app" data-tab="hoje"><header id="nav"></header><main id="main"></main><nav id="tabbar" class="glass" aria-label="Seções"></nav></div>
 <div id="sheets"></div>
+<script src="google-calendar-read.js"></script>
 <script>
 'use strict';
 /* ============================ utilidades ============================ */
 const STORAGE_KEY = 'sergio_os_v16_loans_fixed'; // mesma chave do app antigo: os dados continuam valendo
-const APP_VERSION = 19;
+const APP_VERSION = 20;
 
 const _mem = {};
 const store = {
@@ -1821,7 +1860,8 @@ const PLAN_INCOMES_DEFAULT = () => ([
   { id: 4, label: 'Vale refeição de Natal', day: 15, amount: 441.00 }
 ]);
 const TRANSPORT_DEFAULT = () => ({ workDays: 22, busFare: 5.00, motoAvg: 9.50, subFee: 9.90, motoTrips: 15 });
-const TAB_MAP = { overview: 'hoje', pessoal: 'pessoal', trabalho: 'trabalho', faculdade: 'faculdade' };
+const MAIN_TAB_KEYS = ['hoje', 'agenda', 'pessoal', 'trabalho', 'faculdade'];
+const TAB_MAP = { overview: 'hoje', pessoal: 'pessoal', trabalho: 'trabalho', faculdade: 'faculdade', notas: 'hoje', concurso: 'faculdade' };
 
 const _escH = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function migrateNotes(p, def) {
@@ -1877,6 +1917,20 @@ function normalizeState(raw) {
   if (!f.budgets || typeof f.budgets !== 'object') f.budgets = {};
   f.categories.forEach(c => { if (f.budgets[c.name] === undefined) f.budgets[c.name] = Number(c.budget) || 0; });
   ['habits', 'transactions', 'workTasks', 'workProjects', 'workLinks', 'disciplines', 'studyItems', 'dailyPriorities', 'workoutPlans', 'workoutDates'].forEach(k => { if (!Array.isArray(st[k])) st[k] = def[k] || []; });
+  const agendaSeenIds = new Set();
+  st.agendaEvents = Array.isArray(p.agendaEvents) ? p.agendaEvents.map((e, i) => {
+    if (!e || typeof e !== 'object') return null;
+    const startDate = String(e.startDate || ''), endDate = String(e.endDate || startDate);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !/^\d{4}-\d{2}-\d{2}$/.test(endDate) || endDate < startDate) return null;
+    const allDay = !!e.allDay, timeOK = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(v || ''));
+    if (!allDay && (!timeOK(e.startTime) || !timeOK(e.endTime) || (startDate === endDate && String(e.endTime) < String(e.startTime)))) return null;
+    const colors = ['#58c4ff','#8d8dff','#3ddba5','#ffb84d','#b69cff','#ff7595','#f472b6','#94a3b8'];
+    const cats = ['Pessoal','Trabalho','Estudos','Saúde','Lazer','Outro'];
+    let eventId = String(e.id || `ag-import-${i}`).slice(0, 100);
+    while (agendaSeenIds.has(eventId)) eventId = `${eventId.slice(0, 80)}-${i}-${Math.random().toString(36).slice(2,7)}`;
+    agendaSeenIds.add(eventId);
+    return { id: eventId, title: String(e.title || '').trim().slice(0, 120), startDate, endDate, allDay, startTime: allDay ? '' : String(e.startTime), endTime: allDay ? '' : String(e.endTime), location: String(e.location || '').slice(0, 160), description: String(e.description || '').slice(0, 2000), category: cats.includes(e.category) ? e.category : 'Outro', color: colors.includes(e.color) ? e.color : colors[0], updatedAt: String(e.updatedAt || '') };
+  }).filter(e => e && e.title) : [];
   if (!st.workoutPlans.length) st.workoutPlans = getDefaultWorkoutPlans();
   st.workoutPlans = st.workoutPlans.filter(p => ![901, 902, 903].includes(p.id));
   getDefaultWorkoutPlans().forEach(dp => { if (!st.workoutPlans.some(p => p.id === dp.id)) st.workoutPlans.push(dp); });
@@ -1887,7 +1941,7 @@ function normalizeState(raw) {
   st.notebooks.forEach(n => { if (!Array.isArray(n.strokes)) n.strokes = []; if (!Array.isArray(n.checklist)) n.checklist = []; n.typedNotes = n.typedNotes || ''; n.context = n.context || 'geral'; });
   if (!st.notebooks.some(n => n.id === st.activeNotebookId)) st.activeNotebookId = st.notebooks[0].id;
   st.workFilter = st.workFilter === 'all' ? 'all' : 'pending';
-  st.activeTab = TAB_MAP[st.activeTab] || (['hoje', 'pessoal', 'trabalho', 'faculdade', 'notas', 'concurso'].includes(st.activeTab) ? st.activeTab : 'hoje');
+  st.activeTab = TAB_MAP[st.activeTab] || (MAIN_TAB_KEYS.includes(st.activeTab) ? st.activeTab : 'hoje');
   st.v = APP_VERSION;
   st.rev = Number(p.rev) || 0;
   return st;
@@ -2134,7 +2188,7 @@ function buildICS(st, o = {}) {
 let S = loadState();
 const DEVICE = (() => { let d = store.get('sergio_os_device'); if (!d) { d = 'd' + Math.random().toString(36).slice(2, 9); store.set('sergio_os_device', d); } return d; })();
 const IS_ARTIFACT = typeof window !== 'undefined' && !!(window.claude && typeof window.claude.use === 'function');
-const ui = { tab: S.activeTab, stack: [], seg: { pessoal: 'financas', trabalho: S.workFilter, fin: 'resumo' }, calOffset: 0, moodOff: 0, nbMode: 'texto', pen: { tool: 'pen', color: '#58c4ff' }, scroll: {}, refocus: null };
+const ui = { tab: MAIN_TAB_KEYS.includes(S.activeTab) ? S.activeTab : 'hoje', stack: [], seg: { pessoal: 'financas', trabalho: S.workFilter, fin: 'resumo' }, calOffset: 0, moodOff: 0, nbMode: 'texto', pen: { tool: 'pen', color: '#58c4ff' }, scroll: {}, refocus: null };
 const A = {};      // ações de clique:   data-act="nome"
 const F = {};      // formulários:       data-form="nome"
 const LIVE = {};   // campos que atualizam números sem redesenhar:  data-live="nome"
@@ -2238,7 +2292,7 @@ function toast(msg, undo) {
 }
 
 /* ---------- navegação ---------- */
-const TABS = [['hoje', 'Hoje', 'home'], ['notas', 'Notas', 'pencil'], ['pessoal', 'Pessoal', 'user'], ['trabalho', 'Trabalho', 'briefcase'], ['faculdade', 'Estudos', 'cap'], ['concurso', 'Concurso', 'target']];
+const TABS = [['hoje', 'Hoje', 'home'], ['agenda', 'Agenda', 'calendar'], ['pessoal', 'Pessoal', 'user'], ['trabalho', 'Trabalho', 'briefcase'], ['faculdade', 'Estudos', 'cap']];
 function go(tab, o = {}) {
   const same = ui.tab === tab && !ui.stack.length;
   ui.tab = tab; ui.stack = [];
@@ -2247,6 +2301,13 @@ function go(tab, o = {}) {
 }
 function push(name, params) { ui.stack.push({ name, params }); histPush(); render({ push: true, top: true }); }
 function pop() { if (!ui.stack.length) return; ui.stack.pop(); render({ anim: true }); }
+function returnTo(name, fallbackTab) {
+  let i = -1;
+  for (let j = ui.stack.length - 1; j >= 0; j--) if (ui.stack[j].name === name) { i = j; break; }
+  if (i >= 0) ui.stack.length = i + 1;
+  else { ui.tab = fallbackTab; ui.stack = [{ name }]; }
+  render({ anim: true, top: true });
+}
 let HIST = true;
 function histPush() { if (!HIST || IS_ARTIFACT) return; try { history.pushState({ d: ui.stack.length }, ''); } catch (e) { HIST = false; } }
 window.addEventListener('popstate', () => { if (ui.stack.length) { ui.stack.pop(); render({ anim: true }); } else if (sheetEl) closeSheet(); });
@@ -2657,6 +2718,7 @@ SCREENS.hoje = {
     const sub = pending.length ? `${longDate(now)} · ${pending.length} ${pending.length === 1 ? 'compromisso' : 'compromissos'}${next && next.time ? ` · próximo às ${next.time}` : ''}` : `${longDate(now)} · dia livre`;
     const res = rescueSummary(S), led = ledgerSummary(S);
 
+    const notesAccess = grp('Notas', row({ lead: `<span class="row-ic" style="background:var(--violet-f)">${ico('pencil')}</span>`, title: 'Abrir Notas', sub: 'Seus cadernos, listas e desenhos', act: 'push', data: { to: 'notas' } }));
     const hero = card(`
       <div class="today3">
         <div data-open="agua">${ring(water / goal, { color: 'var(--sky-f)', center: `<span><b class="num" style="font-size:19px;display:block">${nfmt(water / 1000, 2)}</b><span style="font-size:12px;color:var(--label2)">litros</span></span>` })}
@@ -2671,8 +2733,7 @@ SCREENS.hoje = {
       </div>
       <div class="chips" role="group" aria-label="Como você está">${MOODS.map(m => `<button type="button" class="chip" data-act="mood" data-m="${esc(m)}" aria-pressed="${S.wellness.mood === m}">${esc(m)}</button>`).join('')}</div>`);
 
-    const agenda = grp('Agenda de hoje', pending.length || doneToday.length ? pending.map(i => itemRow(i)).join('') + doneToday.map(i => itemRow(i)).join('') : empty('Nada marcado para hoje', 'Crie um hábito, uma demanda ou uma entrega e ela aparece aqui.'),
-      '', `<button type="button" class="more" data-act="newHabit">+ Hábito</button>`);
+    const agenda = todayCommitmentsSection(all.filter(i => i.date === t));
 
     const focus = focusCard() + (pr.length ? grp('Metas do dia', pr.map(p => row({ lead: check(p.done, 'prioToggle', { id: p.id }, 'var(--violet)'), title: esc(p.text), act: 'prioEdit', data: { id: p.id }, cls: p.done ? 'done' : '' })).join('')) : '');
 
@@ -2687,7 +2748,7 @@ SCREENS.hoje = {
       <div class="kpis k3"><button type="button" class="kpi tap" data-act="openFin"><span class="k">Gastou hoje</span><span class="v num">${brl(gastoHoje)}</span></button><button type="button" class="kpi tap" data-act="openFin"><span class="k">No mês</span><span class="v num">${shortBrl(gastoMes)}</span></button><button type="button" class="kpi tap" data-act="push" data-to="plano"><span class="k">Contas</span><span class="v num ${bs && bs.late.length ? 'neg' : ''}">${bs ? `${bs.paid}/${bs.total}` : '—'}</span></button></div>
       ${soon.length ? `<div class="list inset">${soon.slice(0, 3).map(b => row({ lead: check(false, 'billPaid', { id: b.id }, 'var(--green)'), title: esc(b.name), sub: Number(b.dueDay) < now.getDate() ? `<span class="neg">Venceu dia ${pad(Number(b.dueDay))}</span>` : Number(b.dueDay) === now.getDate() ? '<b>Vence hoje</b>' : `Vence dia ${pad(Number(b.dueDay))}`, trail: `<span class="num">${brl(b.amount)}</span>` })).join('')}</div>` : ''}
     </div>`;
-    return { title: `${greet}${name ? ', ' + esc(name) : ''}`, navTitle: 'Hoje', sub, right: gearBtn, body: `${hero}${agenda}${dinheiro}${workoutCard()}${focus}${vidaCard()}${monthCard()}` };
+    return { title: `${greet}${name ? ', ' + esc(name) : ''}`, navTitle: 'Hoje', sub, right: gearBtn, body: `${hero}${notesAccess}${agenda}${dinheiro}${workoutCard()}${focus}${vidaCard()}${monthCard()}` };
   }
 };
 A.openFin = () => { ui.seg.pessoal = 'financas'; go('pessoal', { force: true }); };
@@ -3991,8 +4052,9 @@ SCREENS.faculdade = {
     const none = st === 'done' ? !done.length : !open.length;
     const pomo = card(`<div class="card-h"><h3>Foco</h3><span class="pill">${S.pomoSessions || 0} ${(S.pomoSessions || 0) === 1 ? 'sessão' : 'sessões'}</span></div>${timerWidget('pomo', 'foco', [[25 * 60, '25 min'], [5 * 60, '5 min'], [50 * 60, '50 min']], 'var(--violet-f)', 148)}`);
     const discs = `<section class="grp"><h2 class="grp-h"><span>Matérias</span><button type="button" class="linkish" data-act="newDiscipline">Nova matéria</button></h2><div class="mgrid">${envDiscs().map(matCard).join('')}<button type="button" class="mcard mcard-new" data-act="newDiscipline">${ico('plus')}<span>Nova matéria</span></button></div></section>`;
+    const competitionsAccess = grp('Concursos', row({ lead: `<span class="row-ic" style="background:var(--amber-f)">${ico('target')}</span>`, title: 'Acompanhar concursos', sub: 'Notícias, editais e simulados', act: 'push', data: { to: 'concurso' } }));
     return { title: 'Faculdade', sub: late.length ? `${late.length} ${late.length === 1 ? 'entrega atrasada' : 'entregas atrasadas'}` : `${open.length} em aberto`, right: plusBtn('newStudy', 'Nova prova ou entrega'),
-      body: `${discs}${seg('fstatus', [['open', 'Em aberto'], ['done', 'Concluídas']], st)}${list}${none ? grp('', empty(st === 'done' ? 'Nada concluído ainda' : 'Sem entregas', st === 'done' ? '' : 'Toque em + para cadastrar uma prova ou trabalho.')) : ''}` };
+      body: `${discs}${competitionsAccess}${seg('fstatus', [['open', 'Em aberto'], ['done', 'Concluídas']], st)}${list}${none ? grp('', empty(st === 'done' ? 'Nada concluído ainda' : 'Sem entregas', st === 'done' ? '' : 'Toque em + para cadastrar uma prova ou trabalho.')) : ''}` };
   }
 };
 
@@ -4505,7 +4567,7 @@ A.folderMenu = () => openSheet(`<div class="sheet glass glass-strong" role="dial
   <p class="muted" style="margin:0 4px">Ordenar por</p><div class="glass-flat list inset">${Object.entries(SORT_LABEL).map(([k, l]) => `<button type="button" class="row" data-act="noteSort" data-s="${k}"><span class="row-main"><span class="row-t">${l}</span></span><span class="row-trail" style="color:var(--accent)">${S.noteSort === k ? ico('check') : ''}</span></button>`).join('')}</div></div>`);
 A.noteSort = el => { S.noteSort = el.dataset.s || 'recent'; closeSheet(true); commit(); };
 A.noteView = el => { ui.nview = el.dataset.v; closeSheet(true); render(); };
-A.notesAll = el => { ui.nq = ''; go('notas', { force: true }); push('pasta', { f: el.dataset.ctx || 'all' }); };
+A.notesAll = el => { ui.nq = ''; push('notas'); push('pasta', { f: el.dataset.ctx || 'all' }); };
 ui.nq = ''; ui.nview = 'list'; ui.nmode = 'texto'; ui.ntool = 'pen'; ui.npanel = null;
 Object.defineProperty(ui, 'pen', { get: () => S.pen, configurable: true }); // ajustes da caneta ficam salvos e sincronizados
 
@@ -6127,7 +6189,7 @@ async function catalogSync(manual) {
     CQ.prog = todo.length ? `${qn} questões novas na base` : ''; save(); refreshConc(); if (qn) toast(`${qn} questões novas na base`);
   } finally { CQ.busy = false; }
 }
-const refreshConc = () => { if (ui.tab === 'concurso' && !ui.stack.length) render(); else { const el = $('#cqprog'); if (el) el.textContent = CQ.prog; } };
+const refreshConc = () => { if (currentKey() === 'concurso') render(); else { const el = $('#cqprog'); if (el) el.textContent = CQ.prog; } };
 
 /* ============================ TELA CONCURSO ============================ */
 async function loadNews() { if (CQ.news) return; CQ.news = await loadJSON('noticias-concursos.json') || { items: [], updated: '' }; refreshConc(); }
@@ -6147,7 +6209,7 @@ function watchHTML() {
     return row({ lead: `<span class="wcount">${left == null ? '—' : left}<small>${left == null ? '' : left === 1 ? 'dia' : 'dias'}</small></span>`, title: esc(w.titulo), sub: nx ? `${nx[0]} ${fmtD(nx[1])}${w.banca ? ' · ' + esc(w.banca) : ''}` : esc(w.status || 'sem data ainda'), act: 'cWatchOpen', data: { id: w.id } }); }).join(''), 'As datas entram na sua agenda (Hoje e calendário).');
 }
 SCREENS.concurso = {
-  label: 'Concurso',
+  label: 'Concursos',
   render() {
     loadNews(); if (!CQ.stats) qStats(); const c = cq(), f = c.filter, N = CQ.news || { items: [] };
     const items = (N.items || []).filter(it => f === 'todos' || (it.tags || []).includes(f) || (f === 'TO' && it.uf === 'TO') || (f === 'federal' && it.esfera === 'federal') || (f === 'financeira' && (it.area || []).some(a => /financ|contáb|contab|fiscal|banc|auditor|control/i.test(a))));
@@ -6169,14 +6231,14 @@ SCREENS.concurso = {
       row({ lead: `<span class="row-ic" style="background:#30d158">${ico('doc')}</span>`, title: 'Provas na base', sub: `${s.provas} ${s.provas === 1 ? 'prova' : 'provas'} · fazer a prova completa`, act: 'push', data: { to: 'cqprovas' } })].join('')) : '';
     if (s.q && !CQ.data) cqData();
     const tab = ui.seg.cqtab || 'estudar', head = typeof learnHead === 'function' ? learnHead() : '';
-    return { title: 'Concurso', sub: cqPastaName(), right: '', body: `${head}${tab === 'estudar' && typeof learnBody === 'function' ? learnBody() : tab === 'praticar' ? bank + tools : watchHTML() + news}<input type="file" id="provaFile" accept="application/pdf,.pdf" hidden>` };
+    return { title: 'Concursos', sub: cqPastaName(), right: '', body: `${head}${tab === 'estudar' && typeof learnBody === 'function' ? learnBody() : tab === 'praticar' ? bank + tools : watchHTML() + news}<input type="file" id="provaFile" accept="application/pdf,.pdf" hidden>` };
   }
 };
 async function qStats() {
   CQ.data = null;
   try { const [Q, P, Ans] = await Promise.all([qAll('q'), qAll('provas'), qAll('ans')]); const ok = Ans.filter(a => a.ok).length;
     CQ.stats = { q: Q.length, provas: P.length, bancas: [...new Set(P.map(p => p.banca).filter(Boolean))], feitas: Ans.length, acerto: pct(ok, Ans.length) }; } catch (e) { CQ.stats = { q: 0, provas: 0, bancas: [], feitas: 0, acerto: 0 }; }
-  if (ui.tab === 'concurso' && !ui.stack.length) render();
+  if (currentKey() === 'concurso') render();
 }
 A.cFilter = el => { cq().filter = el.dataset.f; commit(); };
 A.catSync = () => { catalogSync(true).then(qStats); };
@@ -6278,7 +6340,7 @@ function simResult(s) {
       ${wrong.length ? `<section class="grp"><h2 class="grp-h"><span>Revise as que errou · ${wrong.length}</span></h2>${wrong.map(q => `<div class="glass card simq rev"><div class="simmeta">${esc([q.banca, q.ano, q.orgao].filter(Boolean).join(' · '))}</div><p class="simtxt">${esc(q.txt)}</p>${q.tipo === 'ce' ? `<p>Sua resposta: <b>${s.pick[q.id] === 'C' ? 'Certo' : s.pick[q.id] === 'E' ? 'Errado' : 'em branco'}</b> · Gabarito: <b class="pos">${q.ans === 'C' ? 'Certo' : 'Errado'}</b></p>` : `<div class="simalts">${q.alts.map((a, k) => { const L = String.fromCharCode(65 + k); return `<div class="salt${L === q.ans ? ' right' : L === s.pick[q.id] ? ' wrong' : ''}"><b>${L}</b><span>${esc(a)}</span></div>`; }).join('')}</div>`}</div>`).join('')}</section>` : ''}
       ${btn('Voltar ao Concurso', 'simClose', {}, 'btn-primary btn-block')}` };
 }
-A.simClose = () => { CQ.sim = null; ui.stack = []; ui.tab = 'concurso'; render(); };
+A.simClose = () => { CQ.sim = null; returnTo('concurso', 'faculdade'); };
 
 
 /* ============================ FERRAMENTAS: caderno de erros, desempenho, histórico, provas ============================ */
@@ -6590,7 +6652,7 @@ function endScreen(a, u, cor) {
       ${btn('Rever o conteúdo', 'aulaBack', {}, 'btn-glass btn-block')}${btn('Voltar ao plano', 'aulaClose', {}, 'btn-primary btn-block')}` };
 }
 A.aulaBack = () => { ui.aula.step = 'ler'; ui.aula.si = 0; render(); };
-A.aulaClose = () => { ui.stack = []; ui.tab = 'concurso'; ui.seg.cqtab = 'estudar'; render(); };
+A.aulaClose = () => { ui.seg.cqtab = 'estudar'; returnTo('concurso', 'faculdade'); };
 
 /* ---------- revisão intercalada: questões de vários tópicos vencidos, misturadas ---------- */
 A.revStart = async () => {
@@ -6684,6 +6746,9 @@ const GOOGLE_ORIGIN_OK = /^https:\/\/sergiomoraisbezerra-beep\.github\.io$/.test
 const GSCOPES = 'https://www.googleapis.com/auth/calendar.app.created https://www.googleapis.com/auth/calendar.freebusy';
 const GCAL = 'https://www.googleapis.com/calendar/v3';
 const Gx = { token: null, exp: 0, client: null, busy: false };
+/* Integração separada: escopo somente leitura, sem persistência ou sincronização. */
+const agendaGoogleReader = window.SergioGoogleCalendarRead.createReader();
+let agendaGoogleOAuthClient = null, agendaGooglePendingKey = '';
 const GKINDS = [['study', 'Provas e entregas'], ['work', 'Demandas de trabalho'], ['bill', 'Contas a pagar'], ['rot', 'Rotina inteligente'], ['habit', 'Hábitos do dia']];
 const gs = () => { const g = S.gsync || (S.gsync = { on: false, calId: '', map: {}, last: 0, err: '' }); if (!g.kinds) g.kinds = { study: true, work: true, bill: true, rot: true, habit: false }; return g; };
 function loadGis() {
@@ -6770,6 +6835,56 @@ A.gConnect = async () => {
 A.gSyncNow = () => { if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; } gSync(false, true); render(); };
 A.gKind = el => { const g = gs(); g.kinds[el.dataset.k] = !g.kinds[el.dataset.k]; save(); render(); if (g.on && GOOGLE_ORIGIN_OK) gSync(false); };
 A.gDisconnect = () => { const g = gs(); g.on = false; Gx.token = null; save(); try { google.accounts.oauth2.revoke && Gx.token && google.accounts.oauth2.revoke(Gx.token); } catch (e) {} toast('Google desconectado. A agenda "Sérgio OS" continua na sua conta.'); render(); };
+/* Google Calendar API nesta aba: somente GET, token nunca persistido e eventos fora de S/backup. */
+async function agendaGoogleRequestToken() {
+  await loadGis();
+  return new Promise((resolve, reject) => {
+    agendaGoogleOAuthClient = google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID,
+      scope: agendaGoogleReader.scope,
+      prompt: 'consent',
+      callback: response => response && response.access_token ? resolve(response) : reject(new Error((response && response.error_description) || (response && response.error) || 'Autorização Google cancelada.')),
+      error_callback: error => reject(new Error(error && (error.message || error.type) || 'Não foi possível abrir a autorização Google.'))
+    });
+    agendaGoogleOAuthClient.requestAccessToken();
+  });
+}
+function agendaGoogleRange(date = agendaDate(), mode = ui.agendaMode || 'month') { return window.SergioGoogleCalendarRead.visibleRange(date, mode); }
+async function agendaGoogleLoadRange(range, force = false) {
+  if (!agendaGoogleReader.connected) return;
+  const key = `${range.start}/${range.end}`;
+  if (!force && (agendaGoogleReader.rangeKey === key || agendaGooglePendingKey === key)) return;
+  agendaGooglePendingKey = key;
+  try { await agendaGoogleReader.load(range, force); }
+  catch (error) { /* surfaced in the Agenda status panel */ }
+  finally {
+    if (agendaGooglePendingKey === key) agendaGooglePendingKey = '';
+    if (ui.tab === 'agenda' && !ui.stack.length) render();
+  }
+}
+function agendaGooglePanel(range) {
+  const connected = agendaGoogleReader.connected, authorized = agendaGoogleReader.authorized;
+  const label = !connected ? 'Não conectado' : !authorized ? 'Autorização expirada' : agendaGoogleReader.loading ? 'Carregando eventos da agenda principal…' : agendaGoogleReader.error ? 'Falha ao ler os eventos' : `Agenda principal · ${range.start} a ${range.end} (fim exclusivo)`;
+  const buttons = connected ? `${authorized ? '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleRefresh">Atualizar</button>' : '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleConnect">Reconectar</button>'}<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleDisconnect">Desconectar</button>` : '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleConnect">Conectar Google</button>';
+  const error = agendaGoogleReader.error ? `<small class="ag-google-error">${esc(agendaGoogleReader.error)}</small>` : '';
+  return `<section class="ag-google-box" aria-label="Google Agenda somente leitura"><div class="ag-google-copy"><b>Google Agenda <span>· somente leitura</span></b><small>${esc(label)}. Eventos vêm da agenda principal e não são salvos no Sérgio OS nem incluídos em backups.</small>${error}</div><div class="ag-google-actions">${buttons}</div></section>`;
+}
+A.agendaGoogleConnect = async () => {
+  if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; }
+  try {
+    const grant = await agendaGoogleRequestToken();
+    agendaGoogleReader.connect(grant.access_token, grant.expires_in);
+    agendaGooglePendingKey = '';
+    await agendaGoogleLoadRange(agendaGoogleRange(), true);
+  } catch (error) { toast(error.message || 'Não foi possível conectar ao Google Agenda.'); render(); }
+};
+A.agendaGoogleRefresh = () => { if (!agendaGoogleReader.authorized) { toast('Reconecte para renovar a autorização.'); return; } agendaGoogleLoadRange(agendaGoogleRange(), true); };
+A.agendaGoogleDisconnect = () => {
+  agendaGoogleReader.disconnect(token => { try { if (window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(token, () => {}); } catch (e) {} });
+  agendaGooglePendingKey = '';
+  toast('Sessão Google removida; eventos externos apagados desta tela.');
+  render();
+};
 const SITE_URL = 'https://sergiomoraisbezerra-beep.github.io/sergio-os/';
 const gWhereSheet = () => `<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Google Agenda"><div class="grab"></div><div class="sh-h"><span></span><h2>Google Agenda</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">OK</button></div><p class="phint" style="font-size:15px">A conexão com o Google funciona no seu app instalado pelo site:</p><a class="btn btn-tint btn-block" href="${SITE_URL}" target="_blank" rel="noopener">Abrir sergiomoraisbezerra-beep.github.io/sergio-os</a><p class="phint">Lá, vá em Ajustes → Integrações e toque em Conectar Google.</p></div>`;
 /* sincroniza sozinho quando você abre o app (se já estiver conectado e com autorização válida) */
@@ -7416,6 +7531,141 @@ function bankDedupe() {
 }
 setTimeout(() => { try { const n = bankDedupe(); if (n) { if (typeof bankReconcile === 'function') bankReconcile(); save(); render(); toast(`${n} lançamentos repetidos do banco foram removidos`); } } catch (e) {} }, 2500);
 
+/* ============================ AGENDA COMPLETA ============================ */
+const AGENDA_CATEGORIES = ['Pessoal', 'Trabalho', 'Estudos', 'Saúde', 'Lazer', 'Outro'];
+const AGENDA_COLORS = ['#58c4ff', '#8d8dff', '#3ddba5', '#ffb84d', '#b69cff', '#ff7595', '#f472b6', '#94a3b8'];
+const agendaDate = () => ui.agendaDate || todayISO();
+function agendaSetDate(v) { if (/^\d{4}-\d{2}-\d{2}$/.test(v)) ui.agendaDate = v; }
+function agendaEventsFor(date) { return [...(S.agendaEvents || []), ...agendaGoogleReader.events].filter(e => e.startDate <= date && e.endDate >= date); }
+function agendaEventMatches(e, q) { return e.source === 'google' ? window.SergioGoogleCalendarRead.matchesEvent(e, q) : !q || [e.title, e.location, e.description, e.category].join(' ').toLocaleLowerCase('pt-BR').includes(q); }
+function agendaEventTime(e) { return e.allDay ? 'Dia inteiro' : `${e.startTime}${e.endDate !== e.startDate ? ` · ${shortDate(e.endDate)}` : ''}${e.endTime ? `–${e.endTime}` : ''}`; }
+function agendaDateLabel(iso) { const d = parseISO(iso); return `${WEEKDAYS[d.getDay()]}, ${d.getDate()} de ${MONTHS[d.getMonth()]}`; }
+function agendaEventCard(e, compact = false) {
+  const meta = [agendaEventTime(e), e.location].filter(Boolean).join(' · ');
+  const search = esc([e.title,e.location,e.description,e.category,e.source === 'google' ? 'Google somente leitura' : ''].join(' ').toLocaleLowerCase('pt-BR'));
+  const detail = `<span class="ag-dot"></span><span class="ag-event-main"><b>${esc(e.title)}</b><small>${esc(meta || e.category)}</small></span>${e.source === 'google' ? '<span class="tag">Google · somente leitura</span>' : compact ? '' : `<span class="tag">${esc(e.category)}</span>`}`;
+  if (e.source === 'google') return `<div class="ag-event google ${compact ? 'compact' : ''}" role="group" aria-label="${esc(e.title)}, Google Agenda, somente leitura" style="--event-color:${esc(e.color)}" data-searchable="${search}">${detail}</div>`;
+  return `<button type="button" class="ag-event ${compact ? 'compact' : ''}" style="--event-color:${esc(e.color)}" data-act="agendaEdit" data-id="${esc(e.id)}" data-searchable="${search}">${detail}</button>`;
+}
+function agendaTaskCard(it) {
+  const kindLabel = ({habit:'Hábito',work:'Trabalho',study:'Estudos'})[it.kind] || 'Tarefa';
+  const time = it.time ? `${it.time} · ` : '';
+  const detail = [it.tag, kindLabel, it.done ? 'Concluído' : ''].filter(Boolean).join(' · ');
+  return `<div class="ag-task ${it.done ? 'done' : ''}" data-searchable="${esc([it.title,it.tag,kindLabel].join(' ').toLocaleLowerCase('pt-BR'))}"><span class="ag-task-mark">${it.done ? '✓' : '›'}</span><span><b>${esc(it.title)}</b><small>${esc(time + detail)}</small></span></div>`;
+}
+function agendaItemSet(date, q = '') {
+  const events = agendaEventsFor(date).filter(e => agendaEventMatches(e, q)).sort((a,b)=> (a.allDay ? '' : a.startTime).localeCompare(b.allDay ? '' : b.startTime));
+  const tasks = agendaItems(S).filter(i => i.date === date && agendaEventMatches({title:i.title,location:'',description:'',category:i.tag || ''}, q)).sort(byTime);
+  return { events, tasks };
+}
+function agendaDayContent(date, q = '') {
+  const {events,tasks} = agendaItemSet(date,q);
+  if (!events.length && !tasks.length) return `<div class="ag-empty">Nada nesta data. Você pode criar um evento, ou consultar suas tarefas e hábitos nas respectivas seções.</div>`;
+  return `<div class="ag-items">${events.map(e=>agendaEventCard(e)).join('')}${tasks.map(agendaTaskCard).join('')}</div>`;
+}
+function agendaSaveEvent(form) {
+  const fd = new FormData(form), id = String(fd.get('id') || ''), title = String(fd.get('title') || '').trim();
+  const startDate = String(fd.get('startDate') || ''), endDate = String(fd.get('endDate') || ''), allDay = fd.get('allDay') === 'on';
+  const startTime = allDay ? '' : String(fd.get('startTime') || ''), endTime = allDay ? '' : String(fd.get('endTime') || '');
+  if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !/^\d{4}-\d{2}-\d{2}$/.test(endDate) || endDate < startDate || (!allDay && (!startTime || !endTime || (startDate === endDate && endTime < startTime)))) { toast('Confira o título, as datas e os horários.'); return; }
+  const old = S.agendaEvents.find(e => String(e.id) === id), item = {
+    id: old ? old.id : `ag-${Date.now()}-${Math.random().toString(36).slice(2,7)}`, title, startDate, endDate, allDay, startTime, endTime,
+    location: String(fd.get('location') || '').trim(), description: String(fd.get('description') || '').trim(),
+    category: AGENDA_CATEGORIES.includes(String(fd.get('category'))) ? String(fd.get('category')) : 'Outro',
+    color: AGENDA_COLORS.includes(String(fd.get('color'))) ? String(fd.get('color')) : AGENDA_COLORS[0], updatedAt: nowStamp()
+  };
+  if (old) S.agendaEvents = S.agendaEvents.map(e => e === old ? item : e); else S.agendaEvents.push(item);
+  agendaSetDate(startDate); ui.agendaMode = 'day'; closeSheet(); commit({top:false}); toast(old ? 'Evento atualizado.' : 'Evento criado.');
+}
+function agendaOpenForm(eventId, date = agendaDate()) {
+  const e = S.agendaEvents.find(x => String(x.id) === String(eventId)) || null;
+  const val = (k, fallback='') => e ? e[k] : fallback;
+  const html = `<div class="sheet glass glass-strong ag-sheet" role="dialog" aria-modal="true" aria-label="${e ? 'Editar evento' : 'Novo evento'}"><div class="grab"></div><div class="sh-h"><button type="button" class="nbtn" data-act="closeSheet" aria-label="Fechar">${ico('x')}</button><h2>${e ? 'Editar evento' : 'Novo evento'}</h2><button type="submit" form="agendaEventForm" class="nbtn accent" aria-label="Salvar">${ico('check')}</button></div>
+  <form id="agendaEventForm" data-form="agendaSave" class="ag-form"><input type="hidden" name="id" value="${esc(val('id'))}">
+  <label class="ag-field"><span>Título</span><input name="title" maxlength="120" required placeholder="Ex.: consulta, reunião…" value="${esc(val('title'))}"></label>
+  <div class="ag-form-grid"><label class="ag-field"><span>Começa</span><input name="startDate" type="date" required value="${esc(val('startDate',date))}"></label><label class="ag-field"><span>Termina</span><input name="endDate" type="date" required value="${esc(val('endDate',date))}"></label></div>
+  <label class="ag-all-day"><input type="checkbox" name="allDay"${val('allDay',false) ? ' checked' : ''}><span>Dia inteiro</span></label>
+  <div class="ag-form-grid ag-times"><label class="ag-field"><span>Horário inicial</span><input name="startTime" type="time" value="${esc(val('startTime','09:00'))}"></label><label class="ag-field"><span>Horário final</span><input name="endTime" type="time" value="${esc(val('endTime','10:00'))}"></label></div>
+  <label class="ag-field"><span>Local</span><input name="location" maxlength="160" placeholder="Opcional" value="${esc(val('location'))}"></label>
+  <label class="ag-field"><span>Categoria</span><select name="category">${AGENDA_CATEGORIES.map(c=>`<option${val('category','Pessoal')===c?' selected':''}>${c}</option>`).join('')}</select></label>
+  <fieldset class="ag-color"><legend>Cor do evento</legend><div>${AGENDA_COLORS.map(c=>`<label aria-label="${c}"><input type="radio" name="color" value="${c}"${val('color',AGENDA_COLORS[0])===c?' checked':''}><i style="--event-color:${c}"></i></label>`).join('')}</div></fieldset>
+  <label class="ag-field"><span>Descrição</span><textarea name="description" rows="3" maxlength="2000" placeholder="Detalhes opcionais">${esc(val('description'))}</textarea></label>
+  <p class="ag-note">Eventos desta agenda ficam salvos no Sérgio OS e entram nos backups. Esta versão não envia lembretes automáticos nem sincroniza em duas vias com calendários externos; recorrência não está habilitada.</p>
+  <button type="submit" class="btn btn-primary btn-block">${e ? 'Salvar alterações' : 'Criar evento'}</button>${e ? `<button type="button" class="btn btn-glass btn-block danger" data-act="agendaDelete" data-id="${esc(e.id)}">Excluir evento</button>` : ''}</form></div>`;
+  openSheet(html);
+}
+function agendaMonthGrid(date, q) {
+  const first = parseISO(date); first.setDate(1); const offset = (first.getDay()+6)%7; first.setDate(first.getDate()-offset);
+  const month = Number(date.slice(5,7))-1, selected = agendaDate();
+  const cells = Array.from({length:42},(_,i)=>{ const d=new Date(first); d.setDate(first.getDate()+i); const iso=isoOf(d), inMonth=d.getMonth()===month; const {events,tasks}=agendaItemSet(iso,q);
+    const chips=[...events.slice(0,2).map(e=>`<span class="ag-cal-chip" title="${e.source === 'google' ? 'Google · somente leitura · ' : ''}${esc(e.title)}" style="--event-color:${esc(e.color)}">${e.source === 'google' ? 'Google · ' : ''}${esc(e.title)}</span>`),...tasks.slice(0,1).map(t=>`<span class="ag-cal-task">${esc(t.title)}</span>`)];
+    return `<button type="button" class="ag-cell ${inMonth?'':'outside'} ${iso===selected?'selected':''} ${iso===todayISO()?'today':''}" data-act="agendaPickDate" data-date="${iso}" aria-label="${agendaDateLabel(iso)}"><span class="ag-cell-day">${d.getDate()}</span>${chips.join('')}${events.length+tasks.length>chips.length?`<small>+${events.length+tasks.length-chips.length}</small>`:''}</button>`;
+  }).join('');
+  return `<div class="ag-month"><div class="ag-weekdays">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<span>${x}</span>`).join('')}</div><div class="ag-month-grid">${cells}</div></div>`;
+}
+function agendaRender() {
+  const date=agendaDate(), mode=ui.agendaMode||'month', q=(ui.agendaSearch||'').trim().toLocaleLowerCase('pt-BR'), d=parseISO(date);
+  const googleRange = agendaGoogleRange(date, mode);
+  if (agendaGoogleReader.connected && agendaGoogleReader.authorized && agendaGoogleReader.rangeKey !== `${googleRange.start}/${googleRange.end}` && agendaGooglePendingKey !== `${googleRange.start}/${googleRange.end}`) agendaGoogleLoadRange(googleRange);
+  let title = `${MONTHS[d.getMonth()][0].toUpperCase()+MONTHS[d.getMonth()].slice(1)} ${d.getFullYear()}`, content='';
+  if (mode==='month') { content=agendaMonthGrid(date,q); }
+  else if (mode==='week') {
+    const start=new Date(d); start.setDate(d.getDate()-(d.getDay()+6)%7); const days=Array.from({length:7},(_,i)=>{const x=new Date(start);x.setDate(start.getDate()+i);return isoOf(x);});
+    title=`${shortDate(days[0])} – ${shortDate(days[6])}`; content=`<div class="ag-week">${days.map(x=>`<section class="ag-day-block"><button type="button" class="ag-day-head" data-act="agendaPickDate" data-date="${x}"><b>${WD3[parseISO(x).getDay()]}</b><span>${parseISO(x).getDate()}</span>${x===todayISO()?'<i>Hoje</i>':''}</button>${agendaDayContent(x,q)}</section>`).join('')}</div>`;
+  } else if (mode==='day') { title=agendaDateLabel(date); content=`<section class="ag-day-block ag-day-focus"><div class="ag-day-head static"><b>${date===todayISO()?'Hoje':WD3[d.getDay()]}</b><span>${d.getDate()}</span></div>${agendaDayContent(date,q)}</section>`; }
+  else {
+    const start = `${date.slice(0,7)}-01`, days=[]; let cursor=start; for(let i=0;i<62;i++){ if(i && cursor.slice(0,7)!==start.slice(0,7) && i>31) break; days.push(cursor); cursor=addDaysISO(1,cursor); }
+    const grouped=days.map(x=>({date:x,...agendaItemSet(x,q)})).filter(x=>x.events.length||x.tasks.length);
+    content=grouped.length?`<div class="ag-list">${grouped.map(x=>`<section class="ag-day-block"><button type="button" class="ag-day-head" data-act="agendaPickDate" data-date="${x.date}"><b>${agendaDateLabel(x.date)}</b>${x.date===todayISO()?'<i>Hoje</i>':''}</button><div class="ag-items">${x.events.map(e=>agendaEventCard(e)).join('')}${x.tasks.map(agendaTaskCard).join('')}</div></section>`).join('')}</div>`:`<div class="ag-empty">Nenhum evento ou tarefa encontrado neste período.</div>`;
+  }
+  return {title:'Agenda',navTitle:'Agenda',sub:'Seus eventos e atividades em um só lugar.',right:`<button type="button" class="nbtn accent" data-act="agendaNew" aria-label="Novo evento">${ico('plus')}</button>`,body:`<section class="ag-toolbar"><div class="ag-nav-controls"><button type="button" class="ag-icon-btn" data-act="agendaPrev" aria-label="Período anterior">${ico('back')}</button><button type="button" class="btn btn-glass ag-today" data-act="agendaToday">Hoje</button><button type="button" class="ag-icon-btn" data-act="agendaNext" aria-label="Próximo período">${ico('chev')}</button><h2>${esc(title)}</h2></div><div class="ag-modes" role="group" aria-label="Visualização">${[['month','Mês'],['week','Semana'],['day','Dia'],['list','Lista']].map(([v,l])=>`<button type="button" data-act="agendaMode" data-mode="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')}</div><form class="ag-search" data-form="agendaSearch"><input type="search" name="q" value="${esc(ui.agendaSearch||'')}" placeholder="Buscar evento, local ou tarefa" aria-label="Buscar na agenda"><button type="submit" class="ag-icon-btn" aria-label="Buscar">${ico('search')}</button>${q?`<button type="button" class="ag-icon-btn" data-act="agendaClearSearch" aria-label="Limpar busca">${ico('x')}</button>`:''}</form></section>${agendaGooglePanel(googleRange)}${content}<div class="ag-legend"><span><i class="ag-dot"></i>Evento editável</span><span>Google · somente leitura</span><span>Atividades existentes aparecem sem cópia; conclua-as na seção de origem.</span></div>`};
+}
+SCREENS.agenda={label:'Agenda',render:agendaRender};
+A.agendaNew=el=>agendaOpenForm(null,el && el.dataset.today ? todayISO() : agendaDate());
+A.agendaEdit=el=>agendaOpenForm(el.dataset.id);
+A.agendaMode=el=>{ui.agendaMode=el.dataset.mode;render();};
+A.agendaPickDate=el=>{agendaSetDate(el.dataset.date);ui.agendaMode='day';render({top:true});};
+A.agendaToday=()=>{agendaSetDate(todayISO());ui.agendaMode='day';render({top:true});};
+A.agendaPrev=()=>{const d=parseISO(agendaDate()),m=ui.agendaMode||'month';if(m==='month'||m==='list'){d.setDate(15);d.setMonth(d.getMonth()-1);}else d.setDate(d.getDate()+(m==='day'?-1:-7));agendaSetDate(isoOf(d));render({top:true});};
+A.agendaNext=()=>{const d=parseISO(agendaDate()),m=ui.agendaMode||'month';if(m==='month'||m==='list'){d.setDate(15);d.setMonth(d.getMonth()+1);}else d.setDate(d.getDate()+(m==='day'?1:7));agendaSetDate(isoOf(d));render({top:true});};
+A.agendaClearSearch=()=>{ui.agendaSearch='';render();};
+A.agendaDelete=el=>{const id=el.dataset.id;if(!confirm('Excluir este evento? Essa ação não pode ser desfeita.'))return;S.agendaEvents=S.agendaEvents.filter(e=>String(e.id)!==String(id));closeSheet();commit();toast('Evento excluído.');};
+F.agendaSave=agendaSaveEvent;
+F.agendaSearch=(form)=>{ui.agendaSearch=String(new FormData(form).get('q')||'').trim();render({top:true});};
+
+/* Compromissos de Hoje: só itens datados para hoje; usa as mesmas linhas e ações existentes. */
+function todayCommitmentsSection(todayItems) {
+  const date = todayISO();
+  const googleEvents = agendaGoogleReader.connected && agendaGoogleReader.authorized ? agendaGoogleReader.events : [];
+  const events = [...(S.agendaEvents || []), ...googleEvents]
+    .filter(e => e.startDate <= date && e.endDate >= date)
+    .sort((a, b) => (a.allDay ? '00:00' : a.startTime || '99:99').localeCompare(b.allDay ? '00:00' : b.startTime || '99:99'));
+  const records = [
+    ...events.map(e => ({ type: 'event', item: e, order: e.allDay ? '00:00' : e.startTime || '99:99' })),
+    ...todayItems.map(it => ({ type: 'task', item: it, order: it.time || '99:99' }))
+  ].sort((a, b) => a.order.localeCompare(b.order));
+  const rows = records.map(({ type, item }) => {
+    if (type === 'event') {
+      const time = agendaEventTime(item), google = item.source === 'google';
+      const meta = [item.location, google ? '' : item.category].filter(Boolean).join(' · ');
+      return row({
+        title: esc(item.title), sub: [meta, google ? 'Google · somente leitura' : ''].filter(Boolean).map(esc).join(' · '),
+        act: google ? '' : 'agendaEdit', data: google ? {} : { id: item.id },
+        trail: `<span class="today-event-time">${esc(time)}</span>`
+      });
+    }
+    return itemRow(item);
+  }).join('');
+  const count = records.length;
+  const title = `Compromissos de Hoje <small class="today-commitments-count">${count} ${count === 1 ? 'item' : 'itens'}</small>`;
+  const actions = `<span class="today-commitments-actions"><button type="button" class="more" data-act="newHabit">+ Hábito</button><button type="button" class="more" data-act="agendaNew" data-today="1">+ Evento</button></span>`;
+  const body = count ? rows : empty('Nada marcado para hoje', 'Seus compromissos com data de hoje aparecem aqui.');
+  return `<section class="grp today-commitments"><h2 class="grp-h"><span>${title}</span>${actions}</h2><div class="glass list">${body}</div></section>`;
+}
+
+A.tab = el => go(el.dataset.tab);
+
+
 /* ============================ início ============================ */
 (function start() {
   main = $('#main'); nav = $('#nav'); tabbar = $('#tabbar');
@@ -7427,7 +7677,7 @@ setTimeout(() => { try { const n = bankDedupe(); if (n) { if (typeof bankReconci
 })();
 
 /* ---- atualização automática (versão do site): ao voltar para o app, confere se tem versão nova no GitHub ---- */
-const BUILD = '1797516479';
+const BUILD = '1797597301';
 (() => {
   if (IS_ARTIFACT || !('fetch' in window) || location.protocol !== 'https:') return;
   let last = 0;
