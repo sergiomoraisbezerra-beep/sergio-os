@@ -1,0 +1,288 @@
+{
+ "nome": "Planilhas (Excel/Calc)",
+ "materia": "informatica",
+ "nivel": "medio",
+ "id": "informatica-planilhas-excel-calc",
+ "atualizado": "2026-12-18",
+ "autor": "Claude",
+ "objetivos": [
+  "Montar e ler fórmulas respeitando a ordem dos operadores",
+  "Prever o que acontece com referências relativas, absolutas e mistas ao copiar",
+  "Usar e interpretar as funções e mensagens de erro que mais caem"
+ ],
+ "preTeste": {
+  "q": "Em uma planilha, a célula C1 contém a fórmula =A1*$B$1. Se ela for copiada para C4, a fórmula em C4 será:",
+  "alts": ["=A1*$B$1", "=A4*$B$4", "=A4*$B$1", "=D4*$B$1", "=A4*B4"],
+  "ans": "C",
+  "exp": "A1 é relativa: desceu 3 linhas, vira A4. $B$1 é absoluta (cifrão na coluna e na linha): não muda."
+ },
+ "abertura": "Planilha é o assunto de Informática que mais exige raciocínio na prova. As bancas mostram uma tabela pequena, uma fórmula e perguntam o resultado, ou dizem que a fórmula foi **copiada para outra célula** e pedem como ela ficou. Quem entende a lógica das referências e a ordem das operações acerta sem precisar ter o programa na frente.\n\nNesta aula vamos ver como se escreve uma fórmula, o papel do cifrão ($), as funções campeãs (SOMA, MÉDIA, CONT.SE, SE, PROCV e companhia) e as mensagens de erro. No fim, as diferenças entre o **Excel** e o **Calc** do LibreOffice que costumam cair.",
+ "topicos": [
+  {
+   "h": "Fórmulas e ordem dos operadores",
+   "curto": "Fórmulas",
+   "conceito": "Toda fórmula começa com **=**. Sem ele, o programa entende o conteúdo como texto ou número (digitar 2/11 sem o igual, por exemplo, pode virar uma data). As bancas às vezes lembram que o Excel também aceita começar com **+** ou **-**, mas o padrão é o sinal de igual.\n\nOs operadores seguem uma ordem, como na matemática: ==primeiro parênteses, depois potência (^), depois multiplicação e divisão (* e /), depois soma e subtração (+ e -)==. O **&** junta textos (concatena) e vem depois das contas; as comparações (=, >, <, >=, <=, <>) ficam por último. O **%** divide por 100.\n\nNos argumentos das funções, o **;** separa itens e o **:** indica um intervalo. Assim, SOMA(A1;A5) soma duas células, e SOMA(A1:A5) soma as cinco de A1 até A5.",
+   "exemplos": [
+    {
+     "f": "=2+3*2^2",
+     "nota": "Potência primeiro: 2^2 = 4. Depois 3*4 = 12. Por fim 2+12 = **14**."
+    },
+    {
+     "f": "=(2+3)*2",
+     "nota": "O parêntese manda: 5*2 = **10**."
+    },
+    {
+     "f": "=200*10%",
+     "nota": "10% vale 0,1. Resultado: **20**."
+    },
+    {
+     "f": "=SOMA(A1;A5) soma de A1 a A5.",
+     "nota": "Errado: o ponto e vírgula soma só A1 e A5. Para o intervalo, use dois-pontos: A1:A5.",
+     "ok": false
+    }
+   ],
+   "naProva": "A troca entre **;** e **:** é a pegadinha mais frequente em questões de função. Nas contas, a banca coloca uma alternativa com o resultado feito da esquerda para a direita, sem respeitar a potência e a multiplicação. Refaça a conta pela ordem certa antes de marcar."
+  },
+  {
+   "h": "Referências relativas, absolutas e mistas",
+   "curto": "Cifrão $",
+   "conceito": "A fórmula guarda **endereços**, não valores. Quando você copia uma fórmula, o programa ajusta os endereços na mesma distância que a cópia andou: desceu 2 linhas, as linhas aumentam 2; foi 1 coluna para a direita, as colunas avançam 1. Isso é a **referência relativa** (A1).\n\nO **cifrão ($)** trava o que vem logo depois dele:\n\n- **$A$1** (absoluta): nada muda ao copiar\n- **$A1** (mista): a coluna fica fixa, a linha muda\n- **A$1** (mista): a linha fica fixa, a coluna muda\n\nNo Excel, a tecla **F4** alterna entre esses formatos; no Calc, o atalho é **Shift + F4**. E atenção: ==copiar ajusta as referências; recortar e colar (mover) não ajusta==, porque a fórmula continua apontando para as mesmas células.",
+   "exemplos": [
+    {
+     "f": "C1 tem =A1+$B$1 e é copiada para D3.",
+     "nota": "Andou 1 coluna e 2 linhas. A1 vira B3; $B$1 não muda. Resultado: **=B3+$B$1**."
+    },
+    {
+     "f": "C3 tem =$A3*B$2 e é copiada para E5.",
+     "nota": "Andou 2 colunas e 2 linhas. $A3: coluna travada, linha vira 5 → $A5. B$2: linha travada, coluna vira D → D$2. Resultado: **=$A5*D$2**."
+    },
+    {
+     "f": "C1 tem =A1*2. Ao recortar C1 e colar em F10, a fórmula vira =D10*2.",
+     "nota": "Errado: ao mover, a fórmula continua =A1*2.",
+     "ok": false
+    }
+   ],
+   "naProva": "FCC, Cesgranrio e Cebraspe adoram a questão “a fórmula foi copiada de X para Y; qual o resultado?”. Faça em dois passos: conte quantas colunas e linhas a cópia andou, e ajuste só o que não tem cifrão na frente. Se o enunciado disser “recortada” ou “movida”, a fórmula fica igual."
+  },
+  {
+   "h": "Funções básicas e de contagem",
+   "curto": "Funções",
+   "conceito": "As funções mais cobradas fazem estatística simples:\n\n- **SOMA**, **MÉDIA**, **MÁXIMO**, **MÍNIMO**\n- **MED**: a mediana (o valor do meio, com os números em ordem)\n- **MAIOR(intervalo; k)** e **MENOR(intervalo; k)**: o k-ésimo maior ou menor valor\n- **ARRED(número; casas)**: arredonda para o número de casas pedido\n\nUm detalhe que decide questões: ==MÉDIA ignora células vazias e com texto, mas conta as que têm zero==. Para contar, há três funções diferentes: **CONT.NÚM** conta só células com números; **CONT.VALORES** conta as que não estão vazias (número ou texto); **CONTAR.VAZIO** conta as vazias.",
+   "exemplos": [
+    {
+     "f": "A1 = 10, A2 vazia, A3 = 6, A4 = 8. Quanto dá =MÉDIA(A1:A4)?",
+     "nota": "A vazia é ignorada: (10 + 6 + 8) ÷ 3 = **8**. Se A2 tivesse 0, seria 24 ÷ 4 = 6."
+    },
+    {
+     "f": "A1:A5 contém 10, “ok”, vazia, 5 e 0.",
+     "nota": "CONT.NÚM = **3** (10, 5 e 0). CONT.VALORES = **4** (inclui “ok”). CONTAR.VAZIO = **1**."
+    },
+    {
+     "f": "=MED(3;9;5;1)",
+     "nota": "Em ordem: 1, 3, 5, 9. Quantidade par, então a mediana é a média dos dois do meio: (3 + 5) ÷ 2 = **4**."
+    },
+    {
+     "f": "=ARRED(2,456;2) resulta em 2,46.",
+     "nota": "Arredonda para duas casas: o 6 depois do 5 faz subir.",
+     "ok": true
+    }
+   ],
+   "naProva": "As bancas montam tabelas com células vazias, textos e zeros justamente para testar MÉDIA e as funções de contagem. Antes de calcular, marque quais células entram. Outra pegadinha: confundir MED (mediana) com MÉDIA."
+  },
+  {
+   "h": "SE, CONT.SE, SOMASE e PROCV",
+   "curto": "Condicionais",
+   "conceito": "Estas funções tomam decisões ou buscam dados:\n\n- **SE(teste; valor_se_verdadeiro; valor_se_falso)**: devolve um ou outro conforme o teste\n- **CONT.SE(intervalo; critério)**: conta quantas células atendem ao critério\n- **SOMASE(intervalo; critério; intervalo_soma)**: soma os valores do intervalo_soma cujas linhas atendem ao critério\n- **PROCV(valor; tabela; nº_coluna; FALSO)**: procura o valor na **primeira coluna** da tabela e devolve o que está na coluna indicada, na mesma linha\n\nNo PROCV, o número da coluna é contado ==a partir da primeira coluna da tabela informada==, e não a partir da coluna A da planilha. O último argumento FALSO (ou 0) pede correspondência exata; se o valor não for encontrado, aparece **#N/D**.",
+   "exemplos": [
+    {
+     "f": "=SE(B2>=7;\"Aprovado\";\"Reprovado\") com B2 = 7",
+     "nota": "7 >= 7 é verdadeiro: resultado **Aprovado**."
+    },
+    {
+     "f": "A2:A6 = Norte, Sul, Norte, Leste, Norte; B2:B6 = 100, 200, 50, 300, 150. =SOMASE(A2:A6;\"Norte\";B2:B6)",
+     "nota": "Linhas com “Norte”: 100 + 50 + 150 = **300**. Já =CONT.SE(A2:A6;\"Norte\") dá **3**."
+    },
+    {
+     "f": "=PROCV(\"Ana\";D2:F20;2;FALSO)",
+     "nota": "Procura “Ana” na coluna D e devolve o valor da coluna E (a 2ª da tabela D:F)."
+    }
+   ],
+   "naProva": "Em PROCV, a armadilha é contar a coluna a partir de A. Em SOMASE, é trocar a ordem dos argumentos (o critério vem no meio). Em SE, preste atenção ao sinal: “>” não inclui o próprio valor, “>=” inclui."
+  },
+  {
+   "h": "Mensagens de erro e diferenças entre Excel e Calc",
+   "curto": "Erros",
+   "conceito": "Cada erro conta o que deu errado:\n\n- **#DIV/0!**: divisão por zero ou por célula vazia\n- **#NOME?**: nome de função digitado errado ou texto sem aspas na fórmula\n- **#REF!**: a fórmula aponta para célula que foi excluída\n- **#VALOR!**: tipo de dado errado (por exemplo, somar número com texto usando +)\n- **#N/D**: valor não encontrado, típico do PROCV\n- **#####**: não é erro de fórmula; a coluna é estreita demais para mostrar o número\n\nEntre Excel e Calc, o que mais cai é a referência a **outra planilha**: ==no Excel usa-se exclamação (Planilha2!A1); no Calc, ponto (Planilha2.A1)==. Se o nome tiver espaço, vai entre aspas simples nos dois. O formato nativo do Excel é o **.xlsx**; o do Calc é o **.ods**, mas o Calc abre e salva arquivos do Excel.",
+   "exemplos": [
+    {
+     "f": "=SOMAA(A1:A3)",
+     "nota": "Função inexistente: aparece **#NOME?**."
+    },
+    {
+     "f": "=A1/B1 com B1 vazia",
+     "nota": "Célula vazia vale zero na divisão: **#DIV/0!**."
+    },
+    {
+     "f": "No Calc, =Vendas.B3 busca B3 da planilha Vendas.",
+     "nota": "Sintaxe do Calc, com ponto. No Excel seria =Vendas!B3.",
+     "ok": true
+    },
+    {
+     "f": "##### numa célula com número indica fórmula errada.",
+     "nota": "Errado: indica só que a coluna está estreita.",
+     "ok": false
+    }
+   ],
+   "naProva": "Questões de nível médio costumam pedir a causa de um erro (“o que provoca #REF!?”) ou a sintaxe de referência a outra planilha em cada programa. Grave: Excel = exclamação; Calc = ponto."
+  }
+ ],
+ "esquema": [
+  ["Item", "Regra", "Exemplo"],
+  ["Início da fórmula", "Sinal de igual", "=A1+B1"],
+  ["Ordem", "( ) → ^ → * / → + - → & → comparações", "=2+3*2^2 → 14"],
+  ["; e :", "; separa itens; : indica intervalo", "SOMA(A1;A5) × SOMA(A1:A5)"],
+  ["$A$1", "Não muda ao copiar", "=$B$1 fica igual"],
+  ["$A1 / A$1", "Trava coluna / trava linha", "=$A3 → =$A5"],
+  ["Recortar/mover", "Referências não mudam", "=A1 continua =A1"],
+  ["MÉDIA", "Ignora vazias e texto; conta zero", "(10+6+8)/3 = 8"],
+  ["PROCV", "Busca na 1ª coluna; nº da coluna conta da tabela", "PROCV(x;D2:F9;2;FALSO) → coluna E"],
+  ["Outra planilha", "Excel: ! · Calc: .", "Plan2!A1 · Plan2.A1"]
+ ],
+ "pegadinhas": [
+  "Ajustar a parte que tem **cifrão** na frente ao copiar a fórmula",
+  "Achar que **recortar e colar** ajusta as referências como na cópia",
+  "Contar a célula **vazia** como zero na MÉDIA",
+  "Confundir **;** (itens separados) com **:** (intervalo)",
+  "No PROCV, contar a coluna a partir da coluna A da planilha"
+ ],
+ "pontos": [
+  "Fórmula começa com =; potência antes de multiplicação, multiplicação antes de soma",
+  "O $ trava o que vem logo depois dele",
+  "Copiar ajusta referências relativas; mover não ajusta nada",
+  "MÉDIA ignora vazias e textos; CONT.NÚM conta só números",
+  "SOMASE(intervalo; critério; intervalo_soma); PROCV busca na 1ª coluna",
+  "Outra planilha: Planilha2!A1 no Excel e Planilha2.A1 no Calc"
+ ],
+ "exemplos": [
+  {
+   "t": "A célula B2 contém =$A2*B$1 e é copiada para D5. Qual a fórmula em D5?",
+   "exp": "A cópia andou 2 colunas (B → D) e 3 linhas (2 → 5).\n\n$A2: coluna travada, linha 2 + 3 = 5 → $A5.\n\nB$1: linha travada, coluna B + 2 = D → D$1.\n\nResultado: **=$A5*D$1**."
+  },
+  {
+   "t": "A1 = 5, A2 = “cinco”, A3 = 0, A4 vazia, A5 = 10. Calcule =MÉDIA(A1:A5) e =CONT.VALORES(A1:A5).",
+   "exp": "MÉDIA ignora texto e vazia, mas conta o zero: (5 + 0 + 10) ÷ 3 = **5**.\n\nCONT.VALORES conta as não vazias: A1, A2, A3 e A5 = **4**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Qual o resultado de =10-2*3^2?",
+   "alts": ["-8", "8", "72", "54"],
+   "ans": "A",
+   "exp": "3^2 = 9; 2*9 = 18; 10 - 18 = -8."
+  },
+  {
+   "q": "Na referência A$1, o que fica fixo ao copiar?",
+   "alts": ["A coluna", "A linha", "As duas", "Nenhuma"],
+   "ans": "B",
+   "exp": "O $ trava o que vem logo depois: aqui, a linha 1."
+  },
+  {
+   "q": "Uma célula com =A1+B1 é recortada e colada três linhas abaixo. A fórmula passa a ser:",
+   "alts": ["=A4+B4", "=A1+B1", "=D1+E1", "=A3+B3"],
+   "ans": "B",
+   "exp": "Mover não altera as referências."
+  },
+  {
+   "q": "A1 = 4, A2 vazia e A3 = 8. Quanto vale =MÉDIA(A1:A3)?",
+   "alts": ["4", "6", "8", "12"],
+   "ans": "B",
+   "exp": "A vazia é ignorada: (4 + 8) ÷ 2 = 6."
+  },
+  {
+   "q": "Em =SOMASE(A1:A9;\"Sul\";C1:C9), o que é somado?",
+   "alts": ["Os valores de A1:A9", "Os valores de C1:C9 nas linhas com “Sul” em A", "A quantidade de “Sul”", "Todos os valores de C1:C9"],
+   "ans": "B",
+   "exp": "O terceiro argumento é o intervalo somado; o critério é testado no primeiro."
+  },
+  {
+   "q": "No Calc, a referência à célula C2 da planilha Custos é:",
+   "alts": ["Custos!C2", "Custos.C2", "Custos:C2", "Custos;C2"],
+   "ans": "B",
+   "exp": "O Calc usa ponto; o Excel usa exclamação (Custos!C2)."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Em uma planilha do Excel, a célula C2 contém a fórmula =A2*$B$1. O usuário copiou C2 e colou em C5. A fórmula em C5 será:",
+   "alts": ["=A2*$B$1", "=A5*$B$5", "=A5*$B$1", "=C5*$B$1", "=A5*B1"],
+   "ans": "C",
+   "exp": "A cópia desceu 3 linhas: A2 vira A5. $B$1 é absoluta e não muda."
+  },
+  {
+   "tipo": "me",
+   "q": "As células A1, A2, A3 e A4 contêm, respectivamente, 4, 6, nada (vazia) e 8. O resultado de =MÉDIA(A1:A4) é:",
+   "alts": ["4", "4,5", "6", "8", "18"],
+   "ans": "C",
+   "exp": "A célula vazia é ignorada: (4 + 6 + 8) ÷ 3 = 6. A alternativa B (4,5) divide por 4, como se a vazia fosse zero."
+  },
+  {
+   "tipo": "me",
+   "q": "Qual o resultado da fórmula =2+4*3^2-1?",
+   "alts": ["37", "53", "161", "323", "35"],
+   "ans": "A",
+   "exp": "3^2 = 9; 4*9 = 36; 2 + 36 - 1 = 37. A alternativa B faz (2+4)*9-1 = 53, ignorando a ordem."
+  },
+  {
+   "tipo": "me",
+   "q": "No LibreOffice Calc, a fórmula que retorna o conteúdo da célula B3 da planilha chamada Vendas, a partir de outra planilha do mesmo arquivo, é:",
+   "alts": ["=Vendas!B3", "=Vendas.B3", "=Vendas:B3", "=B3(Vendas)", "=Vendas;B3"],
+   "ans": "B",
+   "exp": "O Calc usa o ponto entre o nome da planilha e a célula. A exclamação (alternativa A) é a sintaxe do Excel."
+  },
+  {
+   "tipo": "me",
+   "q": "Um usuário digitou =SOMAA(B2:B10) em uma célula. O valor exibido será:",
+   "alts": ["#DIV/0!", "#REF!", "#NOME?", "#VALOR!", "#####"],
+   "ans": "C",
+   "exp": "SOMAA não existe: o programa não reconhece o nome e exibe #NOME?."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma planilha tem, em A2:A6, as regiões Norte, Sul, Norte, Leste e Norte, e em B2:B6 as vendas 100, 200, 50, 300 e 150. O resultado de =SOMASE(A2:A6;\"Norte\";B2:B6) é:",
+   "alts": ["150", "250", "300", "500", "800"],
+   "ans": "C",
+   "exp": "Somam-se as vendas das linhas com “Norte”: 100 + 50 + 150 = 300."
+  },
+  {
+   "tipo": "ce",
+   "q": "Ao recortar uma célula que contém a fórmula =A1+B1 e colá-la em outra posição da mesma planilha, as referências são ajustadas da mesma forma que ocorreria em uma cópia.",
+   "ans": "E",
+   "exp": "Recortar e colar move a fórmula sem alterar as referências; o ajuste acontece só na cópia."
+  },
+  {
+   "tipo": "ce",
+   "q": "No Excel, se a célula A1 contém o número 7, a fórmula =SE(A1>=7;\"Aprovado\";\"Reprovado\") retorna Aprovado.",
+   "ans": "C",
+   "exp": "O teste 7 >= 7 é verdadeiro, então a função devolve o segundo argumento: Aprovado."
+  }
+ ],
+ "cartoes": [
+  {"f": "Qual a ordem dos operadores?", "b": "Parênteses, potência, multiplicação/divisão, soma/subtração, concatenação (&), comparações."},
+  {"f": "O que o $ faz em $A$1?", "b": "Trava coluna e linha: a referência não muda ao copiar."},
+  {"f": "Copiar e mover fazem o mesmo com as referências?", "b": "Não. Copiar ajusta as relativas; mover (recortar) mantém tudo."},
+  {"f": "MÉDIA conta célula vazia?", "b": "Não. Ignora vazias e textos, mas conta zeros."},
+  {"f": "Referência a outra planilha no Excel e no Calc?", "b": "Excel: Planilha2!A1. Calc: Planilha2.A1."},
+  {"f": "O que significa #N/D?", "b": "Valor não encontrado, típico do PROCV."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Microsoft Suporte – Visão geral de fórmulas no Excel", "url": "https://support.microsoft.com/pt-PT/Excel/get-started/overview-of-formulas-in-excel"},
+  {"titulo": "Microsoft Suporte – Criar ou alterar uma referência de célula", "url": "https://support.microsoft.com/pt-br/Excel/create-or-change-a-cell-reference"},
+  {"titulo": "Microsoft Suporte – Como evitar fórmulas quebradas no Excel", "url": "https://support.microsoft.com/pt-br/Excel/how-to-avoid-broken-formulas-in-excel"},
+  {"titulo": "Ajuda do LibreOffice – Referência a células em outra planilha", "url": "https://help.libreoffice.org/latest/ast/text/scalc/guide/cellreferences.html"},
+  {"titulo": "JC Concursos – Excel em concursos: as funções mais cobradas", "url": "https://jcconcursos.com.br/noticia/concursos/excel-concursos-69250"},
+  {"titulo": "Cursa – Referência relativa, absoluta e mista no Excel", "url": "https://cursa.app/pt/artigo/referencia-relativa-absoluta-e-mista-no-excel-o-que-o-cifrao-faz-nas-formulas"},
+  {"titulo": "Hashtag Treinamentos – Erros no Excel: tipos e mensagens", "url": "https://www.hashtagtreinamentos.com/mensagens-de-erro-no-excel"}
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "nome": "Negação de proposições",
+ "materia": "raciocinio-logico",
+ "nivel": "medio",
+ "id": "raciocinio-l-negacao-de-proposicoes",
+ "atualizado": "2026-12-18",
+ "autor": "Claude",
+ "objetivos": [
+  "Negar proposições compostas com “e”, “ou”, “se... então” e “se e somente se”",
+  "Negar frases com todo, nenhum e algum",
+  "Diferenciar negação de equivalência para não cair na troca"
+ ],
+ "preTeste": {
+  "q": "Qual é a negação de “Se Ana estuda, então ela passa”?",
+  "alts": [
+   "Se Ana não estuda, então ela não passa.",
+   "Ana estuda e não passa.",
+   "Ana não estuda ou passa.",
+   "Se Ana passa, então ela estuda.",
+   "Ana não estuda e não passa."
+  ],
+  "ans": "B",
+  "exp": "A condicional só é falsa quando a primeira parte é verdadeira e a segunda é falsa. Negar “se p, então q” é afirmar exatamente esse caso: “p e não q”."
+ },
+ "abertura": "Negação é um dos assuntos mais cobrados de Raciocínio Lógico. Cebraspe, FGV, FCC e Vunesp perguntam quase sempre do mesmo jeito: “a negação lógica da frase X é...”. E as alternativas erradas são montadas com os erros que todo mundo comete, como negar “todo” com “nenhum” ou negar uma condicional com outra condicional.\n\nA chave é uma ideia só: ==negar é afirmar exatamente o caso que torna a frase original falsa==. Nesta aula vamos aplicar essa ideia ao “e”, ao “ou”, à condicional, à bicondicional e aos quantificadores.",
+ "topicos": [
+  {
+   "h": "Negação simples e as leis de De Morgan",
+   "curto": "E / Ou",
+   "conceito": "Negar uma proposição simples é inverter seu valor: se *p* é verdadeira, *~p* é falsa. “Pedro é servidor” vira “Pedro **não** é servidor”. E negar duas vezes volta ao começo: ~(~p) = p.\n\nNas compostas com “e” e “ou”, usamos as **leis de De Morgan**: nega-se cada parte e troca-se o conectivo.\n\n- ~(p ∧ q) = ~p ∨ ~q\n- ~(p ∨ q) = ~p ∧ ~q\n\nPor que troca? Para “p e q” ser falsa, ==basta que uma das partes falhe==: por isso a negação usa “ou”. Já para “p ou q” ser falsa, as duas precisam falhar: por isso a negação usa “e”.",
+   "exemplos": [
+    {
+     "f": "Negação de “João é médico e Pedro é dentista”: “João não é médico ou Pedro não é dentista”.",
+     "nota": "Negou as duas partes e trocou “e” por “ou”.",
+     "ok": true
+    },
+    {
+     "f": "Negação de “Vou à praia ou ao cinema”: “Não vou à praia e não vou ao cinema”.",
+     "nota": "Negou as duas partes e trocou “ou” por “e”.",
+     "ok": true
+    },
+    {
+     "f": "Negação de “Estudei e fiz o simulado”: “Não estudei e não fiz o simulado”.",
+     "nota": "Errado: faltou trocar o conectivo. O certo é “não estudei **ou** não fiz o simulado”.",
+     "ok": false
+    }
+   ],
+   "naProva": "A alternativa errada mais comum nega as duas partes mas **mantém o conectivo**. Outra armadilha é negar só uma das partes. Confira sempre os dois movimentos: negou tudo? trocou o conectivo?"
+  },
+  {
+   "h": "Negação da condicional",
+   "curto": "Se... então",
+   "conceito": "A condicional “se p, então q” só é falsa em um caso: quando **p acontece e q não acontece**. Então a negação é justamente esse caso: ==~(p → q) = p ∧ ~q==. Repare que a negação da condicional **não é uma condicional**: é uma frase com “e”.\n\nUm jeito de memorizar é o “**MANÉ**”: **MA**ntém a primeira parte, **N**ega a segunda e liga com **E**.",
+   "exemplos": [
+    {
+     "f": "Negação de “Se chover, levo o guarda-chuva”: “Chove e não levo o guarda-chuva”.",
+     "nota": "Manteve “chove”, negou “levo” e ligou com “e”.",
+     "ok": true
+    },
+    {
+     "f": "Negação de “Se estudo, passo”: “Se não estudo, não passo”.",
+     "nota": "Errado: isso é outra condicional (a inversa) e nem sequer equivale à original.",
+     "ok": false
+    },
+    {
+     "f": "Negação de “Se o servidor faltou, então não recebeu o bônus”: “O servidor faltou e recebeu o bônus”.",
+     "nota": "Manteve “faltou” e negou “não recebeu”, que vira “recebeu” (dupla negação).",
+     "ok": true
+    }
+   ],
+   "naProva": "FGV e Vunesp quase sempre colocam entre as alternativas a contrapositiva (“se não q, então não p”), que é **equivalente** e não negação. Se a alternativa começa com “se”, ela não pode ser a negação de uma condicional."
+  },
+  {
+   "h": "Bicondicional e ou exclusivo",
+   "curto": "Se e só se",
+   "conceito": "A bicondicional “p se e somente se q” é verdadeira quando p e q têm o **mesmo valor** (as duas verdadeiras ou as duas falsas). Logo, ela é falsa quando os valores são **diferentes**, e é isso que a negação afirma.\n\nHá duas formas aceitas de escrever a negação:\n\n- com o **ou exclusivo**: “ou p, ou q” (uma ou outra, mas não ambas)\n- negando só uma das partes: “p se e somente se não q”\n\nO inverso também vale: ==a negação do “ou... ou...” é o “se e somente se”==. Os dois conectivos são o oposto um do outro.",
+   "exemplos": [
+    {
+     "f": "Negação de “Vou correr se e somente se fizer sol”: “Ou vou correr, ou faz sol”.",
+     "nota": "Ou exclusivo: afirma que exatamente uma das partes ocorre.",
+     "ok": true
+    },
+    {
+     "f": "Outra negação válida: “Vou correr se e somente se não fizer sol”.",
+     "nota": "Negou apenas uma das partes, o que também troca o valor da bicondicional.",
+     "ok": true
+    },
+    {
+     "f": "Negação de “Ou Lia é juíza, ou Lia é promotora”: “Lia é juíza se e somente se é promotora”.",
+     "nota": "O ou exclusivo é verdadeiro com valores diferentes; a bicondicional, com valores iguais."
+    }
+   ],
+   "naProva": "O Cebraspe gosta de propor a negação da bicondicional como “não p se e somente se não q”. Esse item está **errado**: negar as duas partes mantém o valor (é uma equivalência). Para negar, mude **uma** só, ou use o “ou... ou...”."
+  },
+  {
+   "h": "Negação de todo, nenhum e algum",
+   "curto": "Quantificadores",
+   "conceito": "Para desmentir “**todo** A é B”, não é preciso mostrar que nenhum A é B: basta **um** A que não seja B. Por isso ==a negação de “todo A é B” é “algum A não é B”==. É o raciocínio de quem diz: “nem todo político é corrupto”.\n\nOs quatro pares que você precisa saber:\n\n- **Todo A é B** ↔ negação: **algum A não é B**\n- **Nenhum A é B** ↔ negação: **algum A é B**\n- **Algum A é B** ↔ negação: **nenhum A é B**\n- **Algum A não é B** ↔ negação: **todo A é B**\n\n“Algum” pode aparecer como “pelo menos um”, “existe” ou “ao menos um”: todos significam a mesma coisa.",
+   "exemplos": [
+    {
+     "f": "Negação de “Todos os candidatos passaram”: “Algum candidato não passou”.",
+     "nota": "Basta um contraexemplo para derrubar o “todos”.",
+     "ok": true
+    },
+    {
+     "f": "Negação de “Todos os candidatos passaram”: “Nenhum candidato passou”.",
+     "nota": "Errado: isso é o contrário extremo, não a negação. As duas frases podem ser falsas ao mesmo tempo.",
+     "ok": false
+    },
+    {
+     "f": "Negação de “Algum servidor é concursado”: “Nenhum servidor é concursado”.",
+     "nota": "Se nem um único servidor é concursado, a frase original cai.",
+     "ok": true
+    },
+    {
+     "f": "Negação de “Nenhum aluno faltou”: “Pelo menos um aluno faltou”.",
+     "nota": "“Pelo menos um” equivale a “algum”.",
+     "ok": true
+    }
+   ],
+   "naProva": "Questões mais difíceis juntam quantificador e conectivo: “Todo auditor é atento e organizado” tem negação “Algum auditor **não é atento ou não é organizado**”. Negue o quantificador e aplique De Morgan dentro dele."
+  }
+ ],
+ "esquema": [
+  ["Proposição", "Negação", "Macete"],
+  ["p ∧ q", "~p ∨ ~q", "Nega tudo e troca por “ou”"],
+  ["p ∨ q", "~p ∧ ~q", "Nega tudo e troca por “e”"],
+  ["p → q", "p ∧ ~q", "MANÉ: mantém, nega, “e”"],
+  ["p ↔ q", "p ⊻ q (ou p ↔ ~q)", "Ou... ou..."],
+  ["p ⊻ q", "p ↔ q", "Se e somente se"],
+  ["Todo A é B", "Algum A não é B", "Um contraexemplo basta"],
+  ["Nenhum A é B", "Algum A é B", "Pelo menos um é"],
+  ["Algum A é B", "Nenhum A é B", "Nem um sequer"],
+  ["Algum A não é B", "Todo A é B", "Todos são"]
+ ],
+ "pegadinhas": [
+  "Negar **todo** com **nenhum**: o certo é “algum... não”",
+  "Negar uma condicional com **outra condicional** (inversa ou contrapositiva)",
+  "Negar as duas partes de um “e” ou “ou” e **esquecer de trocar o conectivo**",
+  "Negar a bicondicional negando **as duas partes**: isso dá uma equivalência",
+  "Confundir **equivalência** (mesmo valor) com **negação** (valor oposto)"
+ ],
+ "pontos": [
+  "Negar é afirmar o caso que torna a original falsa",
+  "De Morgan: nega as partes e troca “e” por “ou” (e vice-versa)",
+  "Negação de p → q é p ∧ ~q (MANÉ)",
+  "Negação de p ↔ q é o “ou... ou...”",
+  "Negação de “todo A é B” é “algum A não é B”",
+  "“Nenhum” e “algum” são negações um do outro"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Negue: “Carla é analista ou técnica.”",
+   "exp": "De Morgan: nega as partes e troca “ou” por “e”.\n\n**“Carla não é analista e não é técnica.”**"
+  },
+  {
+   "t": "(Fácil) Negue: “Se o prazo acabou, o pedido foi indeferido.”",
+   "exp": "MANÉ: mantém a primeira, nega a segunda, liga com “e”.\n\n**“O prazo acabou e o pedido não foi indeferido.”**"
+  },
+  {
+   "t": "(Médio) Negue: “Nenhum processo foi arquivado.”",
+   "exp": "A negação de “nenhum” é “algum” (pelo menos um).\n\n**“Algum processo foi arquivado.”**"
+  },
+  {
+   "t": "(Médio) Negue: “Se Rui é fiscal, então Rui não é contador.”",
+   "exp": "Mantém “Rui é fiscal”; nega “Rui não é contador”, que vira “Rui é contador”.\n\n**“Rui é fiscal e Rui é contador.”**"
+  },
+  {
+   "t": "(Banca) Negue: “Todo servidor do setor é pontual e educado.”",
+   "exp": "Passo 1: “todo” vira “algum... não”.\n\nPasso 2: negar “é pontual e educado” pede De Morgan: “não é pontual ou não é educado”.\n\n**“Algum servidor do setor não é pontual ou não é educado.”**"
+  },
+  {
+   "t": "(Banca) Negue: “O relatório será entregue se e somente se a reunião for confirmada.”",
+   "exp": "A bicondicional é negada com o ou exclusivo.\n\n**“Ou o relatório será entregue, ou a reunião será confirmada.”** Também vale: “O relatório será entregue se e somente se a reunião **não** for confirmada.”"
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Negar uma proposição significa:",
+   "alts": ["Dizer a mesma coisa de outro jeito", "Afirmar o caso que a torna falsa", "Trocar a ordem das partes", "Negar sempre as duas partes"],
+   "ans": "B",
+   "exp": "A negação tem valor lógico oposto ao da original."
+  },
+  {
+   "q": "A negação de “p ou q” é:",
+   "alts": ["~p ou ~q", "~p e ~q", "p e ~q", "~p → q"],
+   "ans": "B",
+   "exp": "De Morgan: nega as partes e troca “ou” por “e”."
+  },
+  {
+   "q": "A negação de “se p, então q” é:",
+   "alts": ["se ~p, então ~q", "se ~q, então ~p", "p e ~q", "~p ou q"],
+   "ans": "C",
+   "exp": "Mantém p, nega q e liga com “e”."
+  },
+  {
+   "q": "A negação de “p se e somente se q” pode ser escrita como:",
+   "alts": ["~p se e somente se ~q", "ou p, ou q", "p e q", "se p, então q"],
+   "ans": "B",
+   "exp": "A bicondicional é falsa quando os valores diferem: é o ou exclusivo."
+  },
+  {
+   "q": "A negação de “Todo fiscal é honesto” é:",
+   "alts": ["Nenhum fiscal é honesto", "Algum fiscal não é honesto", "Todo fiscal é desonesto", "Algum fiscal é honesto"],
+   "ans": "B",
+   "exp": "Basta um fiscal não honesto para derrubar o “todo”."
+  },
+  {
+   "q": "A negação de “Algum candidato desistiu” é:",
+   "alts": ["Algum candidato não desistiu", "Todo candidato desistiu", "Nenhum candidato desistiu", "Pelo menos um desistiu"],
+   "ans": "C",
+   "exp": "“Algum” e “nenhum” são negações um do outro."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um gestor afirmou: “Se o sistema for atualizado, então os relatórios sairão no prazo.” A negação lógica dessa afirmação é:",
+   "alts": [
+    "Se o sistema não for atualizado, então os relatórios não sairão no prazo.",
+    "Se os relatórios não saírem no prazo, então o sistema não foi atualizado.",
+    "O sistema não será atualizado e os relatórios sairão no prazo.",
+    "O sistema será atualizado e os relatórios não sairão no prazo.",
+    "O sistema não será atualizado ou os relatórios sairão no prazo."
+   ],
+   "ans": "D",
+   "exp": "~(p → q) = p ∧ ~q. A alternativa B é a contrapositiva (equivalente) e a E é a forma ~p ∨ q (também equivalente)."
+  },
+  {
+   "tipo": "me",
+   "q": "A negação de “Todos os processos foram analisados” é:",
+   "alts": [
+    "Nenhum processo foi analisado.",
+    "Todos os processos não foram analisados.",
+    "Algum processo não foi analisado.",
+    "Algum processo foi analisado.",
+    "Pelo menos um processo foi analisado."
+   ],
+   "ans": "C",
+   "exp": "Negação de “todo A é B” é “algum A não é B”. A alternativa A é a pegadinha clássica."
+  },
+  {
+   "tipo": "me",
+   "q": "Considere a afirmação: “Marta é auditora e Paulo não é analista.” Sua negação é:",
+   "alts": [
+    "Marta não é auditora e Paulo é analista.",
+    "Marta não é auditora ou Paulo é analista.",
+    "Marta é auditora ou Paulo é analista.",
+    "Se Marta é auditora, então Paulo não é analista.",
+    "Marta não é auditora ou Paulo não é analista."
+   ],
+   "ans": "B",
+   "exp": "De Morgan: nega as partes (Marta não é auditora; Paulo é analista) e troca “e” por “ou”."
+  },
+  {
+   "tipo": "me",
+   "q": "A negação de “Nenhum servidor do setor usa o sistema antigo” é:",
+   "alts": [
+    "Todos os servidores do setor usam o sistema antigo.",
+    "Algum servidor do setor não usa o sistema antigo.",
+    "Pelo menos um servidor do setor usa o sistema antigo.",
+    "Nenhum servidor do setor usa o sistema novo.",
+    "Todos os servidores do setor usam o sistema novo."
+   ],
+   "ans": "C",
+   "exp": "A negação de “nenhum A é B” é “algum A é B”; “pelo menos um” equivale a “algum”."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a negação de “Ou Bruno viaja, ou Bruno trabalha”:",
+   "alts": [
+    "Bruno não viaja e não trabalha.",
+    "Bruno viaja e trabalha.",
+    "Bruno viaja se e somente se trabalha.",
+    "Se Bruno viaja, então não trabalha.",
+    "Bruno não viaja ou não trabalha."
+   ],
+   "ans": "C",
+   "exp": "A negação do ou exclusivo é a bicondicional. A e B descrevem só um dos dois casos em que a original é falsa."
+  },
+  {
+   "tipo": "me",
+   "q": "A negação de “Todo candidato aprovado estudou Lógica e Português” é:",
+   "alts": [
+    "Nenhum candidato aprovado estudou Lógica e Português.",
+    "Algum candidato aprovado não estudou Lógica ou não estudou Português.",
+    "Algum candidato aprovado não estudou Lógica e não estudou Português.",
+    "Todo candidato aprovado não estudou Lógica ou Português.",
+    "Algum candidato não aprovado estudou Lógica e Português."
+   ],
+   "ans": "B",
+   "exp": "“Todo” vira “algum... não”, e “estudou Lógica e Português” é negado por De Morgan: “não estudou Lógica ou não estudou Português”."
+  },
+  {
+   "tipo": "ce",
+   "q": "A negação da proposição “Se Lúcia é perita, então ela é concursada” é “Lúcia é perita e não é concursada”.",
+   "ans": "C",
+   "exp": "Mantém a primeira parte, nega a segunda e liga com “e”."
+  },
+  {
+   "tipo": "ce",
+   "q": "A proposição “Carlos não é técnico se e somente se não é analista” é a negação de “Carlos é técnico se e somente se é analista”.",
+   "ans": "E",
+   "exp": "Negar as duas partes da bicondicional mantém o valor lógico: as duas frases são equivalentes, não uma a negação da outra."
+  }
+ ],
+ "cartoes": [
+  {"f": "Negação de “p e q”?", "b": "“~p ou ~q” (De Morgan)."},
+  {"f": "Negação de “p ou q”?", "b": "“~p e ~q” (De Morgan)."},
+  {"f": "Negação de “se p, então q”?", "b": "“p e ~q” (MANÉ)."},
+  {"f": "Negação de “p se e somente se q”?", "b": "“Ou p, ou q” (ou: p se e somente se ~q)."},
+  {"f": "Negação de “todo A é B”?", "b": "“Algum A não é B”."},
+  {"f": "Negação de “nenhum A é B”?", "b": "“Algum A é B”."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Direção Concursos – Negação de proposições compostas para a PCDF", "url": "https://www.direcaoconcursos.com.br/artigos/negacao-de-proposicoes-compostas-para-a-pcdf"},
+  {"titulo": "TJSP / EJUS – Apostila de Raciocínio Lógico", "url": "https://www.tjsp.jus.br/Download/EJUS/AVAS/Capacitacao/Apostila03RaciocinioLogico.pdf"},
+  {"titulo": "Gran Cursos – Equivalência lógica: regras e conectivos explicados", "url": "https://blog.grancursosonline.com.br/equivalencia-logica/"}
+ ]
+}

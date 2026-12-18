@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "aulas": [
   "lingua-portu-concordancia-verbal",
   "matematica-f-juros-simples",
@@ -13,6 +13,11 @@
   "matematica-fracoes-e-decimais",
   "raciocinio-l-equivalencias-logicas",
   "informatica-editor-de-texto-word-writer",
-  "lingua-portu-sentido-das-palavras-sinonimia-antonimia-polissemia"
+  "lingua-portu-sentido-das-palavras-sinonimia-antonimia-polissemia",
+  "lingua-portu-ortografia-oficial",
+  "matematica-mmc-e-mdc",
+  "raciocinio-l-negacao-de-proposicoes",
+  "informatica-planilhas-excel-calc",
+  "lingua-portu-acentuacao-grafica"
  ]
 }

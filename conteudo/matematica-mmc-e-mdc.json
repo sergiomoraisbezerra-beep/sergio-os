@@ -1,0 +1,269 @@
+{
+ "nome": "MMC e MDC",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-mmc-e-mdc",
+ "atualizado": "2026-12-18",
+ "autor": "Claude",
+ "objetivos": [
+  "Calcular MMC e MDC por fatoração e por divisões sucessivas",
+  "Reconhecer no enunciado se o problema pede MMC ou MDC",
+  "Usar a relação MMC × MDC = a × b para achar números desconhecidos"
+ ],
+ "preTeste": {
+  "q": "Dois alarmes tocam, respectivamente, a cada 6 e a cada 8 minutos. Se tocaram juntos agora, depois de quantos minutos voltarão a tocar juntos?",
+  "alts": ["2", "12", "14", "24", "48"],
+  "ans": "D",
+  "exp": "É um problema de encontro: MMC(6, 8). 6 = 2 × 3 e 8 = 2³, então MMC = 2³ × 3 = 24 minutos."
+ },
+ "abertura": "MMC e MDC aparecem em quase toda prova de Matemática de nível médio, e não só em conta seca. As bancas adoram problemas de **ônibus que saem juntos**, **remédios tomados em horários diferentes** e **tecidos cortados em pedaços iguais**. O cálculo é simples; o que derruba o candidato é não saber qual dos dois usar.\n\nNesta aula você vai entender o que cada um significa, aprender a calculá-los de dois jeitos, ver o truque para identificar no enunciado se é MMC ou MDC e conhecer uma propriedade que resolve muitas questões em uma linha.",
+ "topicos": [
+  {
+   "h": "Múltiplos, divisores e números primos",
+   "curto": "Base",
+   "conceito": "Um **múltiplo** de um número é o resultado de multiplicá-lo por 0, 1, 2, 3... Os múltiplos de 6 são 0, 6, 12, 18, 24... Um **divisor** é um número que divide outro sem deixar resto: os divisores de 12 são 1, 2, 3, 4, 6 e 12.\n\n**Números primos** têm exatamente dois divisores: o 1 e eles mesmos (2, 3, 5, 7, 11, 13...). Eles são importantes porque ==todo número inteiro maior que 1 pode ser escrito como produto de primos==, e é essa “impressão digital” que usamos para calcular MMC e MDC.\n\nO **MMC** (mínimo múltiplo comum) é o menor múltiplo positivo que dois ou mais números têm em comum. O **MDC** (máximo divisor comum) é o maior número que divide todos eles ao mesmo tempo.",
+   "exemplos": [
+    {
+     "f": "Decomponha 60 em fatores primos.",
+     "nota": "60 ÷ 2 = 30; 30 ÷ 2 = 15; 15 ÷ 3 = 5; 5 ÷ 5 = 1. Logo **60 = 2² × 3 × 5**."
+    },
+    {
+     "f": "Múltiplos comuns de 4 e 6: 12, 24, 36... O MMC é 12.",
+     "nota": "Múltiplos de 4: 4, 8, 12, 16, 20, 24... Múltiplos de 6: 6, 12, 18, 24... O primeiro em comum é 12.",
+     "ok": true
+    },
+    {
+     "f": "“1 é número primo.”",
+     "nota": "Errado: o 1 tem só um divisor. O menor primo é o 2, que também é o único primo par.",
+     "ok": false
+    }
+   ],
+   "naProva": "Listar múltiplos funciona para números pequenos, mas fica lento com números grandes. Na prova, use a fatoração. Lembre também que questões conceituais (Cebraspe, sobretudo) gostam de afirmar que 1 é primo ou que todo primo é ímpar: os dois itens estão errados."
+  },
+  {
+   "h": "Como calcular o MMC",
+   "curto": "Calcular MMC",
+   "conceito": "O jeito mais rápido é a **fatoração simultânea**: escreva os números lado a lado e divida pelo menor primo que divida pelo menos um deles. O que não for divisível desce igual. Continue até todos virarem 1. ==O MMC é o produto de todos os primos usados.==\n\nOutra forma de ver: fatore cada número e pegue **todos os fatores primos**, cada um com o **maior expoente** em que aparece. Faz sentido: o múltiplo comum precisa “conter” cada um dos números, então precisa de todos os fatores de todos eles.",
+   "exemplos": [
+    {
+     "f": "MMC(12, 18)",
+     "nota": "12 = 2² × 3 e 18 = 2 × 3². Todos os primos com o maior expoente: 2² × 3² = 4 × 9 = **36**."
+    },
+    {
+     "f": "MMC(4, 6, 10) pela fatoração simultânea",
+     "nota": "4, 6, 10 ÷ 2 → 2, 3, 5 ÷ 2 → 1, 3, 5 ÷ 3 → 1, 1, 5 ÷ 5 → 1, 1, 1. Primos usados: 2 × 2 × 3 × 5 = **60**."
+    },
+    {
+     "f": "MMC(5, 7) = 35",
+     "nota": "5 e 7 não têm fator em comum (são primos entre si), então o MMC é o próprio produto.",
+     "ok": true
+    }
+   ],
+   "naProva": "Problemas de MMC falam em **coincidência, encontro, “juntos de novo”, “ao mesmo tempo”, “próxima vez”**. Um ônibus que sai a cada 15 minutos e outro a cada 20, que saíram juntos às 7h, voltam a sair juntos depois de MMC(15, 20) = 60 minutos, ou seja, às 8h."
+  },
+  {
+   "h": "Como calcular o MDC",
+   "curto": "Calcular MDC",
+   "conceito": "Pela fatoração, o MDC é o produto **só dos fatores primos comuns**, cada um com o **menor expoente**. Na fatoração simultânea, ele é o produto apenas dos primos que dividiram **todos** os números ao mesmo tempo.\n\nPara números grandes, use as **divisões sucessivas** (algoritmo de Euclides): divida o maior pelo menor; depois divida o divisor pelo resto; repita até o resto dar zero. ==O último divisor (o que deu resto zero) é o MDC.== Funciona porque um divisor comum de dois números também divide o resto da divisão entre eles.",
+   "exemplos": [
+    {
+     "f": "MDC(12, 18)",
+     "nota": "12 = 2² × 3 e 18 = 2 × 3². Só os comuns, com o menor expoente: 2 × 3 = **6**."
+    },
+    {
+     "f": "MDC(84, 120) por divisões sucessivas",
+     "nota": "120 ÷ 84 = 1, resto 36. 84 ÷ 36 = 2, resto 12. 36 ÷ 12 = 3, resto 0. O último divisor é **12**."
+    },
+    {
+     "f": "MDC(8, 15) = 1",
+     "nota": "Não há fator comum. Números com MDC = 1 são chamados **primos entre si**, mesmo que nenhum deles seja primo.",
+     "ok": true
+    }
+   ],
+   "naProva": "Problemas de MDC falam em **dividir em partes iguais, o maior tamanho possível, sem sobra**. Duas fitas de 36 m e 60 m cortadas em pedaços iguais e do maior tamanho possível: cada pedaço mede MDC(36, 60) = 12 m. Cuidado: se a pergunta for **quantos pedaços**, a resposta é 36 ÷ 12 + 60 ÷ 12 = 3 + 5 = 8."
+  },
+  {
+   "h": "A relação MMC × MDC = a × b",
+   "curto": "Propriedade",
+   "conceito": "Para **dois** números naturais, vale sempre: ==MMC(a, b) × MDC(a, b) = a × b==. O motivo: o MMC pega os maiores expoentes e o MDC pega os menores; juntos, eles usam cada fator exatamente o número de vezes que ele aparece em *a* e em *b*.\n\nEssa relação serve quando a banca dá três das quatro informações e pede a que falta. Atenção: ela **não vale para três ou mais números**.",
+   "exemplos": [
+    {
+     "f": "Confira com 12 e 18.",
+     "nota": "MMC = 36 e MDC = 6. 36 × 6 = 216, e 12 × 18 = 216. Bateu.",
+     "ok": true
+    },
+    {
+     "f": "O MMC de dois números é 120, o MDC é 4 e um deles é 24. Qual é o outro?",
+     "nota": "120 × 4 = 24 × b → 480 = 24b → b = **20**. Conferindo: MDC(24, 20) = 4 e MMC(24, 20) = 120."
+    },
+    {
+     "f": "“MMC(2, 3, 4) × MDC(2, 3, 4) = 2 × 3 × 4.”",
+     "nota": "Errado: MMC = 12 e MDC = 1, e 12 × 1 = 12, não 24. A propriedade só vale para dois números.",
+     "ok": false
+    }
+   ],
+   "naProva": "FCC e Vunesp gostam de dar o produto dos números e o MDC para pedir o MMC (ou o contrário). Divida um pelo outro e pronto. Se a questão tiver três números, a propriedade não pode ser usada."
+  }
+ ],
+ "esquema": [
+  ["Item", "MMC", "MDC"],
+  ["Significado", "Menor múltiplo comum", "Maior divisor comum"],
+  ["Pistas no enunciado", "Juntos de novo, coincidir, próxima vez", "Partes iguais, maior possível, sem sobra"],
+  ["Na fatoração", "Todos os primos, maior expoente", "Só os comuns, menor expoente"],
+  ["Fatoração simultânea", "Produto de todos os primos usados", "Produto dos primos que dividiram todos"],
+  ["Método extra", "Listar múltiplos (números pequenos)", "Divisões sucessivas (Euclides)"],
+  ["Primos entre si", "MMC = produto", "MDC = 1"],
+  ["Dois números", "MMC × MDC = a × b", "MDC = a × b ÷ MMC"]
+ ],
+ "pegadinhas": [
+  "Responder o **tamanho** do pedaço quando a pergunta é o **número de pedaços** (ou o contrário)",
+  "Usar MDC em problema de **encontro** ou MMC em problema de **divisão em partes iguais**",
+  "Aplicar MMC × MDC = produto a **três números**",
+  "Errar a data final: some o MMC em dias ao dia inicial contando quantos dias tem cada mês",
+  "Na fatoração simultânea, tomar como MDC **todos** os primos usados, e não só os que dividiram todos os números"
+ ],
+ "pontos": [
+  "MMC resolve problemas de encontro e repetição",
+  "MDC resolve problemas de divisão em partes iguais e máximas",
+  "MMC: todos os fatores primos com o maior expoente",
+  "MDC: só os fatores comuns com o menor expoente",
+  "Para dois números, MMC × MDC = a × b",
+  "Primos entre si: MDC = 1 e MMC = produto"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Calcule o MMC de 8 e 12.",
+   "exp": "8 = 2³ e 12 = 2² × 3.\n\nTodos os primos com o maior expoente: 2³ × 3 = 8 × 3 = **24**."
+  },
+  {
+   "t": "(Fácil) Calcule o MDC de 48 e 72.",
+   "exp": "Divisões sucessivas: 72 ÷ 48 = 1, resto 24. 48 ÷ 24 = 2, resto 0.\n\nO último divisor é **24**. (Pela fatoração: 48 = 2⁴ × 3 e 72 = 2³ × 3², comuns com menor expoente: 2³ × 3 = 24.)"
+  },
+  {
+   "t": "(Médio) Um paciente toma três remédios: um a cada 4 h, outro a cada 6 h e outro a cada 8 h. Tomou os três juntos às 6h de segunda-feira. Quando tomará os três juntos de novo?",
+   "exp": "É encontro: MMC(4, 6, 8).\n\n4 = 2², 6 = 2 × 3, 8 = 2³ → MMC = 2³ × 3 = 24 h.\n\nResposta: às **6h de terça-feira**."
+  },
+  {
+   "t": "(Médio) Uma escola tem 90 meninos e 72 meninas. Quer formar grupos com o mesmo número de alunos, cada grupo só de meninos ou só de meninas, com o maior número possível de alunos por grupo. Quantos grupos serão formados?",
+   "exp": "Partes iguais e máximas: MDC(90, 72).\n\n90 ÷ 72 = 1, resto 18. 72 ÷ 18 = 4, resto 0 → MDC = 18 alunos por grupo.\n\nGrupos: 90 ÷ 18 + 72 ÷ 18 = 5 + 4 = **9 grupos**."
+  },
+  {
+   "t": "(Banca) O MDC de dois números é 6, o MMC é 360 e um deles é 72. Qual é o outro?",
+   "exp": "MMC × MDC = a × b → 360 × 6 = 72 × b.\n\n2160 = 72b → b = 2160 ÷ 72 = **30**.\n\nConferindo: 72 = 2³ × 3² e 30 = 2 × 3 × 5; MDC = 2 × 3 = 6 e MMC = 2³ × 3² × 5 = 360."
+  },
+  {
+   "t": "(Banca) Qual é o menor número natural que, dividido por 6, por 8 e por 10, deixa sempre resto 3?",
+   "exp": "Se sobra 3 nas três divisões, o número menos 3 é múltiplo comum de 6, 8 e 10.\n\nMMC(6, 8, 10): 6 = 2 × 3, 8 = 2³, 10 = 2 × 5 → 2³ × 3 × 5 = 120.\n\nO número é 120 + 3 = **123**. (Confira: 123 = 6 × 20 + 3 = 8 × 15 + 3 = 10 × 12 + 3.)"
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "“Dois ônibus saíram juntos; quando sairão juntos de novo?” Esse problema pede:",
+   "alts": ["MDC", "MMC", "Soma dos intervalos", "Produto dos intervalos sempre"],
+   "ans": "B",
+   "exp": "Encontro e repetição indicam MMC."
+  },
+  {
+   "q": "“Cortar barras em pedaços iguais, do maior tamanho possível, sem sobra.” Esse problema pede:",
+   "alts": ["MMC", "MDC", "Média", "Diferença"],
+   "ans": "B",
+   "exp": "Divisão em partes iguais e máximas indica MDC."
+  },
+  {
+   "q": "Sendo 20 = 2² × 5 e 30 = 2 × 3 × 5, o MMC(20, 30) é:",
+   "alts": ["10", "30", "60", "600"],
+   "ans": "C",
+   "exp": "Todos os primos com maior expoente: 2² × 3 × 5 = 60."
+  },
+  {
+   "q": "Sendo 20 = 2² × 5 e 30 = 2 × 3 × 5, o MDC(20, 30) é:",
+   "alts": ["5", "10", "60", "2"],
+   "ans": "B",
+   "exp": "Só os comuns com menor expoente: 2 × 5 = 10."
+  },
+  {
+   "q": "Se MMC(a, b) = 60, MDC(a, b) = 2 e a = 12, então b vale:",
+   "alts": ["5", "10", "15", "20"],
+   "ans": "B",
+   "exp": "60 × 2 = 12 × b → b = 120 ÷ 12 = 10. Confira: MDC(12, 10) = 2 e MMC = 60."
+  },
+  {
+   "q": "Dois números são primos entre si quando:",
+   "alts": ["Os dois são primos", "O MDC deles é 1", "O MMC deles é 1", "Um é múltiplo do outro"],
+   "ans": "B",
+   "exp": "MDC = 1. Exemplo: 8 e 15, nenhum deles primo."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Duas luzes de um painel piscam em intervalos regulares: a primeira a cada 12 segundos e a segunda a cada 18 segundos. Se piscaram juntas agora, quantas vezes voltarão a piscar juntas nos próximos 5 minutos?",
+   "alts": ["6", "7", "8", "9", "10"],
+   "ans": "C",
+   "exp": "MMC(12, 18) = 36 s. Em 5 minutos há 300 s. 300 ÷ 36 = 8,33..., então elas coincidem 8 vezes (aos 36, 72, ..., 288 s)."
+  },
+  {
+   "tipo": "me",
+   "q": "Um terreno retangular mede 120 m por 84 m. Serão fincadas estacas no contorno, igualmente espaçadas, com a maior distância possível entre elas e uma estaca em cada canto. Quantas estacas serão usadas?",
+   "alts": ["28", "32", "34", "36", "40"],
+   "ans": "C",
+   "exp": "Distância: MDC(120, 84) = 12 m. Perímetro: 2 × (120 + 84) = 408 m. Num contorno fechado, o número de estacas é igual ao número de intervalos: 408 ÷ 12 = 34."
+  },
+  {
+   "tipo": "me",
+   "q": "O mínimo múltiplo comum de dois números é 180 e o máximo divisor comum é 6. Se um dos números é 36, o outro é:",
+   "alts": ["15", "18", "24", "30", "45"],
+   "ans": "D",
+   "exp": "180 × 6 = 36 × b → 1080 = 36b → b = 30. Conferindo: MDC(36, 30) = 6 e MMC(36, 30) = 180."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma biblioteca recebeu 48 livros de História, 60 de Geografia e 84 de Literatura. Eles serão embalados em pacotes com a mesma quantidade de livros, todos de uma só disciplina, com o maior número possível de livros por pacote e sem sobra. Quantos pacotes serão formados?",
+   "alts": ["12", "14", "16", "18", "20"],
+   "ans": "C",
+   "exp": "Livros por pacote: MDC(48, 60, 84) = 12. Pacotes: 48 ÷ 12 + 60 ÷ 12 + 84 ÷ 12 = 4 + 5 + 7 = 16. A alternativa A (12) é a pegadinha: é o tamanho do pacote."
+  },
+  {
+   "tipo": "me",
+   "q": "Um navio atraca em certo porto a cada 10 dias e outro a cada 12 dias. Os dois atracaram juntos em 1º de março. A próxima vez em que atracarão juntos será em:",
+   "alts": ["29 de abril", "30 de abril", "1º de maio", "2 de maio", "30 de maio"],
+   "ans": "B",
+   "exp": "MMC(10, 12) = 60 dias. De 1º de março, somando 30 dias chega-se a 31 de março; somando mais 30 (abril tem 30 dias), chega-se a 30 de abril."
+  },
+  {
+   "tipo": "me",
+   "q": "O menor número de três algarismos divisível, ao mesmo tempo, por 6, 9 e 15 é:",
+   "alts": ["90", "135", "180", "270", "360"],
+   "ans": "C",
+   "exp": "MMC(6, 9, 15) = 2 × 3² × 5 = 90. Os múltiplos comuns são 90, 180, 270... O primeiro com três algarismos é 180."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se dois números naturais são primos entre si, então o mínimo múltiplo comum entre eles é igual ao produto desses números.",
+   "ans": "C",
+   "exp": "Como o MDC é 1, a relação MMC × MDC = a × b dá MMC = a × b."
+  },
+  {
+   "tipo": "ce",
+   "q": "O máximo divisor comum de 54 e 72 é 9.",
+   "ans": "E",
+   "exp": "72 ÷ 54 = 1, resto 18; 54 ÷ 18 = 3, resto 0. O MDC é 18, não 9."
+  }
+ ],
+ "cartoes": [
+  {"f": "Que palavras no enunciado indicam MMC?", "b": "Juntos de novo, coincidir, ao mesmo tempo, próxima vez."},
+  {"f": "Que palavras no enunciado indicam MDC?", "b": "Partes iguais, maior tamanho possível, sem sobra."},
+  {"f": "Na fatoração, como sai o MMC?", "b": "Todos os primos, cada um com o maior expoente."},
+  {"f": "Na fatoração, como sai o MDC?", "b": "Só os primos comuns, cada um com o menor expoente."},
+  {"f": "Qual a relação entre MMC e MDC de dois números?", "b": "MMC × MDC = a × b (não vale para três números)."},
+  {"f": "Como funcionam as divisões sucessivas?", "b": "Divida o maior pelo menor, depois o divisor pelo resto, até o resto ser zero; o último divisor é o MDC."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Toda Matéria – MMC e MDC", "url": "https://www.todamateria.com.br/mmc-e-mdc/"},
+  {"titulo": "Toda Matéria – Exercícios de MMC e MDC (comentados e resolvidos)", "url": "https://www.todamateria.com.br/mmc-e-mdc-exercicios/"},
+  {"titulo": "Descomplica – MDC: máximo divisor comum", "url": "https://descomplica.com.br/blog/mdc-maximo-divisor-comum/"},
+  {"titulo": "Projeto Agatha Edu – MDC e MMC", "url": "https://projetoagathaedu.com.br/blog/matematica/basica-1/mdc-mmc.php"},
+  {"titulo": "Gran Cursos – Questões de concurso sobre MMC e MDC", "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-mmc-e-mdc"}
+ ]
+}

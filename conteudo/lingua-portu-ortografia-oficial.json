@@ -1,0 +1,310 @@
+{
+ "nome": "Ortografia oficial",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-ortografia-oficial",
+ "atualizado": "2026-12-18",
+ "autor": "Claude",
+ "objetivos": [
+  "Escolher entre S, Z, SS, Ç, X e CH usando a origem da palavra",
+  "Escrever corretamente os derivados de verbos e adjetivos",
+  "Não confundir parônimos e expressões parecidas (mal/mau, há/a, onde/aonde)"
+ ],
+ "preTeste": {
+  "q": "Assinale a alternativa em que todas as palavras estão escritas corretamente:",
+  "alts": [
+   "analizar, pesquisar, paralisar",
+   "pretensão, exceção, admissão",
+   "enchergar, mexer, caixa",
+   "beleza, portugueza, rapidez",
+   "viajem (substantivo), garagem, coragem"
+  ],
+  "ans": "B",
+  "exp": "Pretensão (de pretender), exceção e admissão (de admitir) estão certas. As outras trazem um erro cada: analisar (vem de análise), enxergar, portuguesa e viagem (o substantivo é com G)."
+ },
+ "abertura": "Ortografia parece “decoreba”, mas não é bem assim. A maior parte das grafias segue uma lógica: a palavra **herda a letra da palavra de onde veio**, e alguns sufixos têm grafia fixa. Quem entende isso acerta muito mais do que quem tenta memorizar listas.\n\nNesta aula vamos ver as regras de S e Z, os derivados com SS e Ç, o X e o CH, o G e o J e, por fim, as palavras e expressões parecidas que as bancas adoram trocar. Pense em cada regra como uma pista para decidir na hora da prova.",
+ "topicos": [
+  {
+   "h": "S ou Z: olhe a origem e o sufixo",
+   "curto": "S ou Z",
+   "conceito": "A primeira pergunta é sempre: **de onde vem a palavra?** Se a palavra de origem tem S, o derivado mantém o S; se tem Z, mantém o Z. É por isso que *análise* gera *analisar* e *deslize* gera *deslizar*.\n\nQuando não há palavra de origem com S, quem resolve é o **sufixo**:\n\n- **-ês / -esa** (origem, nacionalidade, título): português, francesa, baronesa\n- **-ez / -eza** (substantivo abstrato que nasce de um adjetivo): rígido → rigidez, belo → beleza\n- **-izar** (verbo formado de palavra sem S no final do radical): real → realizar, civil → civilizar\n- **-oso / -osa**: gostoso, famosa\n\nResumo da lógica: ==radical com S pede “-isar” (pesquisa → pesquisar); radical sem S pede “-izar” (final → finalizar)==. Uma exceção famosa: *catequese* gera *catequizar*, com Z.",
+   "exemplos": [
+    {
+     "f": "O auditor vai **analisar** o processo.",
+     "nota": "Vem de *análise*, que já tem S. O sufixo é só “-ar”.",
+     "ok": true
+    },
+    {
+     "f": "A equipe precisa **atualizar** o cadastro.",
+     "nota": "*Atual* não tem S: o verbo leva o sufixo “-izar”.",
+     "ok": true
+    },
+    {
+     "f": "A **rapideis** do atendimento foi elogiada.",
+     "nota": "Errado: substantivo abstrato tirado do adjetivo *rápido* termina em “-ez”: *rapidez*.",
+     "ok": false
+    },
+    {
+     "f": "A **princesa** e a **marquesa** chegaram.",
+     "nota": "Títulos femininos com “-esa” levam S."
+    }
+   ],
+   "naProva": "As bancas costumam montar listas de quatro ou cinco palavras e pedir a que está errada. As vítimas preferidas são *analisar*, *pesquisar*, *paralisar* e *improvisar* (que aparecem com Z de propósito) e *portuguesa* ou *francesa* (que aparecem com Z). Antes de marcar, procure a palavra de origem."
+  },
+  {
+   "h": "SS, Ç ou S nos derivados de verbos",
+   "curto": "SS e Ç",
+   "conceito": "Muitos substantivos nascem de verbos, e a terminação do verbo indica a letra do derivado. Não é preciso decorar palavra por palavra; basta conhecer os pares:\n\n- **-ceder → -cess-**: ceder → cessão, conceder → concessão, exceder → excesso\n- **-gredir → -gress-**: agredir → agressão, progredir → progresso\n- **-mitir → -miss-**: admitir → admissão, permitir → permissão\n- **-nder / -ndir → -ns-**: pretender → pretensão, compreender → compreensão, expandir → expansão\n- **-ter → -tenção**: deter → detenção, reter → retenção, abster → abstenção\n\nA lógica é a da família da palavra: ==o verbo indica a letra do substantivo==. Por isso *pretensão* é com S (vem de pretender), mas *intenção* é com Ç (vem de *intento*, outra família).",
+   "exemplos": [
+    {
+     "f": "O servidor fez um pedido de **cessão** para outro órgão.",
+     "nota": "*Cessão* vem de *ceder*: ato de ceder.",
+     "ok": true
+    },
+    {
+     "f": "A **pretenção** salarial foi recusada.",
+     "nota": "Errado: vem de *pretender* (-nder), então é *pretensão*.",
+     "ok": false
+    },
+    {
+     "f": "A **detenção** do suspeito foi registrada.",
+     "nota": "*Deter* termina em “-ter”: o derivado é “-tenção”.",
+     "ok": true
+    }
+   ],
+   "naProva": "FCC e Vunesp gostam de pares como *pretensão / intenção*, *extensão / atenção* e *exceção / excesso*. Quando houver dúvida, transforme o substantivo de volta em verbo (pretensão → pretender) e confira a regra."
+  },
+  {
+   "h": "X ou CH, G ou J",
+   "curto": "X/CH e G/J",
+   "conceito": "Para o **X** há três pistas fortes:\n\n- depois de **ditongo**: caixa, peixe, ameixa, frouxo\n- depois da sílaba inicial **en-**: enxada, enxergar, enxugar, enxame\n- depois da sílaba inicial **me-**: mexer, mexilhão, mexerica\n\nAs exceções principais são *encher* (e derivados, como *preencher*), *encharcar* e *mecha*. Também se escreve com CH a palavra formada a partir de outra que já tem CH: *enchiqueirar* vem de *chiqueiro*.\n\nPara o **G**: palavras terminadas em **-agem, -igem, -ugem** são escritas com G (viagem, origem, ferrugem); exceções: *pajem* e *lambujem*. Já os verbos terminados em **-jar** mantêm o J em todas as formas. Por isso ==*viagem* (substantivo) é com G, mas “que eles *viajem*” (verbo viajar) é com J==.",
+   "exemplos": [
+    {
+     "f": "Não consigo **enxergar** a tela.",
+     "nota": "Sílaba inicial “en-” seguida de X.",
+     "ok": true
+    },
+    {
+     "f": "Vou **enxer** o formulário agora.",
+     "nota": "Errado: *encher* é a exceção clássica e leva CH.",
+     "ok": false
+    },
+    {
+     "f": "Espero que eles **viajem** amanhã; a **viagem** será longa.",
+     "nota": "Verbo (viajar) com J; substantivo com G.",
+     "ok": true
+    },
+    {
+     "f": "A **ferrujem** tomou o portão.",
+     "nota": "Errado: terminação “-ugem” leva G: *ferrugem*.",
+     "ok": false
+    }
+   ],
+   "naProva": "O par *viagem / viajem* é campeão de pegadinha, porque as duas formas existem. Leia a frase: se houver artigo (“a viagem”), é substantivo; se houver sujeito praticando a ação (“que eles viajem”), é verbo."
+  },
+  {
+   "h": "Palavras e expressões parecidas",
+   "curto": "Parônimos",
+   "conceito": "**Parônimos** são palavras de escrita e som parecidos, mas com sentidos diferentes (*descrição / discrição*). **Homônimos** têm a mesma pronúncia e sentidos diferentes (*sessão / seção / cessão*). Aqui não há regra de letra: o que resolve é o **sentido da frase**.\n\nOs pares que mais caem:\n\n- **mal** (oposto de *bem*) × **mau** (oposto de *bom*)\n- **há** (tempo passado, equivale a *faz*) × **a** (tempo futuro ou distância)\n- **onde** (lugar em que se está) × **aonde** (lugar para onde se vai, com verbos de movimento)\n- **senão** (caso contrário, mas sim, a não ser) × **se não** (caso não)\n- **acerca de** (sobre) × **há cerca de** (faz aproximadamente)\n- **sessão** (reunião) × **seção** (setor, divisão) × **cessão** (ato de ceder)\n\nO teste mais útil: ==troque pela palavra oposta ou equivalente e veja se a frase continua certa==. Se “mal” puder virar “bem”, está certo; se o certo seria “bom”, é “mau”.",
+   "exemplos": [
+    {
+     "f": "Ele é um **mau** gestor e decidiu **mal**.",
+     "nota": "Bom gestor (mau) / decidiu bem (mal).",
+     "ok": true
+    },
+    {
+     "f": "O edital saiu **a** dois meses.",
+     "nota": "Errado: tempo passado pede *há* (faz dois meses).",
+     "ok": false
+    },
+    {
+     "f": "**Aonde** você vai depois da prova?",
+     "nota": "Quem vai, vai *a* algum lugar: aonde.",
+     "ok": true
+    },
+    {
+     "f": "Estude todos os dias; **senão**, o conteúdo acumula.",
+     "nota": "*Senão* = caso contrário.",
+     "ok": true
+    }
+   ],
+   "naProva": "O Cebraspe costuma perguntar se a troca de uma palavra por outra “mantém a correção gramatical”. Se a questão trocar *há* por *a* numa ideia de passado, ou *onde* por *aonde* com verbo que não indica movimento, o item está errado."
+  }
+ ],
+ "esquema": [
+  ["Caso", "Regra", "Exemplo"],
+  ["Origem com S", "Derivado mantém o S", "análise → analisar"],
+  ["Origem sem S", "Sufixo -izar", "real → realizar"],
+  ["Nacionalidade/título", "-ês / -esa", "português, baronesa"],
+  ["Abstrato de adjetivo", "-ez / -eza", "rígido → rigidez"],
+  ["-ceder / -mitir", "-cess- / -miss-", "concessão, admissão"],
+  ["-nder / -ndir", "-ns-", "pretensão, expansão"],
+  ["Após ditongo, en-, me-", "X", "caixa, enxada, mexer"],
+  ["-agem / -igem / -ugem", "G", "viagem, origem"],
+  ["Verbos em -jar", "J em todas as formas", "que eles viajem"]
+ ],
+ "pegadinhas": [
+  "Escrever **analizar** ou **pesquisar** com Z: o radical já tem S",
+  "Trocar **viagem** (substantivo) por **viajem** (verbo) e vice-versa",
+  "Esquecer as exceções do X: **encher**, **encharcar** e **mecha** são com CH",
+  "Grafar **pretenção** por analogia com *intenção*: vem de *pretender*, então é com S",
+  "Usar **a** no lugar de **há** para tempo passado (“há dois anos”)"
+ ],
+ "pontos": [
+  "O derivado herda a letra da palavra de origem",
+  "Radical com S: -isar; radical sem S: -izar",
+  "-ês/-esa para origem e título; -ez/-eza para abstratos",
+  "-ceder → cessão; -mitir → missão; -nder → -nsão",
+  "X após ditongo, após en- e após me- (exceções: encher, mecha)",
+  "Viagem (nome) com G; viajem (verbo) com J"
+ ],
+ "exemplos": [
+  {
+   "t": "Corrija a frase: “A seção do Senado começou a duas horas.”",
+   "exp": "Reunião é *sessão*; tempo passado pede *há*. Fica: “A **sessão** do Senado começou **há** duas horas.”"
+  },
+  {
+   "t": "Explique por que *paralisar* é com S e *civilizar* é com Z.",
+   "exp": "*Paralisar* vem de *paralisia* (radical com S) + “-ar”. *Civilizar* vem de *civil* (sem S) + sufixo “-izar”."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Qual princípio resolve a maioria das dúvidas de grafia?",
+   "alts": ["A pronúncia da palavra", "A palavra de origem", "O tamanho da palavra", "A classe gramatical"],
+   "ans": "B",
+   "exp": "O derivado costuma manter a letra da palavra de onde veio."
+  },
+  {
+   "q": "Qual verbo está escrito corretamente?",
+   "alts": ["pesquizar", "analizar", "finalisar", "realizar"],
+   "ans": "D",
+   "exp": "*Real* não tem S, então recebe “-izar”. Os demais: pesquisar, analisar, finalizar."
+  },
+  {
+   "q": "Qual palavra está correta?",
+   "alts": ["portugueza", "rigidês", "baronesa", "belesa"],
+   "ans": "C",
+   "exp": "Título feminino com “-esa”. As demais: portuguesa, rigidez, beleza."
+  },
+  {
+   "q": "Qual derivado está correto?",
+   "alts": ["admição", "concessão", "pretenção", "agreção"],
+   "ans": "B",
+   "exp": "Conceder → concessão. As outras: admissão, pretensão, agressão."
+  },
+  {
+   "q": "Qual palavra está correta?",
+   "alts": ["enxer", "mexer", "cacha", "enxarcar"],
+   "ans": "B",
+   "exp": "X após a sílaba inicial “me-”. As demais: encher, caixa, encharcar."
+  },
+  {
+   "q": "Complete: “Espero que eles ___ cedo, pois a ___ é longa.”",
+   "alts": ["viagem / viajem", "viajem / viagem", "viajem / viajem", "viagem / viagem"],
+   "ans": "B",
+   "exp": "Verbo viajar mantém o J (viajem); o substantivo é *viagem*."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Em um relatório interno, apenas uma palavra está grafada de acordo com a norma. Assinale-a.",
+   "alts": ["Excessão", "Pesquiza", "Paralização", "Ascensão", "Previlégio"],
+   "ans": "D",
+   "exp": "*Ascensão* está correta. As demais: exceção, pesquisa, paralisação (de paralisar) e privilégio."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a frase em que a grafia está inteiramente correta:",
+   "alts": [
+    "A empresa vai analizar a proposta na próxima seção do conselho.",
+    "O candidato fez uma boa redação, mas teve mau desempenho em Matemática.",
+    "Há dois meses, a comissão decidiu enxer o auditório.",
+    "A pretenção do servidor era a cessão para outro órgão.",
+    "Aonde fica a seção de protocolo?"
+   ],
+   "ans": "B",
+   "exp": "“Mau desempenho” (o oposto seria *bom*). Erros nas outras: analisar e sessão; encher; pretensão; *onde* fica (não há movimento)."
+  },
+  {
+   "tipo": "me",
+   "q": "Em qual grupo todas as palavras seguem a regra do X após ditongo ou após a sílaba inicial “en-”?",
+   "alts": [
+    "faixa, enxoval, peixe",
+    "caixa, enchente, enxada",
+    "baixo, encher, enxame",
+    "queixa, enchova, mexer",
+    "ameixa, mecha, enxugar"
+   ],
+   "ans": "A",
+   "exp": "*Faixa* e *peixe* (após ditongo) e *enxoval* (após en-). As demais misturam palavras com CH (enchente, encher, enchova, mecha) ou com outra regra (mexer, após me-)."
+  },
+  {
+   "tipo": "me",
+   "q": "“A ___ dos dados exige ___ por parte de todos os envolvidos.” Completa corretamente a frase:",
+   "alts": [
+    "análize / discrição",
+    "análise / descrição",
+    "análise / discrição",
+    "análize / descrição",
+    "análice / discrição"
+   ],
+   "ans": "C",
+   "exp": "*Análise* com S. O sentido pede *discrição* (reserva, sigilo); *descrição* é o ato de descrever."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que o substantivo derivado do verbo está grafado corretamente:",
+   "alts": [
+    "expandir → expanção",
+    "permitir → permição",
+    "compreender → compreensão",
+    "exceder → excesão",
+    "reter → retensão"
+   ],
+   "ans": "C",
+   "exp": "Verbos em “-nder” formam derivados com “-nsão”. As outras: expansão, permissão, excesso, retenção."
+  },
+  {
+   "tipo": "me",
+   "q": "Leia: “O diretor saiu ___ pouco e não disse ___ ia. Voltará daqui ___ meia hora.” As lacunas são preenchidas, respectivamente, por:",
+   "alts": [
+    "a / onde / há",
+    "há / aonde / a",
+    "há / onde / há",
+    "a / aonde / a",
+    "há / aonde / há"
+   ],
+   "ans": "B",
+   "exp": "Tempo passado: *há* pouco. Verbo de movimento (ir a): *aonde*. Tempo futuro: daqui *a* meia hora."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase “Os técnicos devem realizar a pesquisa e analisar os resultados”, as palavras destacadas — realizar, pesquisa e analisar — estão grafadas de acordo com a norma-padrão.",
+   "ans": "C",
+   "exp": "*Realizar* (real + -izar), *pesquisa* e *analisar* (radical com S) estão corretas."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em “É necessário que os servidores viagem ainda hoje”, a forma verbal está grafada corretamente.",
+   "ans": "E",
+   "exp": "O verbo *viajar* mantém o J: “que os servidores **viajem**”. *Viagem* é o substantivo."
+  }
+ ],
+ "cartoes": [
+  {"f": "Analisar ou analizar?", "b": "Analisar: vem de *análise*, que já tem S."},
+  {"f": "Quando usar -ez/-eza?", "b": "Em substantivos abstratos tirados de adjetivos: rigidez, beleza."},
+  {"f": "Pretensão ou pretenção?", "b": "Pretensão: vem de *pretender* (-nder → -nsão)."},
+  {"f": "Quais as exceções do X após “en-” e “me-”?", "b": "Encher (e derivados), encharcar, enchumaçar e mecha."},
+  {"f": "Viagem ou viajem?", "b": "Viagem é o substantivo; viajem é o verbo (que eles viajem)."},
+  {"f": "Há ou a para tempo?", "b": "Há para passado (há dois dias); a para futuro (daqui a dois dias)."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Apostilas Opção – Ortografia para concursos: regras e assuntos que mais caem", "url": "https://www.apostilasopcao.com.br/blog/ortografia-para-concursos-regras/"},
+  {"titulo": "Nova Concursos – Ortografia oficial para concursos: regras e exemplos", "url": "https://www.novaconcursos.com.br/portal/artigos/ortografia-oficial-para-concursos/"},
+  {"titulo": "InfoEscola – Ortografia: E ou I, G ou J, S ou Z, X ou CH, SS ou Ç", "url": "https://www.infoescola.com/portugues/ortografia-e-ou-i-g-ou-j-s-ou-z-x-ou-ch-ss-ou-cedilha/"},
+  {"titulo": "Toda Matéria – Uso do S e do Z", "url": "https://www.todamateria.com.br/uso-do-s-e-do-z/"}
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "nome": "Acentuação gráfica",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-acentuacao-grafica",
+ "atualizado": "2026-12-18",
+ "autor": "Claude",
+ "objetivos": [
+  "Acentuar oxítonas, paroxítonas, proparoxítonas e monossílabos",
+  "Aplicar as regras dos hiatos e dos ditongos abertos após o Acordo",
+  "Reconhecer os acentos diferenciais que ficaram e os que caíram"
+ ],
+ "preTeste": {
+  "q": "Assinale a alternativa em que todas as palavras estão acentuadas corretamente, segundo o Acordo Ortográfico em vigor:",
+  "alts": [
+   "idéia, herói, vôo",
+   "ideia, herói, voo",
+   "ideia, heroi, voo",
+   "idéia, heroi, vôo",
+   "ideia, herói, vôo"
+  ],
+  "ans": "B",
+  "exp": "*Ideia* perdeu o acento (ditongo aberto em paroxítona). *Herói* mantém (ditongo aberto em oxítona). *Voo* perdeu o circunflexo do “oo”."
+ },
+ "abertura": "Acentuação cai em toda prova de Português, seja em questão própria, seja escondida numa alternativa de reescrita. O segredo é perceber que ==as regras existem para marcar o que foge do padrão==. A maioria das palavras do português é paroxítona terminada em vogal (*casa*, *livro*), e é por isso que essas não levam acento.\n\nNesta aula vamos ver a sílaba tônica, as regras de cada tipo de palavra, os hiatos, os ditongos abertos, as mudanças do Acordo Ortográfico e os acentos diferenciais. A cada regra, o porquê, para você não precisar decorar listas.",
+ "topicos": [
+  {
+   "h": "Sílaba tônica e as regras gerais",
+   "curto": "Regras gerais",
+   "conceito": "Primeiro, ache a **sílaba tônica** (a mais forte). Pela posição dela, a palavra é **oxítona** (última: *café*), **paroxítona** (penúltima: *fácil*) ou **proparoxítona** (antepenúltima: *lâmpada*).\n\n- **Proparoxítonas**: ==todas são acentuadas==, sem exceção (médico, lógica, árvore).\n- **Oxítonas**: acentuam-se as terminadas em **a, e, o** (com ou sem *s*) e em **em, ens** (sofá, você, após, também, parabéns).\n- **Monossílabos tônicos**: acentuam-se os terminados em **a, e, o** (com ou sem *s*): pá, pé, nós, três.\n\nRepare que oxítonas e monossílabos seguem a mesma lógica: acentua-se o que termina em *a, e, o*. Por isso *café* tem acento e *caju*, *funil* e *anel* não têm: oxítonas em *u*, *l* ou *r* já são “naturalmente” fortes no fim.",
+   "exemplos": [
+    {
+     "f": "**Árvore**, **lâmpada**, **paralelepípedo**.",
+     "nota": "Proparoxítonas: sempre acentuadas.",
+     "ok": true
+    },
+    {
+     "f": "**Também**, **armazéns**, **jiló**, **vocês**.",
+     "nota": "Oxítonas terminadas em *em*, *ens*, *o* e *e(s)*.",
+     "ok": true
+    },
+    {
+     "f": "**Cajú** e **funíl**.",
+     "nota": "Errado: oxítonas terminadas em *u* e *l* não levam acento: *caju*, *funil*.",
+     "ok": false
+    }
+   ],
+   "naProva": "Um tipo clássico de questão pede “a alternativa em que as palavras são acentuadas pela mesma regra”. Classifique cada palavra (oxítona, paroxítona ou proparoxítona) e veja a terminação: *café* e *também* são oxítonas, mas por terminações diferentes; *médico* e *lógica* seguem a mesma regra."
+  },
+  {
+   "h": "Paroxítonas: o espelho das oxítonas",
+   "curto": "Paroxítonas",
+   "conceito": "As paroxítonas são a maioria das palavras, então só levam acento as que têm terminação **pouco comum**. ==Elas fazem o contrário das oxítonas==: não se acentuam as terminadas em *a, e, o, em, ens* (mesa, jovem, hifens), e sim as terminadas em:\n\n- **l, n, r, x, ps**: fácil, pólen, caráter, tórax, bíceps\n- **i, is, us**: táxi, lápis, vírus\n- **um, uns, on, ons**: álbum, álbuns, próton, elétrons\n- **ã, ãs, ão, ãos**: órfã, ímãs, órgão, bênçãos\n- **ditongo oral**: história, série, jóquei, vôlei, pônei\n\nO raciocínio do espelho ajuda muito: *jovem* (paroxítona em *em*) não tem acento; *também* (oxítona em *em*) tem.",
+   "exemplos": [
+    {
+     "f": "**Caráter**, **tórax**, **álbum**.",
+     "nota": "Paroxítonas terminadas em *r*, *x* e *um*.",
+     "ok": true
+    },
+    {
+     "f": "**Hífens** e **pólens**.",
+     "nota": "Errado: paroxítonas em *ens* não são acentuadas. O singular tem acento (*hífen*, *pólen*, terminados em *n*), mas o plural fica *hifens*, *polens*.",
+     "ok": false
+    },
+    {
+     "f": "**Jóquei** e **vôlei**.",
+     "nota": "Paroxítonas terminadas em ditongo oral. O ditongo *ei* aqui é fechado, por isso o acento continua.",
+     "ok": true
+    }
+   ],
+   "naProva": "O par *hífen / hifens* é pegadinha frequente, assim como *pólen / polens*. Outra: achar que o Acordo tirou o acento de *jóquei* ou *vôlei*. O que caiu foi o acento do ditongo **aberto** *éi* em paroxítonas (*ideia*), não o acento das paroxítonas terminadas em ditongo."
+  },
+  {
+   "h": "Hiatos com I e U tônicos",
+   "curto": "Hiatos",
+   "conceito": "Quando **i** ou **u** são tônicos e formam **hiato** com a vogal anterior (ficam em sílaba separada), eles recebem acento se estiverem **sozinhos na sílaba ou seguidos de s**: sa-**í**-da, ba-**ú**, pa-**ís**, ju-**í**-zes. O acento avisa que ali não há ditongo: sem ele, *saida* seria lida como “sai-da”.\n\nAs exceções têm lógica:\n\n- seguidos de outra letra na mesma sílaba que não seja *s*: ra-**iz**, ju-**iz**, ru-**im**\n- seguidos de **nh**: ra-**i**-nha, mo-**i**-nho\n- depois de **ditongo** em paroxítona (regra do Acordo): fei-**u**-ra, bai-**u**-ca\n\n==Atenção: depois de ditongo em oxítona, o acento continua== (Pi-au-**í**, tui-ui-**ú**).",
+   "exemplos": [
+    {
+     "f": "**Saúde**, **baú**, **países**.",
+     "nota": "I e U tônicos em hiato, sozinhos na sílaba ou com *s*.",
+     "ok": true
+    },
+    {
+     "f": "**Juiz** e **juízes**.",
+     "nota": "No singular, o *i* divide a sílaba com o *z* (ju-iz): sem acento. No plural, fica sozinho (ju-í-zes): com acento.",
+     "ok": true
+    },
+    {
+     "f": "**Feiúra** e **rainha** com acento.",
+     "nota": "Errado: *feiura* perdeu o acento (hiato após ditongo em paroxítona) e *rainha* nunca teve (seguido de *nh*).",
+     "ok": false
+    }
+   ],
+   "naProva": "As bancas gostam de juntar *juiz/juízes*, *raiz/raízes* e *feiura/Piauí* na mesma questão. Separe as sílabas: se o *i* ou o *u* ficarem sozinhos (ou com *s*) depois de outra vogal, há acento — salvo *nh* e o caso da paroxítona com ditongo antes."
+  },
+  {
+   "h": "O que mudou com o Acordo Ortográfico",
+   "curto": "Acordo",
+   "conceito": "O Acordo Ortográfico entrou em vigor no Brasil em 2009 e passou a ser obrigatório em 2016. Na acentuação, quatro mudanças caem muito:\n\n- **Ditongos abertos éi e ói em paroxítonas** perderam o acento: ideia, assembleia, jiboia, heroico. ==Em oxítonas e monossílabos, o acento continua==: herói, papéis, anéis, dói, céu.\n- **Hiatos ee e oo** perderam o circunflexo: leem, creem, veem, deem, voo, enjoo.\n- **I e U tônicos depois de ditongo** em paroxítonas perderam o acento: feiura, baiuca.\n- **Trema** foi abolido nas palavras portuguesas: linguiça, frequência, cinquenta. Fica só em nomes estrangeiros (Müller).\n\nO motivo da diferença entre *ideia* e *herói*: nas paroxítonas, o acento era desnecessário para a leitura; nas oxítonas, ele ainda marca o timbre aberto na sílaba final.",
+   "exemplos": [
+    {
+     "f": "**Herói** e **heroico**.",
+     "nota": "*Herói* é oxítona: mantém o acento. *Heroico* é paroxítona: perdeu.",
+     "ok": true
+    },
+    {
+     "f": "Eles **lêem** os relatórios e **vêem** os prazos.",
+     "nota": "Errado: após o Acordo, *leem* e *veem* não têm circunflexo.",
+     "ok": false
+    },
+    {
+     "f": "O **voo** atrasou e o passageiro sentiu **enjoo**.",
+     "nota": "O hiato *oo* não leva mais acento.",
+     "ok": true
+    }
+   ],
+   "naProva": "A combinação *ideia / herói* é a pegadinha mais comum do Acordo: muita gente tira o acento de tudo que tem *ei* ou *oi*. Lembre que a regra só vale para **paroxítonas**; *papéis*, *anéis* e *constrói* continuam acentuadas."
+  },
+  {
+   "h": "Acentos diferenciais",
+   "curto": "Diferenciais",
+   "conceito": "O acento diferencial serve para separar palavras de mesma grafia. O Acordo derrubou quase todos: hoje se escreve **para** (verbo), **pelo** (substantivo), **polo** e **pera**, sem acento.\n\nFicaram os **obrigatórios**:\n\n- **pôr** (verbo) × *por* (preposição)\n- **pôde** (passado) × *pode* (presente)\n- **têm**, **vêm** (plural) × *tem*, *vem* (singular), e os derivados: ele *detém* / eles *detêm*, ele *convém* / eles *convêm*\n\nE há os **facultativos**, em que ==as duas formas são aceitas==: **fôrma** ou *forma* (o molde) e **dêmos** ou *demos* (presente do subjuntivo, para distinguir do passado).",
+   "exemplos": [
+    {
+     "f": "Ontem ele não **pôde** vir; hoje ele **pode**.",
+     "nota": "O circunflexo marca o passado.",
+     "ok": true
+    },
+    {
+     "f": "Eles **têm** razão e **mantêm** a decisão; ele **mantém** a palavra.",
+     "nota": "Plural de *ter* com circunflexo; derivado no singular com agudo e no plural com circunflexo.",
+     "ok": true
+    },
+    {
+     "f": "O trânsito **pára** na avenida.",
+     "nota": "Errado: o acento de *pára* caiu. Escreve-se *para*.",
+     "ok": false
+    }
+   ],
+   "naProva": "Em reescritas, a banca troca o sujeito do singular para o plural (ou o contrário) e testa se você ajusta *tem/têm*, *vem/vêm*, *mantém/mantêm*. Se o sujeito vai para o plural, o acento vira circunflexo."
+  }
+ ],
+ "esquema": [
+  ["Caso", "Regra", "Exemplo"],
+  ["Proparoxítonas", "Todas acentuadas", "médico, lâmpada"],
+  ["Oxítonas", "a, e, o (s), em, ens", "sofá, você, também"],
+  ["Monossílabos tônicos", "a, e, o (s)", "pá, pé, nós"],
+  ["Paroxítonas", "l, n, r, x, ps, i(s), us, um, ã(o), ditongo", "fácil, táxi, órgão, história"],
+  ["Hiato com i/u", "Sozinhos ou com s", "saída, baú, juízes"],
+  ["Ditongo aberto éi/ói", "Só em oxítonas e monossílabos", "herói, papéis × ideia"],
+  ["ee / oo", "Sem acento", "leem, voo"],
+  ["Diferencial obrigatório", "pôr, pôde, têm, vêm", "eles têm × ele tem"],
+  ["Diferencial facultativo", "fôrma/forma, dêmos/demos", "Duas formas aceitas"]
+ ],
+ "pegadinhas": [
+  "Tirar o acento de **herói**, **papéis** e **anéis** por analogia com *ideia*",
+  "Acentuar **hifens** e **polens** (paroxítonas em *ens*)",
+  "Manter o circunflexo em **leem**, **veem**, **voo** e **enjoo**",
+  "Acentuar **rainha**, **juiz** ou **feiura**",
+  "Esquecer o circunflexo de **têm**, **vêm** e **mantêm** quando o sujeito vai para o plural"
+ ],
+ "pontos": [
+  "Toda proparoxítona é acentuada",
+  "Paroxítonas fazem o contrário das oxítonas",
+  "I e U tônicos em hiato levam acento se sozinhos ou com s",
+  "Ditongo aberto éi/ói só tem acento em oxítonas e monossílabos",
+  "Leem, veem, voo e enjoo perderam o acento",
+  "Pôr, pôde, têm e vêm continuam com acento diferencial"
+ ],
+ "exemplos": [
+  {
+   "t": "Explique por que *táxi* tem acento e *caqui* não tem.",
+   "exp": "*Táxi* é paroxítona terminada em *i*: leva acento. *Caqui* é oxítona terminada em *i*: oxítonas só se acentuam em *a, e, o, em, ens*."
+  },
+  {
+   "t": "Reescreva no plural: “O diretor mantém a regra e vem à reunião.”",
+   "exp": "“Os diretores **mantêm** a regra e **vêm** à reunião.” No plural, o acento passa a ser circunflexo."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Qual palavra está acentuada pela regra das proparoxítonas?",
+   "alts": ["café", "lâmpada", "fácil", "baú"],
+   "ans": "B",
+   "exp": "*Lâm-pa-da*: tônica na antepenúltima."
+  },
+  {
+   "q": "Qual paroxítona está grafada corretamente?",
+   "alts": ["hífens", "jóvem", "caráter", "ítens"],
+   "ans": "C",
+   "exp": "Paroxítona terminada em *r*. As outras: hifens, jovem e itens, sem acento."
+  },
+  {
+   "q": "Em qual palavra o acento marca hiato com I ou U tônico?",
+   "alts": ["saúde", "rainha", "juiz", "feiura"],
+   "ans": "A",
+   "exp": "*Sa-ú-de*: U tônico sozinho na sílaba. As outras não levam acento."
+  },
+  {
+   "q": "Qual grupo está correto pelo Acordo?",
+   "alts": ["idéia, herói", "ideia, heroi", "ideia, herói", "idéia, heroi"],
+   "ans": "C",
+   "exp": "Paroxítona com ditongo aberto perde o acento; oxítona mantém."
+  },
+  {
+   "q": "Qual forma está correta?",
+   "alts": ["Eles lêem", "O vôo", "Eles creem", "O enjôo"],
+   "ans": "C",
+   "exp": "Os hiatos *ee* e *oo* perderam o acento: creem, leem, voo, enjoo."
+  },
+  {
+   "q": "Qual acento diferencial continua obrigatório?",
+   "alts": ["pára (verbo)", "pêlo (substantivo)", "pôde (passado)", "pólo (substantivo)"],
+   "ans": "C",
+   "exp": "*Pôde* mantém o circunflexo; os outros caíram."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que todas as palavras estão acentuadas conforme o Acordo Ortográfico vigente:",
+   "alts": [
+    "assembléia, papéis, saúde",
+    "assembleia, papéis, saúde",
+    "assembleia, papeis, saude",
+    "assembléia, papeis, saúde",
+    "assembleia, papéis, saude"
+   ],
+   "ans": "B",
+   "exp": "*Assembleia* (paroxítona com ditongo aberto, sem acento), *papéis* (oxítona com ditongo aberto, com acento) e *saúde* (hiato com U tônico)."
+  },
+  {
+   "tipo": "me",
+   "q": "As palavras “fácil”, “táxi” e “órgão” são acentuadas porque são:",
+   "alts": [
+    "oxítonas terminadas em l, i e ão",
+    "proparoxítonas",
+    "paroxítonas terminadas em l, i e ão",
+    "monossílabos tônicos",
+    "palavras com hiato"
+   ],
+   "ans": "C",
+   "exp": "As três têm a penúltima sílaba tônica e terminações que, nas paroxítonas, pedem acento."
+  },
+  {
+   "tipo": "me",
+   "q": "Em qual alternativa as duas palavras seguem a mesma regra de acentuação?",
+   "alts": [
+    "café / fácil",
+    "baú / país",
+    "lâmpada / herói",
+    "você / vírus",
+    "também / órfã"
+   ],
+   "ans": "B",
+   "exp": "*Baú* e *país* são acentuadas pela regra do hiato com I/U tônico. Nas outras, as regras são diferentes (oxítona × paroxítona, proparoxítona × ditongo aberto etc.)."
+  },
+  {
+   "tipo": "me",
+   "q": "Considere a frase: “O gerente ___ a equipe informada e os técnicos ___ o sistema atualizado.” As formas que completam corretamente as lacunas são:",
+   "alts": [
+    "mantêm / mantém",
+    "mantém / mantém",
+    "mantém / mantêm",
+    "mantem / mantêm",
+    "mantêm / mantêm"
+   ],
+   "ans": "C",
+   "exp": "Singular (o gerente): *mantém*, com agudo. Plural (os técnicos): *mantêm*, com circunflexo."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a palavra que deveria ter sido escrita SEM acento gráfico:",
+   "alts": ["Piauí", "juízes", "feiúra", "raízes", "egoísta"],
+   "ans": "C",
+   "exp": "*Feiura*: o U tônico vem depois de ditongo numa paroxítona, então perdeu o acento. *Piauí* é oxítona e mantém."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre a frase “Ele não pôde pôr os documentos na fôrma da pasta”, é correto afirmar que:",
+   "alts": [
+    "Os três acentos estão errados após o Acordo.",
+    "Apenas “pôde” deve manter o acento.",
+    "“Pôde” e “pôr” têm acento obrigatório; em “fôrma” o acento é facultativo.",
+    "“Pôr” perdeu o acento com o Acordo.",
+    "“Fôrma” tem acento obrigatório."
+   ],
+   "ans": "C",
+   "exp": "*Pôde* e *pôr* mantêm o diferencial obrigatório. Para *fôrma*, o Acordo admite as duas grafias."
+  },
+  {
+   "tipo": "ce",
+   "q": "As palavras “heroico” e “herói” estão corretamente grafadas, pois o ditongo aberto só recebe acento em palavras oxítonas e monossílabos.",
+   "ans": "C",
+   "exp": "*Heroico* é paroxítona (sem acento após o Acordo); *herói* é oxítona (mantém)."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase “Eles vêem os prazos e lêem os editais com atenção”, as formas verbais estão acentuadas conforme a norma vigente.",
+   "ans": "E",
+   "exp": "Após o Acordo, escreve-se *veem* e *leem*, sem circunflexo."
+  }
+ ],
+ "cartoes": [
+  {"f": "Quais proparoxítonas levam acento?", "b": "Todas."},
+  {"f": "Quais oxítonas levam acento?", "b": "As terminadas em a, e, o (com ou sem s) e em, ens."},
+  {"f": "Ideia ou idéia? Herói ou heroi?", "b": "Ideia (paroxítona perdeu) e herói (oxítona mantém)."},
+  {"f": "Juiz tem acento? E juízes?", "b": "Juiz não (ju-iz); juízes sim (ju-í-zes)."},
+  {"f": "Voo e leem têm acento?", "b": "Não, os hiatos oo e ee perderam o acento com o Acordo."},
+  {"f": "Quais acentos diferenciais ficaram?", "b": "Obrigatórios: pôr, pôde, têm, vêm (e derivados). Facultativos: fôrma, dêmos."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Gran Faculdade – Acento gráfico: regras atualizadas e exemplos", "url": "https://faculdade.grancursosonline.com.br/blog/acento-grafico/"},
+  {"titulo": "Toda Matéria – Regras de acentuação gráfica", "url": "https://www.todamateria.com.br/regras-de-acentuacao/"},
+  {"titulo": "TJMG – Alguns detalhes do novo Acordo Ortográfico", "url": "https://bd-login.tjmg.jus.br/jspui/bitstream/tjmg/7815/1/82%20Alguns%20detalhes%20do%20novo%20Acordo%20Ortogr%c3%a1fico.pdf"},
+  {"titulo": "Apostilas Opção – Ortografia para concursos: regras e assuntos que mais caem", "url": "https://www.apostilasopcao.com.br/blog/ortografia-para-concursos-regras/"}
+ ]
+}
