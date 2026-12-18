@@ -1387,13 +1387,13 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 @media(min-width:820px){#tabbar{grid-template-columns:1fr}.lens{width:auto;left:5px;right:5px;top:5px;bottom:auto;height:66px;transform:translateY(calc(var(--i,0)*100%))}.ag-week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ag-toolbar{position:sticky;top:0;z-index:5;padding:10px 0;background:var(--bg)}}
 .voice-info{padding:12px;border-radius:16px;background:var(--fill);color:var(--label2);font-size:13px;line-height:1.45}.voice-transcript{min-height:92px;resize:vertical}.voice-actions{display:flex;flex-wrap:wrap;gap:8px}.voice-questions{margin:0;padding:10px 14px 10px 30px;border-radius:14px;background:color-mix(in srgb,var(--accent) 12%,var(--fill));color:var(--label);font-size:14px;line-height:1.5}.voice-preview-title{font-size:14px;color:var(--label2);margin:4px 2px}.voice-alert{font-size:13px;line-height:1.4;color:var(--red);min-height:18px}.voice-all-day{display:flex;gap:10px;align-items:center;min-height:40px;font-size:14px}.voice-all-day input{width:22px;height:22px;accent-color:var(--accent)}
 
-#voice-fab{position:fixed;z-index:39;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 84px);min-height:48px;padding:0 16px;border:1px solid var(--edge-top);border-radius:24px;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--label);background:var(--glass-strong);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 6px 20px rgba(0,0,0,.20);font-size:14px;font-weight:700;touch-action:manipulation;transition:opacity .18s,transform .18s}#voice-fab .voice-fab-ic{font-size:19px;line-height:1}#voice-fab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#voice-fab:active{transform:scale(.96)}body.voice-hidden #voice-fab{opacity:0;visibility:hidden;pointer-events:none}@media(min-width:820px){#voice-fab{right:28px;bottom:28px}}
+#voice-fab{position:fixed;z-index:39;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 84px);width:52px;height:52px;min-width:52px;min-height:52px;padding:0;border:1px solid color-mix(in srgb,var(--edge-top) 72%,var(--accent) 28%);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--label);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 11%,var(--glass-strong)),var(--glass-strong));-webkit-backdrop-filter:blur(18px) saturate(155%);backdrop-filter:blur(18px) saturate(155%);box-shadow:0 7px 20px rgba(0,0,0,.18),inset 0 1px 0 var(--edge-top),inset 0 0 0 1px var(--edge-c);font-size:0;touch-action:manipulation;transition:opacity .18s,transform .18s}#voice-fab .voice-fab-ic{width:20px;height:20px;display:grid;place-items:center;flex:none;color:var(--accent)}#voice-fab .voice-fab-ic svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#voice-fab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#voice-fab:active{transform:scale(.96)}body.voice-hidden #voice-fab{opacity:0;visibility:hidden;pointer-events:none}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#voice-fab{background:var(--solid)}}@media(prefers-reduced-transparency:reduce){#voice-fab{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}@media(min-width:820px){#voice-fab{right:28px;bottom:28px}}
 </style>
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
 <div id="app" data-tab="hoje"><header id="nav"></header><main id="main"></main><nav id="tabbar" class="glass" aria-label="Seções"></nav></div>
-<button type="button" id="voice-fab" data-act="voiceAgenda" aria-label="Criar compromisso por voz"><span class="voice-fab-ic" aria-hidden="true">🎙️</span><span>Voz</span></button>
+<button type="button" id="voice-fab" data-act="voiceAgenda" aria-label="Iniciar assistente de voz para compromissos"><span class="voice-fab-ic" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 3.25a2.5 2.5 0 0 0-2.5 2.5v4.5a2.5 2.5 0 0 0 5 0v-4.5a2.5 2.5 0 0 0-2.5-2.5Z"></path><path d="M5 9.5v.75a5 5 0 0 0 10 0V9.5M10 15.25v2.5m-2.75 0h5.5"></path></svg></span></button>
 <div id="sheets"></div>
 <script src="google-calendar-read.js"></script><script src="google-calendar-edit.js"></script><script src="agenda-voice.js"></script><script src="app-update.js"></script>
 <script>
@@ -7738,113 +7738,223 @@ function agendaRender() {
   return {title:'Agenda',navTitle:'Agenda',sub:'Seus eventos e atividades em um só lugar.',right:`<button type="button" class="nbtn accent" data-act="agendaNew" aria-label="Novo evento">${ico('plus')}</button>`,body:`<section class="ag-toolbar"><div class="ag-nav-controls"><button type="button" class="ag-icon-btn" data-act="agendaPrev" aria-label="Período anterior">${ico('back')}</button><button type="button" class="btn btn-glass ag-today" data-act="agendaToday">Hoje</button><button type="button" class="ag-icon-btn" data-act="agendaNext" aria-label="Próximo período">${ico('chev')}</button><h2>${esc(title)}</h2></div><div class="ag-modes" role="group" aria-label="Visualização">${[['month','Mês'],['week','Semana'],['day','Dia'],['list','Lista']].map(([v,l])=>`<button type="button" data-act="agendaMode" data-mode="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')}</div><form class="ag-search" data-form="agendaSearch"><input type="search" name="q" value="${esc(ui.agendaSearch||'')}" placeholder="Buscar evento, local ou tarefa" aria-label="Buscar na agenda"><button type="submit" class="ag-icon-btn" aria-label="Buscar">${ico('search')}</button>${q?`<button type="button" class="ag-icon-btn" data-act="agendaClearSearch" aria-label="Limpar busca">${ico('x')}</button>`:''}</form></section>${content}<div class="ag-legend"><span><i class="ag-dot"></i>Evento editável</span><span>Google · edição sincronizada</span><span>Atividades existentes aparecem sem cópia; conclua-as na seção de origem. Conexão de eventos pessoais: Ajustes → Google Agenda.</span></div>`};
 }
 SCREENS.agenda={label:'Agenda',render:agendaRender};
-let voiceAgendaRecognition = null, voiceAgendaTimer = null, voiceAgendaBusy = false, voiceAgendaSaved = false, voiceAgendaPreviewTranscript = null, voiceAgendaAutoFields = {};
-function voiceAgendaSpeak(text) {
-  try { if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'pt-BR'; window.speechSynthesis.speak(u); } } catch (e) {}
+let voiceAgendaRecognition = null, voiceAgendaTimer = null, voiceAgendaBusy = false, voiceAgendaSaved = false;
+let voiceAgendaPreviewTranscript = null, voiceAgendaAutoFields = {}, voiceSession = null, voiceAgendaResumeField = null;
+let voiceDraft = {title:'',startDate:'',endDate:'',allDay:false,startTime:'',endTime:'',location:'',description:'',category:'Pessoal'};
+let voiceTranscriptText = '', voiceReady = false, voiceError = '';
+const VOICE_IDLE_MS = 60000, VOICE_LISTEN_MS = 30000;
+function voiceAgendaStatus(text, alert = false) {
+  const node = document.getElementById('voiceAgendaStatus');
+  if (node) { node.textContent = text; node.setAttribute('role', alert ? 'alert' : 'status'); }
+}
+function voiceAgendaSpeak(text, after) {
+  const speakingSession = voiceSession && voiceSession.active ? voiceSession : null;
+  if (speakingSession) { speakingSession.speaking = true; clearTimeout(speakingSession.idleTimer); }
+  const finished = () => {
+    if (speakingSession && voiceSession === speakingSession) speakingSession.speaking = false;
+    if (after && speakingSession && voiceSession === speakingSession && speakingSession.active) after();
+  };
+  try {
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+      voiceAgendaStatus(text); setTimeout(finished, 350); return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'pt-BR';
+    let done = false;
+    const finish = () => { if (done) return; done = true; finished(); };
+    utterance.onend = finish; utterance.onerror = finish;
+    window.speechSynthesis.speak(utterance);
+    // A bounded fallback covers engines that fail to fire onend; recognition still starts after speech.
+    setTimeout(finish, Math.min(15000, Math.max(1800, String(text).length * 75)));
+  } catch (e) { voiceAgendaStatus(text); setTimeout(finished, 350); }
 }
 function voiceAgendaQuestions(missing) { return (missing || []).map(x => x.question || ({title:'Qual é o título?',startDate:'Em que data?',endDate:'Em que data termina?',startTime:'A que horas começa?',endTime:'A que horas termina?'}[x.field] || 'Qual informação falta?')); }
-function voiceAgendaRender({transcript='', fields={}, error='', questions=[], ready=false, status=''} = {}) {
-  voiceAgendaPreviewTranscript = ready ? String(transcript || '') : null;
-  voiceAgendaAutoFields = {...fields, category:fields.category||'Pessoal', allDay:!!fields.allDay};
-  const cats = AGENDA_CATEGORIES.map(c=>`<option value="${esc(c)}"${(fields.category||'Pessoal')===c?' selected':''}>${esc(c)}</option>`).join('');
-  const html = `<div class="sheet glass glass-strong ag-sheet" role="dialog" aria-modal="true" aria-label="Criar compromisso por voz"><div class="grab"></div><div class="sh-h"><button type="button" class="nbtn" data-act="closeSheet" aria-label="Fechar">${ico('x')}</button><h2>Compromisso por voz</h2><span style="width:42px"></span></div>
-  <div class="ag-form" id="voiceAgendaForm">
-  <div class="voice-info">Toque em “Gravar frase” para pedir acesso ao microfone. O navegador pode enviar o áudio ao serviço de reconhecimento que disponibiliza; não é processamento local nem modo offline. A compatibilidade varia. Você também pode digitar a frase. Nenhum compromisso será criado sem revisar e tocar em “Confirmar e salvar”.</div>
-  <label class="ag-field"><span>Frase transcrita (editável)</span><textarea id="voiceTranscript" class="voice-transcript" maxlength="500" placeholder="Ex.: Marcar reunião amanhã das 14h às 15h">${esc(transcript)}</textarea></label>
-  <div class="voice-actions"><button type="button" class="btn btn-glass" data-act="voiceAgendaStart">🎙️ Gravar frase</button><button type="button" class="btn btn-glass" data-act="voiceAgendaReview">Interpretar texto</button></div>
-  <div class="voice-alert" id="voiceAgendaStatus" role="status" aria-live="polite">${esc(status || 'Microfone inativo. A gravação só começa após o toque acima.')}</div>
-  ${error?`<p class="voice-alert" role="alert">${esc(error)}</p>`:''}
-  ${questions.length?`<p class="voice-preview-title">Para continuar, preciso destas informações:</p><ul class="voice-questions">${questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}
-  <p class="voice-preview-title">Confira e, se precisar, complete todos os campos:</p>
+function voiceAgendaRender({transcript=voiceTranscriptText, fields=voiceDraft, error=voiceError, status=''} = {}) {
+  voiceTranscriptText = String(transcript || ''); voiceDraft = {...voiceDraft, ...fields}; voiceError = error || '';
+  voiceAgendaAutoFields = {...voiceDraft};
+  const cats = AGENDA_CATEGORIES.map(c=>`<option value="${esc(c)}"${(voiceDraft.category||'Pessoal')===c?' selected':''}>${esc(c)}</option>`).join('');
+  const canManualConfirm = voiceReady && !(voiceSession && voiceSession.active);
+  const inner = `<div class="voice-info">Ao usar a voz, o reconhecimento nativo do navegador pode enviar áudio ao serviço que ele disponibiliza. Este app não grava, salva nem envia arquivos de áudio; só recebe o texto reconhecido. A compatibilidade e a conexão variam. Nada é criado sem confirmação explícita; compromissos por voz são salvos somente neste aparelho, nunca no Google.</div>
+  <label class="ag-field"><span>Texto reconhecido (alternativa manual)</span><textarea id="voiceTranscript" class="voice-transcript" maxlength="500" placeholder="Ex.: Marcar reunião amanhã das 14h às 15h">${esc(voiceTranscriptText)}</textarea></label>
+  <div class="voice-actions"><button type="button" class="btn btn-glass" data-act="voiceAgendaStart">${voiceSession&&voiceSession.active?'Reiniciar escuta':'Iniciar escuta'}</button><button type="button" class="btn btn-glass" data-act="voiceAgendaReview">Interpretar texto</button></div>
+  <div class="voice-alert" id="voiceAgendaStatus" role="status" aria-live="polite">${esc(status || (voiceSession&&voiceSession.active?'Preparando a escuta…':'Microfone inativo. Use o botão de iniciar ou os campos manuais.'))}</div>
+  ${voiceError?`<p class="voice-alert" role="alert">${esc(voiceError)}</p>`:''}
+  <p class="voice-preview-title">Confira os dados reconhecidos antes de qualquer gravação local:</p>
   <form class="ag-form" id="voiceAgendaFields" autocomplete="off">
-    <label class="ag-field"><span>Título</span><input name="title" maxlength="120" value="${esc(fields.title||'')}" placeholder="Obrigatório"></label>
-    <div class="ag-form-grid"><label class="ag-field"><span>Data inicial</span><input name="startDate" type="date" value="${esc(fields.startDate||'')}"></label><label class="ag-field"><span>Data final</span><input name="endDate" type="date" value="${esc(fields.endDate||'')}"></label></div>
-    <label class="voice-all-day"><input type="checkbox" name="allDay"${fields.allDay?' checked':''}><span>Dia inteiro</span></label>
-    <div class="ag-form-grid"><label class="ag-field"><span>Horário inicial</span><input name="startTime" type="time" value="${esc(fields.startTime||'')}"></label><label class="ag-field"><span>Horário final</span><input name="endTime" type="time" value="${esc(fields.endTime||'')}"></label></div>
-    <label class="ag-field"><span>Local (opcional)</span><input name="location" maxlength="160" value="${esc(fields.location||'')}"></label>
+    <label class="ag-field"><span>Título</span><input name="title" maxlength="120" value="${esc(voiceDraft.title||'')}" placeholder="Obrigatório"></label>
+    <div class="ag-form-grid"><label class="ag-field"><span>Data inicial</span><input name="startDate" type="date" value="${esc(voiceDraft.startDate||'')}"></label><label class="ag-field"><span>Data final</span><input name="endDate" type="date" value="${esc(voiceDraft.endDate||'')}"></label></div>
+    <label class="voice-all-day"><input type="checkbox" name="allDay"${voiceDraft.allDay?' checked':''}><span>Dia inteiro</span></label>
+    <div class="ag-form-grid"><label class="ag-field"><span>Horário inicial</span><input name="startTime" type="time" value="${esc(voiceDraft.startTime||'')}"></label><label class="ag-field"><span>Horário final</span><input name="endTime" type="time" value="${esc(voiceDraft.endTime||'')}"></label></div>
+    <label class="ag-field"><span>Local (opcional)</span><input name="location" maxlength="160" value="${esc(voiceDraft.location||'')}"></label>
     <label class="ag-field"><span>Categoria</span><select name="category">${cats}</select></label>
-    <label class="ag-field"><span>Descrição (opcional)</span><textarea name="description" rows="3" maxlength="2000">${esc(fields.description||'')}</textarea></label>
+    <label class="ag-field"><span>Descrição (opcional)</span><textarea name="description" rows="3" maxlength="2000">${esc(voiceDraft.description||'')}</textarea></label>
     <input type="hidden" name="color" value="${AGENDA_COLORS[0]}">
-    <button type="button" class="btn btn-primary btn-block" data-act="${ready?'voiceAgendaConfirm':'voiceAgendaReview'}">${ready?'Confirmar e salvar':'Revisar informações'}</button>
-  </form></div></div>`;
-  openSheet(html);
-  const transcriptInput = document.getElementById('voiceTranscript');
-  if (transcriptInput) transcriptInput.addEventListener('input', voiceAgendaTranscriptChanged);
-}
-function voiceAgendaTranscriptChanged(event) {
-  const input = event && event.currentTarget || document.getElementById('voiceTranscript');
-  if (!input || (voiceAgendaPreviewTranscript !== null && input.value === voiceAgendaPreviewTranscript)) return;
-  voiceAgendaPreviewTranscript = null;
-  const confirm = document.querySelector('#voiceAgendaFields [data-act="voiceAgendaConfirm"]');
-  if (confirm) { confirm.dataset.act = 'voiceAgendaReview'; confirm.textContent = 'Interpretar texto novamente'; }
-  const status = document.getElementById('voiceAgendaStatus');
-  if (status) status.textContent = 'A frase foi alterada. Interprete o texto novamente antes de confirmar.';
+    ${canManualConfirm?'<button type="button" class="btn btn-primary btn-block" data-act="voiceAgendaConfirm">Ouvir revisão e confirmar por voz</button>':''}
+  </form>
+  <div class="voice-actions"><button type="button" class="btn btn-glass" data-act="voiceAgendaStop"${voiceSession&&voiceSession.active?'':' disabled'}>Parar escuta</button><button type="button" class="btn btn-glass" data-act="voiceAgendaCancel">Cancelar compromisso</button></div>`;
+  const panel = document.getElementById('voiceAgendaContent');
+  if (panel) panel.innerHTML = inner;
+  else openSheet(`<div class="sheet glass glass-strong ag-sheet" id="voiceAgendaSheet" role="dialog" aria-modal="true" aria-label="Assistente de voz para compromissos"><div class="grab"></div><div class="sh-h"><button type="button" class="nbtn" data-act="closeSheet" aria-label="Fechar">${ico('x')}</button><h2>Assistente de voz</h2><span style="width:42px"></span></div><div class="ag-form" id="voiceAgendaContent">${inner}</div></div>`, {onClose:()=>{ if (voiceSession&&voiceSession.active) voiceAgendaEndSession(false); }});
+  const fieldsForm=document.getElementById('voiceAgendaFields');
+  if(fieldsForm){const invalidate=()=>{if(voiceSession&&voiceSession.active&&voiceSession.pendingField==='confirmation'){const current=voiceAgendaValues();if(voiceSession.confirmedPreview!==voiceAgendaSnapshot(current)){voiceSession.previewEdited=true;voiceDraft=current;}}};fieldsForm.addEventListener('input',invalidate);fieldsForm.addEventListener('change',invalidate);}
 }
 function voiceAgendaValues() {
-  const f = document.getElementById('voiceAgendaFields'); if (!f) return {};
-  const d = new FormData(f), values = Object.fromEntries(d.entries());
-  values.allDay = !!(f.elements.allDay && f.elements.allDay.checked);
-  return values;
+  const f = document.getElementById('voiceAgendaFields'); if (!f) return {...voiceDraft};
+  const d = new FormData(f), values = Object.fromEntries(d.entries()); values.allDay = !!(f.elements.allDay && f.elements.allDay.checked); return values;
 }
-function voiceAgendaReview() {
-  if (voiceAgendaBusy || voiceAgendaSaved) return;
-  const transcript = (document.getElementById('voiceTranscript')||{}).value || '';
-  let fields = voiceAgendaValues(), parseError = '';
-  if (transcript.trim()) {
-    const p = window.SergioAgendaVoice.parse(transcript, new Date()), manual = {};
-    for (const key of ['title','startDate','endDate','allDay','startTime','endTime','location','description','category']) {
-      if (String(fields[key] ?? '') !== String(voiceAgendaAutoFields[key] ?? '')) manual[key] = fields[key];
-    }
-    fields = {...p.fields, ...manual};
-    parseError = p.error || '';
+function voiceAgendaSnapshot(fields) { return JSON.stringify(['title','startDate','endDate','allDay','startTime','endTime','location','category','description'].map(k=>[k,String(k==='allDay'?!!fields[k]:(fields[k]??''))])); }
+function voiceAgendaManualReview() {
+  voiceDraft = voiceAgendaValues(); voiceTranscriptText = (document.getElementById('voiceTranscript')||{}).value || '';
+  const parsed = voiceTranscriptText.trim() ? window.SergioAgendaVoice.parse(voiceTranscriptText, new Date()) : null;
+  if (parsed) {
+    const manual = {}; for (const key of Object.keys(voiceDraft)) if (String(voiceDraft[key]??'') !== String(voiceAgendaAutoFields[key]??'')) manual[key] = voiceDraft[key];
+    voiceDraft = {...parsed.fields, ...manual}; voiceError = parsed.error || '';
   }
-  const checked = window.SergioAgendaVoice.validateFields(fields);
-  const questions = voiceAgendaQuestions(checked.missing);
-  const err = parseError || checked.error || '';
-  const ready = checked.ok && !err;
-  voiceAgendaRender({transcript,fields:checked.fields,error:err,questions,status:ready?'Prévia completa. Confirme apenas se os dados estiverem corretos.':'Confira os dados; nada foi salvo ainda.',ready});
-  if (!ready && questions.length) voiceAgendaSpeak(questions.join(' '));
+  const checked = window.SergioAgendaVoice.validateFields(voiceDraft); voiceReady = checked.ok && !voiceError; voiceDraft = checked.fields;
+  if (!voiceReady) voiceError = voiceError || checked.error || '';
+  voiceAgendaRender({status:voiceReady?'Prévia completa. Diga “confirmo” para salvar, ou use o botão manual se a escuta foi parada.':'Ainda faltam dados. Confira os campos; nada foi salvo.'});
+  if (voiceSession&&voiceSession.active) voiceAgendaAskNext();
+}
+function voiceAgendaReadback(f) {
+  const [y,m,d] = f.startDate.split('-').map(Number), start = `${d} de ${MONTHS[m-1]} de ${y}`;
+  const end = f.endDate===f.startDate ? '' : (()=>{const [ey,em,ed]=f.endDate.split('-').map(Number);return ` até ${ed} de ${MONTHS[em-1]} de ${ey}`;})();
+  return f.allDay ? `${f.title}, dia inteiro, em ${start}${end}.` : `${f.title}, em ${start}${end}, das ${f.startTime} às ${f.endTime}.`;
+}
+function voiceAgendaAskNext() {
+  if (!voiceSession||!voiceSession.active) return;
+  const checked = window.SergioAgendaVoice.validateFields(voiceDraft);
+  if (checked.error) { voiceError=checked.error; voiceReady=false; voiceAgendaRender({status:'Há um conflito nos dados; nada foi salvo.'}); voiceAgendaSpeak(`${checked.error} Diga a informação correta ou cancele.`, voiceAgendaListen); return; }
+  voiceDraft = checked.fields;
+  if (checked.missing.length) {
+    voiceReady=false; const field=checked.missing[0].field; voiceSession.pendingField=field;
+    const q=checked.missing[0].question; voiceAgendaRender({status:`Falta: ${q}`}); voiceAgendaSpeak(q, voiceAgendaListen); return;
+  }
+  voiceReady=true; voiceSession.pendingField='confirmation'; voiceSession.confirmedPreview=voiceAgendaSnapshot(voiceDraft); voiceSession.previewEdited=false; voiceAgendaResumeField=null; voiceError='';
+  const readback=voiceAgendaReadback(voiceDraft);
+  voiceAgendaRender({status:`${readback} Diga “confirmo” ou “pode salvar” para gravar. Diga “cancelar” para descartar.`});
+  voiceAgendaSpeak(`Confira: ${readback} Diga “confirmo” ou “pode salvar” para gravar localmente, ou “cancelar” para descartar.`, voiceAgendaListen);
 }
 function voiceAgendaStart() {
-  if (voiceAgendaBusy || voiceAgendaSaved) return;
-  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!Recognition) {
-    const transcript=(document.getElementById('voiceTranscript')||{}).value||'';
-    voiceAgendaRender({transcript,status:'Desculpe: este navegador não oferece reconhecimento de voz compatível. Digite a frase e toque em “Interpretar texto”.'});
-    return;
-  }
-  voiceAgendaBusy = true;
-  const status = document.getElementById('voiceAgendaStatus'); if (status) status.textContent='Aguardando o microfone…';
-  const recognition = new Recognition(); voiceAgendaRecognition = recognition; recognition.lang='pt-BR'; recognition.continuous=false; recognition.interimResults=true; recognition.maxAlternatives=1;
-  let captured='';
-  const finish = () => { clearTimeout(voiceAgendaTimer); voiceAgendaTimer=null; voiceAgendaBusy=false; voiceAgendaRecognition=null; if (captured.trim()) { voiceAgendaRender({transcript:captured.trim(),status:'Transcrição pronta para revisar e editar.'}); voiceAgendaReview(); } else if (status && status.isConnected) status.textContent='Não recebi uma transcrição. Tente novamente ou digite a frase.'; };
-  recognition.onresult = ev => { let text=''; for (let i=0;i<ev.results.length;i++) text += ev.results[i][0].transcript+' '; captured=text.trim(); const box=document.getElementById('voiceTranscript'); if(box) box.value=captured; };
-  recognition.onerror = ev => { clearTimeout(voiceAgendaTimer); voiceAgendaTimer=null; voiceAgendaBusy=false; voiceAgendaRecognition=null; const msg=ev.error==='not-allowed'?'A permissão do microfone foi negada. Você ainda pode digitar a frase.':ev.error==='no-speech'?'Não detectei fala. Tente novamente ou digite a frase.':'O reconhecimento falhou. Tente de novo ou digite a frase.'; const box=document.getElementById('voiceTranscript'); voiceAgendaRender({transcript:box?box.value:'',status:msg}); };
-  recognition.onend=finish;
-  voiceAgendaTimer=setTimeout(()=>{if(voiceAgendaRecognition===recognition){const s=document.getElementById('voiceAgendaStatus');if(s)s.textContent='Tempo de escuta encerrado; processando o que foi reconhecido.';try{recognition.stop();}catch(e){finish();}}},12000);
-  try { recognition.start(); if(status)status.textContent='Ouvindo por até 12 segundos…'; }
-  catch(e){ clearTimeout(voiceAgendaTimer);voiceAgendaTimer=null;voiceAgendaBusy=false;voiceAgendaRecognition=null;voiceAgendaRender({status:'Não foi possível iniciar o microfone. Você pode digitar a frase.'}); }
+  if (voiceAgendaSaved) return;
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if (!Recognition) { voiceAgendaRender({status:'Este navegador não oferece reconhecimento de voz. Você pode preencher os campos ou digitar e interpretar a frase.'}); return; }
+  const resumeField=voiceAgendaResumeField||(voiceSession&&voiceSession.pendingField)||null;
+  if (voiceSession&&voiceSession.active) voiceAgendaEndSession(false);
+  voiceSession={active:true,speaking:false,recognition:null,pendingField:resumeField,idleTimer:null,handled:new WeakSet()}; voiceAgendaResumeField=null; voiceAgendaBusy=false; voiceReady=false; voiceError='';
+  voiceAgendaRender({status:'Solicitando acesso ao reconhecimento do navegador…'});
+  voiceAgendaListen();
 }
-function voiceAgendaConfirm(button) {
-  if (voiceAgendaBusy || voiceAgendaSaved || !button || button.disabled) return;
-  const transcriptInput = document.getElementById('voiceTranscript');
-  const transcript = transcriptInput ? transcriptInput.value : '';
-  if (voiceAgendaPreviewTranscript === null || transcript !== voiceAgendaPreviewTranscript) {
-    voiceAgendaTranscriptChanged({currentTarget:transcriptInput});
-    return;
+function voiceAgendaArmIdle() {
+  if (!voiceSession||!voiceSession.active) return;
+  clearTimeout(voiceSession.idleTimer);
+  voiceSession.idleTimer=setTimeout(()=>{ if(voiceSession&&voiceSession.active){ voiceAgendaEndSession(false); voiceAgendaStatus('Sessão encerrada por inatividade. Nada foi salvo; use a alternativa manual ou inicie de novo.'); } },VOICE_IDLE_MS);
+}
+function voiceAgendaListen() {
+  if (!voiceSession||!voiceSession.active||voiceSession.speaking||voiceAgendaRecognition) return;
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if (!Recognition) { voiceAgendaEndSession(false); voiceAgendaStatus('Reconhecimento de voz indisponível neste navegador.'); return; }
+  let rec; try { rec=new Recognition(); } catch(e) { voiceAgendaEndSession(false); voiceAgendaStatus('Não foi possível abrir o reconhecimento. Use os campos manuais.',true); return; }
+  voiceAgendaRecognition=rec; voiceSession.recognition=rec; voiceAgendaBusy=true;
+  rec.lang='pt-BR'; rec.continuous=false; rec.interimResults=true; rec.maxAlternatives=1;
+  let finalText='', settled=false; const finalResults=new Map();
+  const current=()=>voiceSession&&voiceSession.active&&voiceAgendaRecognition===rec;
+  const finish=(error)=>{
+    if(settled) return; settled=true; clearTimeout(voiceAgendaTimer); voiceAgendaTimer=null;
+    if(!current()) return; voiceAgendaRecognition=null; voiceSession.recognition=null; voiceAgendaBusy=false;
+    if(error) { voiceAgendaRecognitionError(error); return; }
+    const text=finalText.trim();
+    if(!text) { voiceAgendaStatus('Ainda ouvindo. Não recebi fala; tente responder ou diga parar.'); voiceAgendaSpeak('Não ouvi uma resposta. Pode repetir, ou diga parar para encerrar a escuta.',voiceAgendaListen); return; }
+    // Each recognition instance is single-shot, and `settled` above ignores late callbacks.
+    // Do not suppress identical text across instances: a fresh answer may be required
+    // immediately after a field edit/readback (e.g. two legitimate “confirmo” replies).
+    voiceAgendaHandleReply(text);
+  };
+  rec.onresult=ev=>{ if(!current()||settled||voiceSession.speaking)return; for(let i=ev.resultIndex||0;i<ev.results.length;i++){const r=ev.results[i];if(r&&r.isFinal&&r[0]&&r[0].transcript) finalResults.set(i,String(r[0].transcript));} finalText=[...finalResults.entries()].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(' '); voiceAgendaStatus(finalText.trim()?`Entendi: ${finalText.trim()}`:'Ouvindo…'); };
+  rec.onerror=ev=>{ if(!current())return; finish(ev&&ev.error||'unknown'); };
+  rec.onend=()=>finish();
+  voiceAgendaArmIdle(); voiceAgendaStatus('Ouvindo. Pode falar; diga “parar” para interromper ou “cancelar” para descartar.');
+  voiceAgendaTimer=setTimeout(()=>{ if(current()) { finish('timeout'); try{if(rec.abort)rec.abort();else rec.stop();}catch(e){} } },VOICE_LISTEN_MS);
+  try{rec.start();}catch(e){finish('start-failed');}
+}
+function voiceAgendaRecognitionError(code) {
+  const messages={'not-allowed':'A permissão do microfone foi negada. Você pode usar os campos manuais.','service-not-allowed':'O serviço de reconhecimento não foi autorizado. Você pode usar os campos manuais.','network':'Falha de rede no serviço de reconhecimento. Nada foi salvo; tente novamente ou use os campos manuais.','audio-capture':'Não encontrei um microfone disponível. Confira o dispositivo ou use os campos manuais.','no-speech':'Não detectei fala.','aborted':'Escuta interrompida.','start-failed':'Não foi possível iniciar o reconhecimento. Use os campos manuais.','timeout':'A escuta atingiu o limite de tempo.','unknown':'O reconhecimento falhou. Nada foi salvo.'};
+  if(['not-allowed','service-not-allowed','network','audio-capture','start-failed','unknown'].includes(code)){if(code==='network'&&voiceSession)voiceAgendaResumeField=voiceSession.pendingField||null;voiceAgendaEndSession(false);voiceAgendaStatus(messages[code]||messages.unknown,true);return;}
+  if(code==='aborted'){voiceAgendaEndSession(false);voiceAgendaStatus('Escuta interrompida. Você pode revisar os campos ou iniciar novamente.');return;}
+  voiceAgendaStatus(messages[code]||messages.unknown);voiceAgendaSpeak(`${messages[code]||messages.unknown} Pode responder novamente.`,voiceAgendaListen);
+}
+function voiceAgendaEndSession(announce=false) {
+  const old=voiceSession; voiceSession=null; voiceAgendaBusy=false; clearTimeout(voiceAgendaTimer);voiceAgendaTimer=null;
+  if(old){old.active=false;clearTimeout(old.idleTimer);const rec=old.recognition;if(rec){try{rec.onresult=rec.onerror=rec.onend=null;rec.abort?rec.abort():rec.stop();}catch(e){}}}
+  voiceAgendaRecognition=null;
+  try{if('speechSynthesis'in window)window.speechSynthesis.cancel();}catch(e){}
+  if(announce)voiceAgendaStatus('Escuta parada. Nada foi salvo.');
+}
+function voiceAgendaAmbiguousPayment(text) {
+  const n=String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  return /\b(pagar|pague|pagamento|quitar)\b/.test(n)&&/\b(amanha|hoje|depois|segunda|terca|quarta|quinta|sexta|sabado|domingo|\d{1,2}\s*(?:h|hora|horas|:))\b/.test(n);
+}
+function voiceAgendaHandleReply(text) {
+  const clean=text.trim(), n=clean.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim();
+  if(/^(cancelar|cancela|cancele|desistir|desisto|cancelar compromisso)$/.test(n)){voiceAgendaEndSession(false);voiceDraft={title:'',startDate:'',endDate:'',allDay:false,startTime:'',endTime:'',location:'',description:'',category:'Pessoal'};voiceTranscriptText='';voiceReady=false;voiceError='';closeSheet();return;}
+  if(/^(parar|pare|parar escuta|pare de ouvir|encerrar escuta|stop)$/.test(n)){voiceAgendaEndSession(false);voiceAgendaRender({status:'Escuta parada. Nada foi salvo. Você pode continuar manualmente ou iniciar novamente.'});return;}
+  if(voiceSession.pendingField==='intent'){
+    if(/\b(compromisso|compromissos|evento|eventos|agenda|criar|marcar)\b/.test(n)) {const source=voiceSession.ambiguousText||'';voiceSession.pendingField=null;voiceAgendaResumeField=null;voiceTranscriptText=source;const p=window.SergioAgendaVoice.parse(source,new Date());voiceDraft={...voiceDraft,...p.fields};voiceError=p.error||'';voiceAgendaAskNext();return;}
+    if(/\b(pagamento|pagar|pague|quitar|paguei)\b/.test(n)){voiceAgendaEndSession(false);voiceAgendaStatus('Não realizo pagamentos. Nada foi pago.',true);voiceAgendaSpeak('Não faço pagamentos. Nada foi pago. Se queria um compromisso, inicie novamente e diga “criar compromisso”.');return;}
+    voiceAgendaSpeak('Você quer criar um compromisso ou efetuar um pagamento? Não faço pagamentos; diga “compromisso” para criar apenas um evento, ou “pagamento” para encerrar sem pagar.',voiceAgendaListen);return;
   }
-  const fields=voiceAgendaValues(), checked=window.SergioAgendaVoice.validateFields(fields);
-  if (!checked.ok) {voiceAgendaReview();return;}
-  voiceAgendaBusy=true; button.disabled=true; button.setAttribute('aria-busy','true');
-  const form=document.getElementById('voiceAgendaFields');
+  if(voiceSession.pendingField==='confirmation'&&voiceAgendaSnapshot(voiceAgendaValues())!==voiceSession.confirmedPreview){voiceDraft=voiceAgendaValues();voiceReady=false;voiceError='';voiceAgendaAskNext();return;}
+  if(voiceSession.pendingField==='confirmation'){
+    if(/^(confirmo|confirmar|confirmar compromisso|pode salvar|pode confirmar|sim pode salvar|sim confirmo|sim pode confirmar|salve o compromisso|salvar compromisso)$/.test(n)) { voiceAgendaPersist(true); return; }
+    if(/^(nao|nao confirmo|nao salvar|nao salve)$/.test(n)){voiceAgendaEndSession(false);voiceReady=false;voiceAgendaRender({status:'Não salvei. Você pode corrigir os campos ou iniciar novamente.'});return;}
+    const nav=voiceAgendaNavigate(clean); if(nav){voiceAgendaSpeak(`${nav} Diga “confirmo” para salvar ou “cancelar” para descartar.`,voiceAgendaListen);return;}
+    if(/\b(apagar|excluir|deletar|remover|pagar|pagamento|financeir|google|sincronizar|concluir tarefa|marcar tarefa)\b/.test(n)){voiceAgendaUnsupported();return;}
+    voiceAgendaSpeak('Não entendi uma confirmação inequívoca. Nada foi salvo. Diga “confirmo”, “pode salvar” ou “cancelar”.',voiceAgendaListen);return;
+  }
+  const nav=voiceAgendaNavigate(clean); if(nav){voiceAgendaSpeak(`${nav} Vamos continuar o compromisso.`,voiceAgendaListen);return;}
+  if(!voiceDraft.title&&!voiceDraft.startDate&&!voiceDraft.startTime&&voiceAgendaAmbiguousPayment(clean)){voiceSession.pendingField='intent';voiceSession.ambiguousText=clean;voiceAgendaSpeak('Você quer criar um compromisso ou efetuar um pagamento? Não faço pagamentos. Diga “compromisso” para criar somente um evento, ou “pagamento” para encerrar sem pagar.',voiceAgendaListen);return;}
+  if(/\b(apagar|excluir|deletar|remover|pagar|pagamento|financeir|google|sincronizar|concluir tarefa|marcar tarefa)\b/.test(n)){voiceAgendaUnsupported();return;}
+  if(!voiceDraft.title&&!voiceDraft.startDate&&!voiceDraft.startTime){voiceTranscriptText=clean;const p=window.SergioAgendaVoice.parse(clean,new Date());voiceDraft={...voiceDraft,...p.fields};voiceError=p.error||'';}
+  else {
+    const field=voiceSession.pendingField||'title', p=window.SergioAgendaVoice.parse(clean,new Date());
+    if(field==='title') voiceDraft.title=clean.replace(/^(?:o titulo e|titulo|e)\s+/i,'').trim();
+    else if(field==='startDate'||field==='endDate') {if(p.error){voiceError=p.error;}else {const d=p.fields.startDate;if(d){voiceDraft[field]=d;if(field==='startDate'&&!voiceDraft.endDate)voiceDraft.endDate=d;voiceError='';}else voiceError='Não identifiquei uma data. Diga, por exemplo, amanhã ou 20 de dezembro.';}}
+    else if(field==='startTime'||field==='endTime') {const t=field==='startTime'?(p.fields.startTime||p.fields.endTime):(p.fields.endTime||p.fields.startTime);if(t){voiceDraft[field]=t;voiceError='';}else voiceError='Não identifiquei o horário. Diga, por exemplo, 14 horas ou 14h30.';}
+    voiceTranscriptText=clean;
+  }
+  voiceAgendaAskNext();
+}
+function voiceAgendaNavigate(text) {
+  const n=text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const m=n.match(/\b(?:abrir|abra|ir para|va para|mostrar|mostre|entrar em)\s+(hoje|inicio|agenda|calendario|pessoal|trabalho|estudos|faculdade)\b/);
+  if(!m)return null;
+  const map={hoje:'hoje',inicio:'hoje',agenda:'agenda',calendario:'agenda',pessoal:'pessoal',trabalho:'trabalho',estudos:'faculdade',faculdade:'faculdade'};
+  const tab=map[m[1]],label=({hoje:'Hoje',agenda:'Agenda',pessoal:'Pessoal',trabalho:'Trabalho',faculdade:'Estudos'})[tab];
+  go(tab,{force:true}); return `Abri ${label}`;
+}
+function voiceAgendaUnsupported(){voiceAgendaSpeak('Ainda não consigo executar esse comando por voz nesta etapa. Não fiz nenhuma alteração. Posso criar um compromisso local ou navegar entre Hoje, Agenda, Pessoal, Trabalho e Estudos.',voiceAgendaListen);}
+function voiceAgendaPersist(fromVoice=false) {
+  if(!fromVoice||voiceAgendaSaved||voiceAgendaBusy)return false;
+  if(!voiceSession||!voiceSession.active||voiceSession.pendingField!=='confirmation')return false;
+  const form=document.getElementById('voiceAgendaFields'); if(!form)return false;
+  const current=voiceAgendaValues();
+  if(voiceAgendaSnapshot(current)!==voiceSession.confirmedPreview){voiceDraft=current;voiceReady=false;voiceError='';voiceAgendaAskNext();return false;}
+  voiceDraft=current;
+  const checked=window.SergioAgendaVoice.validateFields(voiceDraft);
+  if(!checked.ok){voiceReady=false;voiceDraft=checked.fields;voiceAgendaAskNext();return false;}
+  voiceDraft=checked.fields;
+  const btn=document.createElement('button');btn.type='button';btn.disabled=true;voiceAgendaBusy=true;
   const saved=agendaSaveEvent(form,{voice:true});
-  if (saved) {voiceAgendaSaved=true;voiceAgendaSpeak(`Compromisso ${checked.fields.title} salvo localmente neste aparelho. Não foi enviado ao Google Agenda.`);}
-  else {voiceAgendaBusy=false;button.disabled=false;button.removeAttribute('aria-busy');const status=document.getElementById('voiceAgendaStatus');if(status)status.textContent='Não consegui confirmar a gravação local. Confira o espaço disponível e tente novamente.';}
+  if(saved){voiceAgendaSaved=true;voiceReady=true;voiceAgendaEndSession(false);voiceAgendaSpeak(`Compromisso ${checked.fields.title} salvo localmente neste aparelho. Não foi enviado ao Google Agenda.`);return true;}
+  voiceAgendaBusy=false;voiceReady=false;voiceAgendaRender({status:'Não consegui confirmar a gravação local. Nada será anunciado como salvo; confira o espaço e tente novamente.'});return false;
 }
-A.voiceAgenda=()=>{voiceAgendaSaved=false;voiceAgendaBusy=false;voiceAgendaRender();};
+function voiceAgendaManualConfirm(){if(voiceSession&&voiceSession.active){voiceAgendaStatus('Para salvar no fluxo por voz, diga “confirmo” ou “pode salvar”.');return;}voiceDraft=voiceAgendaValues();const checked=window.SergioAgendaVoice.validateFields(voiceDraft);if(!checked.ok){voiceReady=false;voiceDraft=checked.fields;voiceError=checked.error||'';voiceAgendaRender({status:'Ainda faltam dados; nada foi salvo.'});return;}const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){voiceReady=true;voiceDraft=checked.fields;voiceAgendaRender({status:'Os campos estão prontos, mas este navegador não oferece confirmação por voz. Nada foi salvo pelo assistente; você ainda pode usar o formulário normal da Agenda.'});return;}voiceDraft=checked.fields;voiceReady=true;voiceError='';voiceSession={active:true,speaking:false,recognition:null,pendingField:'confirmation',confirmedPreview:voiceAgendaSnapshot(voiceDraft),previewEdited:false,idleTimer:null,handled:new WeakSet()};voiceAgendaSpeak(`Confira: ${voiceAgendaReadback(voiceDraft)} Diga “confirmo” ou “pode salvar” para gravar localmente, ou “cancelar” para descartar.`,voiceAgendaListen);}
+function voiceAgendaCancel(){voiceAgendaResumeField=null;voiceAgendaEndSession(false);voiceDraft={title:'',startDate:'',endDate:'',allDay:false,startTime:'',endTime:'',location:'',description:'',category:'Pessoal'};voiceTranscriptText='';voiceReady=false;voiceError='';closeSheet();}
+A.voiceAgenda=()=>{voiceAgendaResumeField=null;voiceAgendaSaved=false;voiceDraft={title:'',startDate:'',endDate:'',allDay:false,startTime:'',endTime:'',location:'',description:'',category:'Pessoal'};voiceTranscriptText='';voiceReady=false;voiceError='';voiceAgendaStart();};
 A.voiceAgendaStart=()=>voiceAgendaStart();
-A.voiceAgendaReview=()=>voiceAgendaReview();
-A.voiceAgendaConfirm=el=>voiceAgendaConfirm(el);
+A.voiceAgendaReview=()=>voiceAgendaManualReview();
+A.voiceAgendaConfirm=()=>voiceAgendaManualConfirm();
+A.voiceAgendaStop=()=>{voiceAgendaEndSession(false);voiceAgendaRender({status:'Escuta parada. Nada foi salvo. Você pode continuar manualmente ou iniciar novamente.'});};
+A.voiceAgendaCancel=()=>voiceAgendaCancel();
 A.agendaNew=el=>agendaOpenForm(null,el && el.dataset.today ? todayISO() : agendaDate());
 A.agendaEdit=el=>agendaOpenForm(el.dataset.id);
 A.agendaMode=el=>{ui.agendaMode=el.dataset.mode;render();};

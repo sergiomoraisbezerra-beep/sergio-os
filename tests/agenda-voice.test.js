@@ -18,13 +18,29 @@ test('usa o dia local do dispositivo ao atravessar a meia-noite em outro fuso', 
   assert.equal(result.aragaina, '2026-12-18');
 });
 
-test('interpreta fala comum em pt-BR e normaliza título/data/horários', () => {
+test('interpreta fala comum em pt-BR preservando título, data e horários', () => {
   const result = voice.parse('Marcar uma reunião amanhã das 14h às 15h', now);
   assert.equal(result.ok, true);
   assert.deepEqual(result.fields, {
-    title: 'reuniao', startDate: '2026-12-19', endDate: '2026-12-19', allDay: false,
+    title: 'reunião', startDate: '2026-12-19', endDate: '2026-12-19', allDay: false,
     startTime: '14:00', endTime: '15:00', location: '', description: '', category: 'Pessoal'
   });
+});
+
+test('reconhece horas por extenso e faixa de horas sem h', () => {
+  const nine = voice.parse('Reunião de trabalho amanhã às 9 horas', now);
+  assert.equal(nine.fields.title, 'Reunião de trabalho');
+  assert.equal(nine.fields.startDate, '2026-12-19');
+  assert.equal(nine.fields.startTime, '09:00');
+
+  const fourteen = voice.parse('Reunião de trabalho amanhã às 14 horas', now);
+  assert.equal(fourteen.fields.title, 'Reunião de trabalho');
+  assert.equal(fourteen.fields.startTime, '14:00');
+
+  const range = voice.parse('Consulta amanhã das 14 às 15', now);
+  assert.equal(range.fields.title, 'Consulta');
+  assert.equal(range.fields.startTime, '14:00');
+  assert.equal(range.fields.endTime, '15:00');
 });
 
 test('interpreta hoje, depois de amanhã, dia da semana e data por extenso', () => {

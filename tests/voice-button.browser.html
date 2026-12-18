@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Voice button visual smoke test</title>
+<pre id="result">RUNNING</pre>
+<iframe id="app" src="/index.html" style="width:390px;height:844px"></iframe>
+<script>
+(async()=>{
+ const out=document.getElementById('result'),frame=document.getElementById('app');
+ const wait=async(fn,ms=5000)=>{const end=Date.now()+ms;while(Date.now()<end){try{const v=fn();if(v)return v}catch{}await new Promise(r=>setTimeout(r,25));}throw Error('UI timeout')};
+ try{
+  await wait(()=>frame.contentDocument?.readyState==='complete'&&frame.contentWindow.SergioAgendaVoice,15000);
+  const w=frame.contentWindow,d=frame.contentDocument,fab=d.querySelector('#voice-fab');
+  if(!fab||!fab.matches('button[type="button"][aria-label="Iniciar assistente de voz para compromissos"]'))throw Error('accessible voice button missing');
+  const mic=fab.querySelector('.voice-fab-ic svg');
+  if(!mic||mic.getAttribute('viewBox')!=='0 0 20 20'||mic.getAttribute('focusable')!=='false'||mic.querySelectorAll('path').length!==2)throw Error('microphone SVG is missing or not decorative');
+  if(/🎙|🎤/.test(fab.textContent))throw Error('microphone emoji remains in button');
+  const styleText=[...d.querySelectorAll('style')].map(x=>x.textContent).join('\n');
+  if(!styleText.includes('@supports not')||!styleText.includes('prefers-reduced-transparency:reduce'))throw Error('transparency fallbacks missing');
+  const colorRgb=s=>{const m=s.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);if(m)return m.slice(1,4).map(Number);const h=s.trim().match(/^#([\da-f]{3}|[\da-f]{6})$/i);return h?(h[1].length===3?h[1].split('').map(x=>parseInt(x+x,16)):h[1].match(/../g).map(x=>parseInt(x,16))):null};
+  const luminance=c=>c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+  for(const theme of ['light','dark']){
+   d.documentElement.setAttribute('data-theme',theme);await new Promise(r=>setTimeout(r,30));
+   const css=w.getComputedStyle(fab),rect=fab.getBoundingClientRect();
+   if(rect.height<44||rect.width<44||parseFloat(css.minHeight)<44)throw Error('touch target below 44px in '+theme);
+   if(css.color==='rgba(0, 0, 0, 0)'||w.getComputedStyle(mic).color==='rgba(0, 0, 0, 0)')throw Error('missing foreground contrast in '+theme);
+   if(!css.boxShadow.includes('inset')||!css.backgroundImage)throw Error('liquid-glass layers missing in '+theme);
+   for(const tab of ['hoje','pessoal','trabalho','faculdade','notas']){
+    d.querySelector('#app').dataset.tab=tab;const fg=colorRgb(w.getComputedStyle(mic).color),bg=colorRgb(w.getComputedStyle(d.documentElement).getPropertyValue('--solid'));
+    if(!fg||!bg)throw Error('could not read '+theme+' '+tab+' contrast colors');
+    const ls=[luminance(fg),luminance(bg)].sort((a,b)=>b-a),contrast=(ls[0]+.05)/(ls[1]+.05);
+    if(contrast<3)throw Error('microphone icon contrast below 3:1 for '+theme+' '+tab+' ('+contrast.toFixed(2)+')');
+   }
+  }
+  d.documentElement.removeAttribute('data-theme');d.querySelector('#app').dataset.tab='hoje';
+  for(const width of [320,360,390,430,768,1024]){
+   frame.style.width=width+'px';await new Promise(r=>setTimeout(r,40));
+   const rect=fab.getBoundingClientRect(),tab=d.querySelector('#tabbar').getBoundingClientRect();
+   if(rect.width<44||rect.left<0||rect.right>w.innerWidth)throw Error('clipped at '+width+'px');
+   if(width<820&&rect.bottom>tab.top)throw Error('overlaps bottom tab bar at '+width+'px');
+  }
+  frame.style.width='390px';fab.focus({focusVisible:true});
+  if(parseFloat(w.getComputedStyle(fab).outlineWidth)<3)throw Error('keyboard focus indicator missing');
+  fab.blur();fab.click();await wait(()=>d.querySelector('#voiceTranscript'));
+  if(w.getComputedStyle(fab).visibility!=='hidden')throw Error('button remains visible over open sheet');
+  d.querySelector('.sov').click();await wait(()=>w.getComputedStyle(fab).visibility==='visible');
+  document.documentElement.dataset.test='pass';out.textContent='PASS: SVG, light/dark glass, fallbacks, 44px target, focus, 6 widths, open/close';
+ }catch(e){document.documentElement.dataset.test='fail';out.textContent='FAIL: '+String(e&&e.stack||e)}
+})();
+</script>
