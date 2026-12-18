@@ -83,10 +83,10 @@
   function createReader(options = {}) {
     const fetchImpl = options.fetchImpl || ((...args) => fetch(...args));
     const timeZone = options.timeZone || DEFAULT_TIME_ZONE;
-    let token = null, expiresAt = 0, events = [], rangeKey = '', error = '', loading = false, requestId = 0, sessionId = 0;
+    let token = null, expiresAt = 0, events = [], rangeKey = '', error = '', loading = false, requestId = 0, sessionId = 0, expired = false;
     const controllers = new Set();
     const EXPIRED_MESSAGE = 'A autorização expirou. Conecte novamente para continuar lendo.';
-    function invalidateSession(message = '') {
+    function invalidateSession(message = '', wasExpired = false) {
       ++sessionId;
       ++requestId;
       controllers.forEach(controller => controller.abort());
@@ -97,9 +97,10 @@
       rangeKey = '';
       error = message;
       loading = false;
+      expired = wasExpired;
     }
     function isAuthorized() {
-      if (token && Date.now() >= expiresAt - 30000) invalidateSession(EXPIRED_MESSAGE);
+      if (token && Date.now() >= expiresAt - 30000) invalidateSession(EXPIRED_MESSAGE, true);
       return !!token && Date.now() < expiresAt - 30000;
     }
     async function load(range, force = false) {
@@ -159,7 +160,7 @@
         return normalized.slice();
       } catch (e) {
         if (e && e.status === 401 && thisSession === sessionId && token === sessionToken) {
-          invalidateSession(e.message || 'A autorização Google expirou. Conecte novamente para continuar lendo.');
+          invalidateSession(e.message || EXPIRED_MESSAGE, true);
         } else if (thisRequest === requestId) error = e && e.message || 'Não foi possível ler o Google Agenda.';
         throw e;
       } finally {
@@ -174,6 +175,7 @@
         controllers.forEach(controller => controller.abort()); controllers.clear();
         token = String(accessToken);
         expiresAt = Date.now() + Math.max(0, Number(expiresInSeconds) || 3500) * 1000;
+        expired = false;
         loading = false;
         rangeKey = '';
         events = [];
@@ -183,10 +185,12 @@
       disconnect(onRevoke) {
         const previousToken = token;
         invalidateSession();
+        expired = false;
         if (previousToken && typeof onRevoke === 'function') { try { onRevoke(previousToken); } catch (e) {} }
       },
       get events() { isAuthorized(); return events.slice(); },
-      get connected() { isAuthorized(); return !!token; },
+      get connected() { isAuthorized(); return !!token || expired; },
+      get expired() { isAuthorized(); return expired; },
       get authorized() { return isAuthorized(); },
       get loading() { isAuthorized(); return loading; },
       get error() { isAuthorized(); return error; },

@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Settings navigation browser regression tests</title>
+<body>
+<h1>Settings navigation browser regression tests</h1>
+<pre id="results">Running…</pre>
+<script>
+(async () => {
+  const out = document.getElementById('results'), results = [];
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const frame = document.createElement('iframe');
+  frame.title = 'Sérgio OS disposable test instance';
+  frame.src = '../index.html?fixture=settings-navigation';
+  document.body.appendChild(frame);
+  try {
+    await new Promise((resolve, reject) => { frame.onload = resolve; frame.onerror = reject; setTimeout(() => reject(new Error('App load timed out')), 7000); });
+    const win = frame.contentWindow, doc = frame.contentDocument;
+    await wait(300);
+    const click = async selector => {
+      const el = doc.querySelector(selector);
+      assert(el, `missing navigation control: ${selector}`);
+      el.click(); await wait(100);
+    };
+    await click('#nav [data-act="push"][data-to="ajustes"]');
+    const settingsPanel = doc.querySelector('#main [aria-label="Conexão de eventos da Google Agenda"]');
+    assert(settingsPanel, 'personal Google Agenda connection is not directly in Settings');
+    assert(doc.querySelectorAll('#main [data-act="agendaGoogleConnect"]').length === 1, 'Settings must have exactly one personal Agenda connect control');
+    assert(settingsPanel.textContent.includes('Não conectado'), 'connection status was not rendered');
+
+    await click('#main [data-act="integracoes"]');
+    assert(!doc.querySelector('#main [aria-label="Conexão de eventos da Google Agenda"]'), 'personal connection was duplicated in Integrations');
+    assert(doc.querySelector('#main [data-act="gConnect"]'), 'separate Google sync connection was removed');
+    assert(doc.querySelector('#main [data-act="gKind"]'), 'Google sync options were removed');
+
+    await click('#nav [data-act="back"]');
+    assert(doc.querySelector('#main [aria-label="Conexão de eventos da Google Agenda"]'), 'Back navigation did not restore the Settings panel');
+    await click('#tabbar [data-tab="agenda"]');
+    assert(doc.querySelector('#main form.ag-search[data-form="agendaSearch"]'), 'Agenda navigation did not render the persistent search form');
+    assert(!doc.querySelector('#main [data-act="agendaGoogleConnect"]'), 'personal Google connection button is duplicated in Agenda');
+    results.push('PASS Settings navigation, preserved Google sync, status, and no Agenda duplicate');
+  } catch (error) { results.push('FAIL ' + (error && error.message || error)); }
+  finally { frame.remove(); }
+  out.textContent = results.join('\n');
+  document.documentElement.dataset.result = results.some(x => x.startsWith('FAIL')) ? 'fail' : 'pass';
+})();
+</script>
+</body>
