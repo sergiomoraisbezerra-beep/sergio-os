@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><title>Agenda voice UI smoke test</title>
+<pre id="result">RUNNING</pre>
+<iframe id="app" src="/index.html" style="width:390px;height:800px"></iframe>
+<script>
+(async()=>{
+ const out=document.getElementById('result'), frame=document.getElementById('app');
+ const fail=msg=>{out.textContent='FAIL: '+msg;document.documentElement.dataset.test='fail'};
+ const pass=msg=>{out.textContent='PASS: '+msg;document.documentElement.dataset.test='pass'};
+ let waitCall=0;const wait=async(fn,ms=5000)=>{const call=++waitCall,end=Date.now()+ms;while(Date.now()<end){try{const v=fn();if(v)return v}catch{} await new Promise(r=>setTimeout(r,25));}throw Error('timeout waiting for UI #'+call);};
+ try {
+  await wait(()=>frame.contentDocument?.readyState==='complete' && frame.contentWindow.location.pathname==='/index.html');
+  const w=frame.contentWindow,d=frame.contentDocument;
+  await wait(()=>d.body.textContent.includes('Hoje'));
+  if(!w.SergioAgendaVoice)throw Error('voice parser script not available');
+  d.querySelector('#tabbar [data-tab="agenda"]').click();
+  await wait(()=>d.querySelector('button[data-act="voiceAgenda"]'));
+  d.querySelector('button[data-act="voiceAgenda"]').click();
+  await wait(()=>d.querySelector('#voiceTranscript'));
+  if (d.querySelector('[data-act="voiceAgendaConfirm"]')) throw Error('confirmation shown before data');
+  let startCalls=0;
+  w.SpeechRecognition=function(){this.start=()=>{startCalls++;setTimeout(()=>{this.onresult?.({results:[[{transcript:'amanhã'}]]});this.onend?.()},5)};this.stop=()=>this.onend?.()};
+  d.querySelector('[data-act="voiceAgendaStart"]').click();
+  await wait(()=>d.querySelector('.voice-questions li'));
+  if(startCalls!==1)throw Error('explicit mic action did not start once');
+  if(!d.querySelector('.voice-questions').textContent.includes('título'))throw Error('missing title not requested');
+  if(d.querySelector('[data-act="voiceAgendaConfirm"]'))throw Error('confirm available while required fields missing');
+  d.querySelector('#voiceAgendaFields [name="title"]').value='teste ficticio ui';
+  d.querySelector('#voiceAgendaFields [name="startTime"]').value='14:00';
+  d.querySelector('#voiceAgendaFields [name="endTime"]').value='15:00';
+  d.querySelector('[data-act="voiceAgendaReview"]').click();
+  await wait(()=>d.querySelector('[data-act="voiceAgendaConfirm"]'));
+  if(!d.querySelector('#voiceTranscript').value.includes('amanhã'))throw Error('transcript not retained for editing');
+  if(d.querySelector('#main').textContent.includes('Teste fictício de UI'))throw Error('event persisted before explicit confirmation');
+  const staleConfirm=d.querySelector('[data-act="voiceAgendaConfirm"]');
+  const transcript=d.querySelector('#voiceTranscript');transcript.value='teste fictício UI amanhã das 14h às 15h';transcript.dispatchEvent(new w.Event('input',{bubbles:true}));
+  if(staleConfirm.dataset.act==='voiceAgendaConfirm')throw Error('editing transcript did not invalidate confirmation');
+  if(!d.querySelector('#voiceAgendaStatus').textContent.includes('Interprete o texto novamente'))throw Error('missing re-interpretation notice');
+  staleConfirm.click();
+  await wait(()=>d.querySelector('[data-act="voiceAgendaConfirm"]'));
+  if(d.querySelector('#main').textContent.includes('teste ficticio ui'))throw Error('stale preview was saved before fresh explicit confirmation');
+  const confirm=d.querySelector('[data-act="voiceAgendaConfirm"]');confirm.click();confirm.click();
+  await wait(()=>d.querySelector('#main').textContent.includes('teste ficticio ui'));
+  const count=[...d.querySelectorAll('#main .ag-event')].filter(el=>el.textContent.includes('teste ficticio ui')).length;
+  if(count!==1)throw Error('expected one local event after double click, found '+count);
+  if(!d.querySelector('#toast')?.textContent.includes('salvo localmente'))throw Error('did not confirm local persistence explicitly');
+  pass('mic starts only on action; missing fields requested; transcript edit invalidates stale preview; explicit confirmation; double-click creates one mocked local event');
+ }catch(e){let detail='';try{detail=' child='+frame.contentDocument.body.innerText.slice(0,400)}catch{}fail(String(e&&e.stack||e)+detail)}
+})();
+</script>

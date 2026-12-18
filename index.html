@@ -1385,6 +1385,7 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .ag-today-list{background:var(--fill);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.ag-today-list::before{display:none}
 @media(max-width:420px){.ag-google-box{align-items:stretch;flex-direction:column}.ag-google-actions{justify-content:flex-start}#tabbar .tb{font-size:9px}#tabbar .tb .ic{width:22px;height:22px}.ag-cell{height:66px;padding:3px}.ag-cal-chip,.ag-cal-task{font-size:8px}.ag-nav-controls{grid-template-columns:40px auto 40px 1fr;gap:5px}.ag-nav-controls .ag-icon-btn{width:40px;height:40px}.ag-nav-controls h2{font-size:16px}}
 @media(min-width:820px){#tabbar{grid-template-columns:1fr}.lens{width:auto;left:5px;right:5px;top:5px;bottom:auto;height:66px;transform:translateY(calc(var(--i,0)*100%))}.ag-week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ag-toolbar{position:sticky;top:0;z-index:5;padding:10px 0;background:var(--bg)}}
+.voice-info{padding:12px;border-radius:16px;background:var(--fill);color:var(--label2);font-size:13px;line-height:1.45}.voice-transcript{min-height:92px;resize:vertical}.voice-actions{display:flex;flex-wrap:wrap;gap:8px}.voice-questions{margin:0;padding:10px 14px 10px 30px;border-radius:14px;background:color-mix(in srgb,var(--accent) 12%,var(--fill));color:var(--label);font-size:14px;line-height:1.5}.voice-preview-title{font-size:14px;color:var(--label2);margin:4px 2px}.voice-alert{font-size:13px;line-height:1.4;color:var(--red);min-height:18px}.voice-all-day{display:flex;gap:10px;align-items:center;min-height:40px;font-size:14px}.voice-all-day input{width:22px;height:22px;accent-color:var(--accent)}
 
 </style>
 </head>
@@ -1392,7 +1393,7 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 <div id="bg" aria-hidden="true"></div>
 <div id="app" data-tab="hoje"><header id="nav"></header><main id="main"></main><nav id="tabbar" class="glass" aria-label="Seções"></nav></div>
 <div id="sheets"></div>
-<script src="google-calendar-read.js"></script><script src="google-calendar-edit.js"></script>
+<script src="google-calendar-read.js"></script><script src="google-calendar-edit.js"></script><script src="agenda-voice.js"></script>
 <script>
 'use strict';
 /* ============================ utilidades ============================ */
@@ -2264,11 +2265,11 @@ const money = (v, cls = '') => `<span class="num ${v < 0 ? 'neg' : ''} ${cls}">$
 
 /* ---------- salvar e sincronizar ---------- */
 let saveTimer = null;
-function writeNow() { clearTimeout(saveTimer); saveTimer = null; const ok = store.set(STORAGE_KEY, JSON.stringify(S)); if (!ok) toast('Sem espaço para salvar neste aparelho. Exporte um backup em Ajustes.'); }
-function save() {
+function writeNow() { clearTimeout(saveTimer); saveTimer = null; const ok = store.set(STORAGE_KEY, JSON.stringify(S)); if (!ok) toast('Sem espaço para salvar neste aparelho. Exporte um backup em Ajustes.'); return ok; }
+function save(options = {}) {
   S.rev = (S.rev || 0) + 1; S.updatedAt = nowStamp(); S.dev = DEVICE; S.activeTab = ui.tab;
   clearTimeout(saveTimer); saveTimer = setTimeout(writeNow, 150);
-  hooks.afterSave.forEach(f => f());
+  if (!options.skipHooks) hooks.afterSave.forEach(f => f());
 }
 function commit(o) { save(); render(o); }
 window.addEventListener('pagehide', () => { if (saveTimer) writeNow(); });
@@ -7597,11 +7598,12 @@ function agendaDayContent(date, q = '') {
   if (!events.length && !tasks.length) return `<div class="ag-empty">Nada nesta data. Você pode criar um evento, ou consultar suas tarefas e hábitos nas respectivas seções.</div>`;
   return `<div class="ag-items">${events.map(e=>agendaEventCard(e)).join('')}${tasks.map(agendaTaskCard).join('')}</div>`;
 }
-function agendaSaveEvent(form) {
+function agendaSaveEvent(form, options = {}) {
   const fd = new FormData(form), id = String(fd.get('id') || ''), title = String(fd.get('title') || '').trim();
   const startDate = String(fd.get('startDate') || ''), endDate = String(fd.get('endDate') || ''), allDay = fd.get('allDay') === 'on';
   const startTime = allDay ? '' : String(fd.get('startTime') || ''), endTime = allDay ? '' : String(fd.get('endTime') || '');
-  if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !/^\d{4}-\d{2}-\d{2}$/.test(endDate) || endDate < startDate || (!allDay && (!startTime || !endTime || (startDate === endDate && endTime < startTime)))) { toast('Confira o título, as datas e os horários.'); return; }
+  if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !/^\d{4}-\d{2}-\d{2}$/.test(endDate) || endDate < startDate || (!allDay && (!startTime || !endTime || (startDate === endDate && endTime <= startTime)))) { toast('Confira o título, as datas e os horários.'); return false; }
+  const before = { events: S.agendaEvents.slice(), rev: S.rev, updatedAt: S.updatedAt, dev: S.dev };
   const old = S.agendaEvents.find(e => String(e.id) === id), item = {
     id: old ? old.id : `ag-${Date.now()}-${Math.random().toString(36).slice(2,7)}`, title, startDate, endDate, allDay, startTime, endTime,
     location: String(fd.get('location') || '').trim(), description: String(fd.get('description') || '').trim(),
@@ -7609,7 +7611,19 @@ function agendaSaveEvent(form) {
     color: AGENDA_COLORS.includes(String(fd.get('color'))) ? String(fd.get('color')) : AGENDA_COLORS[0], updatedAt: nowStamp()
   };
   if (old) S.agendaEvents = S.agendaEvents.map(e => e === old ? item : e); else S.agendaEvents.push(item);
+  if (options.voice) {
+    save({ skipHooks: true });
+    if (!writeNow()) {
+      S.agendaEvents = before.events; S.rev = before.rev; S.updatedAt = before.updatedAt; S.dev = before.dev;
+      render({top:false});
+      return false;
+    }
+    agendaSetDate(startDate); ui.agendaMode = 'day'; closeSheet(); render({top:false});
+    toast('Compromisso salvo localmente neste aparelho; não foi enviado ao Google Agenda.');
+    return true;
+  }
   agendaSetDate(startDate); ui.agendaMode = 'day'; closeSheet(); commit({top:false}); toast(old ? 'Evento atualizado.' : 'Evento criado.');
+  return true;
 }
 async function agendaSaveGoogleEvent(form) {
   const fd = new FormData(form), id = String(fd.get('id') || ''), event = agendaGoogleEditSnapshots.get(id);
@@ -7691,9 +7705,116 @@ function agendaRender() {
     const grouped=days.map(x=>({date:x,...agendaItemSet(x,q)})).filter(x=>x.events.length||x.tasks.length);
     content=grouped.length?`<div class="ag-list">${grouped.map(x=>`<section class="ag-day-block"><button type="button" class="ag-day-head" data-act="agendaPickDate" data-date="${x.date}"><b>${agendaDateLabel(x.date)}</b>${x.date===todayISO()?'<i>Hoje</i>':''}</button><div class="ag-items">${x.events.map(e=>agendaEventCard(e)).join('')}${x.tasks.map(agendaTaskCard).join('')}</div></section>`).join('')}</div>`:`<div class="ag-empty">Nenhum evento ou tarefa encontrado neste período.</div>`;
   }
-  return {title:'Agenda',navTitle:'Agenda',sub:'Seus eventos e atividades em um só lugar.',right:`<button type="button" class="nbtn accent" data-act="agendaNew" aria-label="Novo evento">${ico('plus')}</button>`,body:`<section class="ag-toolbar"><div class="ag-nav-controls"><button type="button" class="ag-icon-btn" data-act="agendaPrev" aria-label="Período anterior">${ico('back')}</button><button type="button" class="btn btn-glass ag-today" data-act="agendaToday">Hoje</button><button type="button" class="ag-icon-btn" data-act="agendaNext" aria-label="Próximo período">${ico('chev')}</button><h2>${esc(title)}</h2></div><div class="ag-modes" role="group" aria-label="Visualização">${[['month','Mês'],['week','Semana'],['day','Dia'],['list','Lista']].map(([v,l])=>`<button type="button" data-act="agendaMode" data-mode="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')}</div><form class="ag-search" data-form="agendaSearch"><input type="search" name="q" value="${esc(ui.agendaSearch||'')}" placeholder="Buscar evento, local ou tarefa" aria-label="Buscar na agenda"><button type="submit" class="ag-icon-btn" aria-label="Buscar">${ico('search')}</button>${q?`<button type="button" class="ag-icon-btn" data-act="agendaClearSearch" aria-label="Limpar busca">${ico('x')}</button>`:''}</form></section>${agendaGooglePanel(googleRange)}${content}<div class="ag-legend"><span><i class="ag-dot"></i>Evento editável</span><span>Google · edição sincronizada</span><span>Atividades existentes aparecem sem cópia; conclua-as na seção de origem.</span></div>`};
+  return {title:'Agenda',navTitle:'Agenda',sub:'Seus eventos e atividades em um só lugar.',right:`<span style="display:flex;gap:8px"><button type="button" class="nbtn" data-act="voiceAgenda" aria-label="Criar compromisso por voz">🎙️</button><button type="button" class="nbtn accent" data-act="agendaNew" aria-label="Novo evento">${ico('plus')}</button></span>`,body:`<section class="ag-toolbar"><div class="ag-nav-controls"><button type="button" class="ag-icon-btn" data-act="agendaPrev" aria-label="Período anterior">${ico('back')}</button><button type="button" class="btn btn-glass ag-today" data-act="agendaToday">Hoje</button><button type="button" class="ag-icon-btn" data-act="agendaNext" aria-label="Próximo período">${ico('chev')}</button><h2>${esc(title)}</h2></div><div class="ag-modes" role="group" aria-label="Visualização">${[['month','Mês'],['week','Semana'],['day','Dia'],['list','Lista']].map(([v,l])=>`<button type="button" data-act="agendaMode" data-mode="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')}</div><form class="ag-search" data-form="agendaSearch"><input type="search" name="q" value="${esc(ui.agendaSearch||'')}" placeholder="Buscar evento, local ou tarefa" aria-label="Buscar na agenda"><button type="submit" class="ag-icon-btn" aria-label="Buscar">${ico('search')}</button>${q?`<button type="button" class="ag-icon-btn" data-act="agendaClearSearch" aria-label="Limpar busca">${ico('x')}</button>`:''}</form></section>${agendaGooglePanel(googleRange)}${content}<div class="ag-legend"><span><i class="ag-dot"></i>Evento editável</span><span>Google · edição sincronizada</span><span>Atividades existentes aparecem sem cópia; conclua-as na seção de origem.</span></div>`};
 }
 SCREENS.agenda={label:'Agenda',render:agendaRender};
+let voiceAgendaRecognition = null, voiceAgendaTimer = null, voiceAgendaBusy = false, voiceAgendaSaved = false, voiceAgendaPreviewTranscript = null, voiceAgendaAutoFields = {};
+function voiceAgendaSpeak(text) {
+  try { if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'pt-BR'; window.speechSynthesis.speak(u); } } catch (e) {}
+}
+function voiceAgendaQuestions(missing) { return (missing || []).map(x => x.question || ({title:'Qual é o título?',startDate:'Em que data?',endDate:'Em que data termina?',startTime:'A que horas começa?',endTime:'A que horas termina?'}[x.field] || 'Qual informação falta?')); }
+function voiceAgendaRender({transcript='', fields={}, error='', questions=[], ready=false, status=''} = {}) {
+  voiceAgendaPreviewTranscript = ready ? String(transcript || '') : null;
+  voiceAgendaAutoFields = {...fields, category:fields.category||'Pessoal', allDay:!!fields.allDay};
+  const cats = AGENDA_CATEGORIES.map(c=>`<option value="${esc(c)}"${(fields.category||'Pessoal')===c?' selected':''}>${esc(c)}</option>`).join('');
+  const html = `<div class="sheet glass glass-strong ag-sheet" role="dialog" aria-modal="true" aria-label="Criar compromisso por voz"><div class="grab"></div><div class="sh-h"><button type="button" class="nbtn" data-act="closeSheet" aria-label="Fechar">${ico('x')}</button><h2>Compromisso por voz</h2><span style="width:42px"></span></div>
+  <div class="ag-form" id="voiceAgendaForm">
+  <div class="voice-info">Toque em “Gravar frase” para pedir acesso ao microfone. O navegador pode enviar o áudio ao serviço de reconhecimento que disponibiliza; não é processamento local nem modo offline. A compatibilidade varia. Você também pode digitar a frase. Nenhum compromisso será criado sem revisar e tocar em “Confirmar e salvar”.</div>
+  <label class="ag-field"><span>Frase transcrita (editável)</span><textarea id="voiceTranscript" class="voice-transcript" maxlength="500" placeholder="Ex.: Marcar reunião amanhã das 14h às 15h">${esc(transcript)}</textarea></label>
+  <div class="voice-actions"><button type="button" class="btn btn-glass" data-act="voiceAgendaStart">🎙️ Gravar frase</button><button type="button" class="btn btn-glass" data-act="voiceAgendaReview">Interpretar texto</button></div>
+  <div class="voice-alert" id="voiceAgendaStatus" role="status" aria-live="polite">${esc(status || 'Microfone inativo. A gravação só começa após o toque acima.')}</div>
+  ${error?`<p class="voice-alert" role="alert">${esc(error)}</p>`:''}
+  ${questions.length?`<p class="voice-preview-title">Para continuar, preciso destas informações:</p><ul class="voice-questions">${questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}
+  <p class="voice-preview-title">Confira e, se precisar, complete todos os campos:</p>
+  <form class="ag-form" id="voiceAgendaFields" autocomplete="off">
+    <label class="ag-field"><span>Título</span><input name="title" maxlength="120" value="${esc(fields.title||'')}" placeholder="Obrigatório"></label>
+    <div class="ag-form-grid"><label class="ag-field"><span>Data inicial</span><input name="startDate" type="date" value="${esc(fields.startDate||'')}"></label><label class="ag-field"><span>Data final</span><input name="endDate" type="date" value="${esc(fields.endDate||'')}"></label></div>
+    <label class="voice-all-day"><input type="checkbox" name="allDay"${fields.allDay?' checked':''}><span>Dia inteiro</span></label>
+    <div class="ag-form-grid"><label class="ag-field"><span>Horário inicial</span><input name="startTime" type="time" value="${esc(fields.startTime||'')}"></label><label class="ag-field"><span>Horário final</span><input name="endTime" type="time" value="${esc(fields.endTime||'')}"></label></div>
+    <label class="ag-field"><span>Local (opcional)</span><input name="location" maxlength="160" value="${esc(fields.location||'')}"></label>
+    <label class="ag-field"><span>Categoria</span><select name="category">${cats}</select></label>
+    <label class="ag-field"><span>Descrição (opcional)</span><textarea name="description" rows="3" maxlength="2000">${esc(fields.description||'')}</textarea></label>
+    <input type="hidden" name="color" value="${AGENDA_COLORS[0]}">
+    <button type="button" class="btn btn-primary btn-block" data-act="${ready?'voiceAgendaConfirm':'voiceAgendaReview'}">${ready?'Confirmar e salvar':'Revisar informações'}</button>
+  </form></div></div>`;
+  openSheet(html);
+  const transcriptInput = document.getElementById('voiceTranscript');
+  if (transcriptInput) transcriptInput.addEventListener('input', voiceAgendaTranscriptChanged);
+}
+function voiceAgendaTranscriptChanged(event) {
+  const input = event && event.currentTarget || document.getElementById('voiceTranscript');
+  if (!input || (voiceAgendaPreviewTranscript !== null && input.value === voiceAgendaPreviewTranscript)) return;
+  voiceAgendaPreviewTranscript = null;
+  const confirm = document.querySelector('#voiceAgendaFields [data-act="voiceAgendaConfirm"]');
+  if (confirm) { confirm.dataset.act = 'voiceAgendaReview'; confirm.textContent = 'Interpretar texto novamente'; }
+  const status = document.getElementById('voiceAgendaStatus');
+  if (status) status.textContent = 'A frase foi alterada. Interprete o texto novamente antes de confirmar.';
+}
+function voiceAgendaValues() {
+  const f = document.getElementById('voiceAgendaFields'); if (!f) return {};
+  const d = new FormData(f), values = Object.fromEntries(d.entries());
+  values.allDay = !!(f.elements.allDay && f.elements.allDay.checked);
+  return values;
+}
+function voiceAgendaReview() {
+  if (voiceAgendaBusy || voiceAgendaSaved) return;
+  const transcript = (document.getElementById('voiceTranscript')||{}).value || '';
+  let fields = voiceAgendaValues(), parseError = '';
+  if (transcript.trim()) {
+    const p = window.SergioAgendaVoice.parse(transcript, new Date()), manual = {};
+    for (const key of ['title','startDate','endDate','allDay','startTime','endTime','location','description','category']) {
+      if (String(fields[key] ?? '') !== String(voiceAgendaAutoFields[key] ?? '')) manual[key] = fields[key];
+    }
+    fields = {...p.fields, ...manual};
+    parseError = p.error || '';
+  }
+  const checked = window.SergioAgendaVoice.validateFields(fields);
+  const questions = voiceAgendaQuestions(checked.missing);
+  const err = parseError || checked.error || '';
+  const ready = checked.ok && !err;
+  voiceAgendaRender({transcript,fields:checked.fields,error:err,questions,status:ready?'Prévia completa. Confirme apenas se os dados estiverem corretos.':'Confira os dados; nada foi salvo ainda.',ready});
+  if (!ready && questions.length) voiceAgendaSpeak(questions.join(' '));
+}
+function voiceAgendaStart() {
+  if (voiceAgendaBusy || voiceAgendaSaved) return;
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition) {
+    const transcript=(document.getElementById('voiceTranscript')||{}).value||'';
+    voiceAgendaRender({transcript,status:'Desculpe: este navegador não oferece reconhecimento de voz compatível. Digite a frase e toque em “Interpretar texto”.'});
+    return;
+  }
+  voiceAgendaBusy = true;
+  const status = document.getElementById('voiceAgendaStatus'); if (status) status.textContent='Aguardando o microfone…';
+  const recognition = new Recognition(); voiceAgendaRecognition = recognition; recognition.lang='pt-BR'; recognition.continuous=false; recognition.interimResults=true; recognition.maxAlternatives=1;
+  let captured='';
+  const finish = () => { clearTimeout(voiceAgendaTimer); voiceAgendaTimer=null; voiceAgendaBusy=false; voiceAgendaRecognition=null; if (captured.trim()) { voiceAgendaRender({transcript:captured.trim(),status:'Transcrição pronta para revisar e editar.'}); voiceAgendaReview(); } else if (status && status.isConnected) status.textContent='Não recebi uma transcrição. Tente novamente ou digite a frase.'; };
+  recognition.onresult = ev => { let text=''; for (let i=0;i<ev.results.length;i++) text += ev.results[i][0].transcript+' '; captured=text.trim(); const box=document.getElementById('voiceTranscript'); if(box) box.value=captured; };
+  recognition.onerror = ev => { clearTimeout(voiceAgendaTimer); voiceAgendaTimer=null; voiceAgendaBusy=false; voiceAgendaRecognition=null; const msg=ev.error==='not-allowed'?'A permissão do microfone foi negada. Você ainda pode digitar a frase.':ev.error==='no-speech'?'Não detectei fala. Tente novamente ou digite a frase.':'O reconhecimento falhou. Tente de novo ou digite a frase.'; const box=document.getElementById('voiceTranscript'); voiceAgendaRender({transcript:box?box.value:'',status:msg}); };
+  recognition.onend=finish;
+  voiceAgendaTimer=setTimeout(()=>{if(voiceAgendaRecognition===recognition){const s=document.getElementById('voiceAgendaStatus');if(s)s.textContent='Tempo de escuta encerrado; processando o que foi reconhecido.';try{recognition.stop();}catch(e){finish();}}},12000);
+  try { recognition.start(); if(status)status.textContent='Ouvindo por até 12 segundos…'; }
+  catch(e){ clearTimeout(voiceAgendaTimer);voiceAgendaTimer=null;voiceAgendaBusy=false;voiceAgendaRecognition=null;voiceAgendaRender({status:'Não foi possível iniciar o microfone. Você pode digitar a frase.'}); }
+}
+function voiceAgendaConfirm(button) {
+  if (voiceAgendaBusy || voiceAgendaSaved || !button || button.disabled) return;
+  const transcriptInput = document.getElementById('voiceTranscript');
+  const transcript = transcriptInput ? transcriptInput.value : '';
+  if (voiceAgendaPreviewTranscript === null || transcript !== voiceAgendaPreviewTranscript) {
+    voiceAgendaTranscriptChanged({currentTarget:transcriptInput});
+    return;
+  }
+  const fields=voiceAgendaValues(), checked=window.SergioAgendaVoice.validateFields(fields);
+  if (!checked.ok) {voiceAgendaReview();return;}
+  voiceAgendaBusy=true; button.disabled=true; button.setAttribute('aria-busy','true');
+  const form=document.getElementById('voiceAgendaFields');
+  const saved=agendaSaveEvent(form,{voice:true});
+  if (saved) {voiceAgendaSaved=true;voiceAgendaSpeak(`Compromisso ${checked.fields.title} salvo localmente neste aparelho. Não foi enviado ao Google Agenda.`);}
+  else {voiceAgendaBusy=false;button.disabled=false;button.removeAttribute('aria-busy');const status=document.getElementById('voiceAgendaStatus');if(status)status.textContent='Não consegui confirmar a gravação local. Confira o espaço disponível e tente novamente.';}
+}
+A.voiceAgenda=()=>{voiceAgendaSaved=false;voiceAgendaBusy=false;voiceAgendaRender();};
+A.voiceAgendaStart=()=>voiceAgendaStart();
+A.voiceAgendaReview=()=>voiceAgendaReview();
+A.voiceAgendaConfirm=el=>voiceAgendaConfirm(el);
 A.agendaNew=el=>agendaOpenForm(null,el && el.dataset.today ? todayISO() : agendaDate());
 A.agendaEdit=el=>agendaOpenForm(el.dataset.id);
 A.agendaMode=el=>{ui.agendaMode=el.dataset.mode;render();};
