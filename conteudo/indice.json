@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "aulas": [
   "lingua-portu-concordancia-verbal",
   "matematica-f-juros-simples",
@@ -18,6 +18,11 @@
   "matematica-mmc-e-mdc",
   "raciocinio-l-negacao-de-proposicoes",
   "informatica-planilhas-excel-calc",
-  "lingua-portu-acentuacao-grafica"
+  "lingua-portu-acentuacao-grafica",
+  "lingua-portu-uso-do-hifen",
+  "matematica-razao-e-proporcao",
+  "raciocinio-l-argumentos-e-validade",
+  "informatica-apresentacoes",
+  "lingua-portu-uso-da-crase"
  ]
 }

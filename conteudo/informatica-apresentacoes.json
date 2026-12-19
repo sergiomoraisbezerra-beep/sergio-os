@@ -1,0 +1,437 @@
+{
+ "nome": "Apresentações",
+ "materia": "informatica",
+ "nivel": "medio",
+ "id": "informatica-apresentacoes",
+ "atualizado": "2026-12-19",
+ "autor": "Claude",
+ "objetivos": [
+  "Reconhecer as extensões e os modos de exibição do PowerPoint e do Impress",
+  "Diferenciar slide mestre de layout e transição de animação",
+  "Dominar os atalhos de apresentação que mais caem"
+ ],
+ "preTeste": {
+  "q": "No Microsoft PowerPoint, a tecla de atalho que inicia a apresentação a partir do slide atual é:",
+  "alts": [
+   "F5",
+   "Shift + F5",
+   "Ctrl + F5",
+   "Alt + F5",
+   "F7"
+  ],
+  "ans": "B",
+  "exp": "F5 começa do primeiro slide; Shift + F5 começa do slide em que você está. Alt + F5 abre o Modo de Exibição do Apresentador."
+ },
+ "abertura": "Editor de apresentações é o “primo pobre” do Word e do Excel nos editais, e é justamente por isso que vale ponto fácil: as bancas repetem sempre os mesmos temas. Extensão de arquivo, atalho para começar a apresentação, para que serve o slide mestre e a diferença entre transição e animação respondem pela maior parte das questões.\n\nNesta aula vamos comparar o **Microsoft PowerPoint** com o **LibreOffice Impress**, porque muitas provas misturam os dois. Veremos os arquivos, os modos de exibição, o slide mestre, os efeitos e, por fim, os atalhos e recursos do momento da apresentação.",
+ "topicos": [
+  {
+   "h": "Arquivos e extensões",
+   "curto": "Extensões",
+   "conceito": "Cada programa tem o seu formato padrão. No PowerPoint (desde 2007) é o **.pptx**; no Impress é o **.odp** (formato aberto ODF). Os dois conseguem abrir e salvar o formato do outro, com algumas perdas de formatação possíveis.\n\nA extensão que mais derruba candidato é a **.ppsx**: ==o arquivo .ppsx abre direto no modo de apresentação==, sem passar pela tela de edição. É o “slide show” pronto para exibir. Já o **.potx** é um **modelo**: serve de base para criar novas apresentações.\n\n- **.pptx**: apresentação padrão (**.pptm** se tiver macros)\n- **.ppsx**: abre direto como apresentação\n- **.potx**: modelo\n- **.ppt**, **.pps**, **.pot**: versões antigas (97-2003)\n- **.odp** / **.otp**: apresentação e modelo do Impress",
+   "exemplos": [
+    {
+     "f": "Para enviar um arquivo que, ao ser aberto, já comece exibindo os slides, salvo como **.ppsx**.",
+     "nota": "Correto: .ppsx abre direto no modo Apresentação de Slides.",
+     "ok": true
+    },
+    {
+     "f": "O formato padrão do LibreOffice Impress é o .pptx.",
+     "nota": "Errado: o padrão do Impress é o .odp. Ele apenas consegue salvar em .pptx.",
+     "ok": false
+    },
+    {
+     "f": "Uma apresentação pode ser exportada como **PDF** ou, no PowerPoint, como **vídeo** (.mp4).",
+     "nota": "Correto: são as saídas “portáteis” que mais aparecem em prova.",
+     "ok": true
+    }
+   ],
+   "naProva": "Vunesp e Cesgranrio adoram perguntar qual extensão “abre diretamente no modo de apresentação” (**.ppsx** ou **.pps**) e qual é **modelo** (.potx). Não confunda o “s” de *show* com o “t” de *template*."
+  },
+  {
+   "h": "Modos de exibição",
+   "curto": "Modos",
+   "conceito": "Os modos de exibição mudam a forma como você enxerga a mesma apresentação. No PowerPoint, eles ficam na guia **Exibir**:\n\n- **Normal**: o modo de edição, com miniaturas à esquerda e o slide no centro\n- **Estrutura de Tópicos**: mostra só o texto dos slides\n- **Classificação de Slides**: miniaturas lado a lado, ideal para reordenar\n- **Anotações**: o slide com as notas do apresentador embaixo\n- **Modo de Exibição de Leitura**: exibe a apresentação dentro da janela\n\nNo Impress, os modos equivalentes se chamam **Normal**, **Estrutura de tópicos**, **Notas** e **Organizador de slides**. ==Classificação de Slides (PowerPoint) e Organizador de slides (Impress) são a mesma ideia com nomes diferentes==.",
+   "exemplos": [
+    {
+     "f": "Para reorganizar a ordem de 40 slides vendo todos de uma vez, uso a **Classificação de Slides**.",
+     "nota": "Correto: é o modo de miniaturas lado a lado.",
+     "ok": true
+    },
+    {
+     "f": "No Impress, o modo que mostra todos os slides em miniatura é o **Organizador de slides**.",
+     "nota": "Correto: equivale à Classificação de Slides do PowerPoint.",
+     "ok": true
+    },
+    {
+     "f": "O Modo de Exibição do Apresentador fica na guia Exibir, ao lado de Normal.",
+     "nota": "Errado: ele é usado durante a apresentação (guia Apresentação de Slides ou Alt + F5).",
+     "ok": false
+    }
+   ],
+   "naProva": "As questões trocam os nomes entre os programas ou descrevem a função e pedem o modo. Lembre: “miniaturas para reordenar” = Classificação/Organizador; “só texto” = Estrutura de tópicos; “notas do orador” = Anotações/Notas."
+  },
+  {
+   "h": "Slide mestre e layouts",
+   "curto": "Mestre",
+   "conceito": "O **slide mestre** é o “molde” da apresentação. Ele guarda o tema, as fontes, as cores, o plano de fundo e elementos fixos, como logotipo e rodapé. ==Quem altera o mestre altera todos os slides baseados nele de uma vez só==.\n\nAbaixo do mestre ficam os **layouts** (Título e Conteúdo, Duas Colunas, Em Branco...). Cada layout herda o que está no mestre e pode ter ajustes próprios. Se você quer algo em todos os slides, mexe no mestre; se quer só nos slides de um tipo, mexe naquele layout.\n\nAtenção: o mestre cuida da **aparência** (formatação e posição). Ele não é o lugar para definir transições entre slides.",
+   "exemplos": [
+    {
+     "f": "Para inserir o logotipo do órgão em todos os slides, edito o **slide mestre**.",
+     "nota": "Correto: o mestre replica o elemento em todos os slides.",
+     "ok": true
+    },
+    {
+     "f": "Para que um aviso apareça só nos slides do tipo “Título e Conteúdo”, edito esse **layout**.",
+     "nota": "Correto: o layout afeta apenas os slides que o usam.",
+     "ok": true
+    },
+    {
+     "f": "O slide mestre serve para aplicar a mesma transição a todos os slides.",
+     "nota": "Errado: transições se configuram na guia Transições (existe o botão Aplicar a Todos).",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe já propôs que o mestre aplica transições e animações a todos os slides; o item é **errado**. A Cesgranrio prefere casos práticos: “logotipo em todos os slides” = mestre; “só em um tipo de slide” = layout."
+  },
+  {
+   "h": "Transições e animações",
+   "curto": "Efeitos",
+   "conceito": "Os dois são efeitos visuais, mas agem em lugares diferentes. ==Transição é a passagem de um slide para outro; animação é o movimento de um objeto dentro do slide==.\n\nNo PowerPoint, cada um tem sua guia: **Transições** (efeito, duração, som, avançar ao clicar ou após um tempo) e **Animações** (efeitos, Painel de Animação, Pincel de Animação). As animações se dividem em quatro tipos:\n\n- **Entrada**: o objeto aparece\n- **Ênfase**: o objeto chama atenção sem sair\n- **Saída**: o objeto desaparece\n- **Trajetória de animação**: o objeto se move por um caminho",
+   "exemplos": [
+    {
+     "f": "Quero que os tópicos de uma lista apareçam um por vez: uso uma **animação de entrada**.",
+     "nota": "Correto: o efeito é aplicado ao objeto (o texto), não ao slide.",
+     "ok": true
+    },
+    {
+     "f": "O efeito “Esmaecer” ao passar do slide 3 para o 4 é uma **transição**.",
+     "nota": "Correto: acontece entre slides.",
+     "ok": true
+    },
+    {
+     "f": "Trajetória de animação é um tipo de transição entre slides.",
+     "nota": "Errado: é um tipo de animação de objeto.",
+     "ok": false
+    }
+   ],
+   "naProva": "A pegadinha clássica é inverter os conceitos: chamar de transição o efeito de um objeto, ou dizer que trajetória é transição. Leia onde o efeito acontece: **entre slides** ou **dentro do slide**."
+  },
+  {
+   "h": "Atalhos e recursos da apresentação",
+   "curto": "Atalhos",
+   "conceito": "Os atalhos de exibição são praticamente iguais nos dois programas, o que facilita a vida:\n\n- **F5**: inicia do primeiro slide\n- **Shift + F5**: inicia do slide atual\n- **Esc**: encerra a apresentação\n- **B** (ou ponto): tela preta; **W** (ou vírgula): tela branca no PowerPoint\n- **número + Enter**: vai direto para aquele slide\n- **Ctrl + M**: insere novo slide\n\nNo PowerPoint, **Alt + F5** abre o **Modo de Exibição do Apresentador**, que mostra ao orador as anotações, um cronômetro e o próximo slide, enquanto a plateia vê só o slide. No Impress, o recurso equivalente se chama **Console do apresentador** e aparece quando há mais de um monitor.\n\nOutro recurso que cai: **Ocultar Slide**. ==O slide oculto continua no arquivo, só não aparece durante a apresentação==.",
+   "exemplos": [
+    {
+     "f": "Estou no slide 12 e quero apresentar a partir dele: **Shift + F5**.",
+     "nota": "Correto. F5 voltaria para o slide 1.",
+     "ok": true
+    },
+    {
+     "f": "Ocultar um slide o exclui da apresentação e do arquivo.",
+     "nota": "Errado: o slide continua no arquivo e pode ser reexibido.",
+     "ok": false
+    },
+    {
+     "f": "Durante a exibição, digito **7** e **Enter** para saltar ao slide 7.",
+     "nota": "Correto: funciona no PowerPoint e no Impress.",
+     "ok": true
+    }
+   ],
+   "naProva": "F5 × Shift + F5 é a dupla mais cobrada. Em segundo lugar vem o Modo do Apresentador (o público **não vê** as anotações). A Vunesp também já perguntou o que faz **Novo Slide**: insere um slide após o selecionado, sem copiar o conteúdo (para copiar existe **Duplicar Slide**)."
+  }
+ ],
+ "esquema": [
+  [
+   "Item",
+   "PowerPoint",
+   "Impress"
+  ],
+  [
+   "Formato padrão",
+   ".pptx",
+   ".odp"
+  ],
+  [
+   "Modelo",
+   ".potx",
+   ".otp"
+  ],
+  [
+   "Abre direto na apresentação",
+   ".ppsx (.pps antigo)",
+   "—"
+  ],
+  [
+   "Miniaturas para reordenar",
+   "Classificação de Slides",
+   "Organizador de slides"
+  ],
+  [
+   "Notas do orador",
+   "Anotações",
+   "Notas"
+  ],
+  [
+   "Iniciar do começo / do atual",
+   "F5 / Shift + F5",
+   "F5 / Shift + F5"
+  ],
+  [
+   "Visão do orador",
+   "Modo do Apresentador (Alt + F5)",
+   "Console do apresentador"
+  ],
+  [
+   "Molde de todos os slides",
+   "Slide mestre",
+   "Slide mestre"
+  ],
+  [
+   "Efeito entre slides / em objetos",
+   "Transições / Animações",
+   "Transição de slides / Animação"
+  ]
+ ],
+ "pegadinhas": [
+  "Trocar **F5** (do início) por **Shift + F5** (do slide atual)",
+  "Confundir **.ppsx** (abre direto na apresentação) com **.potx** (modelo)",
+  "Dizer que o slide mestre aplica transições ou animações",
+  "Chamar efeito de objeto de transição, ou trajetória de transição",
+  "Achar que slide oculto foi excluído do arquivo"
+ ],
+ "pontos": [
+  "PowerPoint salva em .pptx; Impress em .odp",
+  ".ppsx abre direto no modo de apresentação",
+  "Classificação de Slides = Organizador de slides",
+  "Slide mestre muda a aparência de todos os slides",
+  "Transição: entre slides; animação: dentro do slide",
+  "F5 do início, Shift + F5 do slide atual"
+ ],
+ "exemplos": [
+  {
+   "t": "Você precisa mandar ao chefe uma apresentação que ele não deve editar e que funcione em qualquer computador, mesmo sem PowerPoint. Qual opção é mais adequada?",
+   "exp": "Exportar como **PDF** (ou como vídeo). O .ppsx abre direto na apresentação, mas ainda exige um programa compatível instalado."
+  },
+  {
+   "t": "Durante a apresentação, um colega pergunta algo e você quer que a plateia pare de olhar para o slide. O que fazer?",
+   "exp": "Pressione **B** para deixar a tela preta (ou **W** para branca, no PowerPoint). Pressione de novo para voltar ao slide."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "O formato padrão de arquivo do LibreOffice Impress é:",
+   "alts": [
+    ".pptx",
+    ".ods",
+    ".odp",
+    ".odt"
+   ],
+   "ans": "C",
+   "exp": ".odp é o formato de apresentação do ODF. .ods é planilha e .odt é texto."
+  },
+  {
+   "q": "Qual extensão abre diretamente no modo de apresentação?",
+   "alts": [
+    ".pptx",
+    ".potx",
+    ".docx",
+    ".ppsx"
+   ],
+   "ans": "D",
+   "exp": ".ppsx (PowerPoint Show) dispensa a tela de edição."
+  },
+  {
+   "q": "No Impress, o modo equivalente à Classificação de Slides do PowerPoint é:",
+   "alts": [
+    "Organizador de slides",
+    "Notas",
+    "Estrutura de tópicos",
+    "Folheto"
+   ],
+   "ans": "A",
+   "exp": "Os dois mostram miniaturas lado a lado para reorganizar os slides."
+  },
+  {
+   "q": "Para colocar o logotipo em todos os slides de uma vez, edita-se:",
+   "alts": [
+    "O slide mestre",
+    "O slide de título",
+    "As anotações",
+    "A transição"
+   ],
+   "ans": "A",
+   "exp": "O mestre replica seus elementos em todos os slides baseados nele."
+  },
+  {
+   "q": "O efeito aplicado na passagem de um slide para outro chama-se:",
+   "alts": [
+    "Animação de entrada",
+    "Trajetória",
+    "Ênfase",
+    "Transição"
+   ],
+   "ans": "D",
+   "exp": "Transição age entre slides; as demais são animações de objetos."
+  },
+  {
+   "q": "No PowerPoint, F5 e Shift + F5 iniciam a apresentação, respectivamente:",
+   "alts": [
+    "Do slide atual e do primeiro",
+    "Do primeiro e do slide atual",
+    "Do último e do primeiro",
+    "Do primeiro e do último"
+   ],
+   "ans": "B",
+   "exp": "F5 começa do início; Shift + F5 começa do slide selecionado."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um servidor preparou uma apresentação no PowerPoint e quer enviá-la a outro setor de modo que, ao ser aberta com duplo clique, ela já comece a ser exibida em tela cheia. Ele deve salvá-la com a extensão:",
+   "alts": [
+    ".pptx",
+    ".potx",
+    ".ppsx",
+    ".pptm",
+    ".odp"
+   ],
+   "ans": "C",
+   "exp": ".ppsx abre diretamente no modo Apresentação de Slides. .potx é modelo; .pptm tem macros; .odp é formato do Impress."
+  },
+  {
+   "tipo": "me",
+   "q": "Durante a edição de uma apresentação no PowerPoint, com o slide 8 selecionado, o usuário deseja iniciar a exibição a partir desse slide. Deve pressionar:",
+   "alts": [
+    "F5",
+    "Shift + F5",
+    "Ctrl + M",
+    "Alt + F4",
+    "Ctrl + P"
+   ],
+   "ans": "B",
+   "exp": "Shift + F5 inicia do slide atual. F5 começaria do primeiro; Ctrl + M insere novo slide."
+  },
+  {
+   "tipo": "me",
+   "q": "No PowerPoint, deseja-se que todos os slides de uma apresentação exibam o mesmo rodapé e a mesma fonte nos títulos, sem editar um por um. O recurso adequado é:",
+   "alts": [
+    "Painel de Animação",
+    "Classificação de Slides",
+    "Slide Mestre",
+    "Modo de Exibição de Leitura",
+    "Pincel de Animação"
+   ],
+   "ans": "C",
+   "exp": "O slide mestre controla a formatação e os elementos comuns de todos os slides."
+  },
+  {
+   "tipo": "me",
+   "q": "Um apresentador quer que, ao clicar, cada item de uma lista surja na tela de baixo para cima. No PowerPoint, ele deve usar:",
+   "alts": [
+    "Uma transição de slide",
+    "Uma animação de entrada",
+    "Uma animação de saída",
+    "O slide mestre",
+    "A Classificação de Slides"
+   ],
+   "ans": "B",
+   "exp": "O efeito é sobre um objeto que aparece: animação de entrada (guia Animações)."
+  },
+  {
+   "tipo": "me",
+   "q": "No LibreOffice Impress, os modos de exibição disponíveis nas abas da área de trabalho incluem:",
+   "alts": [
+    "Normal, Estrutura de tópicos, Notas e Organizador de slides",
+    "Normal, Layout de Impressão, Rascunho e Web",
+    "Normal, Quebra de Página e Layout da Página",
+    "Leitura, Foco e Tópicos",
+    "Normal, Folha e Gráfico"
+   ],
+   "ans": "A",
+   "exp": "São os quatro modos do Impress. As alternativas B, C e D descrevem modos de editores de texto e planilhas."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre o Modo de Exibição do Apresentador do PowerPoint, é correto afirmar que:",
+   "alts": [
+    "Mostra as anotações também para a plateia.",
+    "Só funciona em arquivos .ppsx.",
+    "Exibe ao orador as anotações, o próximo slide e um cronômetro, enquanto a plateia vê apenas o slide.",
+    "Fica na guia Exibir, junto com o modo Normal.",
+    "Substitui o slide mestre durante a exibição."
+   ],
+   "ans": "C",
+   "exp": "É uma visão exclusiva do orador, aberta pela guia Apresentação de Slides ou por Alt + F5."
+  },
+  {
+   "tipo": "ce",
+   "q": "No PowerPoint, ao ocultar um slide, ele é removido do arquivo e só pode ser recuperado pelo comando Desfazer.",
+   "ans": "E",
+   "exp": "O slide oculto continua no arquivo; apenas não é exibido na apresentação e pode ser reexibido a qualquer momento."
+  },
+  {
+   "tipo": "ce",
+   "q": "No PowerPoint, a configuração de um slide mestre permite aplicar automaticamente as mesmas transições e animações a todos os slides da apresentação.",
+   "ans": "E",
+   "exp": "O mestre trata de aparência (tema, fontes, fundo, posição de elementos). Transições se aplicam na guia Transições, que tem o botão Aplicar a Todos."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Formato padrão do Impress?",
+   "b": ".odp (modelo: .otp)."
+  },
+  {
+   "f": "O que faz a extensão .ppsx?",
+   "b": "Abre o arquivo direto no modo de apresentação."
+  },
+  {
+   "f": "F5 × Shift + F5?",
+   "b": "F5 inicia do primeiro slide; Shift + F5 inicia do slide atual."
+  },
+  {
+   "f": "Para que serve o slide mestre?",
+   "b": "Definir a aparência comum de todos os slides (tema, fontes, fundo, logotipo, rodapé)."
+  },
+  {
+   "f": "Transição × animação?",
+   "b": "Transição: entre slides. Animação: objetos dentro do slide."
+  },
+  {
+   "f": "Quatro tipos de animação no PowerPoint?",
+   "b": "Entrada, Ênfase, Saída e Trajetória de animação."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Microsoft – Formatos de arquivo aos quais o PowerPoint oferece suporte",
+   "url": "https://support.microsoft.com/pt-BR/PowerPoint/file-formats-that-are-supported-in-powerpoint"
+  },
+  {
+   "titulo": "Microsoft – Usar atalhos de teclado para fazer apresentações do PowerPoint",
+   "url": "https://support.microsoft.com/pt-br/Accessibility/powerpoint/use-keyboard-shortcuts-to-deliver-powerpoint-presentations"
+  },
+  {
+   "titulo": "Microsoft – Escolher o modo de exibição certo no PowerPoint",
+   "url": "https://support.microsoft.com/pt-br/powerpoint/training/choose-the-right-view-for-the-task-in-powerpoint"
+  },
+  {
+   "titulo": "Ajuda do LibreOffice – Usar teclas de atalho no Impress",
+   "url": "https://help.libreoffice.org/latest/pt/text/simpress/guide/keyboard.html"
+  },
+  {
+   "titulo": "LibreOffice Impress Guide 26.2 – Introducing Impress",
+   "url": "https://books.libreoffice.org/en/IG262/IG26201-IntroducingImpress.html"
+  },
+  {
+   "titulo": "Qconcursos – Resumo: Editor de apresentações PowerPoint e Impress",
+   "url": "https://www.qconcursos.com/resumos/editor-de-apresentacoes-powerpoint-e-impress-conceitos-e-funcoes"
+  },
+  {
+   "titulo": "Gran Questões – Questões de concurso sobre Slide Mestre",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/informatica-slide-mestre-420447"
+  }
+ ]
+}

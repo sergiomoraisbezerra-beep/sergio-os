@@ -1,0 +1,415 @@
+{
+ "nome": "Razão e proporção",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-razao-e-proporcao",
+ "atualizado": "2026-12-19",
+ "autor": "Claude",
+ "objetivos": [
+  "Montar razões na ordem certa e com unidades iguais",
+  "Usar a propriedade fundamental e a da soma nas proporções",
+  "Dividir valores em partes diretas, inversas e compostas"
+ ],
+ "preTeste": {
+  "q": "Um prêmio de R$ 900 será dividido entre Ana e Beto na razão 4 para 5, nessa ordem. Quanto Ana recebe?",
+  "alts": [
+   "R$ 360",
+   "R$ 400",
+   "R$ 450",
+   "R$ 500",
+   "R$ 540"
+  ],
+  "ans": "B",
+  "exp": "São 4 + 5 = 9 partes. Cada parte vale 900 ÷ 9 = 100. Ana fica com 4 × 100 = R$ 400."
+ },
+ "abertura": "Razão e proporção é a base de metade da matemática de concurso: regra de três, porcentagem, escala, divisão de lucros. Quem domina esse assunto resolve em segundos questões que outros candidatos levam minutos montando. A FCC adora dividir prêmios e heranças em partes proporcionais, o Cebraspe pede contas curtas em certo ou errado e a Vunesp conta uma historinha de prefeitura.\n\nNesta aula vamos ver o que é razão e como montá-la sem inverter, a propriedade que resolve qualquer proporção, a diferença entre grandezas direta e inversamente proporcionais e, por fim, a divisão proporcional, que é o assunto que mais cai.",
+ "topicos": [
+  {
+   "h": "Razão: comparar por divisão",
+   "curto": "Razão",
+   "conceito": "Razão é a comparação entre dois números por meio de uma **divisão**: a razão de *a* para *b* é a ÷ b (com b diferente de zero). Ela responde à pergunta “quantas vezes um cabe no outro?”.\n\n==A ordem importa==: “razão entre A e B” é A/B, nunca B/A. E, se as grandezas são da mesma espécie, coloque-as na **mesma unidade** antes de dividir. Aí a razão fica sem unidade.\n\nAlgumas razões têm nome próprio e caem muito:\n\n- **Escala** = medida no desenho ÷ medida real\n- **Velocidade média** = distância ÷ tempo\n- **Densidade demográfica** = habitantes ÷ área",
+   "exemplos": [
+    {
+     "f": "Numa sala há 12 homens e 18 mulheres. Qual a razão entre homens e mulheres?",
+     "nota": "12/18. Simplificando por 6: **2/3**. Lê-se “2 para 3”."
+    },
+    {
+     "f": "Num mapa, 5 cm representam 2 km reais. Qual a escala?",
+     "nota": "Coloque tudo em cm: 2 km = 200.000 cm. Escala = 5/200.000 = **1/40.000** (1 : 40.000)."
+    },
+    {
+     "f": "Um carro percorre 180 km em 2 h 30 min. Velocidade média?",
+     "nota": "2 h 30 min = 2,5 h. 180 ÷ 2,5 = **72 km/h**."
+    }
+   ],
+   "naProva": "As armadilhas são duas: **inverter a ordem** (a banca pede “de mulheres para homens” e a alternativa errada traz 2/3) e **misturar unidades** (cm com km, minutos com horas). Antes de dividir, leia de novo quem vem primeiro e converta as unidades."
+  },
+  {
+   "h": "Proporção e suas propriedades",
+   "curto": "Proporção",
+   "conceito": "Proporção é a **igualdade entre duas razões**: a/b = c/d. Lê-se “a está para b assim como c está para d”. Os termos *a* e *d* são os **extremos**; *b* e *c* são os **meios**.\n\nA propriedade que resolve quase tudo é esta: ==o produto dos meios é igual ao produto dos extremos== (a · d = b · c). É o famoso “multiplicar cruzado”.\n\nOutra propriedade muito útil é a **da soma**: numa proporção, a soma dos antecedentes está para a soma dos consequentes assim como cada antecedente está para o seu consequente. Ela é perfeita quando a banca dá a razão e a soma de dois valores.",
+   "exemplos": [
+    {
+     "f": "Resolva x/6 = 10/15.",
+     "nota": "Produto cruzado: 15x = 60, então **x = 4**."
+    },
+    {
+     "f": "Duas idades estão na razão 3/5 e somam 64 anos. Quais são?",
+     "nota": "Partes: 3 + 5 = 8. Cada parte vale 64 ÷ 8 = 8. Idades: 3 × 8 = **24** e 5 × 8 = **40**."
+    },
+    {
+     "f": "Dois números estão na razão 7/4 e a diferença entre eles é 15. Quais são?",
+     "nota": "Diferença de partes: 7 − 4 = 3. Cada parte: 15 ÷ 3 = 5. Números: **35** e **20**."
+    }
+   ],
+   "naProva": "Quando o enunciado traz **razão + soma** ou **razão + diferença**, pense em “partes”: some (ou subtraia) as partes, descubra quanto vale cada uma e multiplique. Fica muito mais rápido do que montar um sistema de equações."
+  },
+  {
+   "h": "Grandezas direta e inversamente proporcionais",
+   "curto": "Grandezas",
+   "conceito": "Duas grandezas são **diretamente proporcionais** quando, se uma dobra, a outra dobra também; a **razão** entre elas fica constante (y/x = k). Exemplo: quantidade comprada e valor pago.\n\nSão **inversamente proporcionais** quando, se uma dobra, a outra cai pela metade; o **produto** entre elas fica constante (x · y = k). Exemplo: velocidade e tempo para percorrer a mesma distância.\n\n==Não basta “uma sobe e a outra sobe”==: para ser proporcional, a razão (ou o produto) precisa ser constante. Idade e altura de uma pessoa aumentam juntas, mas não são proporcionais.",
+   "exemplos": [
+    {
+     "f": "3 kg de arroz custam R$ 18. Quanto custam 5 kg?",
+     "nota": "Diretas: 18/3 = 6 reais por kg. 5 × 6 = **R$ 30**."
+    },
+    {
+     "f": "A 60 km/h uma viagem dura 4 h. Quanto dura a 80 km/h?",
+     "nota": "Inversas: velocidade × tempo = 60 × 4 = 240. 240 ÷ 80 = **3 h**."
+    },
+    {
+     "f": "“O salário e a idade de um servidor são diretamente proporcionais porque os dois aumentam com o tempo.”",
+     "nota": "Errado: crescer junto não garante razão constante.",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe gosta de itens que afirmam proporcionalidade só porque duas grandezas crescem juntas. Teste: divida (direta) ou multiplique (inversa) os pares de valores. Se o resultado não for sempre o mesmo, **não há proporcionalidade**."
+  },
+  {
+   "h": "Divisão em partes proporcionais",
+   "curto": "Divisão",
+   "conceito": "É o assunto mais cobrado. Na **divisão direta**, cada um recebe na mesma proporção do seu índice. O roteiro é: some os índices, divida o total por essa soma (essa é a **constante k**) e multiplique k por cada índice.\n\nNa **divisão inversa**, quem tem índice maior recebe menos. O truque: ==troque cada índice pelo seu inverso e faça a divisão direta==. Para fugir das frações, multiplique todos os inversos pelo MMC dos denominadores.\n\nNa **divisão composta**, cada parte depende de mais de um fator. Multiplique os fatores de cada pessoa para obter um índice único (fator inverso entra invertido) e siga como na direta. É o caso clássico da **regra de sociedade**: lucro dividido por capital × tempo.",
+   "exemplos": [
+    {
+     "f": "Divida R$ 1.200 em partes diretamente proporcionais a 2, 3 e 5.",
+     "nota": "Soma: 10. k = 1.200 ÷ 10 = 120. Partes: **240**, **360** e **600**."
+    },
+    {
+     "f": "Divida R$ 1.200 em partes inversamente proporcionais a 2, 3 e 6.",
+     "nota": "Inversos: 1/2, 1/3, 1/6. × 6 (MMC): 3, 2, 1. Soma 6, k = 200. Partes: **600**, **400** e **200**. Quem tinha índice 2 (o menor) recebeu mais."
+    },
+    {
+     "f": "A investiu R$ 3.000 por 4 meses e B investiu R$ 2.000 por 9 meses. Lucro de R$ 1.500. Quanto recebe cada um?",
+     "nota": "Índices: 3.000 × 4 = 12.000 e 2.000 × 9 = 18.000. Simplificando: 2 e 3. Soma 5, k = 300. **A: R$ 600**; **B: R$ 900**."
+    }
+   ],
+   "naProva": "A FCC repete a fórmula: herança ou prêmio dividido **inversamente** às idades, às faltas ou ao tempo de prova. O erro clássico é somar os índices originais em vez dos inversos. Confira no fim: na inversa, **quem tem o maior índice tem que receber menos**. E leia o que se pede: muitas vezes é a diferença entre duas partes, não uma parte isolada."
+  }
+ ],
+ "esquema": [
+  [
+   "Caso",
+   "Regra",
+   "Exemplo"
+  ],
+  [
+   "Razão",
+   "a ÷ b, na ordem pedida",
+   "12 para 18 = 2/3"
+  ],
+  [
+   "Escala",
+   "desenho ÷ real (mesma unidade)",
+   "5 cm : 2 km = 1 : 40.000"
+  ],
+  [
+   "Propriedade fundamental",
+   "meios × meios = extremos × extremos",
+   "x/6 = 10/15 → x = 4"
+  ],
+  [
+   "Razão + soma",
+   "Soma as partes e divide",
+   "3:5, soma 64 → 24 e 40"
+  ],
+  [
+   "Diretamente proporcionais",
+   "Razão constante (y/x = k)",
+   "3 kg R$18 → 5 kg R$30"
+  ],
+  [
+   "Inversamente proporcionais",
+   "Produto constante (x·y = k)",
+   "60 km/h, 4 h → 80 km/h, 3 h"
+  ],
+  [
+   "Divisão direta",
+   "k = total ÷ soma dos índices",
+   "1.200 em 2,3,5 → 240, 360, 600"
+  ],
+  [
+   "Divisão inversa",
+   "Inverte os índices e divide direto",
+   "1.200 em 2,3,6 → 600, 400, 200"
+  ],
+  [
+   "Divisão composta",
+   "Multiplica os fatores de cada um",
+   "capital × tempo"
+  ]
+ ],
+ "pegadinhas": [
+  "Inverter a ordem da razão: “de A para B” é **A/B**",
+  "Dividir medidas em unidades diferentes (cm com km, min com h)",
+  "Na divisão inversa, somar os índices originais em vez dos **inversos**",
+  "Concluir proporcionalidade só porque as duas grandezas crescem juntas",
+  "Responder uma parte quando a banca pediu a **diferença** ou a soma de partes"
+ ],
+ "pontos": [
+  "Razão é divisão, e a ordem importa",
+  "Grandezas iguais: mesma unidade antes de dividir",
+  "Em toda proporção, produto dos meios = produto dos extremos",
+  "Diretas: razão constante; inversas: produto constante",
+  "Divisão direta: k = total ÷ soma dos índices",
+  "Divisão inversa: inverta os índices e faça a direta"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Num concurso, 1.500 candidatos disputam 30 vagas. Qual a razão candidato/vaga?",
+   "exp": "Razão = 1.500 ÷ 30 = **50**.\n\nSão 50 candidatos por vaga (50 : 1)."
+  },
+  {
+   "t": "(Fácil) Uma planta baixa usa escala 1 : 50. Uma parede mede 8 cm no desenho. Qual o comprimento real em metros?",
+   "exp": "Cada 1 cm do desenho vale 50 cm reais.\n\n8 × 50 = 400 cm = **4 m**."
+  },
+  {
+   "t": "(Médio) Numa repartição, a razão entre analistas e técnicos é 2/7. Há 45 servidores ao todo. Quantos são técnicos?",
+   "exp": "Partes: 2 + 7 = 9. Cada parte: 45 ÷ 9 = 5.\n\nTécnicos: 7 × 5 = **35** (e 10 analistas)."
+  },
+  {
+   "t": "(Médio) Uma obra é feita por 6 operários em 10 dias. Em quantos dias 4 operários, no mesmo ritmo, fariam a obra?",
+   "exp": "Operários e dias são inversamente proporcionais: o produto é constante.\n\n6 × 10 = 60. 60 ÷ 4 = **15 dias**."
+  },
+  {
+   "t": "(Banca) Um bônus de R$ 7.600 será dividido entre três servidores em partes inversamente proporcionais ao número de faltas: 2, 4 e 5. Quanto recebe quem faltou menos?",
+   "exp": "Inversos: 1/2, 1/4, 1/5. MMC de 2, 4 e 5 = 20.\n\nMultiplicando por 20: 10, 5 e 4. Soma: 19. k = 7.600 ÷ 19 = 400.\n\nQuem faltou menos (2 faltas, índice 10): 10 × 400 = **R$ 4.000**. Os outros recebem 2.000 e 1.600 (soma 7.600, confere)."
+  },
+  {
+   "t": "(Banca) Três sócios montaram uma empresa: A com R$ 20.000 por 6 meses, B com R$ 30.000 por 5 meses e C com R$ 10.000 por 12 meses. O lucro foi de R$ 39.000. Quanto B recebeu a mais que C?",
+   "exp": "Índices (capital × tempo): A = 120.000; B = 150.000; C = 120.000. Dividindo por 30.000: 4, 5 e 4.\n\nSoma: 13. k = 39.000 ÷ 13 = 3.000.\n\nB = 5 × 3.000 = 15.000; C = 4 × 3.000 = 12.000. Diferença: **R$ 3.000**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "A razão entre 20 e 50, nessa ordem, é:",
+   "alts": [
+    "5/2",
+    "1/5",
+    "5/3",
+    "2/5"
+   ],
+   "ans": "D",
+   "exp": "20/50 = 2/5. A ordem dada no enunciado define numerador e denominador."
+  },
+  {
+   "q": "Qual a razão entre 30 min e 2 h?",
+   "alts": [
+    "15",
+    "1/4",
+    "1/15",
+    "4"
+   ],
+   "ans": "B",
+   "exp": "2 h = 120 min. 30/120 = 1/4."
+  },
+  {
+   "q": "Em x/8 = 15/24, o valor de x é:",
+   "alts": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "ans": "C",
+   "exp": "24x = 8 × 15 = 120, logo x = 5."
+  },
+  {
+   "q": "Se 4 torneiras enchem um tanque em 6 h, 8 torneiras iguais enchem em:",
+   "alts": [
+    "12 h",
+    "2 h",
+    "4 h",
+    "3 h"
+   ],
+   "ans": "D",
+   "exp": "Grandezas inversas: 4 × 6 = 24; 24 ÷ 8 = 3 h."
+  },
+  {
+   "q": "Dividindo 900 em partes diretamente proporcionais a 1, 2 e 6, a maior parte é:",
+   "alts": [
+    "600",
+    "100",
+    "200",
+    "450"
+   ],
+   "ans": "A",
+   "exp": "Soma 9; k = 100; maior parte 6 × 100 = 600."
+  },
+  {
+   "q": "Dividindo 600 em partes inversamente proporcionais a 1 e 2, as partes são:",
+   "alts": [
+    "400 e 200",
+    "200 e 400",
+    "300 e 300",
+    "100 e 500"
+   ],
+   "ans": "A",
+   "exp": "Inversos: 1 e 1/2; × 2: 2 e 1. Soma 3, k = 200. Partes 400 e 200."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Em um setor com 56 servidores, a razão entre o número de mulheres e o de homens é 4/3. O número de mulheres supera o de homens em:",
+   "alts": [
+    "4",
+    "6",
+    "8",
+    "10",
+    "12"
+   ],
+   "ans": "C",
+   "exp": "Partes: 4 + 3 = 7; cada parte 56 ÷ 7 = 8. Mulheres 32, homens 24. Diferença: 8."
+  },
+  {
+   "tipo": "me",
+   "q": "No mapa de um município, feito na escala 1 : 200.000, a distância entre duas escolas é de 3,5 cm. A distância real entre elas é:",
+   "alts": [
+    "700 m",
+    "7 km",
+    "70 km",
+    "3,5 km",
+    "35 km"
+   ],
+   "ans": "B",
+   "exp": "3,5 × 200.000 = 700.000 cm = 7.000 m = 7 km."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma verba de R$ 54.000 será dividida entre três escolas em partes diretamente proporcionais ao número de alunos: 300, 400 e 500. A escola com mais alunos receberá:",
+   "alts": [
+    "R$ 13.500",
+    "R$ 18.000",
+    "R$ 20.000",
+    "R$ 22.500",
+    "R$ 27.000"
+   ],
+   "ans": "D",
+   "exp": "Índices simplificados: 3, 4 e 5 (soma 12). k = 54.000 ÷ 12 = 4.500. Maior: 5 × 4.500 = 22.500."
+  },
+  {
+   "tipo": "me",
+   "q": "Um prêmio de R$ 5.400 foi dividido entre dois corredores em partes inversamente proporcionais aos tempos de prova: 40 min e 50 min. O corredor mais rápido recebeu:",
+   "alts": [
+    "R$ 2.400",
+    "R$ 2.700",
+    "R$ 2.800",
+    "R$ 3.000",
+    "R$ 3.240"
+   ],
+   "ans": "D",
+   "exp": "Inversos: 1/40 e 1/50; × 200: 5 e 4. Soma 9. k = 5.400 ÷ 9 = 600. Mais rápido (40 min, índice 5): 5 × 600 = R$ 3.000. Quem dividiu diretamente aos tempos, por engano, marcou R$ 2.400."
+  },
+  {
+   "tipo": "me",
+   "q": "Duas grandezas x e y são inversamente proporcionais. Quando x = 12, y = 5. Quando x = 15, y vale:",
+   "alts": [
+    "3",
+    "4",
+    "6",
+    "6,25",
+    "8"
+   ],
+   "ans": "B",
+   "exp": "Produto constante: 12 × 5 = 60. 60 ÷ 15 = 4."
+  },
+  {
+   "tipo": "me",
+   "q": "Dois sócios abriram um negócio: Carla investiu R$ 8.000 por 9 meses e Davi investiu R$ 12.000 por 4 meses. Do lucro de R$ 24.000, Carla recebeu:",
+   "alts": [
+    "R$ 9.600",
+    "R$ 12.000",
+    "R$ 14.400",
+    "R$ 15.000",
+    "R$ 16.000"
+   ],
+   "ans": "C",
+   "exp": "Índices: 8.000 × 9 = 72.000 e 12.000 × 4 = 48.000 → 3 e 2. Soma 5; k = 4.800. Carla: 3 × 4.800 = 14.400."
+  },
+  {
+   "tipo": "ce",
+   "q": "Um custo de R$ 180 milhões será repartido entre dois municípios e o estado na razão 2 : 3 : 4, respectivamente. Nesse caso, a parte do estado será inferior a R$ 70 milhões.",
+   "ans": "E",
+   "exp": "Soma 9; k = 20 milhões; estado = 4 × 20 = R$ 80 milhões, que é maior que 70."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se um automóvel, a velocidade constante, percorre 150 km em 2 horas, então, mantida a velocidade, ele percorrerá 375 km em 5 horas, pois distância e tempo são diretamente proporcionais nesse caso.",
+   "ans": "C",
+   "exp": "Velocidade constante: 150/2 = 75 km/h. 75 × 5 = 375 km. Razão constante → diretamente proporcionais."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "O que é razão?",
+   "b": "A comparação de dois números por divisão: a/b, na ordem pedida."
+  },
+  {
+   "f": "Propriedade fundamental das proporções?",
+   "b": "Produto dos meios = produto dos extremos (a·d = b·c)."
+  },
+  {
+   "f": "Como reconhecer grandezas diretamente proporcionais?",
+   "b": "A razão entre os valores correspondentes é constante."
+  },
+  {
+   "f": "Como reconhecer grandezas inversamente proporcionais?",
+   "b": "O produto entre os valores correspondentes é constante."
+  },
+  {
+   "f": "Como fazer a divisão inversa?",
+   "b": "Inverta os índices, elimine frações com o MMC e faça a divisão direta."
+  },
+  {
+   "f": "Regra de sociedade divide o lucro por quê?",
+   "b": "Pelo produto capital × tempo de cada sócio."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Toda Matéria – Grandezas diretamente e inversamente proporcionais",
+   "url": "https://www.todamateria.com.br/grandezas-diretamente-e-inversamente-proporcionais/"
+  },
+  {
+   "titulo": "PrePara Enem – Razão e proporção: como calcular?",
+   "url": "https://www.preparaenem.com/matematica/razao-e-proporcao.htm"
+  },
+  {
+   "titulo": "Aprova Concursos – Divisão em partes proporcionais",
+   "url": "https://www.aprovaconcursos.com.br/blog/divisao-em-partes-proporcionais/"
+  },
+  {
+   "titulo": "Psicopedagogia.com.br – Divisão proporcional: partes diretas e inversas",
+   "url": "https://psicopedagogia.com.br/matematica/divisao-proporcional"
+  },
+  {
+   "titulo": "Gran Questões – Questões de concurso sobre divisão proporcional",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-divisao-proporcional-408571"
+  },
+  {
+   "titulo": "Qconcursos – Questão FCC/DNOCS sobre divisão inversamente proporcional às idades",
+   "url": "https://www.qconcursos.com/questoes-de-concursos/questoes/04d2f572-38"
+  }
+ ]
+}

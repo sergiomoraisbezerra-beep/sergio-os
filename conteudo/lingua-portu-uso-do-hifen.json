@@ -1,0 +1,463 @@
+{
+ "nome": "Uso do hífen",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-uso-do-hifen",
+ "atualizado": "2026-12-19",
+ "autor": "Claude",
+ "objetivos": [
+  "Decidir o hífen com prefixos olhando a letra que encontra a outra",
+  "Diferenciar compostos, locuções e as exceções consagradas",
+  "Reconhecer as grafias que mudaram com o Acordo de 2009"
+ ],
+ "preTeste": {
+  "q": "Assinale a alternativa em que todas as palavras estão grafadas de acordo com o Acordo Ortográfico vigente:",
+  "alts": [
+   "auto-escola, micro-ondas, anti-social",
+   "autoescola, microondas, antissocial",
+   "autoescola, micro-ondas, antissocial",
+   "auto-escola, microondas, anti-social",
+   "autoescola, micro-ondas, anti-social"
+  ],
+  "ans": "C",
+  "exp": "Vogais diferentes se juntam (autoescola); vogais iguais se separam com hífen (micro-ondas); prefixo terminado em vogal diante de S dobra a consoante e não leva hífen (antissocial)."
+ },
+ "abertura": "O hífen assusta porque parece uma lista infinita de palavras para decorar. Não é. Com prefixos, quase tudo se resolve olhando **onde o prefixo termina e como a palavra seguinte começa**. As bancas sabem disso e montam listas em que só uma palavra foge da regra, ou pedem para você julgar se trocar “infraestrutura” por “infra-estrutura” mantém a correção.\n\nNesta aula vamos montar esse raciocínio passo a passo: primeiro a lógica do encontro de letras, depois os prefixos que têm regra própria, em seguida os compostos e as locuções e, por fim, os casos soltos que adoram aparecer em prova.",
+ "topicos": [
+  {
+   "h": "Prefixos: a regra do encontro de letras",
+   "curto": "Encontros",
+   "conceito": "Pense no hífen como um **separador de letras que brigariam**. Quando o prefixo termina com a mesma letra que inicia a palavra seguinte, a leitura ficaria embolada, então o hífen entra. Resumindo: ==letras iguais se separam; letras diferentes se juntam==.\n\n- Vogal + mesma vogal: hífen (*anti-inflamatório*, *micro-ondas*, *contra-ataque*)\n- Vogal + vogal diferente: junto (*autoescola*, *extraoficial*, *infraestrutura*)\n- Consoante + mesma consoante: hífen (*inter-regional*, *super-resistente*, *sub-base*)\n- Consoante + consoante diferente: junto (*hipermercado*, *subdiretor*, *intermunicipal*)\n\nE quando a palavra seguinte começa com **h**? Aí o hífen entra quase sempre, para preservar o *h*: *anti-higiênico*, *super-homem*, *pré-história*.",
+   "exemplos": [
+    {
+     "f": "O médico receitou um **anti-inflamatório**.",
+     "nota": "“Anti” termina em i e “inflamatório” começa com i: letras iguais, hífen.",
+     "ok": true
+    },
+    {
+     "f": "A obra de **infraestrutura** atrasou.",
+     "nota": "“Infra” termina em a e “estrutura” começa com e: vogais diferentes, tudo junto.",
+     "ok": true
+    },
+    {
+     "f": "Haverá um encontro **inter-regional** de servidores.",
+     "nota": "R com R: consoantes iguais, hífen.",
+     "ok": true
+    },
+    {
+     "f": "O produto é **anti-higiênico**.",
+     "nota": "Segundo elemento com h: hífen para manter o h.",
+     "ok": true
+    },
+    {
+     "f": "Ele comprou um forno microondas.",
+     "nota": "Errado: o certo é *micro-ondas* (o com o).",
+     "ok": false
+    }
+   ],
+   "naProva": "O formato clássico é a lista com uma intrusa: “autoescola, micro-ondas, contrarregra, anti-social”. Não tente lembrar de cada palavra; **olhe a última letra do prefixo e a primeira da palavra**. Cuidado também com os itens do Cebraspe que propõem reescrever uma palavra do texto com ou sem hífen: a resposta sai da mesma regra."
+  },
+  {
+   "h": "R e S dobram; co-, re-, des- e in- se aglutinam",
+   "curto": "R/S e co-",
+   "conceito": "Quando o prefixo termina em vogal e a palavra começa com **r** ou **s**, não se usa hífen: a consoante **dobra** para manter o som forte. Escreva *antissocial*, *minissaia*, *contrarregra*, *ultrassom*, *microssistema*. Se você escrevesse “antisocial”, o s ficaria entre vogais e soaria como z.\n\nAlguns prefixos são “grudentos” e ==se juntam sempre, mesmo diante de vogal igual==:\n\n- **co-**: *cooperar*, *coordenar*, *coautor*, *coerdeiro*\n- **re-**: *reeleger*, *reescrever*, *reeducação*\n- **pre-** e **pro-** átonos: *preestabelecer*, *proativo*\n- **des-** e **in-** perdem o h: *desumano*, *inábil*",
+   "exemplos": [
+    {
+     "f": "O candidato foi **reeleito** com folga.",
+     "nota": "“Re-” se aglutina mesmo com e + e.",
+     "ok": true
+    },
+    {
+     "f": "Ela é **coautora** do parecer.",
+     "nota": "“Co-” se junta sempre; “co-autora” é grafia antiga.",
+     "ok": true
+    },
+    {
+     "f": "O comportamento foi considerado anti-social.",
+     "nota": "Errado: vogal + s dobra a consoante e dispensa o hífen: *antissocial*.",
+     "ok": false
+    },
+    {
+     "f": "As metas foram **preestabelecidas** pela chefia.",
+     "nota": "“Pre” átono se junta: nada de “pré-estabelecidas”.",
+     "ok": true
+    }
+   ],
+   "naProva": "A banca testa justamente as exceções à regra das vogais iguais: *cooperar*, *coordenar*, *reeleição*, *preexistente*. Se aparecer “co-autor” ou “re-eleição”, está errado. Atenção a **coerdeiro**: no Brasil, o VOLP registra só essa forma; “co-herdeiro” é a forma do texto original do Acordo, usada em Portugal."
+  },
+  {
+   "h": "Prefixos com regra própria",
+   "curto": "Especiais",
+   "conceito": "Alguns prefixos ignoram o encontro de letras e têm regra fixa. Os mais seguros são os que ==levam hífen sempre==: **ex-** (no sentido de “anterior”), **vice-**, **além-**, **aquém-**, **recém-** e **sem-**. Exemplos: *ex-diretor*, *vice-prefeito*, *recém-nascido*, *sem-teto*, *além-mar*.\n\n**Pré-**, **pós-** e **pró-** levam hífen quando são tônicos, com som aberto e “vida própria”: *pré-natal*, *pós-graduação*, *pró-reitor*. Quando são átonos, juntam: *prever*, *pospor*, *promover*.\n\nOutros casos que caem:\n\n- **sub-** leva hífen antes de **b** e **r**: *sub-base*, *sub-região*\n- **circum-** e **pan-** levam hífen antes de vogal, **m**, **n** e **h**: *circum-navegação*, *pan-americano*\n- **mal-** leva hífen antes de vogal, **h** e **l**: *mal-estar*, *mal-humorado*; nos demais casos, junto: *malcriado*\n- **bem-** costuma levar hífen até antes de consoante (*bem-vindo*, *bem-criado*), mas há formas consagradas juntas: *benfeito*, *benquisto*, *bendizer*",
+   "exemplos": [
+    {
+     "f": "O **ex-secretário** prestou depoimento.",
+     "nota": "“Ex-” no sentido de anterior: hífen sempre.",
+     "ok": true
+    },
+    {
+     "f": "Ele fez **pós-graduação** em Direito.",
+     "nota": "“Pós” tônico: hífen.",
+     "ok": true
+    },
+    {
+     "f": "A empresa abriu uma filial na **sub-região** norte.",
+     "nota": "Sub + r: hífen. Sem ele, leríamos “su-bre-gião”.",
+     "ok": true
+    },
+    {
+     "f": "Que menino mal-criado!",
+     "nota": "Errado: “mal” antes de c se junta: *malcriado*.",
+     "ok": false
+    }
+   ],
+   "naProva": "A FGV gosta dos casos finos: *pré-natal* × *preestabelecer*, *mal-estar* × *malcriado*, *bem-vindo* × *benfeito*. Um jeito de lembrar o **sub-**: o hífen antes de r evita que o b “grude” no r (sub-re-gião, e não su-bre-gião)."
+  },
+  {
+   "h": "Compostos e locuções",
+   "curto": "Compostos",
+   "conceito": "Palavras compostas por justaposição, que juntas formam um sentido novo, costumam levar hífen: *guarda-chuva*, *segunda-feira*, *arco-íris*, *porta-voz*, *azul-escuro*. Quando a ideia de composição se perdeu, a palavra se escreve junta: *girassol*, *pontapé*, *mandachuva* e *paraquedas*.\n\nJá as **locuções** (grupos de palavras ligados por preposição ou outro elemento) ==não levam hífen==: *fim de semana*, *mão de obra*, *dia a dia*, *pé de moleque*. A exceção são algumas formas consagradas pelo uso, que mantêm o hífen: *água-de-colônia*, *cor-de-rosa*, *pé-de-meia*, *arco-da-velha*, *mais-que-perfeito*, *ao deus-dará*, *à queima-roupa*.\n\nNomes de **espécies** de plantas e animais levam hífen, com ou sem preposição: *bem-te-vi*, *cana-de-açúcar*, *joão-de-barro*, *couve-flor*.",
+   "exemplos": [
+    {
+     "f": "Volto no **fim de semana**.",
+     "nota": "Locução: sem hífen desde 2009.",
+     "ok": true
+    },
+    {
+     "f": "Ele guardou um **pé-de-meia** para a aposentadoria.",
+     "nota": "Exceção consagrada: mantém o hífen.",
+     "ok": true
+    },
+    {
+     "f": "O carro teve o para-brisa trocado.",
+     "nota": "Correto: só *paraquedas* (e derivados) perdeu o hífen; *para-brisa*, *para-choque* e *para-lama* continuam.",
+     "ok": true
+    },
+    {
+     "f": "Comprei **cana-de-açúcar** na feira.",
+     "nota": "Espécie botânica: hífen mesmo com preposição.",
+     "ok": true
+    }
+   ],
+   "naProva": "As pegadinhas preferidas são *paraquedas* × *para-brisa* e *pé de moleque* (doce, locução) × *pé-de-meia* (exceção). Se a palavra é uma locução comum, sem ser espécie e sem estar na pequena lista das consagradas, aposte na grafia **sem hífen**."
+  },
+  {
+   "h": "Outros usos e casos soltos",
+   "curto": "Outros usos",
+   "conceito": "O hífen também serve para **ligar pronomes ao verbo** na ênclise e na mesóclise: *entregá-lo*, *enviar-lhe-emos*. Mas ==as formas de haver + de não levam hífen==: *hei de*, *há de*, *hão de*.\n\nOutros usos que aparecem em prova:\n\n- **Encadeamentos** de nomes: *ponte Rio-Niterói*, *eixo Rio-São Paulo*\n- **Não** e **quase** como prefixo: sem hífen (*não fumante*, *não governamental*, *quase irmão*)\n- Sufixos tupis **-açu**, **-guaçu** e **-mirim**: hífen quando o primeiro elemento termina em vogal acentuada ou a pronúncia exige (*capim-açu*, *Ceará-Mirim*)\n\nAlgumas palavras ficaram com **duas grafias registradas** no VOLP: *sub-humano* ou *subumano*, *carbo-hidrato* ou *carboidrato*. Se a banca der uma delas como errada, a questão é anulável.",
+   "exemplos": [
+    {
+     "f": "A **organização não governamental** recebeu verba.",
+     "nota": "“Não” com valor de prefixo: sem hífen.",
+     "ok": true
+    },
+    {
+     "f": "Ele há-de vencer.",
+     "nota": "Errado: *há de*, sem hífen.",
+     "ok": false
+    },
+    {
+     "f": "Vamos **entregá-lo** amanhã.",
+     "nota": "Ênclise: hífen liga o pronome ao verbo.",
+     "ok": true
+    }
+   ],
+   "naProva": "O Cebraspe costuma propor “não-governamental” ou “não-fumante” como reescrita correta, e o item é **errado**. Lembre também que *subumano* e *sub-humano* são ambos aceitos: desconfie de questão que trate uma das duas como erro."
+  }
+ ],
+ "esquema": [
+  [
+   "Caso",
+   "Regra",
+   "Exemplo"
+  ],
+  [
+   "Vogal + mesma vogal",
+   "Hífen",
+   "anti-inflamatório, micro-ondas"
+  ],
+  [
+   "Vogal + vogal diferente",
+   "Junto",
+   "autoescola, infraestrutura"
+  ],
+  [
+   "Prefixo + h",
+   "Hífen (exceto des-, in-)",
+   "anti-higiênico; desumano"
+  ],
+  [
+   "Vogal + r ou s",
+   "Dobra a consoante, sem hífen",
+   "antissocial, contrarregra"
+  ],
+  [
+   "co-, re-, pre- átono",
+   "Sempre junto",
+   "coordenar, reeleito, preestabelecer"
+  ],
+  [
+   "ex-, vice-, recém-, sem-, além-",
+   "Sempre hífen",
+   "ex-chefe, recém-nascido"
+  ],
+  [
+   "sub- antes de b/r",
+   "Hífen",
+   "sub-base, sub-região"
+  ],
+  [
+   "mal- antes de vogal, h, l",
+   "Hífen; senão, junto",
+   "mal-estar; malcriado"
+  ],
+  [
+   "Locuções",
+   "Sem hífen (salvo consagradas)",
+   "fim de semana; cor-de-rosa"
+  ],
+  [
+   "Espécies de plantas e animais",
+   "Hífen",
+   "bem-te-vi, cana-de-açúcar"
+  ]
+ ],
+ "pegadinhas": [
+  "Escrever *co-autor*, *co-ordenar* ou *re-eleição*: **co-** e **re-** se juntam sempre",
+  "Achar que *para-brisa* perdeu o hífen como **paraquedas**: só paraquedas mudou",
+  "Usar hífen em locuções comuns (*fim-de-semana*, *mão-de-obra*): o correto é sem hífen",
+  "Pôr hífen depois de **não** e **quase** prefixos (*não-fumante*)",
+  "Escrever *anti-social* ou *auto-escola*: o certo é **antissocial** e **autoescola**"
+ ],
+ "pontos": [
+  "Letras iguais se separam; letras diferentes se juntam",
+  "Vogal + r/s: dobra a consoante e não leva hífen",
+  "co-, re- e pre- átono se juntam sempre",
+  "ex-, vice-, recém-, sem-, além- levam hífen sempre",
+  "Locuções não têm hífen, salvo as consagradas",
+  "Espécies de plantas e animais levam hífen"
+ ],
+ "exemplos": [
+  {
+   "t": "Por que *microssistema* não tem hífen, mas *micro-ondas* tem?",
+   "exp": "Em *micro-ondas*, o prefixo termina em o e a palavra começa com o: letras iguais pedem hífen. Em *microssistema*, a palavra começa com s; sem hífen, o s dobra para não soar como z."
+  },
+  {
+   "t": "Escreva corretamente: (re + escrever), (vice + presidente), (super + homem).",
+   "exp": "*Reescrever* (re- se aglutina sempre), *vice-presidente* (vice- sempre com hífen) e *super-homem* (segundo elemento com h)."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Qual palavra segue a regra “letras iguais se separam”?",
+   "alts": [
+    "contra-ataque",
+    "autoescola",
+    "hipermercado",
+    "extraoficial"
+   ],
+   "ans": "A",
+   "exp": "Em *contra-ataque*, a + a: vogais iguais, hífen. As demais juntam letras diferentes."
+  },
+  {
+   "q": "Qual a grafia correta?",
+   "alts": [
+    "anti-religioso",
+    "antireligioso",
+    "anti-rreligioso",
+    "antirreligioso"
+   ],
+   "ans": "D",
+   "exp": "Prefixo terminado em vogal + r: dobra-se o r e não há hífen."
+  },
+  {
+   "q": "Qual a grafia correta?",
+   "alts": [
+    "co-ordenar",
+    "coordenar",
+    "co-ordenação",
+    "re-eleger"
+   ],
+   "ans": "B",
+   "exp": "“Co-” e “re-” se juntam sempre, mesmo diante de vogal igual."
+  },
+  {
+   "q": "Qual palavra está correta?",
+   "alts": [
+    "recémnascido",
+    "vicediretor",
+    "ex-diretor",
+    "semteto"
+   ],
+   "ans": "C",
+   "exp": "“Ex-” (anterior), “vice-”, “recém-” e “sem-” levam hífen sempre."
+  },
+  {
+   "q": "Qual expressão está grafada corretamente?",
+   "alts": [
+    "fim-de-semana",
+    "mão-de-obra",
+    "dia-a-dia",
+    "cor-de-rosa"
+   ],
+   "ans": "D",
+   "exp": "Locuções não levam hífen, mas *cor-de-rosa* é uma exceção consagrada."
+  },
+  {
+   "q": "Qual nome de espécie está grafado corretamente?",
+   "alts": [
+    "cana-de-açúcar",
+    "bem te vi",
+    "joão de barro",
+    "beija flor"
+   ],
+   "ans": "A",
+   "exp": "Espécies botânicas e zoológicas levam hífen: *cana-de-açúcar*, *bem-te-vi*, *joão-de-barro*, *beija-flor*."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um servidor revisava um relatório e encontrou a lista abaixo. Assinale a alternativa em que TODAS as palavras estão corretamente grafadas:",
+   "alts": [
+    "semiárido, autoestima, contrarregra",
+    "semi-árido, autoestima, contra-regra",
+    "semiárido, auto-estima, contrarregra",
+    "semiárido, autoestima, contra-regra",
+    "semi-árido, auto-estima, contrarregra"
+   ],
+   "ans": "A",
+   "exp": "Vogais diferentes se juntam (semiárido, autoestima) e vogal + r dobra a consoante sem hífen (contrarregra)."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a palavra grafada INCORRETAMENTE:",
+   "alts": [
+    "sub-reitor",
+    "superinteressante",
+    "inter-relação",
+    "micro-ônibus",
+    "hiper-mercado"
+   ],
+   "ans": "E",
+   "exp": "R com M: consoantes diferentes, tudo junto: *hipermercado*. *Superinteressante* também é junto (r + i)."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um edital, lê-se: “Os candidatos ___ deverão apresentar o diploma de ___ e participar do curso ___.” Completa corretamente as lacunas:",
+   "alts": [
+    "recém-aprovados / pós-graduação / semipresencial",
+    "recém aprovados / pós graduação / semi-presencial",
+    "recémaprovados / pósgraduação / semipresencial",
+    "recém-aprovados / pósgraduação / semi-presencial",
+    "recém-aprovados / pós-graduação / semi-presencial"
+   ],
+   "ans": "A",
+   "exp": "“Recém-” sempre leva hífen; “pós-” tônico também; “semi” + p (consoantes diferentes) fica junto."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a frase em que o uso do hífen está de acordo com a norma vigente:",
+   "alts": [
+    "O mal-criado saiu sem cumprimentar ninguém.",
+    "A reunião foi no fim-de-semana.",
+    "Ele saltou de para-quedas no feriado.",
+    "O mal-estar passou depois do almoço.",
+    "O co-autor do livro não compareceu."
+   ],
+   "ans": "D",
+   "exp": "“Mal-” leva hífen antes de vogal: *mal-estar*. As demais seriam *malcriado*, *fim de semana*, *paraquedas* e *coautor*."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre a grafia das palavras, assinale a alternativa correta:",
+   "alts": [
+    "*Para-choque* perdeu o hífen, assim como *paraquedas*.",
+    "*Pé de moleque*, o doce, deve ser escrito com hífen.",
+    "*Coerdeiro* é a grafia registrada no VOLP para o Brasil.",
+    "*Preexistente* deve ser escrito *pré-existente*.",
+    "*Ponte Rio Niterói* dispensa o hífen."
+   ],
+   "ans": "C",
+   "exp": "O VOLP registra *coerdeiro*. *Para-choque* mantém o hífen; *pé de moleque* é locução sem hífen; *preexistente* tem pre átono; encadeamentos levam hífen (Rio-Niterói)."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que todas as palavras deveriam ser escritas COM hífen:",
+   "alts": [
+    "vice/presidente, além/mar, sem/terra",
+    "auto/escola, anti/social, contra/regra",
+    "co/ordenar, re/eleger, pre/estabelecer",
+    "super/mercado, hiper/tensão, inter/nacional",
+    "mal/criado, mal/feito, bem/dizer"
+   ],
+   "ans": "A",
+   "exp": "*Vice-presidente*, *além-mar* e *sem-terra*: prefixos que levam hífen sempre. Nas outras opções, as palavras se escrevem juntas."
+  },
+  {
+   "tipo": "ce",
+   "q": "No trecho “A organização não governamental ampliou sua atuação”, a inserção de hífen em “não governamental” manteria a correção gramatical do texto.",
+   "ans": "E",
+   "exp": "Pelo Acordo e pelo VOLP, “não” com valor de prefixo dispensa hífen: *não governamental*."
+  },
+  {
+   "tipo": "ce",
+   "q": "As palavras *anti-inflamatório*, *micro-ondas* e *inter-regional* levam hífen pelo mesmo motivo: o prefixo termina com a mesma letra que inicia o segundo elemento.",
+   "ans": "C",
+   "exp": "i + i, o + o e r + r: letras iguais, por isso o hífen."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Autoescola ou auto-escola?",
+   "b": "Autoescola: vogais diferentes se juntam."
+  },
+  {
+   "f": "Antissocial ou anti-social?",
+   "b": "Antissocial: vogal + s dobra a consoante, sem hífen."
+  },
+  {
+   "f": "Coautor ou co-autor?",
+   "b": "Coautor: “co-” se junta sempre."
+  },
+  {
+   "f": "Fim de semana leva hífen?",
+   "b": "Não. Locuções não levam hífen (salvo as consagradas, como cor-de-rosa)."
+  },
+  {
+   "f": "Paraquedas e para-brisa: qual tem hífen?",
+   "b": "Para-brisa. Só paraquedas (e derivados) perdeu o hífen."
+  },
+  {
+   "f": "Não fumante leva hífen?",
+   "b": "Não. “Não” e “quase” como prefixos dispensam hífen."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Uso do hífen",
+   "url": "https://www.estrategiaconcursos.com.br/blog/uso-do-hifen/amp/"
+  },
+  {
+   "titulo": "Gran Cursos Online – Hífen: regras de uso, exemplos e como não errar nas provas",
+   "url": "https://blog.grancursosonline.com.br/hifen/"
+  },
+  {
+   "titulo": "Folha Qconcursos – Uso do hífen: 18 regras",
+   "url": "https://folha.qconcursos.com/n/uso-do-hifen"
+  },
+  {
+   "titulo": "Senado Federal – Manual de Comunicação: Hífen",
+   "url": "https://www12.senado.leg.br/manualdecomunicacao/estilos/hifen"
+  },
+  {
+   "titulo": "TRF3/EMAG – Emprego do hífen II",
+   "url": "https://www.trf3.jus.br/emag/emagconecta/conexaoemag-lingua-portuguesa/emprego-do-hifen-ii"
+  },
+  {
+   "titulo": "Correio Braziliense (Dad Squarisi) – Nota explicativa da ABL sobre o VOLP",
+   "url": "https://blogs.correiobraziliense.com.br/dad/nota_explicativa_da_abl/"
+  }
+ ]
+}

@@ -1,0 +1,453 @@
+{
+ "nome": "Uso da crase",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-uso-da-crase",
+ "atualizado": "2026-12-19",
+ "autor": "Claude",
+ "objetivos": [
+  "Identificar a crase como encontro de preposição e artigo",
+  "Aplicar os testes do masculino e do “volto da”",
+  "Separar casos proibidos, obrigatórios e facultativos"
+ ],
+ "preTeste": {
+  "q": "Assinale a frase em que o acento grave está empregado CORRETAMENTE:",
+  "alts": [
+   "O documento foi entregue à ele.",
+   "Começou à chover forte.",
+   "A reunião será às 15h.",
+   "Ficaram frente à frente.",
+   "Comprei a geladeira à prazo."
+  ],
+  "ans": "C",
+  "exp": "Horas determinadas levam crase. Não há crase antes de pronome pessoal (a ele), de verbo (a chover), entre palavras repetidas (frente a frente) nem antes de masculino (a prazo)."
+ },
+ "abertura": "A crase cai em praticamente toda prova de Português, de prefeitura a tribunal. E o motivo de tanta gente errar é tentar decorar listas soltas. Na verdade, ela é uma **soma**: uma preposição pedida por uma palavra com um artigo aceito por outra. Entendendo a soma, metade das regras se explica sozinha.\n\nNesta aula vamos ver a regra geral e os dois testes que resolvem a maior parte das questões, depois os casos em que a crase é proibida, os casos em que ela é obrigatória mesmo sem parecer, os casos facultativos e as situações especiais que as bancas adoram.",
+ "topicos": [
+  {
+   "h": "A regra geral e os dois testes",
+   "curto": "Regra geral",
+   "conceito": "Crase é a **fusão de dois “as”**: a preposição *a*, exigida por um termo, com o artigo feminino *a*, aceito pela palavra seguinte. Por isso ==só há crase se houver preposição antes e artigo feminino depois==. O acento grave apenas marca essa fusão.\n\nDois testes resolvem quase tudo:\n\n- **Troque por um masculino.** Se aparecer *ao*, havia crase; se aparecer *a* ou *o*, não havia. “Fui à farmácia” → “fui ao mercado”.\n- **Para lugares, use o “volto da”.** Se você volta *da*, há crase; se volta *de*, não há. “Vou à Bahia” (volto da Bahia); “vou a Brasília” (volto de Brasília).",
+   "exemplos": [
+    {
+     "f": "O servidor se referiu **à** diretora.",
+     "nota": "“Referiu-se ao diretor”: apareceu *ao*, então há crase.",
+     "ok": true
+    },
+    {
+     "f": "Viajaremos **à** Itália em março.",
+     "nota": "“Volto da Itália”: há artigo, há crase.",
+     "ok": true
+    },
+    {
+     "f": "Viajaremos à Curitiba em março.",
+     "nota": "Errado: “volto de Curitiba”. Sem artigo, sem crase.",
+     "ok": false
+    },
+    {
+     "f": "Ela ama **a** música brasileira.",
+     "nota": "“Ama o samba”: verbo transitivo direto, sem preposição. Só o artigo, sem crase.",
+     "ok": true
+    }
+   ],
+   "naProva": "A FCC e a Cesgranrio costumam dar lacunas para preencher com *a*, *à*, *as* ou *às*. Faça os dois testes em cada lacuna: **o termo anterior pede “a”?** e **a palavra seguinte aceita “a”?** Só com dois “sins” há crase."
+  },
+  {
+   "h": "Quando a crase é proibida",
+   "curto": "Proibida",
+   "conceito": "Se falta o artigo feminino, não há o que fundir. É por isso que ==não existe crase antes de palavras que não aceitam artigo feminino==:\n\n- Palavra **masculina**: *a prazo*, *a pé*, *a cavalo*\n- **Verbo**: *começou a estudar*\n- **Pronomes pessoais**, **de tratamento** e a maioria dos **indefinidos**: *a ela*, *a Vossa Excelência*, *a ninguém*, *a qualquer pessoa*\n- **Artigo indefinido**: *a uma colega*\n- **Palavras repetidas**: *frente a frente*, *cara a cara*, *gota a gota*\n- *a* no singular antes de palavra no **plural**: *falou a pessoas estranhas* (generalização)\n- Expressões como *a partir de* e *daqui a* (tempo futuro)\n\nAs exceções entre os pronomes de tratamento são **senhora** e **dona**, que aceitam artigo: *entreguei à senhora*.",
+   "exemplos": [
+    {
+     "f": "O prazo começa **a partir de** hoje.",
+     "nota": "Nunca há crase em “a partir de”.",
+     "ok": true
+    },
+    {
+     "f": "Encaminhe o ofício à Vossa Senhoria.",
+     "nota": "Errado: pronome de tratamento não aceita artigo: *a Vossa Senhoria*.",
+     "ok": false
+    },
+    {
+     "f": "Não devo satisfação **a** ninguém.",
+     "nota": "Indefinido sem artigo: sem crase.",
+     "ok": true
+    },
+    {
+     "f": "Daqui à duas semanas sai o resultado.",
+     "nota": "Errado: tempo futuro, sem artigo: *daqui a duas semanas*.",
+     "ok": false
+    }
+   ],
+   "naProva": "Essas são as pegadinhas mais baratas de prova: *à partir*, *à prazo*, *frente à frente*, *à ninguém*, *à Vossa Excelência*. A FGV já deu frase como “não pertence à ninguém” para você achar o erro. Viu verbo, masculino, pronome pessoal ou palavra repetida depois do *a*? Sem acento."
+  },
+  {
+   "h": "Quando a crase é obrigatória",
+   "curto": "Obrigatória",
+   "conceito": "Alguns casos levam crase mesmo quando o teste do masculino parece não ajudar:\n\n- **Locuções femininas** adverbiais, prepositivas e conjuntivas: *às vezes*, *à noite*, *à tarde*, *à espera de*, *à medida que*, *às pressas*\n- **Horas determinadas**: *às 8h*, *à meia-noite*\n- **“À moda de”** subentendido, mesmo antes de masculino: *bife à milanesa*, *gol à Pelé*\n- **Aquele, aquela, aquilo** depois de termo que pede *a*: *refiro-me àquele caso*\n- **A qual, as quais** depois de termo que pede *a*: *a norma à qual obedeço*\n\nNos pronomes demonstrativos, o acento marca a fusão da preposição com o *a* inicial do pronome. ==Teste trocando por “a este”: se couber, escreva “àquele”==.",
+   "exemplos": [
+    {
+     "f": "**Às vezes** o sistema fica lento.",
+     "nota": "Locução adverbial feminina: crase obrigatória.",
+     "ok": true
+    },
+    {
+     "f": "Fizemos referência **àquele** parecer.",
+     "nota": "“Referência a este parecer”: cabe a preposição, logo *àquele*.",
+     "ok": true
+    },
+    {
+     "f": "O plantão começa às 19h e vai até as 7h.",
+     "nota": "Correto: hora determinada após termo que pede *a*. Depois de *até*, o acento é facultativo.",
+     "ok": true
+    },
+    {
+     "f": "Essa é a regra a qual me referi.",
+     "nota": "Errado: “referir-se a” + “a qual” = *à qual*.",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe gosta de pedir a justificativa do acento (“o emprego do acento grave se deve à regência de tal palavra”) e de reescritas: trocar “ao aparecimento” por “à aparição” mantém a correção. Cesgranrio e Vunesp cobram muito o **àquele/àquela**."
+  },
+  {
+   "h": "Casos facultativos",
+   "curto": "Facultativa",
+   "conceito": "Há três situações em que o artigo é opcional, e por isso ==a crase também é opcional: as duas formas estão corretas==.\n\n- Antes de **pronome possessivo feminino no singular**: *entreguei a/à minha chefe*\n- Antes de **nome próprio feminino de pessoa**: *mandei flores a/à Joana*\n- Depois da preposição **até**: *fui até a/à praça*\n\nO raciocínio é sempre o mesmo: se o artigo pode ou não aparecer (*a minha chefe* ou *minha chefe*), a fusão com a preposição também pode ou não acontecer. Atenção: com possessivo no plural, a regra muda: *às minhas colegas* (com artigo) ou *a minhas colegas* (sem artigo), mas nunca *à minhas*.",
+   "exemplos": [
+    {
+     "f": "Enviei o relatório **à** minha coordenadora.",
+     "nota": "Possessivo feminino singular: crase facultativa.",
+     "ok": true
+    },
+    {
+     "f": "Enviei o relatório **a** minha coordenadora.",
+     "nota": "Também correto: sem o artigo, não há crase.",
+     "ok": true
+    },
+    {
+     "f": "Caminhamos **até à** estação.",
+     "nota": "Correto: depois de *até*, o acento é facultativo.",
+     "ok": true
+    }
+   ],
+   "naProva": "Questão que considera errada uma das formas facultativas está errada. O Cebraspe explora isso pedindo que você julgue se a **retirada do acento** prejudica a correção: em caso facultativo, não prejudica."
+  },
+  {
+   "h": "Casos especiais",
+   "curto": "Especiais",
+   "conceito": "Algumas palavras mudam de comportamento conforme o sentido:\n\n- **Casa** (lar): sem complemento, sem crase (*voltei a casa*); com complemento, com crase (*fui à casa da minha mãe*)\n- **Terra** (oposto de bordo): sem crase (*os marinheiros desceram a terra*); especificada, com crase (*voltou à terra natal*)\n- **Distância**: indeterminada, a forma mais segura é sem crase (*ensino a distância*); determinada, com crase (*à distância de 50 metros*)\n- **À vista** leva crase; **a prazo** não\n\nE há o caso das **locuções de instrumento** (*à mão*, *à máquina*, *à caneta*). A tradição usa o acento, mesmo sem artigo real, para evitar ambiguidade. ==Quando há risco de duplo sentido, o acento é necessário==: *lavar à mão*. Sem ambiguidade, há gramáticos que aceitam as duas formas (*barco a vela* ou *barco à vela*).",
+   "exemplos": [
+    {
+     "f": "Depois do expediente, voltei **a** casa.",
+     "nota": "“Casa” no sentido de lar, sem complemento: sem crase.",
+     "ok": true
+    },
+    {
+     "f": "A escola fica **à** distância de dois quilômetros.",
+     "nota": "Distância determinada: crase.",
+     "ok": true
+    },
+    {
+     "f": "O carro foi pago à prazo.",
+     "nota": "Errado: palavra masculina, *a prazo*. Já *à vista* leva acento.",
+     "ok": false
+    },
+    {
+     "f": "O fiscal bateu **à** porta.",
+     "nota": "Bateu na porta (locução). Sem acento, “bateu a porta” significaria fechá-la com força.",
+     "ok": true
+    }
+   ],
+   "naProva": "As bancas usam *casa* e *distância* sem complemento para ver se você coloca acento por reflexo. Também aparecem pares de sentido, como *bateu à porta* × *bateu a porta*. Sobre *a distância*, há divergência entre gramáticos; nas provas, a forma sem acento para distância indeterminada é a mais aceita."
+  }
+ ],
+ "esquema": [
+  [
+   "Caso",
+   "Regra",
+   "Exemplo"
+  ],
+  [
+   "Regra geral",
+   "Preposição a + artigo a",
+   "Fui à farmácia (ao mercado)"
+  ],
+  [
+   "Lugares",
+   "Volto da → crase; volto de → não",
+   "Vou à Bahia; vou a Brasília"
+  ],
+  [
+   "Masculino, verbo, pronome pessoal",
+   "Proibida",
+   "a prazo; a estudar; a ela"
+  ],
+  [
+   "Palavras repetidas",
+   "Proibida",
+   "frente a frente"
+  ],
+  [
+   "Locuções femininas",
+   "Obrigatória",
+   "às vezes, à medida que"
+  ],
+  [
+   "Horas determinadas",
+   "Obrigatória",
+   "às 14h"
+  ],
+  [
+   "Aquele/aquela/aquilo",
+   "Crase se o termo pede a",
+   "refiro-me àquele caso"
+  ],
+  [
+   "Possessivo fem. singular, nome de mulher, após “até”",
+   "Facultativa",
+   "a/à minha chefe; até a/à praça"
+  ],
+  [
+   "Casa (lar) / distância indeterminada",
+   "Sem crase",
+   "voltei a casa; ensino a distância"
+  ]
+ ],
+ "pegadinhas": [
+  "Pôr acento em *a partir de*, *a prazo*, *daqui a* e *frente a frente*",
+  "Usar crase antes de pronome de tratamento (*a Vossa Excelência*): só *senhora* e *dona* aceitam",
+  "Esquecer o acento em **àquele** e **à qual** quando o termo anterior pede *a*",
+  "Considerar errada uma forma facultativa (*a minha chefe* / *à minha chefe*)",
+  "Usar *à* singular antes de palavra no plural (*à pessoas*)"
+ ],
+ "pontos": [
+  "Crase = preposição a + artigo feminino a",
+  "Teste do masculino: se der “ao”, há crase",
+  "Lugares: volto da, crase há; volto de, crase pra quê?",
+  "Não há crase antes de masculino, verbo ou pronome pessoal",
+  "Locuções femininas e horas determinadas levam crase",
+  "Possessivo feminino singular, nome de mulher e “até”: facultativa"
+ ],
+ "exemplos": [
+  {
+   "t": "Explique por que “Assisti à palestra” tem crase e “Vi a palestra” não tem.",
+   "exp": "*Assistir* (ver) pede a preposição *a*: assisti **ao** filme → assisti **à** palestra. *Ver* não pede preposição: vi **o** filme → vi **a** palestra (só artigo)."
+  },
+  {
+   "t": "Complete: “Chegamos ___ Roma e depois ___ Grécia.”",
+   "exp": "Volto **de** Roma → *a Roma*. Volto **da** Grécia → *à Grécia*. Resposta: “Chegamos **a** Roma e depois **à** Grécia.”"
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "A crase resulta da fusão de:",
+   "alts": [
+    "Dois artigos",
+    "Pronome + artigo",
+    "Preposição de + artigo a",
+    "Preposição a + artigo feminino a"
+   ],
+   "ans": "D",
+   "exp": "É a junção da preposição pedida por um termo com o artigo aceito pelo seguinte."
+  },
+  {
+   "q": "Pelo teste do masculino, qual frase tem crase?",
+   "alts": [
+    "Obedeço ___ normas. (obedeço aos regulamentos)",
+    "Leio ___ revista. (leio o jornal)",
+    "Comprei ___ caneta. (comprei o lápis)",
+    "Encontrei ___ diretora. (encontrei o diretor)"
+   ],
+   "ans": "A",
+   "exp": "Só “obedeço aos” mostra preposição + artigo; logo, “obedeço às normas”."
+  },
+  {
+   "q": "Qual frase está correta?",
+   "alts": [
+    "Vou à França.",
+    "Vou à Salvador.",
+    "Vou à Portugal.",
+    "Vou à Brasília."
+   ],
+   "ans": "A",
+   "exp": "“Volto da França”: há artigo. Nas demais, “volto de”: sem crase."
+  },
+  {
+   "q": "Qual frase está correta?",
+   "alts": [
+    "Saiu à pé.",
+    "Começou à estudar.",
+    "Ficaram cara à cara.",
+    "Falou a ela."
+   ],
+   "ans": "D",
+   "exp": "Antes de pronome pessoal não há crase. As demais têm masculino, verbo e palavras repetidas, também sem crase."
+  },
+  {
+   "q": "Qual frase exige crase?",
+   "alts": [
+    "Chegou a uma conclusão.",
+    "Saiu as pressas.",
+    "Referiu-se a Vossa Excelência.",
+    "Vendeu a prazo."
+   ],
+   "ans": "B",
+   "exp": "*Às pressas* é locução adverbial feminina: crase obrigatória."
+  },
+  {
+   "q": "Em qual caso a crase é facultativa?",
+   "alts": [
+    "Antes de hora determinada",
+    "Antes de verbo",
+    "Antes de pronome possessivo feminino singular",
+    "Em locuções adverbiais femininas"
+   ],
+   "ans": "C",
+   "exp": "O artigo antes do possessivo é opcional, e a crase acompanha."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa que completa corretamente as lacunas: “O candidato chegou ___ sala ___ 8h e começou ___ responder ___ questões.”",
+   "alts": [
+    "à / às / a / às",
+    "à / às / a / as",
+    "a / às / à / as",
+    "à / as / a / as",
+    "a / as / a / às"
+   ],
+   "ans": "B",
+   "exp": "Chegou à sala (ao salão); às 8h (hora determinada); a responder (verbo); responder as questões (VTD, só artigo)."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um ofício, o redator escreveu: “Informamos à Vossa Senhoria que, a partir de segunda-feira, o atendimento será feito das 9h às 17h.” Sobre o uso do acento grave, é correto afirmar:",
+   "alts": [
+    "Está correto em todas as ocorrências.",
+    "Está incorreto em “à Vossa Senhoria” e correto em “às 17h”.",
+    "Deveria aparecer também em “a partir”.",
+    "Está incorreto em “às 17h”.",
+    "Deveria ser retirado de todas as ocorrências."
+   ],
+   "ans": "B",
+   "exp": "Pronome de tratamento não aceita artigo (a Vossa Senhoria). “Das 9h às 17h” mantém o paralelismo (de + as / a + as). “A partir” nunca tem crase."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a frase em que o acento grave foi empregado INCORRETAMENTE:",
+   "alts": [
+    "Fizemos alusão àquele episódio.",
+    "Ela se dedica às causas sociais.",
+    "Fiquei à espera do resultado.",
+    "O texto foi entregue à uma colega.",
+    "Saímos às pressas."
+   ],
+   "ans": "D",
+   "exp": "Não há crase antes de artigo indefinido: “a uma colega”."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que a crase é FACULTATIVA:",
+   "alts": [
+    "Dirigiu-se à secretaria do fórum.",
+    "Entregou o processo à sua assessora.",
+    "Chegou às 10h.",
+    "Ficou à vontade.",
+    "Referiu-se àquela norma."
+   ],
+   "ans": "B",
+   "exp": "Antes de possessivo feminino singular, o artigo é opcional: a/à sua assessora. Nas demais, a crase é obrigatória."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a frase CORRETA quanto ao uso do acento grave:",
+   "alts": [
+    "O curso será oferecido à distância.",
+    "Voltei à casa cedo ontem.",
+    "Fui à casa de meus avós.",
+    "Daqui à pouco sai o edital.",
+    "Ele respondeu à todos."
+   ],
+   "ans": "C",
+   "exp": "“Casa” com complemento (de meus avós) leva crase. Distância indeterminada e “casa” (lar) sem complemento: a forma recomendada é sem acento; “daqui a pouco” e “a todos” não têm crase."
+  },
+  {
+   "tipo": "me",
+   "q": "Na frase “A norma ___ todos devem obediência foi publicada ontem”, a lacuna é preenchida corretamente por:",
+   "alts": [
+    "a qual",
+    "à qual",
+    "que",
+    "na qual",
+    "da qual"
+   ],
+   "ans": "B",
+   "exp": "Quem deve obediência deve **a** algo: obediência à norma → “à qual”."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase “O servidor entregou o requerimento à sua chefe”, a supressão do acento grave manteria a correção gramatical.",
+   "ans": "C",
+   "exp": "Antes de pronome possessivo feminino singular, a crase é facultativa."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em “Os aprovados ficaram frente à frente com a banca”, o emprego do acento grave está correto, pois a expressão é uma locução feminina.",
+   "ans": "E",
+   "exp": "Não há crase entre palavras repetidas: “frente a frente”."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "O que é crase?",
+   "b": "A fusão da preposição a com o artigo feminino a (ou com o a de aquele/aquela/aquilo)."
+  },
+  {
+   "f": "Teste do masculino?",
+   "b": "Troque a palavra por um masculino: se aparecer “ao”, há crase."
+  },
+  {
+   "f": "Vou a Brasília ou à Brasília?",
+   "b": "A Brasília: “volto de Brasília”, sem artigo."
+  },
+  {
+   "f": "Crase antes de pronome de tratamento?",
+   "b": "Não, exceto senhora e dona: “à senhora”."
+  },
+  {
+   "f": "À distância ou a distância?",
+   "b": "Indeterminada: a distância (forma mais segura). Determinada: à distância de 10 m."
+  },
+  {
+   "f": "Três casos de crase facultativa?",
+   "b": "Possessivo feminino singular, nome próprio feminino de pessoa e depois de “até”."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Direção Concursos – Crase em concurso público: questões resolvidas e comentadas",
+   "url": "https://www.direcaoconcursos.com.br/noticias/concurso-publico-questoes-comentadas-crase"
+  },
+  {
+   "titulo": "Folha Qconcursos – Uso da crase: o que é, como usar e suas regras",
+   "url": "https://folha.qconcursos.com/n/uso-da-crase-entenda-o-que-e-como-usar-e-suas-regras"
+  },
+  {
+   "titulo": "Apostilas Opção – Crase para concursos: regras, exemplos e pegadinhas",
+   "url": "https://www.apostilasopcao.com.br/blog/crase-para-concursos-regras-exemplos/"
+  },
+  {
+   "titulo": "Gran Cursos Online – Educação a distância ou à distância?",
+   "url": "https://blog.grancursosonline.com.br/educacao-a-distancia-ou-a-distancia-elias-santana/amp/"
+  },
+  {
+   "titulo": "Senado Federal – Manual de Comunicação: locuções em que ocorre crase",
+   "url": "https://www12.senado.leg.br/manualdecomunicacao/verbetes-acessorio/locucoes-em-que-ocorre-crase"
+  },
+  {
+   "titulo": "TRF3/EMAG – Crase (III)",
+   "url": "https://www.trf3.jus.br/emag/emagconecta/conexaoemag-lingua-portuguesa/crase-iii"
+  }
+ ]
+}

@@ -1,0 +1,403 @@
+{
+ "nome": "Argumentos e validade",
+ "materia": "raciocinio-logico",
+ "nivel": "superior",
+ "id": "raciocinio-l-argumentos-e-validade",
+ "atualizado": "2026-12-19",
+ "autor": "Claude",
+ "objetivos": [
+  "Separar validade (forma) de verdade (conteúdo)",
+  "Testar um argumento pelo método da conclusão falsa",
+  "Reconhecer as formas válidas e as falácias que mais caem"
+ ],
+ "preTeste": {
+  "q": "Considere: “Se chove, a rua fica molhada. A rua está molhada. Logo, choveu.” Sobre esse argumento, é correto afirmar que:",
+  "alts": [
+   "É válido, pois a conclusão é verdadeira.",
+   "É válido, pois segue o modus ponens.",
+   "É inválido, pois a rua pode estar molhada por outro motivo.",
+   "É válido, pois segue o modus tollens.",
+   "É inválido, pois a primeira premissa é falsa."
+  ],
+  "ans": "C",
+  "exp": "É a falácia da afirmação do consequente: com “não choveu” e “rua molhada”, as premissas são verdadeiras e a conclusão é falsa. Logo, o argumento é inválido."
+ },
+ "abertura": "Questão de argumento é aquela em que a banca dá algumas frases (as premissas) e pergunta se uma conclusão “decorre necessariamente” delas. Parece filosofia, mas é técnica pura: existe um método que resolve quase todas em menos de um minuto. O Cebraspe cobra em certo ou errado (“o argumento é válido”), e FCC, FGV e Vunesp pedem para escolher a conclusão correta.\n\nNesta aula vamos entender o que é um argumento válido e por que isso não tem nada a ver com as frases serem verdadeiras no mundo real. Depois veremos os dois métodos de teste, as formas válidas que você deve reconhecer de cara e as falácias que a banca usa como armadilha.",
+ "topicos": [
+  {
+   "h": "Validade não é verdade",
+   "curto": "Validade",
+   "conceito": "Um **argumento** é um conjunto de proposições, as **premissas**, que sustenta outra proposição, a **conclusão**. Ele é **válido** quando ==é impossível ter todas as premissas verdadeiras e a conclusão falsa==. Ou seja, se você aceitar as premissas, é obrigado a aceitar a conclusão.\n\nRepare: validade é uma questão de **forma**, não de conteúdo. Um argumento pode ser válido com premissas absurdas, e pode ser inválido mesmo com uma conclusão que, por acaso, é verdadeira. Na lógica, quem é verdadeiro ou falso é a proposição; o argumento é **válido ou inválido**.",
+   "exemplos": [
+    {
+     "f": "Todo peixe voa. O gato é um peixe. Logo, o gato voa.",
+     "nota": "Premissas falsas, mas a forma é perfeita: se fossem verdadeiras, a conclusão seria obrigatória. **Válido**.",
+     "ok": true
+    },
+    {
+     "f": "Todo brasileiro é sul-americano. Pelé é sul-americano. Logo, Pelé é brasileiro.",
+     "nota": "Conclusão verdadeira no mundo real, mas não decorre das premissas: um argentino também é sul-americano. **Inválido**.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca adora alternativas que são **verdadeiras no mundo real** mas não decorrem das premissas. Esqueça o que você sabe sobre o assunto: trabalhe só com o que foi dado. E desconfie de item que chama argumento de “verdadeiro”: o termo técnico é “válido”."
+  },
+  {
+   "h": "Método da conclusão falsa",
+   "curto": "Conclusão falsa",
+   "conceito": "Como o argumento só é inválido se der para ter premissas verdadeiras com conclusão falsa, faça exatamente esse teste: ==suponha a conclusão falsa e tente deixar todas as premissas verdadeiras==.\n\n- Se conseguir, achou um contraexemplo: o argumento é **inválido**.\n- Se der contradição (alguma premissa obrigatoriamente falsa), o argumento é **válido**.\n\nO método funciona melhor quando a conclusão é falsa de um jeito só: uma proposição simples, uma disjunção (falsa só com os dois lados falsos) ou uma condicional (falsa só no V → F).",
+   "exemplos": [
+    {
+     "f": "P1: Se Ana estuda, Ana passa. P2: Ana não passou. Conclusão: Ana não estudou.",
+     "nota": "Conclusão F → Ana estudou (V). P2 V → passou é F. P1 fica V → F = F. Contradição: **válido**."
+    },
+    {
+     "f": "P1: Se Ana estuda, Ana passa. P2: Ana não estudou. Conclusão: Ana não passou.",
+     "nota": "Conclusão F → Ana passou (V). P2 V → estudou é F. P1 fica F → V = V. Tudo verdadeiro com conclusão falsa: **inválido**."
+    },
+    {
+     "f": "P1: p → q. P2: q → r. Conclusão: p → r.",
+     "nota": "Conclusão F exige p = V e r = F. P1 V exige q = V. Aí P2 fica V → F = F. Contradição: **válido** (silogismo hipotético)."
+    }
+   ],
+   "naProva": "No Cebraspe, quase todo item “o argumento é válido” se resolve assim. Faça a conclusão falsa primeiro, porque isso **fixa os valores** das proposições, e depois propague para as premissas. Se as premissas tiverem uma proposição simples, você também pode começar por ela."
+  },
+  {
+   "h": "Método das premissas verdadeiras",
+   "curto": "Premissas V",
+   "conceito": "Quando a questão pede “qual conclusão se segue”, o caminho mais rápido é o inverso: ==considere todas as premissas verdadeiras e deduza==. Comece pela premissa mais “dura”, aquela que só é verdadeira de um jeito: uma **proposição simples** ou uma **conjunção** (só é V se as duas partes forem V).\n\nCom esses valores fixos, vá para as condicionais e disjunções e descubra o resto em cadeia. No final, a alternativa correta é a que fica verdadeira com os valores que você encontrou.",
+   "exemplos": [
+    {
+     "f": "P1: Se o relatório atrasa, a diretoria reclama. P2: Se a diretoria reclama, há reunião. P3: Não houve reunião. Conclusão?",
+     "nota": "P3: reunião = F. P2 (V) com consequente F → diretoria reclama = F. P1 (V) com consequente F → atrasa = F. **O relatório não atrasou e a diretoria não reclamou**."
+    },
+    {
+     "f": "P1: Carlos é fiscal ou Carlos é analista. P2: Carlos não é analista. Conclusão?",
+     "nota": "P2: analista = F. Para P1 ser V, fiscal = V. **Carlos é fiscal** (silogismo disjuntivo)."
+    },
+    {
+     "f": "P1: Se João viaja, Maria fica. P2: Maria ficou. Conclusão: João viajou.",
+     "nota": "Maria = V deixa P1 verdadeira com João V ou F. Nada se pode concluir sobre João.",
+     "ok": false
+    }
+   ],
+   "naProva": "FCC e Vunesp costumam dar três ou quatro premissas encadeadas e uma proposição simples no fim, que é a porta de entrada. A FGV gosta de pedir conclusões em forma de condicional, e aí a **contrapositiva** (p → q ≡ ~q → ~p) ajuda a encadear."
+  },
+  {
+   "h": "Formas válidas e falácias",
+   "curto": "Formas",
+   "conceito": "Algumas estruturas aparecem tanto que vale reconhecê-las de olho:\n\n- **Modus ponens**: p → q; p; logo, q\n- **Modus tollens**: p → q; ~q; logo, ~p\n- **Silogismo hipotético**: p → q; q → r; logo, p → r\n- **Silogismo disjuntivo**: p ∨ q; ~p; logo, q\n\nE duas formas parecidas que são **inválidas** (as falácias formais):\n\n- **Afirmação do consequente**: p → q; q; logo, p\n- **Negação do antecedente**: p → q; ~p; logo, ~q\n\nO motivo é sempre o mesmo: ==a condicional garante o caminho de p para q, mas não o caminho de volta==. Com p falso e q verdadeiro, a condicional é verdadeira, e essas conclusões falham.",
+   "exemplos": [
+    {
+     "f": "Se o servidor é aprovado, ele é nomeado. Ele foi aprovado. Logo, foi nomeado.",
+     "nota": "Modus ponens: **válido**.",
+     "ok": true
+    },
+    {
+     "f": "Se o servidor é aprovado, ele é nomeado. Ele não foi nomeado. Logo, não foi aprovado.",
+     "nota": "Modus tollens: **válido**.",
+     "ok": true
+    },
+    {
+     "f": "Se o servidor é aprovado, ele é nomeado. Ele foi nomeado. Logo, foi aprovado.",
+     "nota": "Afirmação do consequente: **inválido**.",
+     "ok": false
+    },
+    {
+     "f": "Se o servidor é aprovado, ele é nomeado. Ele não foi aprovado. Logo, não foi nomeado.",
+     "nota": "Negação do antecedente: **inválido**.",
+     "ok": false
+    }
+   ],
+   "naProva": "Os itens errados do Cebraspe são, em boa parte, essas duas falácias disfarçadas em linguagem natural. Bancas menores pedem o nome da falácia. Atenção ao “ou... ou...”: é disjunção **exclusiva**, e aí afirmar um lado permite negar o outro, o que não vale para o “ou” comum."
+  }
+ ],
+ "esquema": [
+  [
+   "Forma",
+   "Estrutura",
+   "Resultado"
+  ],
+  [
+   "Modus ponens",
+   "p → q; p ⊢ q",
+   "Válido"
+  ],
+  [
+   "Modus tollens",
+   "p → q; ~q ⊢ ~p",
+   "Válido"
+  ],
+  [
+   "Silogismo hipotético",
+   "p → q; q → r ⊢ p → r",
+   "Válido"
+  ],
+  [
+   "Silogismo disjuntivo",
+   "p ∨ q; ~p ⊢ q",
+   "Válido"
+  ],
+  [
+   "Afirmação do consequente",
+   "p → q; q ⊢ p",
+   "Inválido"
+  ],
+  [
+   "Negação do antecedente",
+   "p → q; ~p ⊢ ~q",
+   "Inválido"
+  ],
+  [
+   "Teste geral",
+   "Premissas V e conclusão F possível?",
+   "Sim = inválido; não = válido"
+  ]
+ ],
+ "pegadinhas": [
+  "Achar que argumento com conclusão verdadeira no mundo real é válido",
+  "Achar que argumento com premissa falsa é automaticamente inválido",
+  "Cair na **afirmação do consequente** (p → q; q; logo p)",
+  "Cair na **negação do antecedente** (p → q; ~p; logo ~q)",
+  "Tratar a recíproca (q → p) como equivalente a p → q"
+ ],
+ "pontos": [
+  "Válido: impossível premissas V e conclusão F",
+  "Validade depende da forma, não do conteúdo",
+  "Conclusão falsa + premissas V possível → inválido",
+  "Para achar a conclusão, fixe as premissas como V",
+  "Modus ponens e modus tollens são válidos",
+  "Afirmar o consequente e negar o antecedente são falácias"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Premissas: “Se Lia é juíza, Lia é bacharel em Direito” e “Lia é juíza”. O que se conclui?",
+   "exp": "Lia é juíza (V). Para a condicional ser V, o consequente tem que ser V.\n\nConclusão: **Lia é bacharel em Direito** (modus ponens)."
+  },
+  {
+   "t": "(Médio) Verifique a validade: “Se o sistema cai, o atendimento para. O atendimento não parou. Logo, o sistema não caiu.”",
+   "exp": "Conclusão F → o sistema caiu (V). Premissa 2 V → atendimento parou é F.\n\nPremissa 1: V → F = F. Contradição.\n\n**Válido** (modus tollens)."
+  },
+  {
+   "t": "(Médio) Verifique a validade: “Se Téo é gerente, Téo assina contratos. Téo não é gerente. Logo, Téo não assina contratos.”",
+   "exp": "Conclusão F → Téo assina contratos (V). Premissa 2 V → gerente é F.\n\nPremissa 1: F → V = V. Todas as premissas V com conclusão F.\n\n**Inválido** (negação do antecedente)."
+  },
+  {
+   "t": "(Banca) Premissas: P1: “O réu é culpado ou a testemunha mentiu.” P2: “Se a testemunha mentiu, o processo será anulado.” P3: “O processo não será anulado.” O que se conclui?",
+   "exp": "Comece pela proposição simples: P3 → anulado = F.\n\nP2 (V) com consequente F → testemunha mentiu = F.\n\nP1 (V) com um lado F → réu culpado = V.\n\nConclusão: **o réu é culpado e a testemunha não mentiu**."
+  },
+  {
+   "t": "(Banca) Premissas: P1: Se Rui é vascaíno, Jair é botafoguense. P2: Se Rui não é vascaíno, Sérgio é tricolor. Qual conclusão é necessária: (a) Rui é vascaíno; (b) Se Jair não é botafoguense, Sérgio é tricolor; (c) Sérgio é tricolor?",
+   "exp": "Teste (b) pela conclusão falsa: Jair não botafoguense (V) e Sérgio tricolor (F).\n\nP1 V com consequente F → Rui não é vascaíno. P2 com antecedente V e consequente F fica F. Contradição: **(b) é válida**.\n\n(a) e (c) não decorrem: basta Rui ser vascaíno e Jair botafoguense, com Sérgio não tricolor, e todas as premissas ficam V."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Um argumento é válido quando:",
+   "alts": [
+    "Todas as premissas são verdadeiras",
+    "É impossível premissas verdadeiras com conclusão falsa",
+    "A conclusão é verdadeira no mundo real",
+    "As premissas e a conclusão falam do mesmo assunto"
+   ],
+   "ans": "B",
+   "exp": "Essa é a definição de validade: a conclusão decorre necessariamente das premissas."
+  },
+  {
+   "q": "Sobre validade e verdade, é correto afirmar:",
+   "alts": [
+    "Argumento com premissa falsa é sempre inválido",
+    "Conclusão verdadeira garante validade",
+    "Um argumento pode ser válido mesmo com premissas falsas",
+    "Argumentos são verdadeiros ou falsos"
+   ],
+   "ans": "C",
+   "exp": "Validade depende da forma: premissas falsas podem compor um argumento válido."
+  },
+  {
+   "q": "Supondo a conclusão falsa, conseguimos deixar todas as premissas verdadeiras. Então o argumento é:",
+   "alts": [
+    "Válido",
+    "Tautológico",
+    "Impossível de avaliar",
+    "Inválido"
+   ],
+   "ans": "D",
+   "exp": "Achamos um contraexemplo: premissas V com conclusão F."
+  },
+  {
+   "q": "P1: Se faz sol, vou à praia. P2: Faz sol. Considerando as premissas verdadeiras, conclui-se:",
+   "alts": [
+    "Vou à praia",
+    "Não vou à praia",
+    "Não faz sol",
+    "Nada se conclui"
+   ],
+   "ans": "A",
+   "exp": "Antecedente V com condicional V obriga o consequente V (modus ponens)."
+  },
+  {
+   "q": "Qual forma é válida?",
+   "alts": [
+    "p → q; ~q ⊢ ~p",
+    "p → q; q ⊢ p",
+    "p → q; ~p ⊢ ~q",
+    "p → q ⊢ q → p"
+   ],
+   "ans": "A",
+   "exp": "É o modus tollens. As demais são falácias ou a recíproca."
+  },
+  {
+   "q": "“Se estudo, passo. Passei. Logo, estudei.” Esse argumento é:",
+   "alts": [
+    "Válido, por modus ponens",
+    "Válido, por modus tollens",
+    "Inválido, por negação do antecedente",
+    "Inválido, por afirmação do consequente"
+   ],
+   "ans": "D",
+   "exp": "Afirmou-se o consequente (passei) para concluir o antecedente: forma inválida."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Considere as premissas: “Se Paulo é analista, então ele fez concurso”; “Se Paulo fez concurso, então ele estudou lógica”; “Paulo não estudou lógica”. Admitindo-as verdadeiras, conclui-se que:",
+   "alts": [
+    "Paulo é analista e fez concurso.",
+    "Paulo fez concurso, mas não é analista.",
+    "Paulo não é analista e não fez concurso.",
+    "Paulo é analista, mas não fez concurso.",
+    "Paulo estudou lógica."
+   ],
+   "ans": "C",
+   "exp": "Estudou lógica = F. Pela 2ª premissa, fez concurso = F. Pela 1ª, é analista = F."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale o argumento INVÁLIDO:",
+   "alts": [
+    "Se chove, levo guarda-chuva. Choveu. Logo, levei guarda-chuva.",
+    "Se chove, levo guarda-chuva. Não levei. Logo, não choveu.",
+    "Chove ou faz frio. Não chove. Logo, faz frio.",
+    "Se chove, levo guarda-chuva. Não choveu. Logo, não levei guarda-chuva.",
+    "Se chove, a rua molha. Se a rua molha, o trânsito para. Logo, se chove, o trânsito para."
+   ],
+   "ans": "D",
+   "exp": "D é negação do antecedente: com chuva F e guarda-chuva V, premissas ficam V e a conclusão F. As demais são modus ponens, modus tollens, silogismo disjuntivo e silogismo hipotético."
+  },
+  {
+   "tipo": "me",
+   "q": "Das premissas “Todo auditor é contador” e “Algum contador é advogado”, pode-se concluir corretamente que:",
+   "alts": [
+    "Algum auditor é advogado.",
+    "Todo advogado é auditor.",
+    "Nenhum auditor é advogado.",
+    "Algum contador é advogado.",
+    "Todo contador é auditor."
+   ],
+   "ans": "D",
+   "exp": "Só a própria premissa é garantida. Os advogados podem estar entre os contadores que não são auditores, por isso A não é necessária; B, C e E também não decorrem."
+  },
+  {
+   "tipo": "me",
+   "q": "Premissas: “Se Bia viaja, Caio fica no escritório” e “Se Caio fica no escritório, Davi não sai”. Sabe-se que Davi saiu. Logo:",
+   "alts": [
+    "Bia viajou e Caio ficou.",
+    "Bia não viajou e Caio não ficou no escritório.",
+    "Bia viajou e Caio não ficou.",
+    "Caio ficou no escritório.",
+    "Nada se pode concluir sobre Bia."
+   ],
+   "ans": "B",
+   "exp": "Davi não sai = F. Pela 2ª, Caio fica = F. Pela 1ª, Bia viaja = F."
+  },
+  {
+   "tipo": "me",
+   "q": "Um argumento tem premissas falsas e conclusão verdadeira. Sobre ele, é correto afirmar que:",
+   "alts": [
+    "É necessariamente válido.",
+    "É necessariamente inválido.",
+    "Pode ser válido ou inválido; isso depende da sua forma.",
+    "É uma tautologia.",
+    "É uma contradição."
+   ],
+   "ans": "C",
+   "exp": "A única combinação proibida num argumento válido é premissas V com conclusão F. Com premissas falsas, tanto faz: a validade depende da forma."
+  },
+  {
+   "tipo": "me",
+   "q": "Premissas: “Ou Marta é perita, ou Marta é escrivã” (disjunção exclusiva) e “Marta é perita”. Conclui-se que:",
+   "alts": [
+    "Marta é escrivã.",
+    "Marta não é escrivã.",
+    "Marta é perita e escrivã.",
+    "Marta não é perita.",
+    "Nada se conclui sobre ser escrivã."
+   ],
+   "ans": "B",
+   "exp": "Na disjunção exclusiva, exatamente um lado é verdadeiro. Se é perita, não é escrivã."
+  },
+  {
+   "tipo": "ce",
+   "q": "O argumento “Se o processo foi arquivado, as partes foram intimadas. As partes foram intimadas. Logo, o processo foi arquivado” é válido.",
+   "ans": "E",
+   "exp": "Afirmação do consequente. Com processo não arquivado e partes intimadas, as premissas ficam verdadeiras e a conclusão falsa."
+  },
+  {
+   "tipo": "ce",
+   "q": "O argumento “Se a meta foi atingida, todos receberão bônus. Nem todos receberão bônus. Logo, a meta não foi atingida” é válido.",
+   "ans": "C",
+   "exp": "Modus tollens: negou-se o consequente (nem todos receberão bônus), logo nega-se o antecedente."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Quando um argumento é válido?",
+   "b": "Quando é impossível ter todas as premissas verdadeiras e a conclusão falsa."
+  },
+  {
+   "f": "Validade depende de quê?",
+   "b": "Da forma do argumento, não do conteúdo das frases."
+  },
+  {
+   "f": "Como funciona o método da conclusão falsa?",
+   "b": "Supõe a conclusão F e tenta deixar as premissas V. Conseguiu: inválido. Contradição: válido."
+  },
+  {
+   "f": "Modus tollens?",
+   "b": "p → q; ~q; logo, ~p. Forma válida."
+  },
+  {
+   "f": "Afirmação do consequente?",
+   "b": "p → q; q; logo, p. Forma inválida (falácia)."
+  },
+  {
+   "f": "Negação do antecedente?",
+   "b": "p → q; ~p; logo, ~q. Forma inválida (falácia)."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Direção Concursos – Como verificar se um argumento é válido?",
+   "url": "https://www.direcaoconcursos.com.br/artigos/como-verificar-validade-argumento"
+  },
+  {
+   "titulo": "Estratégia Concursos – Silogismos",
+   "url": "https://www.estrategiaconcursos.com.br/blog/silogismos/amp/"
+  },
+  {
+   "titulo": "Gran Cursos Online – Raciocínio lógico: o que é, tipos e exercícios comentados",
+   "url": "https://blog.grancursosonline.com.br/raciocinio-logico/"
+  },
+  {
+   "titulo": "Gran Questões – Questões de concurso sobre sofismas e falácias",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/raciocinio-logico-sofismas-falacias-411101"
+  },
+  {
+   "titulo": "eduCAPES – Guia de Raciocínio Lógico com Questões Resolvidas",
+   "url": "https://educapes.capes.gov.br/bitstream/capes/918554/3/PRODUTO%20EDUCACIONAL%20GUIA%20DE%20RACIOC%c3%8dNIO%20L%c3%93GICO%20COM%20QUEST%c3%95ES%20RESOLVIDAS.pdf"
+  }
+ ]
+}
