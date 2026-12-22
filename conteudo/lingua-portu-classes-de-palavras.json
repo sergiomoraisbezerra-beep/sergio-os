@@ -1,0 +1,428 @@
+{
+ "nome": "Classes de palavras",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-classes-de-palavras",
+ "atualizado": "2026-12-22",
+ "autor": "Claude",
+ "objetivos": [
+  "Reconhecer as dez classes e separar variáveis de invariáveis",
+  "Classificar a palavra pela função que ela tem na frase",
+  "Resolver os casos de “que”, “se”, “meio”, “bastante” e “mesmo”"
+ ],
+ "preTeste": {
+  "q": "Em “O *não* dele me magoou mais do que qualquer grito”, a palavra destacada é:",
+  "alts": [
+   "advérbio de negação",
+   "conjunção",
+   "substantivo",
+   "interjeição",
+   "pronome indefinido"
+  ],
+  "ans": "C",
+  "exp": "O artigo “o” transformou o advérbio “não” em substantivo. É a derivação imprópria: a palavra muda de classe sem mudar de forma."
+ },
+ "abertura": "Classes de palavras é a base de quase toda a gramática. Concordância, regência, crase e colocação pronominal só fazem sentido quando você sabe se a palavra é substantivo, pronome ou advérbio. Por isso a banca raramente pergunta “qual é a classe?” de forma solta: ela pergunta dentro de uma frase do texto, e a resposta depende do contexto.\n\nNesta aula vamos ver as dez classes e a divisão entre variáveis e invariáveis, a ideia central de que a classe depende do uso, a diferença entre adjetivo e advérbio (com os casos de *meio*, *bastante* e *mesmo*), as várias caras do *que* e do *se* e, por fim, preposição e conjunção, que a banca adora confundir.",
+ "topicos": [
+  {
+   "h": "As dez classes: variáveis e invariáveis",
+   "curto": "As dez",
+   "conceito": "A gramática tradicional reconhece **dez classes**. Seis delas mudam de forma (gênero, número, grau, pessoa, tempo) e por isso se chamam **variáveis**: substantivo, artigo, adjetivo, numeral, pronome e verbo. As outras quatro não mudam: advérbio, preposição, conjunção e interjeição são **invariáveis**.\n\nUm jeito de guardar: as variáveis giram em torno do nome (substantivo) e do verbo. O artigo, o adjetivo, o numeral e o pronome acompanham ou substituem o substantivo e, por isso, concordam com ele. Já o advérbio modifica o verbo, o adjetivo ou outro advérbio, e não tem com quem concordar.\n\n==Saber se a classe varia é o que resolve as questões de concordância==: se a palavra é advérbio, ela fica parada no singular masculino, não importa o que esteja ao lado.",
+   "exemplos": [
+    {
+     "f": "As **duas** **novas** servidoras **chegaram** cedo.",
+     "nota": "Numeral, adjetivo e verbo variam e concordam com “servidoras”."
+    },
+    {
+     "f": "Elas chegaram **muito** cedo **e** saíram **logo**.",
+     "nota": "“Muito” e “logo” são advérbios; “e” é conjunção. Nenhum deles varia."
+    },
+    {
+     "f": "**Ufa!** Acabou a prova.",
+     "nota": "Interjeição: expressa emoção e vale por uma frase inteira."
+    }
+   ],
+   "naProva": "A Vunesp e a FCC pedem para identificar “a palavra que pertence à mesma classe” de outra destacada no texto. Não vá pelo significado: veja **o que a palavra faz na frase** (acompanha nome? modifica verbo? liga orações?). Quem decora listas de palavras erra, porque a mesma palavra muda de classe."
+  },
+  {
+   "h": "A classe depende do uso",
+   "curto": "Contexto",
+   "conceito": "Esta é a ideia mais importante da aula: ==a classe de uma palavra é definida pelo papel que ela exerce na frase==, e não pelo dicionário. “Jovem” pode ser adjetivo (“o professor **jovem**”) ou substantivo (“o **jovem** chegou”).\n\nQuando uma palavra muda de classe sem mudar de forma, temos a **derivação imprópria**. O caso mais comum é a **substantivação**: basta colocar um artigo (ou um determinante) antes, e verbo, adjetivo ou advérbio passam a funcionar como substantivo. Por isso “o *cantar* dos pássaros”, “o *azul* do céu” e “um *sim* sincero”.\n\nCuidado: artigo antes não garante que a palavra seguinte seja substantivo. Em “o **novo** diretor”, o artigo está acompanhando *diretor*, e *novo* continua adjetivo. Procure o núcleo.",
+   "exemplos": [
+    {
+     "f": "O **viajar** me ensinou paciência.",
+     "nota": "Verbo substantivado pelo artigo “o”. Funciona como sujeito."
+    },
+    {
+     "f": "Ele respondeu com um **talvez** desanimado.",
+     "nota": "Advérbio virou substantivo: tem artigo e até adjetivo (“desanimado”)."
+    },
+    {
+     "f": "Em “o velho prédio”, a palavra *velho* é substantivo porque vem depois do artigo.",
+     "nota": "Errado: o núcleo é “prédio”; “velho” é adjetivo que o caracteriza.",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe cobra isso em itens do tipo “o vocábulo X, empregado como substantivo, poderia ser substituído por...”. A FGV gosta de perguntar qual palavra **mudou de classe** no texto. Procure artigo, pronome ou adjetivo ligado a uma palavra que normalmente seria verbo ou advérbio: aí está a substantivação."
+  },
+  {
+   "h": "Adjetivo ou advérbio? (meio, bastante, mesmo)",
+   "curto": "Adj × adv",
+   "conceito": "O **adjetivo** caracteriza o substantivo e concorda com ele. O **advérbio** modifica verbo, adjetivo ou outro advérbio e **não varia**. Algumas palavras podem ser as duas coisas, e é aí que mora a pegadinha.\n\nO teste é perguntar: essa palavra está ligada a um **substantivo** ou a um **adjetivo/verbo**? ==Se estiver ligada a substantivo, varia; se estiver intensificando adjetivo, verbo ou advérbio, fica invariável==.\n\n- **Meio**: “meia garrafa” (numeral, metade) × “ela está **meio** cansada” (advérbio, = um pouco)\n- **Bastante**: “**bastantes** provas” (= muitas) × “elas estudaram **bastante**” (= muito)\n- **Mesmo**: “elas **mesmas** fizeram” (= próprias, varia) × “fizeram **mesmo**” (= de fato, não varia)",
+   "exemplos": [
+    {
+     "f": "A candidata ficou **meio** nervosa antes da prova.",
+     "nota": "Advérbio (= um pouco) ligado ao adjetivo “nervosa”. Não varia.",
+     "ok": true
+    },
+    {
+     "f": "A candidata ficou meia nervosa antes da prova.",
+     "nota": "Errado: “meio” aqui é advérbio e não concorda.",
+     "ok": false
+    },
+    {
+     "f": "Havia **bastantes** dúvidas sobre o edital.",
+     "nota": "Pronome indefinido (= muitas) ligado ao substantivo “dúvidas”. Varia.",
+     "ok": true
+    },
+    {
+     "f": "As servidoras **mesmas** conferiram os dados.",
+     "nota": "“Mesmas” = próprias, reforça o substantivo e concorda com ele."
+    }
+   ],
+   "naProva": "Troque a palavra por **muito/muitos**. Se couber “muitos” ou “muitas”, ela varia (“bastantes dúvidas” → “muitas dúvidas”). Se só couber “muito”, é advérbio e fica invariável (“estudaram bastante” → “estudaram muito”). Esse teste resolve a maioria das questões de *bastante* e *meio*."
+  },
+  {
+   "h": "As muitas caras do “que” e do “se”",
+   "curto": "Que e se",
+   "conceito": "O **que** é campeão de questões porque pode ser várias classes. As mais cobradas são: **pronome relativo** (retoma um nome e dá para trocar por *o qual*), **conjunção integrante** (abre oração que completa um verbo; a oração inteira pode ser trocada por *isso*) e **conjunção** com outros valores (causa, comparação, consequência). Também aparece como advérbio de intensidade (“**Que** lindo!”), substantivo (“um **quê** de mistério”, com acento) e interjeição (“**Quê!**”).\n\nO **se** também tem várias funções. Como **conjunção**, pode ser condicional (= caso) ou integrante (“Não sei **se** vou”). Como **pronome**, pode ser apassivador (“Vendem-**se** casas”), índice de indeterminação do sujeito (“Precisa-**se** de técnicos”) ou reflexivo (“Ele **se** cortou”).\n\n==O método é sempre substituir==: *o qual* para o relativo, *isso* para a integrante, *caso* para o *se* condicional.",
+   "exemplos": [
+    {
+     "f": "O processo **que** chegou ontem está incompleto.",
+     "nota": "Pronome relativo: “o processo **o qual** chegou”. Retoma “processo”."
+    },
+    {
+     "f": "Informaram **que** a prova foi adiada.",
+     "nota": "Conjunção integrante: “Informaram **isso**”. A oração é objeto direto."
+    },
+    {
+     "f": "**Se** chover, a cerimônia será transferida.",
+     "nota": "Conjunção condicional: “**Caso** chova...”."
+    },
+    {
+     "f": "Em “Aluga-se sala comercial”, o *se* é conjunção condicional.",
+     "nota": "Errado: é pronome apassivador (= sala comercial é alugada).",
+     "ok": false
+    }
+   ],
+   "naProva": "A FGV e o Cebraspe pedem “o vocábulo *que* tem a mesma classificação em...”. Faça o teste em cada alternativa: se cabe *o qual / a qual*, é relativo; se a oração vira *isso*, é integrante. Atenção ao *que* depois de substantivo: nem sempre é relativo. Em “a notícia **de que** ele passou”, é integrante (completa o nome “notícia”)."
+  },
+  {
+   "h": "Preposição e conjunção",
+   "curto": "Conectivos",
+   "conceito": "As duas são **conectivos**, mas ligam coisas diferentes. A **preposição** liga palavras, criando dependência entre elas (“livro **de** Direito”, “assisti **ao** jogo”). A **conjunção** liga orações, ou termos de mesma função (“estudou **mas** não passou”).\n\nAs preposições **essenciais** só funcionam como preposição: *a, ante, após, até, com, contra, de, desde, em, entre, para, perante, por, sem, sob, sobre, trás*. As **acidentais** são palavras de outras classes usadas como preposição: *conforme, durante, mediante, segundo, exceto, salvo*.\n\nA palavra **a** merece atenção: pode ser **artigo** (“**a** prova”), **preposição** (“vou **a** Brasília”) ou **pronome** (“eu **a** vi”). ==Para separar, veja o que vem depois==: antes de substantivo feminino, artigo; exigida por verbo ou nome, preposição; no lugar de um substantivo, pronome.",
+   "exemplos": [
+    {
+     "f": "Saiu cedo, **porque** tinha prova.",
+     "nota": "Conjunção: liga duas orações com ideia de causa."
+    },
+    {
+     "f": "Todos foram aprovados, **exceto** Paulo.",
+     "nota": "Preposição acidental (= menos). Liga termos, não orações."
+    },
+    {
+     "f": "Entreguei **a** ficha e depois **a** conferi.",
+     "nota": "O primeiro “a” é artigo (acompanha “ficha”); o segundo é pronome (substitui “ficha”)."
+    }
+   ],
+   "naProva": "Conjunções caem muito pelo **valor semântico**: a banca pede para trocar *porém* por *entretanto* (ok, ambas adversativas) ou por *portanto* (errado, conclusiva). Antes de aceitar a troca, confirme que o sentido (oposição, causa, conclusão, condição) continua o mesmo."
+  }
+ ],
+ "esquema": [
+  [
+   "Classe",
+   "O que faz",
+   "Exemplo"
+  ],
+  [
+   "Substantivo",
+   "Nomeia seres; núcleo do nome",
+   "o **edital**, o **cantar**"
+  ],
+  [
+   "Artigo",
+   "Determina o substantivo",
+   "**o**, **uma**"
+  ],
+  [
+   "Adjetivo",
+   "Caracteriza o substantivo; varia",
+   "prova **difícil**"
+  ],
+  [
+   "Numeral",
+   "Indica quantidade ou ordem",
+   "**três**, **segundo**, **meia** hora"
+  ],
+  [
+   "Pronome",
+   "Substitui ou acompanha o nome",
+   "**ela**, **bastantes** dúvidas, **o qual**"
+  ],
+  [
+   "Verbo",
+   "Ação, estado ou fenômeno; varia em tempo e pessoa",
+   "**estudamos**"
+  ],
+  [
+   "Advérbio",
+   "Modifica verbo, adjetivo ou advérbio; invariável",
+   "**meio** cansada, estudou **bastante**"
+  ],
+  [
+   "Preposição",
+   "Liga palavras",
+   "**de**, **sem**, **exceto**"
+  ],
+  [
+   "Conjunção",
+   "Liga orações",
+   "**mas**, **porque**, **que** (integrante)"
+  ],
+  [
+   "Interjeição",
+   "Expressa emoção",
+   "**Ufa!**, **Ai!**"
+  ]
+ ],
+ "pegadinhas": [
+  "Classificar pela aparência: a classe depende do **uso** na frase",
+  "Achar que artigo antes sempre indica que a palavra seguinte é substantivo (“o **novo** diretor”)",
+  "Flexionar advérbio: “meio cansada” e “estudaram bastante” não variam",
+  "Tomar todo *que* depois de substantivo como relativo: “a notícia **de que**...” é integrante",
+  "Trocar conjunções de valores diferentes (*porém* por *portanto*)"
+ ],
+ "pontos": [
+  "São dez classes: seis variáveis e quatro invariáveis",
+  "A função na frase define a classe",
+  "Artigo antes de verbo, adjetivo ou advérbio pode substantivá-lo",
+  "Ligado a substantivo varia; intensificando adjetivo ou verbo, não varia",
+  "*Que* relativo troca por *o qual*; integrante troca por *isso*",
+  "Preposição liga palavras; conjunção liga orações"
+ ],
+ "exemplos": [
+  {
+   "t": "Classifique *bastante* em: (1) “Os técnicos trabalharam bastante.” (2) “Houve bastantes reclamações.”",
+   "exp": "Teste com *muito*: (1) “trabalharam **muito**” → **advérbio**, invariável. (2) “houve **muitas** reclamações” → **pronome indefinido**, concorda com “reclamações”."
+  },
+  {
+   "t": "Explique a classe de *amanhã* em “O amanhã a Deus pertence” e em “Volto amanhã”.",
+   "exp": "Na primeira, o artigo “o” substantivou a palavra (derivação imprópria): **substantivo**, núcleo do sujeito. Na segunda, ela indica circunstância de tempo do verbo “volto”: **advérbio**."
+  },
+  {
+   "t": "Na frase “É preciso que todos tragam o documento que receberam”, classifique os dois *que*.",
+   "exp": "O primeiro inicia a oração que é sujeito de “é preciso” (“É preciso **isso**”): **conjunção integrante**. O segundo retoma “documento” (“o documento **o qual** receberam”): **pronome relativo**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Qual destas classes é invariável?",
+   "alts": [
+    "Pronome",
+    "Numeral",
+    "Preposição",
+    "Artigo"
+   ],
+   "ans": "C",
+   "exp": "As invariáveis são advérbio, preposição, conjunção e interjeição. Pronome, numeral e artigo variam."
+  },
+  {
+   "q": "Em “Ele perdeu o *cantar* animado de antes”, a palavra destacada é:",
+   "alts": [
+    "verbo",
+    "substantivo",
+    "adjetivo",
+    "advérbio"
+   ],
+   "ans": "B",
+   "exp": "O artigo “o” e o adjetivo “animado” mostram que o verbo foi substantivado."
+  },
+  {
+   "q": "Em “O *velho* computador travou”, a palavra destacada é:",
+   "alts": [
+    "substantivo, porque vem depois do artigo",
+    "advérbio de modo",
+    "pronome",
+    "adjetivo"
+   ],
+   "ans": "D",
+   "exp": "O núcleo é “computador”; “velho” o caracteriza. Artigo antes não basta para substantivar."
+  },
+  {
+   "q": "Assinale a frase correta:",
+   "alts": [
+    "Elas ficaram meias preocupadas.",
+    "As alunas estudaram bastante.",
+    "As alunas estudaram bastantes.",
+    "Era meio-dia e meio."
+   ],
+   "ans": "B",
+   "exp": "“Bastante” modifica o verbo (= muito) e fica invariável. O certo seria “meio preocupadas” e “meio-dia e meia” (meia hora)."
+  },
+  {
+   "q": "Em “Soube *que* você foi aprovado”, o *que* é:",
+   "alts": [
+    "pronome relativo",
+    "conjunção integrante",
+    "advérbio de intensidade",
+    "preposição"
+   ],
+   "ans": "B",
+   "exp": "“Soube **isso**”: a oração completa o verbo, logo é conjunção integrante."
+  },
+  {
+   "q": "Em “Todos assinaram, *exceto* o diretor”, a palavra destacada é:",
+   "alts": [
+    "conjunção adversativa",
+    "advérbio",
+    "preposição acidental",
+    "adjetivo"
+   ],
+   "ans": "C",
+   "exp": "“Exceto” liga termos com o sentido de “menos”: preposição acidental."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Leia: “O *sim* da diretoria chegou tarde, mas os servidores receberam a notícia com *bastante* alegria.” As palavras destacadas são, respectivamente:",
+   "alts": [
+    "advérbio e advérbio",
+    "substantivo e pronome indefinido",
+    "substantivo e advérbio",
+    "advérbio e adjetivo",
+    "interjeição e pronome indefinido"
+   ],
+   "ans": "B",
+   "exp": "“O sim” é advérbio substantivado pelo artigo. “Bastante alegria” = muita alegria: pronome indefinido ligado ao substantivo (no plural, seria “bastantes alegrias”)."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que o *que* é pronome relativo:",
+   "alts": [
+    "Espero que o resultado saia hoje.",
+    "Que dia difícil!",
+    "O servidor que atendeu o público foi elogiado.",
+    "Estudou tanto que passou em primeiro lugar.",
+    "É necessário que todos compareçam."
+   ],
+   "ans": "C",
+   "exp": "“O servidor **o qual** atendeu” retoma “servidor”: relativo. A e E são integrantes; B é advérbio de intensidade; D é conjunção consecutiva."
+  },
+  {
+   "tipo": "me",
+   "q": "Em qual frase a palavra destacada é advérbio?",
+   "alts": [
+    "Comprei *meia* dúzia de canetas.",
+    "Os candidatos *mesmos* reclamaram.",
+    "Havia *bastantes* fiscais na sala.",
+    "A porta estava *meio* aberta.",
+    "*Muitos* candidatos faltaram."
+   ],
+   "ans": "D",
+   "exp": "“Meio aberta” = um pouco aberta: advérbio modificando adjetivo. As demais estão ligadas a substantivos e variam."
+  },
+  {
+   "tipo": "me",
+   "q": "No trecho “*Durante* a sessão, o juiz pediu silêncio, *pois* havia muito barulho”, as palavras destacadas são, respectivamente:",
+   "alts": [
+    "advérbio e preposição",
+    "preposição e conjunção",
+    "conjunção e conjunção",
+    "preposição e advérbio",
+    "conjunção e preposição"
+   ],
+   "ans": "B",
+   "exp": "“Durante” é preposição acidental (liga “a sessão”). “Pois” liga duas orações com valor de explicação/causa: conjunção."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que ocorre derivação imprópria:",
+   "alts": [
+    "O infeliz caiu da escada.",
+    "Ela é muito infeliz.",
+    "O dia foi infeliz.",
+    "Estava infeliz com o resultado.",
+    "Tornou-se infeliz depois da mudança."
+   ],
+   "ans": "A",
+   "exp": "Em A, o adjetivo “infeliz” é núcleo do sujeito, acompanhado de artigo: virou substantivo. Nas demais é adjetivo predicativo."
+  },
+  {
+   "tipo": "me",
+   "q": "Em “Eles se esforçaram bastante e se esforçariam mais se houvesse tempo”, o *se* que aparece antes de “houvesse” é:",
+   "alts": [
+    "pronome reflexivo",
+    "pronome apassivador",
+    "conjunção integrante",
+    "conjunção condicional",
+    "índice de indeterminação do sujeito"
+   ],
+   "ans": "D",
+   "exp": "“**Caso** houvesse tempo”: conjunção condicional. Os dois primeiros *se* são pronomes do verbo pronominal “esforçar-se”."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase “As funcionárias ficaram meio desconfiadas com o aviso”, a forma “meio” deveria ser flexionada para “meias”, a fim de concordar com “funcionárias”.",
+   "ans": "E",
+   "exp": "“Meio” significa “um pouco” e modifica o adjetivo “desconfiadas”: é advérbio, portanto invariável."
+  },
+  {
+   "tipo": "ce",
+   "q": "No período “O relatório indicou que os prazos foram cumpridos”, o vocábulo “que” introduz oração que funciona como complemento de “indicou”, podendo a oração ser substituída por “isso”.",
+   "ans": "C",
+   "exp": "“O relatório indicou **isso**”: conjunção integrante, que abre oração subordinada substantiva objetiva direta."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Quais são as classes invariáveis?",
+   "b": "Advérbio, preposição, conjunção e interjeição."
+  },
+  {
+   "f": "O que é derivação imprópria?",
+   "b": "Mudança de classe sem mudança de forma, como em “o **jantar**” (verbo → substantivo)."
+  },
+  {
+   "f": "Como saber se *bastante* varia?",
+   "b": "Troque por *muito*: se couber “muitos/muitas”, varia (pronome); se só couber “muito”, é advérbio e não varia."
+  },
+  {
+   "f": "Como distinguir *que* relativo de integrante?",
+   "b": "Relativo troca por *o qual* e retoma um nome; integrante: a oração toda troca por *isso*."
+  },
+  {
+   "f": "Qual a diferença entre preposição e conjunção?",
+   "b": "Preposição liga palavras; conjunção liga orações (ou termos de mesma função)."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Gran Cursos – Classes de palavras: resumo completo para concursos",
+   "url": "https://blog.grancursosonline.com.br/classes-de-palavras-resumo-completo-para-concursos/"
+  },
+  {
+   "titulo": "Nova Concursos – Classes de palavras: resumo para concursos",
+   "url": "https://www.novaconcursos.com.br/portal/teoria/classes-de-palavras"
+  },
+  {
+   "titulo": "Gran Cursos – Cuidado com a morfologia! (Elias Santana)",
+   "url": "https://blog.grancursosonline.com.br/cuidado-com-a-morfologia-por-elias-santana/"
+  },
+  {
+   "titulo": "Gran Cursos – Derivação imprópria ou substantivação",
+   "url": "https://blog.grancursosonline.com.br/derivacao-impropria-ou-substantivacao/"
+  }
+ ],
+ "videos": []
+}

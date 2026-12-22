@@ -1,0 +1,411 @@
+{
+ "nome": "Navegadores e busca",
+ "materia": "informatica",
+ "nivel": "medio",
+ "id": "informatica-navegadores-e-busca",
+ "atualizado": "2026-12-22",
+ "autor": "Claude",
+ "objetivos": [
+  "Diferenciar navegador, buscador, histórico, cookies e cache",
+  "Saber o que a navegação anônima protege e o que ela não protege",
+  "Usar os atalhos e os operadores de busca mais cobrados"
+ ],
+ "preTeste": {
+  "q": "Um servidor abriu uma janela anônima no Google Chrome para acessar um site. Assinale a afirmação correta:",
+  "alts": [
+   "O endereço IP do servidor fica oculto para o site visitado.",
+   "O provedor de internet não consegue saber quais sites foram acessados.",
+   "Os arquivos baixados nessa janela são apagados ao fechá-la.",
+   "O histórico dessa navegação não é salvo no computador.",
+   "A janela anônima impede a instalação de qualquer malware."
+  ],
+  "ans": "D",
+  "exp": "A navegação anônima só evita que histórico, cookies e dados de formulário fiquem gravados no computador. Ela não esconde o IP, não esconde a navegação do provedor ou da empresa, não apaga downloads e não é antivírus."
+ },
+ "abertura": "Navegadores estão em praticamente todo edital de informática, do nível médio ao superior. As questões não são difíceis, mas são traiçoeiras: trocam um atalho de um navegador pelo de outro, exageram o que a navegação anônima faz ou confundem cookies com cache. O Cebraspe gosta de itens com palavras absolutas, e FGV, FCC e Vunesp perguntam “qual atalho faz tal coisa”.\n\nNesta aula vamos separar navegador de buscador, entender os dados que o navegador guarda, ver de verdade o que a janela anônima faz, revisar os atalhos que mais caem e, por fim, aprender os operadores de pesquisa do Google.",
+ "topicos": [
+  {
+   "h": "Navegador, buscador e endereço",
+   "curto": "Conceitos",
+   "conceito": "O **navegador** (browser) é o **programa** instalado no computador ou no celular que busca as páginas na internet e as exibe: Google Chrome, Microsoft Edge, Mozilla Firefox, Safari, Opera. O **buscador** (motor de busca) é um **serviço**, um site, que encontra páginas: Google, Bing, DuckDuckGo. ==Chrome é navegador; Google é buscador==, embora sejam da mesma empresa.\n\nO Edge atual é baseado no projeto **Chromium**, o mesmo do Chrome, e substituiu o **Internet Explorer**, que foi descontinuado em 2022. O Firefox usa outro motor, o Gecko, e o Safari usa o WebKit.\n\nNa barra de endereços fica a **URL**, que indica o protocolo, o domínio e o caminho da página (como *https://www.gov.br/pagina*). O **HTTPS** é a versão do HTTP com criptografia: os dados viajam protegidos entre você e o site.",
+   "exemplos": [
+    {
+     "f": "“O Google Chrome é um motor de busca desenvolvido pelo Google.”",
+     "nota": "Errado: Chrome é navegador. O motor de busca é o Google Pesquisa.",
+     "ok": false
+    },
+    {
+     "f": "“O Microsoft Edge é o navegador que substituiu o Internet Explorer no Windows.”",
+     "nota": "Certo. O IE foi aposentado e o Edge passou a ser o padrão.",
+     "ok": true
+    },
+    {
+     "f": "“Se o site exibe o cadeado do HTTPS, ele é necessariamente legítimo.”",
+     "nota": "Errado: o cadeado indica conexão criptografada, não que o site seja confiável. Sites de golpe também usam HTTPS.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca cobra a confusão entre programa e serviço (navegador × buscador) e o exagero sobre o **cadeado**. HTTPS garante sigilo no caminho, não a honestidade de quem está do outro lado. Desconfie de itens que dizem que o cadeado “garante” segurança total."
+  },
+  {
+   "h": "Histórico, cookies, cache e favoritos",
+   "curto": "Dados salvos",
+   "conceito": "O navegador guarda quatro tipos de informação que as bancas adoram misturar. O **histórico** é a lista das páginas visitadas, com data e hora. Os **favoritos** são os endereços que **você** escolheu guardar.\n\nOs **cookies** são pequenos arquivos de texto que o **site** grava no seu navegador para lembrar de você: login, preferências, itens do carrinho, e também rastreamento de anúncios. O **cache** guarda **cópias de partes das páginas** (imagens, scripts) para que elas carreguem mais rápido na próxima visita.\n\n==Cookies guardam informações sobre você; cache guarda pedaços do site; histórico guarda por onde você passou==. Para apagar tudo isso, o atalho comum aos principais navegadores é **Ctrl+Shift+Delete**.",
+   "exemplos": [
+    {
+     "f": "Você entra numa loja virtual, fecha o navegador e, ao voltar, o carrinho continua com os produtos.",
+     "nota": "Obra dos **cookies**, que lembram a sua sessão."
+    },
+    {
+     "f": "Um site foi atualizado, mas você continua vendo a versão antiga.",
+     "nota": "Provável **cache**. Recarregar ignorando o cache (Ctrl+F5) ou limpá-lo resolve."
+    },
+    {
+     "f": "“Cache é o arquivo em que o site armazena as preferências e o login do usuário.”",
+     "nota": "Errado: essa é a definição de **cookie**.",
+     "ok": false
+    }
+   ],
+   "naProva": "Quando o enunciado falar em **identificar o usuário**, manter login ou rastrear preferências, a resposta é **cookie**. Quando falar em **acelerar o carregamento** com cópias locais, é **cache**. A FCC e a Vunesp costumam colocar os dois lado a lado nas alternativas."
+  },
+  {
+   "h": "Navegação anônima: o que faz e o que não faz",
+   "curto": "Anônima",
+   "conceito": "Cada navegador tem seu nome: **janela anônima** no Chrome, **InPrivate** no Edge e **janela privativa** no Firefox. Ao fechar essa janela, o navegador **não guarda** o histórico, os cookies, os dados de formulário e as senhas digitadas naquela sessão.\n\n==A navegação anônima protege só o próprio computador, não a sua identidade na rede==. O site visitado continua vendo o seu **endereço IP**; o **provedor** de internet, a empresa ou a escola (administrador da rede) continuam podendo registrar o que você acessou.\n\nE dois detalhes que sempre caem: os **arquivos baixados** e os **favoritos** criados durante a sessão anônima **continuam** no computador depois que você fecha a janela. Para esconder o IP de verdade, seria preciso outra ferramenta, como VPN ou proxy.",
+   "exemplos": [
+    {
+     "f": "“A navegação privativa do Firefox oculta o endereço IP do usuário.”",
+     "nota": "Errado: o IP continua visível para os sites e para a rede.",
+     "ok": false
+    },
+    {
+     "f": "“Um PDF baixado numa janela InPrivate é excluído quando a janela é fechada.”",
+     "nota": "Errado: downloads permanecem na pasta de destino.",
+     "ok": false
+    },
+    {
+     "f": "“No modo anônimo do Chrome, os cookies da sessão são apagados ao fechar todas as janelas anônimas.”",
+     "nota": "Certo: é exatamente o que o modo faz.",
+     "ok": true
+    }
+   ],
+   "naProva": "Itens com **“anônimo”, “invisível”, “oculta o IP”, “ninguém consegue rastrear”** são quase sempre errados. O Cebraspe e o Quadrix exploram o próprio nome do recurso, que promete mais do que entrega. Pense: “o que fica guardado **no meu computador**?”. É só isso que muda."
+  },
+  {
+   "h": "Atalhos que mais caem",
+   "curto": "Atalhos",
+   "conceito": "A maioria dos atalhos é igual no Chrome, no Edge e no Firefox. Os principais:\n\n- **Ctrl+T**: nova aba; **Ctrl+N**: nova janela; **Ctrl+W**: fecha a aba\n- **Ctrl+Shift+T**: reabre a última aba fechada\n- **Ctrl+H**: histórico; **Ctrl+D**: adiciona aos favoritos; **Ctrl+F**: localizar na página\n- **Ctrl+L** (ou F6, ou Alt+D): seleciona a barra de endereços\n- **F5** (ou Ctrl+R): recarrega; **Ctrl+F5**: recarrega ignorando o cache\n- **F11**: tela cheia; **Ctrl+Shift+Delete**: limpar dados de navegação\n- **Ctrl+J**: downloads, no Chrome e no Edge\n\nA diferença que mais cai é a da janela privada: ==Ctrl+Shift+N no Chrome e no Edge; Ctrl+Shift+P no Firefox==. O P lembra “privativa”, o nome que o Firefox usa.",
+   "exemplos": [
+    {
+     "f": "Fechou uma aba sem querer no Edge.",
+     "nota": "**Ctrl+Shift+T** reabre a última aba fechada."
+    },
+    {
+     "f": "“No Mozilla Firefox, o atalho Ctrl+Shift+N abre uma janela privativa.”",
+     "nota": "Errado: no Firefox é **Ctrl+Shift+P**.",
+     "ok": false
+    },
+    {
+     "f": "Quer salvar a página atual nos favoritos do Chrome.",
+     "nota": "**Ctrl+D**."
+    }
+   ],
+   "naProva": "As bancas invertem o N e o P entre os navegadores e trocam letras parecidas: Ctrl+H (histórico) com Ctrl+J (downloads), Ctrl+D (favoritos) com Ctrl+F (localizar). Uma dica: o **Ctrl+Shift** costuma acrescentar algo ao atalho simples (Ctrl+T abre aba; Ctrl+Shift+T reabre a fechada)."
+  },
+  {
+   "h": "Pesquisa no Google: operadores",
+   "curto": "Busca",
+   "conceito": "Os **operadores** são símbolos e palavras que refinam a busca. Os mais cobrados:\n\n- **aspas**: busca a frase exata, na ordem (\u201cconcurso público federal\u201d)\n- **- (hífen)**: exclui um termo, colado à palavra (*jaguar -carro*)\n- **site:**: só resultados de um site ou domínio (*edital site:gov.br*)\n- **filetype:**: só arquivos de um formato (*edital filetype:pdf*)\n- **OR**: um termo ou outro, em maiúsculas (*FCC OR Vunesp*)\n- **intitle:**: a palavra precisa estar no título da página\n- **before:** e **after:**: filtram por data (*after:2025*)\n\n==Os operadores com dois-pontos vão colados ao termo, sem espaço==: *site:gov.br*, e não *site: gov.br*. O sinal de menos também vai colado à palavra que ele exclui.",
+   "exemplos": [
+    {
+     "f": "Encontrar editais em PDF apenas em sites do governo federal.",
+     "nota": "*edital filetype:pdf site:gov.br*"
+    },
+    {
+     "f": "Buscar “Mercúrio” sem resultados sobre o planeta.",
+     "nota": "*Mercúrio -planeta*"
+    },
+    {
+     "f": "“A pesquisa *filetype:pdf* retorna páginas que contêm a palavra PDF.”",
+     "nota": "Errado: retorna **arquivos** no formato PDF.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca descreve a necessidade (“apenas documentos em PDF de um órgão”) e pede a expressão. Monte por partes: o que é obrigatório, o que se exclui, de onde, em que formato. Fique atento a espaços indevidos (*site: gov.br*) e ao **OR** em minúsculas, que o Google trata como palavra comum."
+  }
+ ],
+ "esquema": [
+  [
+   "Item",
+   "O que é / faz",
+   "Exemplo"
+  ],
+  [
+   "Navegador",
+   "Programa que exibe páginas",
+   "Chrome, Edge, Firefox"
+  ],
+  [
+   "Buscador",
+   "Serviço que encontra páginas",
+   "Google, Bing"
+  ],
+  [
+   "Cookie",
+   "Dados do site sobre o usuário",
+   "login, carrinho"
+  ],
+  [
+   "Cache",
+   "Cópias locais de partes das páginas",
+   "imagens carregam mais rápido"
+  ],
+  [
+   "Janela anônima",
+   "Não grava histórico e cookies; não oculta IP",
+   "Ctrl+Shift+N (Chrome/Edge), Ctrl+Shift+P (Firefox)"
+  ],
+  [
+   "Reabrir aba",
+   "Última aba fechada",
+   "Ctrl+Shift+T"
+  ],
+  [
+   "Recarregar sem cache",
+   "Atualiza ignorando cópias locais",
+   "Ctrl+F5"
+  ],
+  [
+   "Frase exata / excluir",
+   "Aspas / hífen colado",
+   "\u201cprova objetiva\u201d -discursiva"
+  ],
+  [
+   "Site e formato",
+   "site: e filetype:, sem espaço",
+   "edital site:gov.br filetype:pdf"
+  ]
+ ],
+ "pegadinhas": [
+  "Chrome é navegador; Google é buscador",
+  "Janela anônima **não** esconde o IP nem a navegação do provedor ou da empresa",
+  "Downloads e favoritos feitos na janela anônima **permanecem**",
+  "Ctrl+Shift+P é a janela privativa do **Firefox**; no Chrome e no Edge é Ctrl+Shift+N",
+  "Cadeado do HTTPS indica criptografia, não que o site seja legítimo"
+ ],
+ "pontos": [
+  "Navegador é programa; buscador é serviço",
+  "Cookie lembra o usuário; cache acelera o carregamento",
+  "Anônima protege só o que fica gravado no computador",
+  "Ctrl+Shift+N (Chrome/Edge) e Ctrl+Shift+P (Firefox)",
+  "Ctrl+Shift+T reabre aba; Ctrl+Shift+Delete limpa dados",
+  "Aspas, hífen, site: e filetype: refinam a busca"
+ ],
+ "exemplos": [
+  {
+   "t": "Você precisa pesquisar o edital de 2026 do TRT em PDF, apenas no site oficial trt.jus.br. Que expressão usar?",
+   "exp": "*edital 2026 site:trt.jus.br filetype:pdf*. O *site:* restringe o domínio e o *filetype:* restringe o formato, ambos sem espaço depois dos dois-pontos."
+  },
+  {
+   "t": "Num computador público, você acessou seu e-mail pela janela anônima e baixou um anexo. O que fica no computador ao fechar a janela?",
+   "exp": "O **arquivo baixado** continua na pasta de downloads. Histórico, cookies e a sessão do e-mail são descartados. Por isso, em computador público, apague o anexo manualmente."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Qual das opções é um navegador, e não um buscador?",
+   "alts": [
+    "Google",
+    "Bing",
+    "Mozilla Firefox",
+    "DuckDuckGo"
+   ],
+   "ans": "C",
+   "exp": "Firefox é o programa que exibe páginas; os demais são serviços de busca."
+  },
+  {
+   "q": "O recurso que permite a um site manter o usuário logado entre visitas é:",
+   "alts": [
+    "o cache",
+    "o histórico",
+    "o cookie",
+    "o favorito"
+   ],
+   "ans": "C",
+   "exp": "Cookies guardam informações do usuário definidas pelo site, como a sessão."
+  },
+  {
+   "q": "Na navegação anônima, ao fechar a janela:",
+   "alts": [
+    "o histórico da sessão não fica salvo no computador",
+    "o IP do usuário é apagado dos registros do site",
+    "os downloads são excluídos",
+    "o provedor deixa de registrar o acesso"
+   ],
+   "ans": "A",
+   "exp": "Só os dados locais (histórico, cookies, formulários) deixam de ser guardados."
+  },
+  {
+   "q": "O atalho que abre uma janela privativa no Mozilla Firefox é:",
+   "alts": [
+    "Ctrl+Shift+N",
+    "Ctrl+Shift+P",
+    "Ctrl+Shift+T",
+    "Ctrl+N"
+   ],
+   "ans": "B",
+   "exp": "No Firefox é Ctrl+Shift+P; Ctrl+Shift+N é do Chrome e do Edge."
+  },
+  {
+   "q": "Para reabrir a última aba fechada no Chrome, usa-se:",
+   "alts": [
+    "Ctrl+Shift+Delete",
+    "Ctrl+T",
+    "Ctrl+H",
+    "Ctrl+Shift+T"
+   ],
+   "ans": "D",
+   "exp": "Ctrl+Shift+T reabre a aba; Ctrl+T abre uma nova em branco."
+  },
+  {
+   "q": "Qual pesquisa retorna somente arquivos PDF do domínio gov.br?",
+   "alts": [
+    "pdf gov.br",
+    "filetype:pdf site:gov.br",
+    "\u201cfiletype pdf\u201d gov.br",
+    "site: gov.br -pdf"
+   ],
+   "ans": "B",
+   "exp": "filetype: filtra o formato e site: filtra o domínio, sem espaço após os dois-pontos."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um técnico percebeu que uma página interna do órgão foi atualizada, mas o navegador continua exibindo a versão anterior. A ação mais adequada é:",
+   "alts": [
+    "adicionar a página aos favoritos com Ctrl+D",
+    "abrir o histórico com Ctrl+H",
+    "recarregar a página ignorando o cache, com Ctrl+F5",
+    "abrir uma nova aba com Ctrl+T",
+    "ativar a tela cheia com F11"
+   ],
+   "ans": "C",
+   "exp": "A versão antiga vem do cache. Ctrl+F5 força o navegador a buscar a página de novo no servidor."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre a navegação InPrivate do Microsoft Edge, é correto afirmar que:",
+   "alts": [
+    "impede que o empregador saiba quais sites foram visitados na rede da empresa",
+    "não mantém no computador o histórico e os cookies da sessão após o fechamento da janela",
+    "oculta o endereço IP do usuário para os sites visitados",
+    "exclui automaticamente os arquivos baixados durante a sessão",
+    "bloqueia qualquer tipo de malware presente nos sites"
+   ],
+   "ans": "B",
+   "exp": "O InPrivate só evita que dados da sessão fiquem gravados localmente. Rede, IP, downloads e proteção contra malware não mudam."
+  },
+  {
+   "tipo": "me",
+   "q": "Um usuário do Google Chrome fechou, por engano, a aba em que preenchia um formulário. Para reabri-la, ele deve usar:",
+   "alts": [
+    "Ctrl+Shift+N",
+    "Ctrl+Shift+Delete",
+    "Ctrl+N",
+    "Ctrl+W",
+    "Ctrl+Shift+T"
+   ],
+   "ans": "E",
+   "exp": "Ctrl+Shift+T reabre a última aba fechada. Ctrl+W fecha a aba; Ctrl+Shift+N abre janela anônima."
+  },
+  {
+   "tipo": "me",
+   "q": "Pequenos arquivos gravados no computador do usuário por um site, usados para lembrar preferências, manter a sessão e personalizar anúncios, são chamados de:",
+   "alts": [
+    "cookies",
+    "cache",
+    "plug-ins",
+    "favoritos",
+    "certificados digitais"
+   ],
+   "ans": "A",
+   "exp": "Essa é a definição de cookie. O cache guarda cópias de partes das páginas para acelerar o carregamento."
+  },
+  {
+   "tipo": "me",
+   "q": "Um servidor quer pesquisar no Google páginas que contenham exatamente a expressão concurso público, mas que não mencionem a palavra estágio. A pesquisa adequada é:",
+   "alts": [
+    "concurso público estágio",
+    "concurso OR público -estágio",
+    "site:concurso público -estágio",
+    "\u201cconcurso público\u201d -estágio",
+    "\u201cconcurso público\u201d estágio"
+   ],
+   "ans": "D",
+   "exp": "As aspas buscam a frase exata e o hífen colado exclui “estágio”."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa que associa corretamente o navegador ao atalho de abertura da janela de navegação privada:",
+   "alts": [
+    "Firefox – Ctrl+Shift+N",
+    "Chrome – Ctrl+Shift+P",
+    "Edge – Ctrl+Shift+N",
+    "Chrome – Ctrl+Shift+T",
+    "Firefox – Ctrl+Shift+T"
+   ],
+   "ans": "C",
+   "exp": "Chrome e Edge usam Ctrl+Shift+N; Firefox usa Ctrl+Shift+P. Ctrl+Shift+T reabre aba."
+  },
+  {
+   "tipo": "ce",
+   "q": "Ao utilizar a janela anônima do Google Chrome, o usuário passa a navegar de forma não rastreável, uma vez que o seu endereço IP fica oculto para os sites acessados e para o provedor de internet.",
+   "ans": "E",
+   "exp": "O modo anônimo não oculta o IP nem impede o registro pelo provedor, pela empresa ou pelos sites. Ele só não grava dados da sessão no computador."
+  },
+  {
+   "tipo": "ce",
+   "q": "No buscador Google, a pesquisa relatório anual filetype:pdf site:gov.br retorna arquivos em formato PDF relacionados a “relatório anual”, publicados em sites do domínio gov.br.",
+   "ans": "C",
+   "exp": "filetype: restringe o formato e site: restringe o domínio, ambos corretamente escritos sem espaço."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Diferença entre navegador e buscador?",
+   "b": "Navegador é o programa (Chrome, Edge, Firefox); buscador é o serviço que encontra páginas (Google, Bing)."
+  },
+  {
+   "f": "Cookie × cache?",
+   "b": "Cookie guarda informações sobre o usuário; cache guarda cópias de partes das páginas para carregar mais rápido."
+  },
+  {
+   "f": "O que a janela anônima NÃO faz?",
+   "b": "Não oculta o IP, não esconde a navegação do provedor ou da empresa e não apaga downloads nem favoritos."
+  },
+  {
+   "f": "Atalho da janela privada no Firefox? E no Chrome/Edge?",
+   "b": "Firefox: Ctrl+Shift+P. Chrome e Edge: Ctrl+Shift+N."
+  },
+  {
+   "f": "O que fazem site: e filetype:?",
+   "b": "site: restringe a um domínio; filetype: restringe a um formato de arquivo. Ambos sem espaço."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Gran Cursos – Navegador de internet: o que é e quais são os exemplos",
+   "url": "https://blog.grancursosonline.com.br/navegador-de-internet-o-que-e-e-quais-sao-os-exemplos/"
+  },
+  {
+   "titulo": "Gran Cursos – Pesquisa avançada no Google",
+   "url": "https://blog.grancursosonline.com.br/pesquisa-avancada-no-google/"
+  },
+  {
+   "titulo": "Google Search Central – Operadores de pesquisa",
+   "url": "https://developers.google.com/search/docs/monitor-debug/search-operators?hl=pt-br"
+  }
+ ],
+ "videos": []
+}

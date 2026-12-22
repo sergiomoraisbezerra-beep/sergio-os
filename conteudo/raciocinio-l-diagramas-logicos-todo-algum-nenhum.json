@@ -1,0 +1,414 @@
+{
+ "nome": "Diagramas lógicos (todo, algum, nenhum)",
+ "materia": "raciocinio-logico",
+ "nivel": "medio",
+ "id": "raciocinio-l-diagramas-logicos-todo-algum-nenhum",
+ "atualizado": "2026-12-22",
+ "autor": "Claude",
+ "objetivos": [
+  "Desenhar corretamente “todo”, “algum” e “nenhum”",
+  "Testar se uma conclusão vale em todos os desenhos possíveis",
+  "Negar proposições com quantificadores sem cair no “nenhum”"
+ ],
+ "preTeste": {
+  "q": "Todo servidor do órgão possui crachá. Ana não possui crachá. Logo:",
+  "alts": [
+   "Ana é servidora do órgão.",
+   "Ana pode ou não ser servidora do órgão.",
+   "Ana não é servidora do órgão.",
+   "Nenhum servidor possui crachá.",
+   "Quem possui crachá é servidor do órgão."
+  ],
+  "ans": "C",
+  "exp": "O círculo dos servidores está inteiro dentro do círculo de quem tem crachá. Quem está fora do círculo maior (Ana) não pode estar no menor."
+ },
+ "abertura": "Questões com “todo”, “algum” e “nenhum” são das mais frequentes em raciocínio lógico, porque testam se você tira conclusões apenas do que foi dito, sem completar com o que parece óbvio. A boa notícia: com um desenho de círculos simples, quase todas se resolvem em menos de um minuto.\n\nNesta aula vamos aprender a desenhar cada quantificador, entender o que cada desenho permite concluir e o que não permite, montar vários desenhos para testar a validade de uma conclusão e, por fim, negar essas frases sem cair na troca de “todo” por “nenhum”.",
+ "topicos": [
+  {
+   "h": "“Todo A é B”: um círculo dentro do outro",
+   "curto": "Todo",
+   "conceito": "“Todo A é B” significa que **não existe A fora de B**. No desenho, o círculo A fica **inteiro dentro** do círculo B. É uma relação de inclusão, como em “todo juiz é bacharel em Direito”.\n\n==A recíproca não vale==: se todo A é B, nada garante que todo B seja A. Há muitos bacharéis que não são juízes. O círculo maior pode ter muita gente fora do menor.\n\nO que vale, sim, é a leitura “de fora para dentro”: **quem não é B não é A**. Se alguém está fora do círculo grande, com certeza está fora do pequeno. É a mesma ideia da contrapositiva da condicional (se é A, então é B).",
+   "exemplos": [
+    {
+     "f": "Todo auditor é contador. Logo, quem não é contador não é auditor.",
+     "nota": "Válido: fora do círculo maior, fora do menor.",
+     "ok": true
+    },
+    {
+     "f": "Todo auditor é contador. Logo, todo contador é auditor.",
+     "nota": "Inválido: a inclusão não se inverte.",
+     "ok": false
+    },
+    {
+     "f": "Todo auditor é contador. Paulo é contador. Logo, Paulo é auditor.",
+     "nota": "Inválido: Paulo pode estar na parte do círculo maior que fica fora do menor.",
+     "ok": false
+    }
+   ],
+   "naProva": "A armadilha clássica é a terceira frase acima: a banca dá um elemento do círculo **maior** e sugere que ele está no menor. Desenhe e veja que há espaço “sobrando” no círculo B. Pertencer ao maior não diz nada sobre o menor."
+  },
+  {
+   "h": "“Algum A é B” e “Algum A não é B”",
+   "curto": "Algum",
+   "conceito": "“Algum A é B” quer dizer que **pelo menos um** elemento é A e B ao mesmo tempo. No desenho, os círculos se cruzam e você marca um **x** na interseção. Pode ser “algum”, “alguns”, “existe”, “pelo menos um”: tudo é a mesma coisa.\n\n==“Algum” significa pelo menos um, e pode ser todos==. Por isso “algum A é B” não autoriza concluir que “algum A **não** é B”. Talvez todos os A sejam B; a frase simplesmente não informa.\n\n“Algum A é B” pode ser lido ao contrário: se existe alguém que é A e B, então algum B é A. Já “algum A **não** é B” (o x fica na parte de A fora de B) **não** se inverte: não dá para concluir que algum B não é A.",
+   "exemplos": [
+    {
+     "f": "Alguns fiscais são engenheiros. Logo, alguns engenheiros são fiscais.",
+     "nota": "Válido: o x na interseção é engenheiro e fiscal ao mesmo tempo.",
+     "ok": true
+    },
+    {
+     "f": "Alguns fiscais são engenheiros. Logo, alguns fiscais não são engenheiros.",
+     "nota": "Inválido: pode ser que todos os fiscais sejam engenheiros.",
+     "ok": false
+    },
+    {
+     "f": "Algum aluno não estudou. Logo, alguém que estudou não é aluno.",
+     "nota": "Inválido: o círculo “estudou” pode estar todo dentro de “aluno”.",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe adora itens que tiram de “alguns são” a conclusão “alguns não são”. Na linguagem do dia a dia isso soa natural, mas em lógica é **inválido**. Quando vir “algum”, lembre: pelo menos um, talvez todos."
+  },
+  {
+   "h": "“Nenhum A é B”: círculos separados",
+   "curto": "Nenhum",
+   "conceito": "“Nenhum A é B” significa que A e B **não têm nenhum elemento em comum**. No desenho, os dois círculos ficam **separados**, sem se tocar.\n\nEssa frase pode ser lida nos dois sentidos: ==se nenhum A é B, então nenhum B é A==. E também equivale a “todo A é não B”: todo elemento de A está fora de B.\n\nQuando o “nenhum” aparece junto de um “todo”, ele carrega o círculo interno junto. Se nenhum médico é engenheiro e todo cirurgião é médico, o círculo dos cirurgiões está dentro do dos médicos, e por isso também está longe do dos engenheiros.",
+   "exemplos": [
+    {
+     "f": "Nenhum estagiário é concursado. Logo, nenhum concursado é estagiário.",
+     "nota": "Válido: o “nenhum” funciona nos dois sentidos.",
+     "ok": true
+    },
+    {
+     "f": "Nenhum médico é engenheiro. Todo cirurgião é médico. Logo, nenhum cirurgião é engenheiro.",
+     "nota": "Válido: o círculo dos cirurgiões está dentro do dos médicos, que está separado do dos engenheiros.",
+     "ok": true
+    },
+    {
+     "f": "Nenhum médico é engenheiro. Nenhum engenheiro é advogado. Logo, nenhum médico é advogado.",
+     "nota": "Inválido: médicos e advogados podem se cruzar; nada foi dito sobre eles.",
+     "ok": false
+    }
+   ],
+   "naProva": "Dois “nenhum” seguidos não permitem concluir nada sobre os grupos das pontas. Desenhe: o círculo do meio fica separado dos outros dois, mas esses dois podem se cruzar ou não. Se pode ser de mais de um jeito, a conclusão não é necessária."
+  },
+  {
+   "h": "Validando conclusões: teste todos os desenhos",
+   "curto": "Validade",
+   "conceito": "Uma conclusão só é **válida** se for verdadeira em **todos** os desenhos que respeitam as premissas. Se você conseguir montar **um único** desenho que obedece às premissas e contraria a conclusão, ela é inválida.\n\nO método prático tem três passos: (1) desenhe primeiro as frases com **todo** e **nenhum**, que dão a estrutura fixa; (2) só depois encaixe o **algum**, marcando o x onde ele obrigatoriamente precisa estar; (3) ==tente “quebrar” a conclusão com outro desenho possível==. Se não conseguir, ela é válida.\n\nQuando o x do “algum” pode ficar em mais de uma região, desenhe as duas possibilidades. É exatamente aí que a banca esconde a alternativa errada.",
+   "exemplos": [
+    {
+     "f": "Alguns fiscais são engenheiros. Todo engenheiro é registrado no conselho. Logo, alguns fiscais são registrados no conselho.",
+     "nota": "Válido: o x está em fiscal ∩ engenheiro, e todo engenheiro está dentro de “registrado”. O x vai junto.",
+     "ok": true
+    },
+    {
+     "f": "Todo policial é servidor. Algum servidor é médico. Logo, algum policial é médico.",
+     "nota": "Inválido: o x pode estar na parte de “servidor” fora de “policial”. Um desenho contrário basta.",
+     "ok": false
+    }
+   ],
+   "naProva": "FCC e FGV costumam pedir “a única conclusão necessariamente verdadeira”. Descarte as alternativas que **podem** ser verdade mas não **precisam** ser. A pergunta-chave é: “existe um desenho em que isso falha?”. Se existe, a alternativa cai."
+  },
+  {
+   "h": "Negando quantificadores",
+   "curto": "Negação",
+   "conceito": "Negar é dizer o mínimo necessário para tornar a frase original falsa. Para derrubar “todo servidor é pontual”, basta **um** servidor que não seja pontual. Por isso: ==a negação de “todo A é B” é “algum A não é B”==, e não “nenhum A é B”.\n\nAs outras duas negações seguem a mesma lógica. Para derrubar “algum A é B”, é preciso que **não exista nenhum**: a negação é “nenhum A é B”. E, ao contrário, a negação de “nenhum A é B” é “algum A é B”.\n\nUm macete conhecido é o **PEA + NÃO**: a negação do “todo” começa com **P**elo menos um, **E**xiste um ou **A**lgum, seguido de um **não**.",
+   "exemplos": [
+    {
+     "f": "Negação de “Todos os processos foram arquivados”: “Algum processo não foi arquivado”.",
+     "nota": "Correto: basta um processo fora do grupo.",
+     "ok": true
+    },
+    {
+     "f": "Negação de “Todos os processos foram arquivados”: “Nenhum processo foi arquivado”.",
+     "nota": "Errado: isso é o contrário extremo, não a negação.",
+     "ok": false
+    },
+    {
+     "f": "Negação de “Algum candidato faltou”: “Nenhum candidato faltou”.",
+     "nota": "Correto: para derrubar o “algum”, ninguém pode ter faltado.",
+     "ok": true
+    }
+   ],
+   "naProva": "As bancas colocam o **antônimo** como alternativa (“nenhum”, “todos são impontuais”) para pegar quem confunde negação com oposto. Lembre do PEA + NÃO para o “todo” e do “nenhum” para o “algum”. Formas como “existe servidor que não é pontual” e “pelo menos um servidor não é pontual” são equivalentes."
+  }
+ ],
+ "esquema": [
+  [
+   "Frase",
+   "Desenho",
+   "Conclusão válida"
+  ],
+  [
+   "Todo A é B",
+   "A inteiro dentro de B",
+   "Quem não é B não é A"
+  ],
+  [
+   "Algum A é B",
+   "Círculos cruzados, x na interseção",
+   "Algum B é A"
+  ],
+  [
+   "Algum A não é B",
+   "x em A, fora de B",
+   "Não se inverte"
+  ],
+  [
+   "Nenhum A é B",
+   "Círculos separados",
+   "Nenhum B é A"
+  ],
+  [
+   "Negação de “todo A é B”",
+   "—",
+   "Algum A não é B"
+  ],
+  [
+   "Negação de “algum A é B”",
+   "—",
+   "Nenhum A é B"
+  ],
+  [
+   "Negação de “nenhum A é B”",
+   "—",
+   "Algum A é B"
+  ]
+ ],
+ "pegadinhas": [
+  "“Todo A é B” não permite concluir que todo B é A",
+  "Ser B não garante ser A: o círculo maior tem espaço sobrando",
+  "“Alguns são” não implica “alguns não são”",
+  "Dois “nenhum” seguidos não ligam os grupos das pontas",
+  "A negação de “todo” é “algum... não”, nunca “nenhum”"
+ ],
+ "pontos": [
+  "Todo A é B: A dentro de B",
+  "Algum: pelo menos um, podendo ser todos",
+  "Nenhum: círculos separados, vale nos dois sentidos",
+  "Desenhe primeiro o todo e o nenhum; o algum por último",
+  "Conclusão válida vale em todos os desenhos possíveis",
+  "Negação de todo: algum não; de algum: nenhum"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Todo atleta é disciplinado. Rui não é disciplinado. O que se conclui sobre Rui?",
+   "exp": "O círculo “atleta” está dentro de “disciplinado”. Rui está fora do círculo maior.\n\nLogo, **Rui não é atleta**."
+  },
+  {
+   "t": "(Médio) Nenhum analista é estagiário. Alguns estagiários são estudantes de Direito. O que se pode concluir com certeza?",
+   "exp": "Os círculos “analista” e “estagiário” são separados. O x de “algum” fica em estagiário ∩ estudante.\n\nComo esse x é estagiário, ele **não é analista**. Conclusão: **algum estudante de Direito não é analista**. Nada se pode afirmar sobre haver ou não analistas estudantes."
+  },
+  {
+   "t": "(Médio) Num grupo de 40 servidores, 25 fazem curso de Excel, 18 fazem curso de Word e 7 fazem os dois. Quantos não fazem nenhum curso?",
+   "exp": "Fazem pelo menos um: 25 + 18 − 7 = 36 (tira-se a interseção, que foi contada duas vezes).\n\nNenhum curso: 40 − 36 = **4 servidores**."
+  },
+  {
+   "t": "(Banca) Premissas: “Todo A é B” e “Algum C é A”. Qual conclusão é necessariamente verdadeira?",
+   "exp": "Desenhe A dentro de B. O x de “algum C é A” fica dentro de A, e portanto dentro de B.\n\nLogo, **algum C é B**. Já “todo C é B” ou “algum C não é B” não são garantidos."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Como se representa “Todo A é B”?",
+   "alts": [
+    "A e B separados",
+    "B inteiro dentro de A",
+    "A inteiro dentro de B",
+    "A e B se cruzando, sem marcação"
+   ],
+   "ans": "C",
+   "exp": "Todo elemento de A também é de B: A fica contido em B."
+  },
+  {
+   "q": "“Alguns servidores são advogados.” Com certeza:",
+   "alts": [
+    "alguns servidores não são advogados",
+    "todos os servidores são advogados",
+    "nenhum advogado é servidor",
+    "existe pelo menos um servidor advogado"
+   ],
+   "ans": "D",
+   "exp": "“Algum” garante só a existência de pelo menos um; pode ser que todos sejam."
+  },
+  {
+   "q": "Se “nenhum A é B”, então:",
+   "alts": [
+    "nenhum B é A",
+    "algum B é A",
+    "todo B é A",
+    "algum A é B"
+   ],
+   "ans": "A",
+   "exp": "O “nenhum” vale nos dois sentidos: círculos separados."
+  },
+  {
+   "q": "Ao montar diagramas, qual frase convém desenhar por último?",
+   "alts": [
+    "A que tem “todo”",
+    "A que tem “nenhum”",
+    "A que tem “algum”",
+    "Tanto faz a ordem"
+   ],
+   "ans": "C",
+   "exp": "Todo e nenhum fixam a estrutura; o “algum” é encaixado depois, onde obrigatoriamente precisar ficar."
+  },
+  {
+   "q": "Uma conclusão é válida quando:",
+   "alts": [
+    "é verdadeira em pelo menos um desenho",
+    "é verdadeira em todos os desenhos possíveis",
+    "parece lógica no dia a dia",
+    "usa o mesmo quantificador das premissas"
+   ],
+   "ans": "B",
+   "exp": "Basta um desenho compatível com as premissas em que ela falhe para ser inválida."
+  },
+  {
+   "q": "A negação de “Todo candidato estudou” é:",
+   "alts": [
+    "Nenhum candidato estudou.",
+    "Algum candidato não estudou.",
+    "Todo candidato não estudou.",
+    "Algum candidato estudou."
+   ],
+   "ans": "B",
+   "exp": "Para derrubar o “todo”, basta um que não estudou: algum... não."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Considere verdadeiras as afirmações: “Todos os auditores são contadores” e “Alguns contadores são advogados”. Com base nelas, é necessariamente verdadeiro que:",
+   "alts": [
+    "algum auditor é advogado.",
+    "nenhum auditor é advogado.",
+    "todo contador é auditor.",
+    "quem não é contador não é auditor.",
+    "algum advogado é auditor."
+   ],
+   "ans": "D",
+   "exp": "Auditores estão dentro de contadores; quem está fora de contadores está fora de auditores. O x de “alguns contadores são advogados” pode estar fora dos auditores, por isso A, B e E não são garantidas. C inverte a inclusão."
+  },
+  {
+   "tipo": "me",
+   "q": "Sabe-se que nenhum médico do hospital é engenheiro e que todo cirurgião do hospital é médico. Logo:",
+   "alts": [
+    "alguns cirurgiões são engenheiros.",
+    "nenhum cirurgião é engenheiro.",
+    "todo médico é cirurgião.",
+    "algum engenheiro é cirurgião.",
+    "nenhum médico é cirurgião."
+   ],
+   "ans": "B",
+   "exp": "Cirurgiões estão dentro de médicos, que estão separados dos engenheiros. Então cirurgiões também estão separados dos engenheiros."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma negação lógica da proposição “Todos os servidores do setor são pontuais” é:",
+   "alts": [
+    "Nenhum servidor do setor é pontual.",
+    "Todos os servidores do setor são impontuais.",
+    "Algum servidor do setor é pontual.",
+    "Existe servidor do setor que não é pontual.",
+    "Nenhum servidor do setor é impontual."
+   ],
+   "ans": "D",
+   "exp": "Negação de “todo” é “algum (existe, pelo menos um)... não”. A e B são o oposto extremo, não a negação."
+  },
+  {
+   "tipo": "me",
+   "q": "Em uma repartição, alguns fiscais são engenheiros, e todo engenheiro é registrado no conselho profissional. A partir dessas informações, conclui-se corretamente que:",
+   "alts": [
+    "todo fiscal é registrado no conselho.",
+    "nenhum fiscal é registrado no conselho.",
+    "alguns fiscais são registrados no conselho.",
+    "todo registrado no conselho é engenheiro.",
+    "alguns fiscais não são engenheiros."
+   ],
+   "ans": "C",
+   "exp": "O x de “alguns fiscais são engenheiros” está dentro de engenheiro, que está dentro de registrado. Esse fiscal é registrado. E é inválida porque “algum” pode ser todos."
+  },
+  {
+   "tipo": "me",
+   "q": "Numa equipe de 50 servidores, 30 falam inglês, 20 falam espanhol e 8 falam as duas línguas. O número de servidores que não falam nenhuma dessas línguas é:",
+   "alts": [
+    "0",
+    "4",
+    "12",
+    "16",
+    "8"
+   ],
+   "ans": "E",
+   "exp": "Falam ao menos uma: 30 + 20 − 8 = 42. Nenhuma: 50 − 42 = 8. Quem soma 30 + 20 sem descontar a interseção chega a 0."
+  },
+  {
+   "tipo": "me",
+   "q": "Se é verdade que “nenhum estagiário assina processos”, é necessariamente verdade que:",
+   "alts": [
+    "nenhuma pessoa que assina processos é estagiária.",
+    "algum estagiário assina processos.",
+    "todos os que não assinam processos são estagiários.",
+    "algum servidor efetivo assina processos.",
+    "todo servidor efetivo assina processos."
+   ],
+   "ans": "A",
+   "exp": "O “nenhum” vale nos dois sentidos. C inverte a ideia; D e E falam de grupo que nem aparece na premissa."
+  },
+  {
+   "tipo": "ce",
+   "q": "Considere as premissas “Todo policial é servidor público” e “Algum servidor público é médico”. Nesse caso, é correto concluir que algum policial é médico.",
+   "ans": "E",
+   "exp": "O x de “algum servidor é médico” pode ficar na parte de “servidor” fora de “policial”. Como há desenho que contraria a conclusão, ela é inválida."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se todo A é B e nenhum B é C, então nenhum A é C.",
+   "ans": "C",
+   "exp": "A está dentro de B, e B está separado de C. Logo A também está separado de C."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Como desenhar “Todo A é B”?",
+   "b": "Círculo A inteiro dentro do círculo B."
+  },
+  {
+   "f": "“Algum” significa o quê?",
+   "b": "Pelo menos um, podendo ser todos."
+  },
+  {
+   "f": "Quais frases podem ser invertidas?",
+   "b": "“Algum A é B” (algum B é A) e “Nenhum A é B” (nenhum B é A). “Todo” e “algum... não” não se invertem."
+  },
+  {
+   "f": "Quando a conclusão é válida?",
+   "b": "Quando é verdadeira em todos os desenhos compatíveis com as premissas."
+  },
+  {
+   "f": "Negação de “Todo A é B”?",
+   "b": "Algum A não é B (PEA + NÃO)."
+  },
+  {
+   "f": "Negação de “Algum A é B”?",
+   "b": "Nenhum A é B."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Diagramas lógicos para concursos",
+   "url": "https://www.estrategiaconcursos.com.br/blog/diagramas-logicos-concursos/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Quantificadores lógicos",
+   "url": "https://www.estrategiaconcursos.com.br/blog/quantificadores-logicos/"
+  },
+  {
+   "titulo": "TJSP / Escola Judicial – Apostila 3: Raciocínio lógico",
+   "url": "https://www.tjsp.jus.br/Download/EJUS/AVAS/Capacitacao/Apostila03RaciocinioLogico.pdf"
+  }
+ ],
+ "videos": []
+}

@@ -1,0 +1,399 @@
+{
+ "nome": "Regra de três simples e composta",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-regra-de-tres-simples-e-composta",
+ "atualizado": "2026-12-22",
+ "autor": "Claude",
+ "objetivos": [
+  "Decidir se duas grandezas são direta ou inversamente proporcionais",
+  "Montar e resolver regra de três simples e composta sem inverter errado",
+  "Desarmar as pegadinhas de reforço de equipe, eficiência e obra já iniciada"
+ ],
+ "preTeste": {
+  "q": "Seis pedreiros constroem um muro em 10 dias. Mantido o ritmo de cada um, em quantos dias 4 pedreiros construiriam o mesmo muro?",
+  "alts": [
+   "5 dias",
+   "6 dias",
+   "12 dias",
+   "15 dias",
+   "20 dias"
+  ],
+  "ans": "D",
+  "exp": "Menos pedreiros, mais dias: grandezas inversas. O produto é constante: 6 × 10 = 60 “pedreiros-dia”. 60 ÷ 4 = 15 dias."
+ },
+ "abertura": "Regra de três é a ferramenta mais usada da matemática de concurso. Ela aparece sozinha, em problemas de operários e máquinas, e escondida dentro de porcentagem, escala e juros. A Vunesp e a FCC adoram a versão composta, com três ou quatro grandezas, e o Cebraspe gosta de itens curtos de certo ou errado em que você só precisa montar direito.\n\nNesta aula vamos ver como reconhecer grandezas diretas e inversas, o passo a passo da regra de três simples, o método das setas para a composta e, no fim, as pegadinhas que mais derrubam candidatos: equipe reforçada, máquinas mais eficientes e obra que já começou.",
+ "topicos": [
+  {
+   "h": "Direta ou inversa: a pergunta que decide tudo",
+   "curto": "Direta × inversa",
+   "conceito": "Regra de três é um jeito organizado de resolver proporções: você conhece **três valores** e procura o **quarto**. Antes de qualquer conta, é preciso saber como as grandezas se relacionam.\n\nSão **diretamente proporcionais** quando, se uma aumenta, a outra aumenta **na mesma proporção** (dobra uma, dobra a outra). São **inversamente proporcionais** quando, se uma aumenta, a outra diminui na mesma proporção (dobra uma, a outra cai pela metade).\n\n==Faça sempre a pergunta com a lógica do problema==: “se eu tiver **mais** operários, vou precisar de **mais** ou de **menos** dias?”. Mais operários, menos dias: inversa. Mais quilos, mais dinheiro: direta. Não decore pares, pense na situação.",
+   "exemplos": [
+    {
+     "f": "Quantidade de produto e preço total pago.",
+     "nota": "Mais produto, mais dinheiro: **direta**."
+    },
+    {
+     "f": "Velocidade e tempo para percorrer a mesma distância.",
+     "nota": "Mais rápido, menos tempo: **inversa**."
+    },
+    {
+     "f": "Número de torneiras iguais e tempo para encher o tanque.",
+     "nota": "Mais torneiras, menos tempo: **inversa**."
+    },
+    {
+     "f": "“Número de operários e quantidade de muro construída em um mesmo prazo são inversamente proporcionais.”",
+     "nota": "Errado: com mais operários, no mesmo prazo, constrói-se **mais** muro. É direta.",
+     "ok": false
+    }
+   ],
+   "naProva": "A armadilha é tratar tudo como direta só porque os números estão “um ao lado do outro”. As bancas escolhem justamente pares inversos que parecem diretos: vazão e tempo, velocidade e tempo, operários e dias. Antes de multiplicar, pare dois segundos e faça a pergunta do “mais ou menos”."
+  },
+  {
+   "h": "Regra de três simples: passo a passo",
+   "curto": "Simples",
+   "conceito": "O roteiro tem três passos: (1) monte uma tabela com cada grandeza em uma coluna e os valores correspondentes na mesma linha; (2) decida se a relação é direta ou inversa; (3) resolva.\n\nSe for **direta**, multiplique cruzado. Se for **inversa**, ==inverta uma das razões antes de multiplicar cruzado== (ou, o que dá no mesmo, multiplique “em linha”: o produto de cada linha é igual).\n\nO atalho mais rápido para a inversa é lembrar que o **produto é constante**. Se 6 pessoas fazem em 10 dias, o trabalho “vale” 60 pessoas-dia, e basta dividir esse total pela nova quantidade.",
+   "exemplos": [
+    {
+     "f": "4 impressoras imprimem 1.200 páginas por hora. Quantas páginas 7 impressoras iguais imprimem por hora?",
+     "nota": "Direta. 4/7 = 1.200/x → 4x = 8.400 → **x = 2.100 páginas**."
+    },
+    {
+     "f": "12 atendentes zeram uma fila em 5 h. Em quanto tempo 15 atendentes zeram a mesma fila?",
+     "nota": "Inversa. Produto constante: 12 × 5 = 60. 60 ÷ 15 = **4 h**."
+    },
+    {
+     "f": "A 80 km/h uma viagem dura 3 h. Quanto dura a 120 km/h?",
+     "nota": "Inversa. 80 × 3 = 240 (a distância). 240 ÷ 120 = **2 h**."
+    }
+   ],
+   "naProva": "Confira se as **unidades** batem antes de montar: horas com horas, minutos com minutos. Se o problema mistura “2 h 30 min” com “40 min”, converta tudo para minutos. E, no fim, teste o bom senso: na inversa, se a quantidade de gente aumentou, o tempo tem que ter diminuído."
+  },
+  {
+   "h": "Regra de três composta: o método das setas",
+   "curto": "Composta",
+   "conceito": "Na composta há **três ou mais grandezas**. O segredo é comparar ==cada grandeza **somente** com a grandeza que tem o x==, fingindo que as outras estão paradas.\n\nO roteiro: (1) monte a tabela; (2) coloque uma seta na coluna do x; (3) para cada outra coluna, pergunte se ela é direta ou inversa **em relação ao x** e ponha a seta no mesmo sentido (direta) ou no sentido oposto (inversa); (4) inverta as razões das colunas inversas; (5) a razão do x é igual ao **produto** das outras razões.\n\nSimplifique antes de multiplicar. Quase sempre os números foram escolhidos para cancelar, e a conta fica pequena.",
+   "exemplos": [
+    {
+     "f": "9 pessoas consomem 5 kg de arroz em 25 dias. Quantos kg 15 pessoas consomem em 45 dias?",
+     "nota": "Kg × pessoas: direta. Kg × dias: direta. x = 5 × (15/9) × (45/25) = 5 × 5/3 × 9/5 = **15 kg**."
+    },
+    {
+     "f": "6 operários, 8 h por dia, levantam 300 m de muro em 15 dias. Em quantos dias 10 operários, 6 h por dia, levantam 400 m?",
+     "nota": "Dias × operários: inversa (entra 6/10). Dias × horas: inversa (entra 8/6). Dias × metros: direta (400/300). x = 15 × 6/10 × 8/6 × 4/3 = 15 × 0,6 × 4/3 × 4/3 = **16 dias**."
+    },
+    {
+     "f": "10 funcionários, 8 h por dia, fazem um serviço em 27 dias. Saem 2 funcionários e os restantes passam a 9 h por dia. Quantos dias?",
+     "nota": "Ficam 8 funcionários. Ambos inversos ao número de dias. x = 27 × 10/8 × 8/9 = 27 × 10/9 = **30 dias**."
+    }
+   ],
+   "naProva": "O erro clássico é comparar duas grandezas que **não** são a do x (por exemplo, operários com horas). Isso não interessa: compare sempre com a coluna da incógnita. Outro deslize é inverter a coluna errada; marque as setas no papel, mesmo que pareça óbvio."
+  },
+  {
+   "h": "As pegadinhas de enunciado",
+   "curto": "Pegadinhas",
+   "conceito": "Nos problemas de nível de banca, a conta é fácil; difícil é **ler**. Três situações aparecem o tempo todo.\n\n**Equipe reforçada ou reduzida**: “a equipe de 6 foi reforçada com mais 3” significa 9 pessoas, não 3. **Eficiência**: uma máquina 20% mais eficiente produz como 1,2 máquina comum; multiplique a quantidade pela eficiência antes de comparar. **Obra já iniciada**: se parte do trabalho foi feita, ==a regra de três vale só para o que falta==, e depois você soma o tempo já gasto, se for o que se pede.\n\nA **dificuldade** do serviço funciona como a quantidade de trabalho: serviço mais difícil exige mais tempo (direta com o tempo) e rende menos produção.",
+   "exemplos": [
+    {
+     "f": "8 operários fariam uma obra em 20 dias. Após 5 dias, 2 foram dispensados. Quantos dias ainda faltam?",
+     "nota": "Faltam 15 dias de trabalho para 8 operários: 8 × 15 = 120. Com 6: 120 ÷ 6 = **20 dias** (e a obra toda levará 25)."
+    },
+    {
+     "f": "6 máquinas fazem um serviço em 10 h. Quanto tempo levam 5 máquinas 20% mais eficientes?",
+     "nota": "Capacidade nova: 5 × 1,2 = 6 máquinas comuns. Mesma capacidade, **mesmas 10 h**."
+    },
+    {
+     "f": "Uma equipe de 4 técnicos foi reforçada com mais 2. Na regra de três, a nova quantidade é 2.",
+     "nota": "Errado: a nova equipe tem **6** técnicos.",
+     "ok": false
+    }
+   ],
+   "naProva": "A Vunesp gosta de “um funcionário foi afastado e outro se aposentou” e de “passaram a trabalhar uma hora a mais por dia”. Reescreva os dados novos antes de montar a tabela. E veja o que se pede no fim: “quantos dias **a mais**” é a diferença, não o novo total."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "Como resolver",
+   "Exemplo"
+  ],
+  [
+   "Direta",
+   "Multiplica cruzado",
+   "4 impr. 1.200 pág → 7 impr. 2.100"
+  ],
+  [
+   "Inversa",
+   "Produto constante (multiplica em linha)",
+   "12 atend. 5 h → 15 atend. 4 h"
+  ],
+  [
+   "Composta",
+   "Compara cada coluna só com a do x",
+   "x = valor × razões (inversas invertidas)"
+  ],
+  [
+   "Operários × dias",
+   "Inversa",
+   "mais gente, menos dias"
+  ],
+  [
+   "Horas por dia × dias",
+   "Inversa",
+   "mais horas, menos dias"
+  ],
+  [
+   "Produção × dias",
+   "Direta",
+   "mais metros, mais dias"
+  ],
+  [
+   "Eficiência",
+   "Multiplica a quantidade pela eficiência",
+   "5 máq. 20% melhores = 6 comuns"
+  ],
+  [
+   "Obra iniciada",
+   "Regra de três só no que falta",
+   "faltam 15 dias de 8 → 20 dias de 6"
+  ]
+ ],
+ "pegadinhas": [
+  "Tratar grandeza inversa como direta (operários × dias, velocidade × tempo)",
+  "Na composta, comparar duas colunas entre si em vez de comparar com a do x",
+  "“Reforçada com mais 3” é o total de antes **mais** 3",
+  "Esquecer a parte da obra já feita",
+  "Responder o novo total quando a banca pediu “quantos dias **a mais**”"
+ ],
+ "pontos": [
+  "Regra de três: três valores conhecidos, um procurado",
+  "Diretas: multiplica cruzado",
+  "Inversas: o produto é constante",
+  "Na composta, cada coluna se compara só com a do x",
+  "Colunas inversas entram invertidas no produto",
+  "Releia reforço de equipe, eficiência e obra iniciada"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Se 3 kg de queijo custam R$ 27, quanto custam 8 kg?",
+   "exp": "Direta: mais quilos, mais dinheiro.\n\n3/8 = 27/x → 3x = 216 → **x = R$ 72**."
+  },
+  {
+   "t": "(Fácil) 5 torneiras iguais enchem um tanque em 12 h. Em quanto tempo 4 dessas torneiras o enchem?",
+   "exp": "Inversa: menos torneiras, mais tempo.\n\n5 × 12 = 60. 60 ÷ 4 = **15 h**."
+  },
+  {
+   "t": "(Médio) Um carro gasta 32 L de combustível para rodar 400 km. Quantos litros gasta em 650 km?",
+   "exp": "Direta.\n\n400/650 = 32/x → 400x = 20.800 → **x = 52 L**."
+  },
+  {
+   "t": "(Médio) 4 máquinas, funcionando 6 h por dia, produzem 2.400 peças em 5 dias. Em quantos dias 6 máquinas, funcionando 8 h por dia, produzem 4.800 peças?",
+   "exp": "Dias × máquinas: inversa (4/6). Dias × horas: inversa (6/8). Dias × peças: direta (4.800/2.400 = 2).\n\nx = 5 × 4/6 × 6/8 × 2 = 5 × 2/3 × 3/4 × 2 = 5 × 1 = **5 dias**."
+  },
+  {
+   "t": "(Banca) 12 servidores digitalizam 6.000 documentos em 10 dias, trabalhando 6 h por dia. Quantos servidores são necessários para digitalizar 9.000 documentos em 15 dias, trabalhando 4 h por dia?",
+   "exp": "Servidores × documentos: direta (9.000/6.000 = 3/2). Servidores × dias: inversa (10/15 = 2/3). Servidores × horas: inversa (6/4 = 3/2).\n\nx = 12 × 3/2 × 2/3 × 3/2 = 12 × 3/2 = **18 servidores**."
+  },
+  {
+   "t": "(Banca) 10 operários fariam uma obra em 30 dias. Depois de 12 dias de trabalho, 4 operários foram dispensados. Quantos dias, ao todo, durou a obra?",
+   "exp": "Faltavam 30 − 12 = 18 dias de trabalho para 10 operários: 10 × 18 = 180 operários-dia.\n\nCom 6 operários: 180 ÷ 6 = 30 dias.\n\nTotal: 12 + 30 = **42 dias**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Numa regra de três simples, quantos valores o enunciado precisa fornecer?",
+   "alts": [
+    "Dois",
+    "Três",
+    "Quatro",
+    "Cinco"
+   ],
+   "ans": "B",
+   "exp": "São quatro valores numa proporção; o enunciado dá três e você calcula o quarto."
+  },
+  {
+   "q": "Se 2 kg de café custam R$ 50, quanto custam 5 kg?",
+   "alts": [
+    "R$ 100",
+    "R$ 20",
+    "R$ 125",
+    "R$ 150"
+   ],
+   "ans": "C",
+   "exp": "Direta: 2x = 250 → x = 125."
+  },
+  {
+   "q": "8 pintores pintam um prédio em 6 dias. Quantos dias levam 12 pintores?",
+   "alts": [
+    "4 dias",
+    "9 dias",
+    "3 dias",
+    "5 dias"
+   ],
+   "ans": "A",
+   "exp": "Inversa: 8 × 6 = 48; 48 ÷ 12 = 4."
+  },
+  {
+   "q": "Na regra de três composta, cada grandeza deve ser comparada com:",
+   "alts": [
+    "a grandeza da coluna vizinha",
+    "a primeira coluna da tabela",
+    "a grandeza que contém a incógnita",
+    "todas as outras ao mesmo tempo"
+   ],
+   "ans": "C",
+   "exp": "A análise é sempre feita em relação à coluna do x, mantendo as demais fixas."
+  },
+  {
+   "q": "Numa composta, a coluna “operários” é inversa à coluna “dias” (a do x). Ela entra no cálculo:",
+   "alts": [
+    "somada às outras",
+    "com a razão invertida",
+    "com a razão original",
+    "elevada ao quadrado"
+   ],
+   "ans": "B",
+   "exp": "Grandezas inversas entram com a razão invertida no produto."
+  },
+  {
+   "q": "Uma equipe de 5 agentes “foi reforçada com mais 2”. Qual valor entra na regra de três?",
+   "alts": [
+    "2",
+    "3",
+    "5",
+    "7"
+   ],
+   "ans": "D",
+   "exp": "A nova equipe tem 5 + 2 = 7 agentes."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Uma impressora de um tribunal imprime 40 páginas em 2,5 minutos. Mantido esse ritmo, o tempo necessário para imprimir 300 páginas é de:",
+   "alts": [
+    "15 min",
+    "18 min 30 s",
+    "18 min 45 s",
+    "19 min 15 s",
+    "20 min"
+   ],
+   "ans": "C",
+   "exp": "Direta: 40/300 = 2,5/x → x = 750/40 = 18,75 min. 0,75 min = 45 s. Resposta: 18 min 45 s."
+  },
+  {
+   "tipo": "me",
+   "q": "Oito agentes de fiscalização vistoriam 120 imóveis em 6 dias. Mantido o ritmo de cada agente, 10 agentes vistoriarão, em 9 dias, quantos imóveis?",
+   "alts": [
+    "180",
+    "225",
+    "200",
+    "240",
+    "270"
+   ],
+   "ans": "B",
+   "exp": "Imóveis × agentes: direta (10/8). Imóveis × dias: direta (9/6). x = 120 × 10/8 × 9/6 = 120 × 1,25 × 1,5 = 225."
+  },
+  {
+   "tipo": "me",
+   "q": "Um relatório tem 30 páginas com 40 linhas cada. Se for reformatado com 48 linhas por página, mantendo o mesmo texto, terá:",
+   "alts": [
+    "25 páginas",
+    "20 páginas",
+    "24 páginas",
+    "28 páginas",
+    "36 páginas"
+   ],
+   "ans": "A",
+   "exp": "Mais linhas por página, menos páginas: inversa. 30 × 40 = 1.200 linhas; 1.200 ÷ 48 = 25."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma equipe de 6 pintores pintaria uma escola em 12 dias. Antes do início, a equipe foi reforçada com mais 3 pintores de mesmo rendimento. A pintura será concluída em:",
+   "alts": [
+    "18 dias",
+    "9 dias",
+    "6 dias",
+    "8 dias",
+    "4 dias"
+   ],
+   "ans": "D",
+   "exp": "Nova equipe: 9 pintores. Inversa: 6 × 12 = 72; 72 ÷ 9 = 8 dias. Quem usa 3 em vez de 9 chega a 24 (sem alternativa) ou se confunde com 4."
+  },
+  {
+   "tipo": "me",
+   "q": "Cinco costureiras produzem um lote de uniformes em 8 dias. A empresa substituiu-as por 4 costureiras 25% mais produtivas que as anteriores. O mesmo lote ficará pronto em:",
+   "alts": [
+    "6,4 dias",
+    "10 dias",
+    "12,5 dias",
+    "6 dias",
+    "8 dias"
+   ],
+   "ans": "E",
+   "exp": "Capacidade nova: 4 × 1,25 = 5 costureiras “antigas”. Mesma capacidade, mesmo prazo: 8 dias."
+  },
+  {
+   "tipo": "me",
+   "q": "Quinze operários, trabalhando 8 h por dia, constroem 600 m de estrada em 20 dias. Vinte operários, trabalhando 6 h por dia durante 30 dias, construirão:",
+   "alts": [
+    "750 m",
+    "900 m",
+    "600 m",
+    "1.200 m",
+    "800 m"
+   ],
+   "ans": "B",
+   "exp": "Todas diretas com os metros. x = 600 × 20/15 × 6/8 × 30/20 = 600 × 4/3 × 3/4 × 3/2 = 600 × 1,5 = 900 m."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se 4 operários executam um serviço em 9 dias, então 6 operários, com a mesma produtividade, executarão o mesmo serviço em 13,5 dias.",
+   "ans": "E",
+   "exp": "As grandezas são inversas: 4 × 9 = 36; 36 ÷ 6 = 6 dias. O valor 13,5 vem de tratar a relação como direta."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se 10 digitadores, trabalhando 6 h por dia, digitam um lote de processos em 12 dias, então 8 digitadores, trabalhando 9 h por dia, digitarão o mesmo lote em 10 dias.",
+   "ans": "C",
+   "exp": "Dias × digitadores: inversa (10/8). Dias × horas: inversa (6/9). x = 12 × 10/8 × 6/9 = 12 × 5/4 × 2/3 = 10 dias."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Como saber se duas grandezas são inversas?",
+   "b": "Se uma aumenta e a outra diminui na mesma proporção; o produto entre elas é constante."
+  },
+  {
+   "f": "Atalho para a regra de três inversa?",
+   "b": "Multiplique os valores conhecidos (total de trabalho) e divida pela nova quantidade."
+  },
+  {
+   "f": "Regra de ouro da composta?",
+   "b": "Compare cada coluna somente com a coluna que tem o x."
+  },
+  {
+   "f": "Como lidar com máquinas mais eficientes?",
+   "b": "Multiplique a quantidade pela eficiência (5 máquinas 20% melhores = 6 comuns)."
+  },
+  {
+   "f": "E se parte da obra já foi feita?",
+   "b": "Aplique a regra de três só ao que falta e, se pedirem o total, some o tempo já gasto."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Direção Concursos – Regra de três simples: passo a passo completo com exemplos",
+   "url": "https://www.direcaoconcursos.com.br/artigos/regra-de-tres-simples-passo-a-passo-completo-com-exemplos"
+  },
+  {
+   "titulo": "Aprova Concursos – Regra de três simples: como não errar na prova",
+   "url": "https://www.aprovaconcursos.com.br/blog/regra-de-tres-simples/"
+  },
+  {
+   "titulo": "Toda Matéria – Regra de três composta: aprenda como fazer",
+   "url": "https://www.todamateria.com.br/regra-de-tres-composta/"
+  }
+ ],
+ "videos": []
+}

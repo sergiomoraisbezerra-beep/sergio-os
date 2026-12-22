@@ -1,0 +1,429 @@
+{
+ "nome": "Porcentagem",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-porcentagem",
+ "atualizado": "2026-12-22",
+ "autor": "Claude",
+ "objetivos": [
+  "Calcular porcentagens de cabeça e com o fator multiplicativo",
+  "Resolver aumentos e descontos sucessivos sem somar taxas",
+  "Distinguir variação percentual, pontos percentuais e lucro sobre custo ou venda"
+ ],
+ "preTeste": {
+  "q": "Uma mercadoria de R$ 200 teve um aumento de 10% e, depois, outro aumento de 10%. O preço final é:",
+  "alts": [
+   "R$ 220",
+   "R$ 240",
+   "R$ 242",
+   "R$ 244",
+   "R$ 250"
+  ],
+  "ans": "C",
+  "exp": "Aumentos sucessivos se multiplicam: 200 × 1,10 × 1,10 = 200 × 1,21 = 242. Somar as taxas (20%) dá R$ 240, a resposta errada mais comum."
+ },
+ "abertura": "Porcentagem aparece em toda prova de matemática de concurso, sozinha ou disfarçada em juros, estatística e interpretação de gráficos. As contas são simples; o que derruba os candidatos são as armadilhas de raciocínio: somar aumentos sucessivos, calcular a variação sobre a base errada ou confundir pontos percentuais com porcentagem.\n\nNesta aula vamos ver como calcular porcentagens rapidamente, usar o fator multiplicativo para aumentos e descontos, resolver os casos sucessivos, medir variações percentuais e, por fim, separar lucro sobre o custo de lucro sobre a venda.",
+ "topicos": [
+  {
+   "h": "O que é porcentagem e como calcular rápido",
+   "curto": "Conceito",
+   "conceito": "Porcentagem é uma **fração de denominador 100**. Dizer 25% é dizer 25/100, que simplificado vira 1/4, e em decimal 0,25. Trocar entre essas três formas é a primeira habilidade: às vezes 1/4 resolve a conta muito mais rápido do que 25%.\n\nPara calcular *x% de um valor*, multiplique o valor pelo decimal: 15% de 240 = 0,15 × 240 = 36. ==“De” em porcentagem significa multiplicação==.\n\nSem calculadora, use os blocos de **10%** (divida por 10) e **1%** (divida por 100), e monte o resto por soma. Para 15%, faça 10% + metade de 10%. Para descobrir quantos por cento uma parte representa, divida a parte pelo todo e multiplique por 100.",
+   "exemplos": [
+    {
+     "f": "Quanto é 30% de 70?",
+     "nota": "10% de 70 = 7. Então 30% = 3 × 7 = **21**."
+    },
+    {
+     "f": "Quanto é 2,5% de 800?",
+     "nota": "1% = 8. 2,5% = 2,5 × 8 = **20**."
+    },
+    {
+     "f": "18 é quantos por cento de 72?",
+     "nota": "18 ÷ 72 = 0,25 → **25%**."
+    }
+   ],
+   "naProva": "A Vunesp gosta de contas encadeadas: “40% dos servidores são homens; desses, 25% têm pós”. Isso é porcentagem de porcentagem: 0,40 × 0,25 = 0,10, ou seja, **10% do total**. Multiplique as frações, nunca some."
+  },
+  {
+   "h": "Fator multiplicativo: aumento e desconto",
+   "curto": "Fator",
+   "conceito": "Em vez de calcular o aumento e depois somar, vá direto ao valor final com o **fator multiplicativo**. Num aumento de i%, o novo valor é 100% + i% do antigo, então ==aumento: multiplique por (1 + i); desconto: multiplique por (1 − i)==.\n\nAssim, aumento de 12% é × 1,12; desconto de 35% é × 0,65. Uma conta só, menos chance de erro.\n\nO fator também resolve o caminho inverso: se você sabe o valor **depois** do aumento ou do desconto e quer o valor **original**, **divida** pelo fator. Nunca tire a mesma porcentagem do valor final, porque a base mudou.",
+   "exemplos": [
+    {
+     "f": "Um salário de R$ 2.500 tem aumento de 12%. Novo salário?",
+     "nota": "2.500 × 1,12 = **R$ 2.800**."
+    },
+    {
+     "f": "Um produto de R$ 180 tem desconto de 35%. Preço final?",
+     "nota": "180 × 0,65 = **R$ 117**."
+    },
+    {
+     "f": "Após aumento de 20%, uma conta ficou em R$ 336. Qual era o valor original?",
+     "nota": "336 ÷ 1,20 = **R$ 280**. (Tirar 20% de 336 daria 268,80, valor errado.)"
+    }
+   ],
+   "naProva": "O “valor original” é o alvo favorito da FCC e da FGV. A alternativa errada costuma ser exatamente a que aplica a porcentagem sobre o valor final. Pergunte sempre: “a porcentagem foi calculada sobre qual base?”. A base é o valor **antes** da mudança."
+  },
+  {
+   "h": "Aumentos e descontos sucessivos",
+   "curto": "Sucessivos",
+   "conceito": "Quando há vários aumentos ou descontos em sequência, cada um incide sobre o valor **já alterado**. Por isso as taxas **não se somam**: ==multiplique os fatores==.\n\nDois aumentos de 10% dão 1,10 × 1,10 = 1,21, ou seja, **21%**, não 20%. Aumento de 20% seguido de desconto de 20% dá 1,20 × 0,80 = 0,96: o preço **cai 4%**, não volta ao original. Dois descontos de 50% dão 0,50 × 0,50 = 0,25, ou seja, desconto total de **75%**, não 100%.\n\nA ordem não importa, porque multiplicação é comutativa: desconto de 20% e depois aumento de 20% também dá 0,96.",
+   "exemplos": [
+    {
+     "f": "Aumentos sucessivos de 10% e 20%: qual o aumento total?",
+     "nota": "1,10 × 1,20 = 1,32 → **32%**."
+    },
+    {
+     "f": "Depois de um aumento de 25%, qual desconto faz o preço voltar ao original?",
+     "nota": "1,25 × (1 − d) = 1 → 1 − d = 0,80 → **d = 20%** (e não 25%)."
+    },
+    {
+     "f": "“Um aumento de 30% seguido de uma redução de 30% mantém o preço inicial.”",
+     "nota": "Errado: 1,30 × 0,70 = 0,91, queda de 9%.",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe repete esse item há anos: “aumento de X% seguido de desconto de X% volta ao valor inicial”. É sempre **errado** (o valor cai). Para achar a taxa total, subtraia 1 do produto dos fatores: 0,96 − 1 = −0,04, queda de 4%."
+  },
+  {
+   "h": "Variação percentual e pontos percentuais",
+   "curto": "Variação",
+   "conceito": "A **variação percentual** mede quanto um valor mudou em relação ao valor de partida: (final − inicial) ÷ inicial × 100. ==A base é sempre o valor inicial==. Por isso, subir de 250 para 300 é +20%, mas descer de 300 para 250 é −16,7%: a diferença é a mesma (50), mas as bases são diferentes.\n\n**Pontos percentuais** (p.p.) são outra coisa: é a diferença simples entre duas taxas. Se o desemprego passa de 8% para 10%, ele subiu **2 pontos percentuais**, mas cresceu **25%** em termos relativos (2 ÷ 8).\n\nNotícias e gráficos de prova misturam as duas linguagens de propósito. Diferença entre porcentagens, em p.p.; variação relativa, em %.",
+   "exemplos": [
+    {
+     "f": "Uma cidade passou de 1.250 para 980 servidores. Variação?",
+     "nota": "(980 − 1.250) ÷ 1.250 = −270 ÷ 1.250 = −0,216 → **queda de 21,6%**."
+    },
+    {
+     "f": "A taxa de juros caiu de 12,5% para 10%. Em p.p. e em %?",
+     "nota": "Caiu **2,5 p.p.**; em termos relativos, 2,5 ÷ 12,5 = **20%**."
+    },
+    {
+     "f": "“Se a inadimplência passou de 4% para 6%, ela aumentou 2%.”",
+     "nota": "Errado: aumentou 2 **pontos percentuais**, o que corresponde a 50%.",
+     "ok": false
+    }
+   ],
+   "naProva": "Em questões com gráfico ou tabela, leia se a banca pede a variação **em pontos percentuais** ou **em porcentagem**. E, quando a pergunta compara “quanto A é maior que B”, B é a base; “quanto B é menor que A”, A é a base."
+  },
+  {
+   "h": "Lucro sobre o custo e sobre a venda",
+   "curto": "Lucro",
+   "conceito": "Lucro é a diferença entre o preço de venda e o custo: **L = V − C**. A porcentagem de lucro, porém, depende da **base** que o enunciado escolher.\n\nLucro **sobre o custo** usa o custo como 100%: V = C × (1 + i). Lucro **sobre a venda** usa o preço de venda como 100%: C = V × (1 − i), e portanto V = C ÷ (1 − i). ==Identifique a base antes de montar a conta==.\n\nComprou por R$ 80 e vendeu por R$ 100: o lucro de R$ 20 é **25% do custo**, mas **20% da venda**. O mesmo lucro, duas porcentagens diferentes.",
+   "exemplos": [
+    {
+     "f": "Custo R$ 240, lucro de 25% sobre o custo. Preço de venda?",
+     "nota": "240 × 1,25 = **R$ 300**."
+    },
+    {
+     "f": "Custo R$ 240, lucro de 20% sobre a venda. Preço de venda?",
+     "nota": "V = 240 ÷ 0,80 = **R$ 300**. (25% sobre o custo equivale a 20% sobre a venda.)"
+    },
+    {
+     "f": "Custo R$ 240, lucro de 20% sobre a venda: V = 240 × 1,20 = R$ 288.",
+     "nota": "Errado: isso é 20% sobre o custo. Sobre a venda, divide-se por 0,80.",
+     "ok": false
+    }
+   ],
+   "naProva": "A FCC adora a expressão “lucro de x% sobre o preço de venda”, porque o candidato apressado aplica a taxa sobre o custo. Quando a base é a venda, ela ainda não é conhecida: monte C = V × (1 − i) e isole V."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "Regra",
+   "Exemplo"
+  ],
+  [
+   "x% de um valor",
+   "Multiplica pelo decimal",
+   "15% de 240 = 36"
+  ],
+  [
+   "Quanto % é",
+   "Parte ÷ todo × 100",
+   "18 de 72 = 25%"
+  ],
+  [
+   "Aumento de i",
+   "× (1 + i)",
+   "2.500 × 1,12 = 2.800"
+  ],
+  [
+   "Desconto de i",
+   "× (1 − i)",
+   "180 × 0,65 = 117"
+  ],
+  [
+   "Valor original",
+   "Divide pelo fator",
+   "336 ÷ 1,20 = 280"
+  ],
+  [
+   "Sucessivos",
+   "Multiplica os fatores",
+   "1,2 × 0,8 = 0,96 (−4%)"
+  ],
+  [
+   "Variação percentual",
+   "(final − inicial) ÷ inicial",
+   "250 → 300 = +20%"
+  ],
+  [
+   "Pontos percentuais",
+   "Diferença entre taxas",
+   "8% → 10% = 2 p.p. (+25%)"
+  ],
+  [
+   "Lucro sobre venda",
+   "V = C ÷ (1 − i)",
+   "240 ÷ 0,8 = 300"
+  ]
+ ],
+ "pegadinhas": [
+  "Somar taxas sucessivas: +10% e +10% dão 21%, não 20%",
+  "Achar que +20% e −20% voltam ao valor inicial (o valor cai 4%)",
+  "Tirar a porcentagem do valor final para achar o original: divida pelo fator",
+  "Confundir pontos percentuais com variação percentual",
+  "Aplicar lucro “sobre a venda” como se fosse sobre o custo"
+ ],
+ "pontos": [
+  "Porcentagem é fração de denominador 100",
+  "Aumento: multiplique por (1 + i)",
+  "Desconto: multiplique por (1 − i)",
+  "Sucessivos: multiplique os fatores, nunca some",
+  "Variação usa o valor inicial como base; p.p. é diferença de taxas",
+  "No lucro, descubra se a base é o custo ou a venda"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Quanto é 35% de 420?",
+   "exp": "10% de 420 = 42, então 30% = 126. 5% = metade de 10% = 21.\n\n126 + 21 = **147**."
+  },
+  {
+   "t": "(Fácil) Num concurso com 1.250 inscritos, 18% faltaram à prova. Quantos compareceram?",
+   "exp": "Compareceram 100% − 18% = 82%.\n\n0,82 × 1.250 = **1.025 candidatos**."
+  },
+  {
+   "t": "(Médio) Um salário de R$ 3.200 recebeu reajuste de 7,5%. Qual o novo salário?",
+   "exp": "Fator: 1,075.\n\n3.200 × 1,075 = 3.200 + 240 = **R$ 3.440**."
+  },
+  {
+   "t": "(Médio) Um produto teve dois aumentos sucessivos de 10% e depois um desconto de 20%. Qual a variação total?",
+   "exp": "1,10 × 1,10 × 0,80 = 1,21 × 0,80 = 0,968.\n\n0,968 − 1 = −0,032 → **queda de 3,2%**."
+  },
+  {
+   "t": "(Banca) Após um desconto de 12%, um servidor pagou R$ 1.056 por um notebook. Qual era o preço sem desconto?",
+   "exp": "Pagou 88% do preço: P × 0,88 = 1.056.\n\nP = 1.056 ÷ 0,88 = **R$ 1.200**. (Somar 12% de 1.056 daria 1.182,72, valor errado.)"
+  },
+  {
+   "t": "(Banca) Um comerciante compra uma peça por R$ 60 e quer lucro de 25% sobre o preço de venda. Por quanto deve vender?",
+   "exp": "Se o lucro é 25% da venda, o custo é 75% da venda: 0,75 × V = 60.\n\nV = 60 ÷ 0,75 = **R$ 80**. Confira: lucro de 20, que é 25% de 80."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "A fração equivalente a 25% é:",
+   "alts": [
+    "1/25",
+    "1/4",
+    "2/5",
+    "1/5"
+   ],
+   "ans": "B",
+   "exp": "25/100 simplificado por 25 dá 1/4."
+  },
+  {
+   "q": "O fator multiplicativo de um aumento de 8% é:",
+   "alts": [
+    "0,08",
+    "0,92",
+    "1,8",
+    "1,08"
+   ],
+   "ans": "D",
+   "exp": "Aumento: 1 + 0,08 = 1,08."
+  },
+  {
+   "q": "O fator multiplicativo de um desconto de 15% é:",
+   "alts": [
+    "0,85",
+    "0,15",
+    "1,15",
+    "0,75"
+   ],
+   "ans": "A",
+   "exp": "Desconto: 1 − 0,15 = 0,85."
+  },
+  {
+   "q": "Dois aumentos sucessivos de 10% equivalem a um aumento único de:",
+   "alts": [
+    "20%",
+    "11%",
+    "21%",
+    "22%"
+   ],
+   "ans": "C",
+   "exp": "1,1 × 1,1 = 1,21 → 21%."
+  },
+  {
+   "q": "Uma taxa passou de 5% para 6%. É correto dizer que ela subiu:",
+   "alts": [
+    "1%",
+    "1 ponto percentual, ou 20%",
+    "6 pontos percentuais",
+    "1 ponto percentual, ou 1%"
+   ],
+   "ans": "B",
+   "exp": "Diferença: 1 p.p. Variação relativa: 1 ÷ 5 = 20%."
+  },
+  {
+   "q": "Custo de R$ 90 e lucro de 10% sobre a venda. O preço de venda é:",
+   "alts": [
+    "R$ 99",
+    "R$ 81",
+    "R$ 110",
+    "R$ 100"
+   ],
+   "ans": "D",
+   "exp": "V = 90 ÷ 0,90 = 100. (R$ 99 seria 10% sobre o custo.)"
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Segundo um relatório, a taxa de aprovação em um programa de capacitação passou de 12% para 15% entre dois anos. É correto afirmar que essa taxa:",
+   "alts": [
+    "aumentou 3%",
+    "aumentou 3 pontos percentuais, o que corresponde a um crescimento de 25%",
+    "aumentou 25 pontos percentuais",
+    "aumentou 20%",
+    "aumentou 3 pontos percentuais, o que corresponde a um crescimento de 20%"
+   ],
+   "ans": "B",
+   "exp": "Diferença: 15 − 12 = 3 p.p. Crescimento relativo: 3 ÷ 12 = 0,25 = 25%. Quem divide por 15 encontra 20%, usando a base errada."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma impressora custava R$ 500. Em janeiro, seu preço subiu 20% e, em março, o novo preço foi reduzido em 20%. O preço em março passou a ser:",
+   "alts": [
+    "R$ 500",
+    "R$ 520",
+    "R$ 480",
+    "R$ 400",
+    "R$ 490"
+   ],
+   "ans": "C",
+   "exp": "500 × 1,20 × 0,80 = 500 × 0,96 = 480. O desconto incide sobre R$ 600, por isso não volta a R$ 500."
+  },
+  {
+   "tipo": "me",
+   "q": "O preço de um serviço sofreu aumento de 25%. Para que ele volte ao valor anterior ao aumento, deve ser aplicado sobre o novo preço um desconto de:",
+   "alts": [
+    "25%",
+    "22,5%",
+    "15%",
+    "12,5%",
+    "20%"
+   ],
+   "ans": "E",
+   "exp": "1,25 × (1 − d) = 1 → 1 − d = 0,8 → d = 20%."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma loja compra um produto por R$ 120 e o revende com lucro de 40% sobre o preço de venda. O preço de venda é:",
+   "alts": [
+    "R$ 200",
+    "R$ 168",
+    "R$ 180",
+    "R$ 240",
+    "R$ 300"
+   ],
+   "ans": "A",
+   "exp": "Custo = 60% da venda: 0,6 × V = 120 → V = 200. R$ 168 seria lucro de 40% sobre o custo."
+  },
+  {
+   "tipo": "me",
+   "q": "A população de um município passou de 40.000 para 46.000 habitantes em dez anos. O crescimento percentual no período foi de:",
+   "alts": [
+    "6%",
+    "13%",
+    "60%",
+    "15%",
+    "85%"
+   ],
+   "ans": "D",
+   "exp": "(46.000 − 40.000) ÷ 40.000 = 6.000 ÷ 40.000 = 0,15 = 15%."
+  },
+  {
+   "tipo": "me",
+   "q": "Em uma repartição com 80 servidores, 25% são homens. Entre as mulheres, 40% têm pós-graduação. O número de mulheres com pós-graduação é:",
+   "alts": [
+    "20",
+    "32",
+    "36",
+    "48",
+    "24"
+   ],
+   "ans": "E",
+   "exp": "Mulheres: 75% de 80 = 60. Com pós: 40% de 60 = 24. Quem calcula 40% de 80 chega a 32."
+  },
+  {
+   "tipo": "ce",
+   "q": "Dois descontos sucessivos de 10% e de 20% sobre o preço de um produto equivalem a um desconto único de 30%.",
+   "ans": "E",
+   "exp": "0,90 × 0,80 = 0,72. O desconto único equivalente é de 28%, e não de 30%."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se um produto custa R$ 80 ao comerciante e é vendido por R$ 100, o lucro corresponde a 25% do preço de custo e a 20% do preço de venda.",
+   "ans": "C",
+   "exp": "Lucro de R$ 20: 20 ÷ 80 = 25% (sobre o custo) e 20 ÷ 100 = 20% (sobre a venda)."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Fator de aumento e de desconto de i%?",
+   "b": "Aumento: 1 + i. Desconto: 1 − i."
+  },
+  {
+   "f": "Como achar o valor original depois de um aumento ou desconto?",
+   "b": "Divida o valor final pelo fator (ex.: 336 ÷ 1,20)."
+  },
+  {
+   "f": "Aumento de 20% seguido de desconto de 20%?",
+   "b": "1,2 × 0,8 = 0,96: queda de 4%."
+  },
+  {
+   "f": "Diferença entre p.p. e %?",
+   "b": "P.p. é a diferença entre taxas; % é a variação relativa (8% → 10% = 2 p.p. = 25%)."
+  },
+  {
+   "f": "Lucro de i% sobre a venda: como achar V?",
+   "b": "V = C ÷ (1 − i)."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Aprova Concursos – Porcentagem em concursos: truques para calcular rápido",
+   "url": "https://www.aprovaconcursos.com.br/blog/porcentagem/"
+  },
+  {
+   "titulo": "Direção Concursos – Cálculo de porcentagem: como calcular de forma fácil",
+   "url": "https://www.direcaoconcursos.com.br/artigos/calculo-de-porcentagem-como-calcular-de-forma-facil"
+  },
+  {
+   "titulo": "Toda Matéria – Aumentos e descontos sucessivos",
+   "url": "https://www.todamateria.com.br/aumentos-e-descontos-sucessivos-como-calcular-com-exemplos/"
+  },
+  {
+   "titulo": "Toda Matéria – Variação percentual: fórmula e como calcular",
+   "url": "https://www.todamateria.com.br/variacao-percentual/"
+  },
+  {
+   "titulo": "Gran Faculdade – Porcentagem: guia de como calcular",
+   "url": "https://faculdade.grancursosonline.com.br/blog/porcentagem/"
+  }
+ ],
+ "videos": []
+}
