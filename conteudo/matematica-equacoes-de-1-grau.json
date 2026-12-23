@@ -1,0 +1,400 @@
+{
+ "nome": "Equações do 1º grau",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-equacoes-de-1-grau",
+ "atualizado": "2026-12-23",
+ "autor": "Claude",
+ "objetivos": [
+  "Resolver equações com parênteses e frações",
+  "Traduzir um problema escrito em equação",
+  "Reconhecer equações sem solução ou com infinitas soluções"
+ ],
+ "preTeste": {
+  "q": "Qual é o valor de x na equação 2x + 9 = 25?",
+  "alts": [
+   "6",
+   "7",
+   "8",
+   "16",
+   "17"
+  ],
+  "ans": "C",
+  "exp": "Tire 9 dos dois lados: 2x = 16. Divida os dois lados por 2: x = 8."
+ },
+ "abertura": "Equação do 1º grau é a ferramenta que você mais vai usar em Matemática de concurso. Ela aparece sozinha, em questões diretas, mas principalmente **escondida** em problemas de dinheiro, idade, divisão de tarefas, porcentagem e regra de três. Quem domina a montagem da equação resolve metade da prova.\n\nNesta aula vamos do básico ao nível de banca: a ideia da **balança**, como lidar com **parênteses** e **frações**, como **traduzir o texto** para a linguagem matemática e os casos especiais que as bancas usam para pegar o candidato distraído.",
+ "topicos": [
+  {
+   "h": "A ideia da balança",
+   "curto": "Balança",
+   "conceito": "Uma **equação** é uma igualdade com um valor desconhecido, a **incógnita** (normalmente *x*). Ela é do 1º grau quando o *x* aparece com expoente 1, sem *x²* nem *x* no denominador. A forma geral é **ax + b = 0**, com *a* diferente de zero.\n\nPense numa balança equilibrada: o sinal de igual é o ponto de equilíbrio. ==O que você faz de um lado, precisa fazer do outro==. Se tirar 5 de um prato, tira 5 do outro; se dividir um por 3, divide o outro por 3.\n\nO famoso “passa para o outro lado trocando o sinal” é só um atalho dessa ideia: somar ou subtrair o mesmo número nos dois lados (princípio aditivo) e multiplicar ou dividir os dois lados pelo mesmo número (princípio multiplicativo).",
+   "exemplos": [
+    {
+     "f": "3x + 7 = 22",
+     "nota": "Tire 7 dos dois lados: 3x = 15. Divida por 3: **x = 5**. Confira: 3 · 5 + 7 = 22."
+    },
+    {
+     "f": "5x − 4 = 2x + 14",
+     "nota": "Junte os x de um lado: 5x − 2x = 14 + 4 → 3x = 18 → **x = 6**."
+    },
+    {
+     "f": "−x = −7",
+     "nota": "Multiplique os dois lados por −1: **x = 7**. O x não pode ficar negativo no final."
+    }
+   ],
+   "naProva": "Questões diretas são raras e rápidas. O que a banca testa aqui é **sinal**: ao “passar” um termo, ele troca de sinal; ao passar um número que está **multiplicando**, ele vai **dividindo** (e mantém o sinal). Sempre que der tempo, **substitua o valor na equação** para conferir."
+  },
+  {
+   "h": "Parênteses e o sinal de menos",
+   "curto": "Parênteses",
+   "conceito": "Quando a equação tem parênteses, o primeiro passo é **eliminá-los** pela propriedade distributiva: o número de fora multiplica **cada** termo de dentro.\n\nO ponto mais perigoso é o **sinal de menos antes do parêntese**. ==Um menos na frente do parêntese troca o sinal de todos os termos de dentro==. Por quê? Porque é o mesmo que multiplicar tudo por −1.\n\nDepois disso, a equação vira uma equação simples: junte os termos com x de um lado e os números do outro.",
+   "exemplos": [
+    {
+     "f": "2(x − 3) + 4 = 3x − 8",
+     "nota": "2x − 6 + 4 = 3x − 8 → 2x − 2 = 3x − 8 → 6 = 3x − 2x → **x = 6**."
+    },
+    {
+     "f": "10 − (x − 4) = 2x − 1",
+     "nota": "10 − x + 4 = 2x − 1 → 14 − x = 2x − 1 → 15 = 3x → **x = 5**.",
+     "ok": true
+    },
+    {
+     "f": "10 − (x − 4) = 10 − x − 4",
+     "nota": "Errado: o sinal do 4 também troca. O correto é 10 − x **+** 4.",
+     "ok": false
+    }
+   ],
+   "naProva": "As alternativas erradas das bancas costumam ser **exatamente** o resultado de quem esqueceu de trocar um sinal ou de multiplicar o segundo termo do parêntese. Se a sua resposta bateu com uma alternativa rápido demais, confira a distributiva."
+  },
+  {
+   "h": "Equações com frações",
+   "curto": "Frações",
+   "conceito": "Frações assustam, mas o truque é simples: ==multiplique todos os termos pelo MMC dos denominadores==. Assim, todos os denominadores somem e sobra uma equação comum.\n\nPor que funciona? Porque multiplicar os dois lados da balança pelo mesmo número mantém o equilíbrio. Atenção: **todos** os termos são multiplicados, inclusive os que não têm fração.\n\nQuando o numerador tem mais de um termo, coloque-o **entre parênteses** antes de multiplicar. É aí que o sinal de menos volta a fazer vítimas.",
+   "exemplos": [
+    {
+     "f": "x/3 + x/4 = 14",
+     "nota": "MMC(3, 4) = 12. Multiplicando tudo por 12: 4x + 3x = 168 → 7x = 168 → **x = 24**."
+    },
+    {
+     "f": "(x + 1)/2 − (x − 2)/5 = 3",
+     "nota": "MMC = 10: 5(x + 1) − 2(x − 2) = 30 → 5x + 5 − 2x + 4 = 30 → 3x + 9 = 30 → **x = 7**."
+    },
+    {
+     "f": "x/2 + 3 = 8 → x + 3 = 16",
+     "nota": "Errado: o 3 também deveria ser multiplicado por 2. Certo: x + 6 = 16 → x = 10.",
+     "ok": false
+    }
+   ],
+   "naProva": "Em problemas, as frações aparecem como **“a metade”, “a terça parte”, “dois quintos”**. Monte a equação com as frações e já multiplique pelo MMC. Quanto antes você se livrar dos denominadores, menor a chance de erro de conta."
+  },
+  {
+   "h": "Do texto para a equação",
+   "curto": "Problemas",
+   "conceito": "Nas provas, a equação raramente vem pronta. O trabalho é **traduzir** o português para a matemática. O roteiro que funciona:\n\n- chame de **x** o valor que você não conhece (de preferência o menor ou o que serve de base)\n- escreva os outros valores **em função de x** (o dobro: 2x; 5 a mais: x + 5; a terça parte: x/3)\n- encontre no texto a **igualdade** (“juntos somam”, “ficam iguais”, “será o dobro”)\n\nTraduções que caem sempre: *números consecutivos* são x, x + 1, x + 2; *daqui a n anos* soma n à idade de **todos**; *o triplo de um número menos 4* é 3x − 4, e não 3(x − 4).",
+   "exemplos": [
+    {
+     "f": "Três números consecutivos somam 72. Quais são?",
+     "nota": "x + (x + 1) + (x + 2) = 72 → 3x + 3 = 72 → x = 23. Os números são **23, 24 e 25**."
+    },
+    {
+     "f": "Ana tem o dobro de Bia, e juntas têm R$ 360. Quanto tem Ana?",
+     "nota": "Bia = x, Ana = 2x → 3x = 360 → x = 120. Ana tem **R$ 240**."
+    },
+    {
+     "f": "Um pai tem o triplo da idade do filho. Daqui a 10 anos, terá o dobro. Idades hoje?",
+     "nota": "Filho x, pai 3x. Daqui a 10 anos: 3x + 10 = 2(x + 10) → 3x + 10 = 2x + 20 → x = 10. Filho **10**, pai **30**."
+    }
+   ],
+   "naProva": "Vunesp e FGV adoram problemas de idade e de “dar ou perder” unidades (alguém dá 5 balas e a relação muda). A armadilha final é o **comando**: a questão acha x, mas pergunta outra coisa (o total, o valor do maior, o dobro). ==Releia a pergunta antes de marcar==."
+  },
+  {
+   "h": "Casos especiais: nenhuma ou infinitas soluções",
+   "curto": "Casos especiais",
+   "conceito": "Às vezes, ao simplificar, o *x* **some** dos dois lados. Aí sobra uma igualdade só entre números, e ela diz tudo:\n\n- se sobrar algo **verdadeiro** (como 6 = 6), a equação vale para **qualquer x**: infinitas soluções (é uma identidade)\n- se sobrar algo **falso** (como 5 = 3), **nenhum x** serve: a equação é impossível, conjunto solução vazio\n\nIsso acontece porque os dois lados têm o mesmo coeficiente de *x*. Quando a balança tem o mesmo “peso de x” em cada prato, quem decide é só a parte numérica.",
+   "exemplos": [
+    {
+     "f": "2(x + 3) = 2x + 6",
+     "nota": "2x + 6 = 2x + 6 → 0 = 0, sempre verdadeiro: **infinitas soluções**."
+    },
+    {
+     "f": "3x + 5 = 3(x + 1)",
+     "nota": "3x + 5 = 3x + 3 → 5 = 3, falso: **nenhuma solução** (S = ∅)."
+    }
+   ],
+   "naProva": "O Cebraspe cobra isso em itens de certo ou errado (“a equação admite solução única”). Se o x sumiu, não force uma resposta: veja se a igualdade restante é verdadeira ou falsa."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "O que fazer",
+   "Exemplo"
+  ],
+  [
+   "Número somando",
+   "Subtrai dos dois lados",
+   "x + 5 = 12 → x = 7"
+  ],
+  [
+   "Número multiplicando x",
+   "Divide os dois lados",
+   "4x = 28 → x = 7"
+  ],
+  [
+   "Parênteses",
+   "Distributiva em todos os termos",
+   "3(x − 2) = 3x − 6"
+  ],
+  [
+   "Menos antes do parêntese",
+   "Troca todos os sinais de dentro",
+   "−(x − 4) = −x + 4"
+  ],
+  [
+   "Frações",
+   "Multiplica tudo pelo MMC",
+   "x/2 + x/3 = 5 → 3x + 2x = 30"
+  ],
+  [
+   "Consecutivos",
+   "x, x + 1, x + 2",
+   "soma 72 → 23, 24, 25"
+  ],
+  [
+   "x some e sobra verdade",
+   "Infinitas soluções",
+   "0 = 0"
+  ],
+  [
+   "x some e sobra falsidade",
+   "Nenhuma solução",
+   "5 = 3"
+  ]
+ ],
+ "pegadinhas": [
+  "Esquecer de trocar **todos** os sinais depois de um menos antes do parêntese",
+  "Multiplicar pelo MMC só os termos com fração e esquecer os inteiros",
+  "Responder o valor de **x** quando a pergunta pede outra coisa (o total, o maior, o dobro)",
+  "Em problemas de idade, somar os anos a uma pessoa só",
+  "Confundir “o triplo de um número, menos 4” (3x − 4) com “o triplo da diferença entre o número e 4” (3(x − 4))"
+ ],
+ "pontos": [
+  "O que se faz de um lado da igualdade, faz-se do outro",
+  "Parênteses: distributiva; menos na frente troca todos os sinais",
+  "Frações: multiplique todos os termos pelo MMC",
+  "Problema: chame a base de x e escreva o resto em função dele",
+  "Se o x sumir: verdade = infinitas soluções; falso = nenhuma"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Resolva 7x − 9 = 4x + 12.",
+   "exp": "Junte os x à esquerda e os números à direita: 7x − 4x = 12 + 9.\n\n3x = 21 → **x = 7**.\n\nConferindo: 7 · 7 − 9 = 40 e 4 · 7 + 12 = 40."
+  },
+  {
+   "t": "(Fácil) Um número somado à sua metade dá 45. Qual é o número?",
+   "exp": "x + x/2 = 45. Multiplicando tudo por 2: 2x + x = 90.\n\n3x = 90 → **x = 30**. (30 + 15 = 45.)"
+  },
+  {
+   "t": "(Médio) Um servidor gastou 1/4 do salário com aluguel e 1/3 com alimentação, e sobraram R$ 1.250. Qual é o salário?",
+   "exp": "Salário = x. Sobra: x − x/4 − x/3 = 1.250.\n\nMMC(4, 3) = 12: 12x − 3x − 4x = 15.000 → 5x = 15.000 → **x = R$ 3.000**.\n\nConferindo: aluguel 750 + alimentação 1.000 = 1.750; 3.000 − 1.750 = 1.250."
+  },
+  {
+   "t": "(Médio) Num estacionamento há 40 veículos, entre carros e motos, somando 130 rodas. Quantos são os carros?",
+   "exp": "Carros = c, motos = 40 − c. Rodas: 4c + 2(40 − c) = 130.\n\n4c + 80 − 2c = 130 → 2c = 50 → **c = 25 carros** (e 15 motos).\n\nConferindo: 25 · 4 + 15 · 2 = 100 + 30 = 130."
+  },
+  {
+   "t": "(Nível banca) Em uma repartição, 3/5 dos servidores são mulheres. Se forem contratados 8 homens, o número de homens passará a ser igual ao de mulheres. Quantos servidores há hoje?",
+   "exp": "Total = x. Mulheres: 3x/5. Homens: 2x/5.\n\nCondição: 2x/5 + 8 = 3x/5 → 8 = x/5 → **x = 40 servidores**.\n\nConferindo: 24 mulheres e 16 homens; com mais 8 homens, 24 = 24."
+  },
+  {
+   "t": "(Nível banca) Uma caneta e um caderno custam juntos R$ 23. O caderno custa R$ 5 a mais que o triplo do preço da caneta. Quanto custam dois cadernos?",
+   "exp": "Caneta = x, caderno = 3x + 5. Então x + 3x + 5 = 23 → 4x = 18 → x = 4,50.\n\nCaderno: 3 · 4,50 + 5 = 18,50. A pergunta é sobre **dois cadernos**: 2 · 18,50 = **R$ 37,00**.\n\nArmadilha: parar no x = 4,50 ou no preço de um caderno."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Na equação x + 8 = 3, o valor de x é:",
+   "alts": [
+    "11",
+    "5",
+    "−5",
+    "−11"
+   ],
+   "ans": "C",
+   "exp": "Subtraia 8 dos dois lados: x = 3 − 8 = −5."
+  },
+  {
+   "q": "Eliminando os parênteses de 6 − (2x − 3), obtém-se:",
+   "alts": [
+    "6 − 2x − 3",
+    "6 + 2x − 3",
+    "6 + 2x + 3",
+    "6 − 2x + 3"
+   ],
+   "ans": "D",
+   "exp": "O menos antes do parêntese troca os dois sinais: −2x e +3."
+  },
+  {
+   "q": "Para resolver x/4 + x/6 = 5, o melhor é multiplicar todos os termos por:",
+   "alts": [
+    "10",
+    "12",
+    "24",
+    "4"
+   ],
+   "ans": "B",
+   "exp": "MMC(4, 6) = 12. Fica 3x + 2x = 60 → x = 12."
+  },
+  {
+   "q": "“O dobro de um número, aumentado de 7, é igual a 31.” A equação é:",
+   "alts": [
+    "2x + 7 = 31",
+    "2(x + 7) = 31",
+    "x + 14 = 31",
+    "2x = 31 + 7"
+   ],
+   "ans": "A",
+   "exp": "Primeiro o dobro (2x), depois o aumento de 7: 2x + 7 = 31, logo x = 12."
+  },
+  {
+   "q": "A equação 4(x − 1) = 4x − 4 tem:",
+   "alts": [
+    "solução x = 1",
+    "solução x = 0",
+    "nenhuma solução",
+    "infinitas soluções"
+   ],
+   "ans": "D",
+   "exp": "4x − 4 = 4x − 4 → 0 = 0, verdade para qualquer x."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "O valor de x que satisfaz a equação 4(x − 2) = 2x + 6 é:",
+   "alts": [
+    "5",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "ans": "B",
+   "exp": "4x − 8 = 2x + 6 → 2x = 14 → x = 7."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um concurso, a sala A recebeu 12 candidatos a mais que a sala B. Juntas, as duas salas receberam 86 candidatos. Quantos candidatos ficaram na sala A?",
+   "alts": [
+    "49",
+    "37",
+    "43",
+    "47",
+    "51"
+   ],
+   "ans": "A",
+   "exp": "Sala B = x, sala A = x + 12. Então 2x + 12 = 86 → x = 37. A sala A tem 37 + 12 = 49."
+  },
+  {
+   "tipo": "me",
+   "q": "Se x/2 − x/5 = 9, então x vale:",
+   "alts": [
+    "15",
+    "18",
+    "27",
+    "30",
+    "45"
+   ],
+   "ans": "D",
+   "exp": "MMC(2, 5) = 10: 5x − 2x = 90 → 3x = 90 → x = 30."
+  },
+  {
+   "tipo": "me",
+   "q": "Hoje, a idade de Marta é o quádruplo da idade de sua filha. Daqui a 6 anos, será o triplo. A soma das idades de Marta e da filha, hoje, é:",
+   "alts": [
+    "48",
+    "54",
+    "60",
+    "66",
+    "72"
+   ],
+   "ans": "C",
+   "exp": "Filha x, Marta 4x. Daqui a 6 anos: 4x + 6 = 3(x + 6) → 4x + 6 = 3x + 18 → x = 12. Marta tem 48; soma = 60."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre a equação 5(x + 2) − 3 = 5x + 7, é correto afirmar que:",
+   "alts": [
+    "tem solução única x = 0",
+    "tem solução única x = 1",
+    "não tem solução",
+    "tem infinitas soluções",
+    "tem solução única x = 7"
+   ],
+   "ans": "D",
+   "exp": "5x + 10 − 3 = 5x + 7 → 5x + 7 = 5x + 7 → 0 = 0. Qualquer x serve."
+  },
+  {
+   "tipo": "me",
+   "q": "Um prêmio de R$ 4.700 foi dividido entre três pessoas. A segunda recebeu o dobro da primeira, e a terceira recebeu R$ 300 a menos que a segunda. Quanto recebeu a terceira pessoa?",
+   "alts": [
+    "R$ 1.500",
+    "R$ 1.000",
+    "R$ 2.000",
+    "R$ 2.300",
+    "R$ 1.700"
+   ],
+   "ans": "E",
+   "exp": "Primeira x, segunda 2x, terceira 2x − 300. Soma: 5x − 300 = 4.700 → x = 1.000. Terceira: 2.000 − 300 = R$ 1.700."
+  },
+  {
+   "tipo": "ce",
+   "q": "A equação 3x + 5 = 3(x + 1) não possui solução real.",
+   "ans": "C",
+   "exp": "3x + 5 = 3x + 3 → 5 = 3, o que é falso. Nenhum valor de x satisfaz a equação."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se o triplo de um número, diminuído de 4, é igual a 20, então esse número é 7.",
+   "ans": "E",
+   "exp": "3x − 4 = 20 → 3x = 24 → x = 8, e não 7."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Qual a forma geral da equação do 1º grau?",
+   "b": "ax + b = 0, com a ≠ 0."
+  },
+  {
+   "f": "O que fazer com um menos antes do parêntese?",
+   "b": "Trocar o sinal de todos os termos de dentro."
+  },
+  {
+   "f": "Como eliminar frações de uma equação?",
+   "b": "Multiplicar todos os termos pelo MMC dos denominadores."
+  },
+  {
+   "f": "Como escrever três números consecutivos?",
+   "b": "x, x + 1 e x + 2."
+  },
+  {
+   "f": "O x sumiu e sobrou 0 = 0. E agora?",
+   "b": "Infinitas soluções. Se sobrar algo falso, nenhuma solução."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Aprova Concursos – Equação do 1º grau: como não errar na prova",
+   "url": "https://www.aprovaconcursos.com.br/blog/equacao-do-1-grau/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Equações e inequações do 1º grau",
+   "url": "https://www.estrategiaconcursos.com.br/blog/equacoes-inequacoes-1-grau/"
+  },
+  {
+   "titulo": "Toda Matéria – Equação do 1º grau: exercícios resolvidos",
+   "url": "https://www.todamateria.com.br/equacao-do-1-grau-exercicios/"
+  }
+ ],
+ "videos": []
+}

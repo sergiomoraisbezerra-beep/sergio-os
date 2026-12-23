@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "aulas": [
   "lingua-portu-concordancia-verbal",
   "matematica-f-juros-simples",
@@ -28,6 +28,11 @@
   "matematica-regra-de-tres-simples-e-composta",
   "raciocinio-l-diagramas-logicos-todo-algum-nenhum",
   "informatica-navegadores-e-busca",
-  "matematica-porcentagem"
+  "matematica-porcentagem",
+  "lingua-portu-emprego-de-pronomes",
+  "matematica-equacoes-de-1-grau",
+  "raciocinio-l-sequencias-e-padroes",
+  "informatica-correio-eletronico",
+  "lingua-portu-colocacao-pronominal"
  ]
 }

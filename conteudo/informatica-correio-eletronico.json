@@ -1,0 +1,406 @@
+{
+ "nome": "Correio eletrônico",
+ "materia": "informatica",
+ "nivel": "medio",
+ "id": "informatica-correio-eletronico",
+ "atualizado": "2026-12-23",
+ "autor": "Claude",
+ "objetivos": [
+  "Saber quem vê quem nos campos Para, Cc e Cco",
+  "Diferenciar responder, responder a todos e encaminhar",
+  "Distinguir webmail de cliente e os protocolos SMTP, POP3 e IMAP"
+ ],
+ "preTeste": {
+  "q": "Um servidor quer enviar um comunicado a 50 pessoas sem que nenhuma delas veja os endereços das demais. Ele deve colocar os destinatários no campo:",
+  "alts": [
+   "Para",
+   "Cc",
+   "Cco",
+   "Assunto",
+   "De"
+  ],
+  "ans": "C",
+  "exp": "Quem está em Cco (cópia carbono oculta) recebe a mensagem, mas seu endereço fica escondido dos demais destinatários."
+ },
+ "abertura": "Correio eletrônico é daqueles assuntos que parecem óbvios porque usamos todo dia. Mas a prova não pergunta se você sabe mandar um e-mail: pergunta **quem enxerga quem** em uma cópia oculta, **o que acontece com o anexo** quando você responde e **qual protocolo** faz cada tarefa. São detalhes que passam despercebidos no uso, e as bancas sabem disso.\n\nNesta aula vamos ver o endereço de e-mail e como o serviço funciona, os campos da mensagem, as ações de responder e encaminhar, a diferença entre webmail e programa cliente (com as pastas) e, por fim, os protocolos **SMTP, POP3 e IMAP**.",
+ "topicos": [
+  {
+   "h": "Endereço e funcionamento",
+   "curto": "Endereço",
+   "conceito": "Todo endereço de e-mail tem o formato **usuário@domínio**: à esquerda, a identificação da caixa postal; à direita, o domínio do provedor ou da instituição (*gov.br*, *gmail.com*). O símbolo **@** (lê-se “arroba”, em inglês *at*) aparece **uma única vez** e não pode haver espaços.\n\nO e-mail é um serviço **assíncrono**. A mensagem vai para o servidor do destinatário e fica guardada na caixa postal dele. ==O destinatário não precisa estar conectado no momento do envio==: ele lê quando acessar a conta. É o mesmo princípio de uma carta deixada na caixa do correio.",
+   "exemplos": [
+    {
+     "f": "joao.silva@trt.jus.br",
+     "nota": "Válido: usuário “joao.silva”, domínio “trt.jus.br”.",
+     "ok": true
+    },
+    {
+     "f": "maria souza@empresa.com",
+     "nota": "Inválido: endereços não admitem espaço.",
+     "ok": false
+    },
+    {
+     "f": "ana@@orgao.gov.br",
+     "nota": "Inválido: o @ aparece uma única vez.",
+     "ok": false
+    }
+   ],
+   "naProva": "Cebraspe adora afirmar que o destinatário “precisa estar on-line” ou que o remetente “precisa saber se a pessoa está conectada”. **Errado**: o servidor guarda a mensagem. Outra pegadinha é dizer que o e-mail só funciona entre usuários do **mesmo provedor**: também é falso."
+  },
+  {
+   "h": "Os campos: Para, Cc e Cco",
+   "curto": "Para, Cc, Cco",
+   "conceito": "Uma mensagem tem os campos **De** (remetente), **Para** (destinatários principais), **Cc**, **Cco**, **Assunto**, o **corpo** e os **anexos**.\n\n- **Cc** (com cópia): envia uma cópia; todos veem quem está no Cc\n- **Cco** (com cópia oculta, em inglês *Bcc*): envia uma cópia, mas ==quem está em Cco é invisível para os outros destinatários==\n\nQuem está em Cco enxerga os destinatários de Para e Cc, mas não é visto por eles. E se houver vários endereços em Cco, um também não vê o outro. O Cco serve justamente para proteger a privacidade dos endereços em envios coletivos.",
+   "exemplos": [
+    {
+     "f": "Para: Ana | Cc: Bruno | Cco: Carla",
+     "nota": "Ana e Bruno veem um ao outro, mas não sabem que Carla recebeu. Carla vê Ana e Bruno."
+    },
+    {
+     "f": "Cco: 200 servidores",
+     "nota": "Cada servidor recebe a mensagem sem ver o endereço dos outros 199.",
+     "ok": true
+    },
+    {
+     "f": "É obrigatório preencher o campo Para.",
+     "nota": "Falso nos programas e webmails usuais: basta haver ao menos um destinatário, que pode estar só em Cc ou Cco.",
+     "ok": false
+    }
+   ],
+   "naProva": "A questão típica descreve um envio com os três campos e pergunta **quem sabe de quem**. Desenhe as três caixas no rascunho. Lembre também que o **Assunto não é obrigatório**: o programa pode alertar, mas envia."
+  },
+  {
+   "h": "Responder, responder a todos e encaminhar",
+   "curto": "Responder",
+   "conceito": "Ao receber uma mensagem, você tem três ações principais:\n\n- **Responder**: a resposta vai só para o remetente\n- **Responder a todos**: vai para o remetente e para todos os que estavam em **Para** e **Cc**\n- **Encaminhar**: a mensagem é enviada a uma **nova pessoa**, que você escolhe\n\nDuas regras derivam da lógica do serviço. Primeiro, ==“responder a todos” não alcança quem estava em Cco==, porque esses endereços nunca foram revelados. Segundo, **os anexos acompanham o encaminhamento**, mas **não** acompanham a resposta: quem responde está conversando com quem já tem o arquivo.",
+   "exemplos": [
+    {
+     "f": "Você recebe um edital em PDF e quer mandá-lo a um colega.",
+     "nota": "Use **Encaminhar**: o anexo vai junto.",
+     "ok": true
+    },
+    {
+     "f": "Você clica em “Responder” para devolver o anexo ao remetente.",
+     "nota": "Não funciona por padrão: responder não reenvia anexos.",
+     "ok": false
+    },
+    {
+     "f": "Carla, que estava em Cco, clica em “Responder a todos”.",
+     "nota": "A resposta vai ao remetente e aos de Para e Cc, que descobrem que Carla recebeu a mensagem."
+    }
+   ],
+   "naProva": "FCC e Vunesp descrevem uma situação prática (“o usuário deseja enviar o arquivo recebido a um terceiro”) e pedem a ação correta: **encaminhar**. Cebraspe costuma afirmar que “responder a todos” envia também aos destinatários ocultos: **errado**."
+  },
+  {
+   "h": "Webmail, cliente de e-mail e pastas",
+   "curto": "Webmail",
+   "conceito": "Há duas formas de acessar a caixa postal. O **webmail** é acessado pelo **navegador**, sem instalar nada: basta entrar no site do provedor (Gmail, Outlook.com). O **cliente de e-mail** é um **programa instalado** no computador ou celular, como o Microsoft Outlook e o Mozilla Thunderbird, configurado com os protocolos de envio e recebimento.\n\nEm ambos, as mensagens ficam organizadas em pastas:\n\n- **Caixa de entrada**: mensagens recebidas\n- **Caixa de saída**: mensagens que ==ainda estão aguardando envio==\n- **Itens enviados**: cópias do que já saiu\n- **Rascunhos**: mensagens começadas e não enviadas\n- **Lixo eletrônico / spam**: mensagens suspeitas, filtradas automaticamente\n- **Itens excluídos / lixeira**: apagadas, ainda recuperáveis",
+   "exemplos": [
+    {
+     "f": "Acessar o Gmail pelo Chrome em um computador público.",
+     "nota": "É **webmail**: só precisa de navegador e internet."
+    },
+    {
+     "f": "Uma mensagem ficou na Caixa de saída.",
+     "nota": "Ela ainda **não foi enviada** (por exemplo, por falta de conexão)."
+    },
+    {
+     "f": "A Caixa de saída guarda as mensagens já enviadas.",
+     "nota": "Errado: essas ficam em Itens enviados.",
+     "ok": false
+    }
+   ],
+   "naProva": "A confusão entre **Caixa de saída** e **Itens enviados** é campeã. Outra pegadinha: dizer que o Outlook (programa) só funciona com contas da Microsoft. Clientes de e-mail podem ser configurados com contas de vários provedores."
+  },
+  {
+   "h": "Protocolos: SMTP, POP3 e IMAP",
+   "curto": "Protocolos",
+   "conceito": "Protocolos são as regras de comunicação entre o programa e o servidor. ==SMTP envia; POP3 e IMAP recebem==.\n\n- **SMTP**: envio de mensagens, do cliente ao servidor e entre servidores. Portas 25 (entre servidores), 587 (envio autenticado) e 465 (com SSL/TLS)\n- **POP3**: **baixa** as mensagens para o dispositivo e, por padrão, as apaga do servidor. Portas 110 e 995 (seguro)\n- **IMAP**: mantém as mensagens **no servidor** e **sincroniza** pastas, lidas e excluídas entre computador, celular e webmail. Portas 143 e 993 (seguro)\n\nO porquê da preferência atual pelo IMAP: quem usa vários aparelhos quer ver a mesma caixa em todos. Com POP3, a mensagem baixada no computador pode sumir do celular.",
+   "exemplos": [
+    {
+     "f": "Ler os e-mails no celular e no notebook, com tudo sincronizado.",
+     "nota": "Protocolo indicado: **IMAP**."
+    },
+    {
+     "f": "Baixar as mensagens para ler sem internet e liberar espaço no servidor.",
+     "nota": "Comportamento típico do **POP3**."
+    },
+    {
+     "f": "O POP3 é usado para enviar mensagens.",
+     "nota": "Errado: envio é sempre SMTP.",
+     "ok": false
+    }
+   ],
+   "naProva": "As bancas pedem a **função** de cada protocolo, raramente a porta (que aparece mais em provas de nível superior e de TI). Um mnemônico útil: **S**MTP = **S**ua **M**ensagem **T**á **P**artindo. Desconfie de itens que dizem que o IMAP “apaga do servidor”: isso é do POP3."
+  }
+ ],
+ "esquema": [
+  [
+   "Item",
+   "O que faz",
+   "Pegadinha"
+  ],
+  [
+   "Cc",
+   "Cópia visível a todos",
+   "Responder a todos inclui o Cc"
+  ],
+  [
+   "Cco",
+   "Cópia oculta",
+   "Ninguém vê quem está em Cco"
+  ],
+  [
+   "Responder",
+   "Só ao remetente, sem anexos",
+   "Não devolve o anexo"
+  ],
+  [
+   "Responder a todos",
+   "Remetente + Para + Cc",
+   "Não alcança o Cco"
+  ],
+  [
+   "Encaminhar",
+   "Envia a novo destinatário",
+   "Leva os anexos"
+  ],
+  [
+   "Caixa de saída",
+   "Aguardando envio",
+   "Não é Itens enviados"
+  ],
+  [
+   "Webmail",
+   "Acesso pelo navegador",
+   "Não exige programa instalado"
+  ],
+  [
+   "SMTP",
+   "Envio (25, 587, 465)",
+   "Não recebe mensagens"
+  ],
+  [
+   "POP3 / IMAP",
+   "Recebem: baixa (110/995) / sincroniza (143/993)",
+   "IMAP mantém no servidor"
+  ]
+ ],
+ "pegadinhas": [
+  "Achar que o destinatário precisa estar **on-line** para receber a mensagem",
+  "Afirmar que **responder a todos** inclui quem estava em **Cco**",
+  "Confundir **Caixa de saída** (aguardando envio) com **Itens enviados**",
+  "Dizer que **responder** reenvia os anexos (quem leva anexos é o encaminhar)",
+  "Trocar as funções: **SMTP envia**, POP3 e IMAP recebem"
+ ],
+ "pontos": [
+  "Endereço: usuário@domínio, com um único @ e sem espaços",
+  "O destinatário não precisa estar on-line: o e-mail é assíncrono",
+  "Cco fica invisível para os demais destinatários",
+  "Encaminhar leva anexos; responder a todos não alcança o Cco",
+  "Webmail usa o navegador; cliente é programa instalado",
+  "SMTP envia; POP3 baixa; IMAP sincroniza no servidor"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "Qual endereço de e-mail está escrito corretamente?",
+   "alts": [
+    "carlos@@orgao.gov.br",
+    "carlos lima@orgao.gov.br",
+    "carlos.lima.orgao.gov.br",
+    "carlos.lima@orgao.gov.br"
+   ],
+   "ans": "D",
+   "exp": "Formato usuário@domínio, com um único @ e sem espaços."
+  },
+  {
+   "q": "Para receber um e-mail, o destinatário:",
+   "alts": [
+    "precisa estar conectado no momento do envio",
+    "não precisa estar conectado; a mensagem fica no servidor",
+    "precisa usar o mesmo provedor do remetente",
+    "precisa confirmar o recebimento antes"
+   ],
+   "ans": "B",
+   "exp": "O serviço é assíncrono: o servidor guarda a mensagem até o destinatário acessá-la."
+  },
+  {
+   "q": "Quem está no campo Cco:",
+   "alts": [
+    "recebe a mensagem sem ser visto pelos demais",
+    "não recebe a mensagem",
+    "é visto por todos os destinatários",
+    "só recebe se responder"
+   ],
+   "ans": "A",
+   "exp": "Cco é a cópia oculta: o destinatário recebe, mas fica invisível para os outros."
+  },
+  {
+   "q": "Para enviar a um colega um anexo que você recebeu, a ação adequada é:",
+   "alts": [
+    "Responder",
+    "Responder a todos",
+    "Mover para Rascunhos",
+    "Encaminhar"
+   ],
+   "ans": "D",
+   "exp": "Encaminhar envia a mensagem, com os anexos, a um novo destinatário."
+  },
+  {
+   "q": "Acessar a caixa postal pelo navegador, sem instalar programa, é usar:",
+   "alts": [
+    "um cliente de e-mail",
+    "o protocolo POP3",
+    "o webmail",
+    "a Caixa de saída"
+   ],
+   "ans": "C",
+   "exp": "Webmail é o acesso pela web, via navegador."
+  },
+  {
+   "q": "Qual protocolo é responsável pelo envio de mensagens?",
+   "alts": [
+    "POP3",
+    "SMTP",
+    "IMAP",
+    "HTTP"
+   ],
+   "ans": "B",
+   "exp": "SMTP cuida do envio; POP3 e IMAP, do recebimento."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Paulo enviou uma mensagem com Ana no campo Para, Bruno no campo Cc e Carla no campo Cco. Considerando o funcionamento usual do correio eletrônico, é correto afirmar que:",
+   "alts": [
+    "Ana e Bruno sabem que Carla recebeu a mensagem.",
+    "Carla não consegue ver que Ana e Bruno receberam a mensagem.",
+    "Bruno vê que Ana recebeu a mensagem, mas não sabe que Carla a recebeu.",
+    "Ana não vê que Bruno recebeu a mensagem.",
+    "Carla só recebe a mensagem se Ana a encaminhar."
+   ],
+   "ans": "C",
+   "exp": "Para e Cc são visíveis entre si; o Cco é oculto para os demais. Carla, por sua vez, vê Ana e Bruno."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma servidora lê seus e-mails no computador do trabalho, no notebook e no celular, e quer que as mensagens lidas, excluídas e organizadas em pastas apareçam iguais em todos os aparelhos. O protocolo de recebimento mais adequado é:",
+   "alts": [
+    "SMTP",
+    "POP3",
+    "FTP",
+    "IMAP",
+    "HTTP"
+   ],
+   "ans": "D",
+   "exp": "O IMAP mantém as mensagens no servidor e sincroniza o estado da caixa entre os dispositivos."
+  },
+  {
+   "tipo": "me",
+   "q": "Um técnico recebeu uma mensagem com uma planilha anexada e precisa enviá-la, com o anexo, a um colega que não estava entre os destinatários originais. Ele deve usar a opção:",
+   "alts": [
+    "Encaminhar",
+    "Responder",
+    "Responder a todos",
+    "Marcar como lida",
+    "Mover para a Caixa de saída"
+   ],
+   "ans": "A",
+   "exp": "Encaminhar permite incluir um novo destinatário e mantém os anexos da mensagem original."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um cliente de e-mail, uma mensagem que foi redigida e teve o botão Enviar acionado, mas ainda não saiu do computador por falta de conexão, fica armazenada na pasta:",
+   "alts": [
+    "Itens enviados",
+    "Rascunhos",
+    "Caixa de entrada",
+    "Lixo eletrônico",
+    "Caixa de saída"
+   ],
+   "ans": "E",
+   "exp": "A Caixa de saída guarda as mensagens que aguardam envio. Depois de enviadas, uma cópia vai para Itens enviados."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre os protocolos de correio eletrônico, assinale a alternativa correta:",
+   "alts": [
+    "O POP3 é usado para enviar mensagens ao servidor.",
+    "O SMTP é responsável pelo envio de mensagens.",
+    "O IMAP, por padrão, apaga as mensagens do servidor após baixá-las.",
+    "O SMTP é usado para ler mensagens no webmail.",
+    "O POP3 sincroniza pastas entre vários dispositivos."
+   ],
+   "ans": "B",
+   "exp": "SMTP envia. Quem baixa e, por padrão, apaga do servidor é o POP3; quem sincroniza é o IMAP."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa que apresenta um endereço de correio eletrônico em formato válido:",
+   "alts": [
+    "setor.rh@@prefeitura.sp.gov.br",
+    "setor rh@prefeitura.sp.gov.br",
+    "setor.rh@prefeitura.sp.gov.br",
+    "@setor.rh.prefeitura.sp.gov.br",
+    "setor.rh#prefeitura.sp.gov.br"
+   ],
+   "ans": "C",
+   "exp": "O formato válido é usuário@domínio, com um único @, sem espaços."
+  },
+  {
+   "tipo": "ce",
+   "q": "Para que uma mensagem de correio eletrônico seja entregue, é necessário que o destinatário esteja conectado à internet no momento em que o remetente a envia.",
+   "ans": "E",
+   "exp": "O e-mail é assíncrono: a mensagem fica armazenada no servidor do destinatário até ele acessar a caixa postal."
+  },
+  {
+   "tipo": "ce",
+   "q": "O webmail permite que o usuário acesse sua caixa postal por meio de um navegador, sem a necessidade de instalar um programa cliente de correio eletrônico.",
+   "ans": "C",
+   "exp": "Essa é exatamente a definição de webmail."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Quem está em Cco é visto pelos outros?",
+   "b": "Não. A cópia oculta esconde o endereço dos demais destinatários."
+  },
+  {
+   "f": "“Responder a todos” inclui o Cco?",
+   "b": "Não: vai ao remetente e aos que estavam em Para e Cc."
+  },
+  {
+   "f": "Qual ação leva os anexos junto?",
+   "b": "Encaminhar. Responder não reenvia anexos."
+  },
+  {
+   "f": "Caixa de saída x Itens enviados?",
+   "b": "Saída: aguardando envio. Enviados: cópia do que já saiu."
+  },
+  {
+   "f": "SMTP, POP3 e IMAP fazem o quê?",
+   "b": "SMTP envia; POP3 baixa (e apaga do servidor); IMAP sincroniza no servidor."
+  },
+  {
+   "f": "O destinatário precisa estar on-line?",
+   "b": "Não. O servidor guarda a mensagem até ele acessar."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Correios eletrônicos para o concurso dos Correios (informática)",
+   "url": "https://concursos.estrategia.com/portal/correios-eletronicos-concurso-correios/"
+  },
+  {
+   "titulo": "StoreHosting – SMTP, POP3 e IMAP: o que são e quais as diferenças",
+   "url": "https://www.storehosting.com.br/blog/smtp-pop3-e-imap-o-que-sao-para-que-servem-e-quais-as-diferencas/"
+  },
+  {
+   "titulo": "SAN Internet – POP3 ou IMAP: diferenças, portas e qual usar",
+   "url": "https://blog.saninternet.com/pop3-ou-imap"
+  }
+ ],
+ "videos": []
+}

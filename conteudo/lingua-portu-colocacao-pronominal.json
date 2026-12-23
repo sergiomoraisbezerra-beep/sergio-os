@@ -1,0 +1,415 @@
+{
+ "nome": "Colocação pronominal",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-colocacao-pronominal",
+ "atualizado": "2026-12-23",
+ "autor": "Claude",
+ "objetivos": [
+  "Reconhecer as palavras que atraem o pronome (próclise)",
+  "Saber quando a ênclise e a mesóclise são obrigatórias",
+  "Posicionar o pronome em locuções verbais"
+ ],
+ "preTeste": {
+  "q": "Assinale a frase em que a colocação do pronome está de acordo com a norma-padrão:",
+  "alts": [
+   "Me avise quando o edital sair.",
+   "Ninguém avisou-me do prazo.",
+   "Direi-lhe a verdade amanhã.",
+   "Não me esqueci do compromisso.",
+   "Tinha preparado-se para a prova."
+  ],
+  "ans": "D",
+  "exp": "“Não” é palavra atrativa e puxa o pronome para antes do verbo. Nas outras: avise-me (não se inicia frase com oblíquo); ninguém me avisou; dir-lhe-ei; tinha-se preparado."
+ },
+ "abertura": "Colocação pronominal é a posição do pronome oblíquo átono (*me, te, se, o, a, lhe, nos, vos*) em relação ao verbo. Ele pode vir **antes** (próclise), **depois** (ênclise) ou **no meio** do verbo (mesóclise). Na fala brasileira quase tudo é próclise, mas a prova cobra a **norma-padrão**, e é aí que mora o perigo.\n\nA boa notícia é que o assunto tem lógica. Primeiro você procura uma **palavra que atrai** o pronome. Se não houver, olha o **tempo do verbo** e a **posição na frase**. Nesta aula vamos seguir exatamente esse roteiro e fechar com as locuções verbais.",
+ "topicos": [
+  {
+   "h": "Próclise: as palavras que atraem",
+   "curto": "Próclise",
+   "conceito": "Certas palavras funcionam como ímãs: quando aparecem antes do verbo, ==puxam o pronome para antes do verbo==. Esse é o primeiro teste a fazer em qualquer questão. Os principais atrativos são:\n\n- **palavras negativas**: não, nunca, jamais, ninguém, nada\n- **advérbios** sem vírgula depois: sempre, já, aqui, ontem, talvez\n- **pronomes relativos, indefinidos e demonstrativos**: que, quem, alguém, tudo, isso\n- **conjunções subordinativas**: quando, se, porque, embora, conforme\n- frases **exclamativas, interrogativas e optativas** (que exprimem desejo)\n- a construção **em + gerúndio**\n\nO porquê é sonoro: essas palavras pedem o pronome “colado” a elas. Por isso a atração prevalece até sobre o futuro, que normalmente pediria mesóclise.",
+   "exemplos": [
+    {
+     "f": "**Não** me lembro do prazo.",
+     "nota": "A negativa atrai o pronome.",
+     "ok": true
+    },
+    {
+     "f": "O candidato **que** se inscreveu ontem fará a prova.",
+     "nota": "O pronome relativo “que” atrai.",
+     "ok": true
+    },
+    {
+     "f": "**Quando** o vi, já era tarde.",
+     "nota": "Conjunção subordinativa atrai.",
+     "ok": true
+    },
+    {
+     "f": "Deus **te** abençoe!",
+     "nota": "Frase optativa (de desejo): próclise.",
+     "ok": true
+    },
+    {
+     "f": "Ninguém avisou-me da mudança.",
+     "nota": "Errado: “ninguém” é atrativo. O certo é “ninguém me avisou”.",
+     "ok": false
+    }
+   ],
+   "naProva": "Na hora da prova, **varra a frase da esquerda para a direita** procurando um atrativo antes do verbo. Se achar, a próclise é obrigatória. Cuidado com o advérbio seguido de **vírgula**: a pausa quebra a atração (“Ontem, entregaram-me o processo”). Lembre também que as **conjunções coordenativas** como *e, mas* não atraem."
+  },
+  {
+   "h": "Ênclise: quando o pronome vem depois",
+   "curto": "Ênclise",
+   "conceito": "Sem palavra atrativa, a norma-padrão prefere a ênclise em situações bem definidas. A mais cobrada: ==não se inicia frase com pronome oblíquo átono==. Também pedem ênclise:\n\n- verbo no **imperativo afirmativo** (*Sente-se, por favor*)\n- verbo no **gerúndio** sem *em* antes (*saiu, despedindo-se de todos*)\n- verbo no **infinitivo impessoal** (*É preciso respeitá-lo*)\n- verbo logo **depois de uma pausa** marcada por vírgula\n\nO pronome na ênclise se liga ao verbo por **hífen**. Com *o, a, os, as*, fique atento às formas *-lo, -la* (verbo em r, s, z) e *-no, -na* (verbo terminado em som nasal).",
+   "exemplos": [
+    {
+     "f": "**Entregaram-me** o relatório ontem.",
+     "nota": "Verbo no início da oração e sem atrativo: ênclise.",
+     "ok": true
+    },
+    {
+     "f": "Me entregaram o relatório ontem.",
+     "nota": "Comum na fala, mas a norma-padrão não aceita pronome no início da frase.",
+     "ok": false
+    },
+    {
+     "f": "**Diga-me** a verdade.",
+     "nota": "Imperativo afirmativo pede ênclise.",
+     "ok": true
+    },
+    {
+     "f": "No mês passado, **convidaram-nos** para o curso.",
+     "nota": "A vírgula antes do verbo marca pausa: ênclise.",
+     "ok": true
+    }
+   ],
+   "naProva": "A pegadinha clássica é o **início de frase**. Outra é o **infinitivo com negação**: nesse caso as duas formas são aceitas (“para não o perder” e “para não perdê-lo”). E quando há **sujeito expresso sem atrativo** (“O diretor me chamou” / “O diretor chamou-me”), a colocação também é facultativa para a maioria das gramáticas."
+  },
+  {
+   "h": "Mesóclise e as proibições",
+   "curto": "Mesóclise",
+   "conceito": "A mesóclise coloca o pronome **no meio do verbo** e só existe com o **futuro do presente** (*direi*) e o **futuro do pretérito** (*diria*). Ela só acontece se não houver palavra atrativa: *Dir-lhe-ei*, *Far-se-ia*.\n\nDaqui saem duas proibições que caem muito. ==Nunca há ênclise com verbo no futuro nem com particípio==. “Direi-lhe” e “farei-o” estão errados; “tinha preparado-se” também. Com futuro, ou é mesóclise, ou é próclise (se houver atrativo).\n\nSe houver atrativo, a mesóclise some e entra a próclise: *Nunca lhe direi*. E com sujeito expresso antes do verbo (*O chefe lhe dirá*), a próclise é aceita pela maioria das gramáticas.",
+   "exemplos": [
+    {
+     "f": "**Enviar-lhe-emos** o ofício até sexta.",
+     "nota": "Futuro do presente sem atrativo: mesóclise.",
+     "ok": true
+    },
+    {
+     "f": "Enviaremos-lhe o ofício até sexta.",
+     "nota": "Errado: ênclise com verbo no futuro é proibida.",
+     "ok": false
+    },
+    {
+     "f": "**Jamais** lhe enviaríamos um ofício assim.",
+     "nota": "“Jamais” atrai: próclise, e a mesóclise desaparece.",
+     "ok": true
+    },
+    {
+     "f": "Nunca dir-lhe-ei a verdade.",
+     "nota": "Errado: com atrativo, não cabe mesóclise. O certo é “nunca lhe direi”.",
+     "ok": false
+    }
+   ],
+   "naProva": "Quando a alternativa trouxer **verbo no futuro**, faça duas perguntas: tem atrativo? Então próclise. Não tem e o verbo abre a frase? Então mesóclise. Qualquer ênclise ao futuro é erro garantido, assim como ênclise ao particípio."
+  },
+  {
+   "h": "Locuções verbais",
+   "curto": "Locuções",
+   "conceito": "Em uma locução (*auxiliar + verbo principal*), o pronome pode ficar junto do auxiliar ou junto do principal. A regra muda conforme a **forma do verbo principal**.\n\nCom **infinitivo ou gerúndio** e **sem atrativo**, há várias posições aceitas: *Quero-lhe falar*, *Quero falar-lhe* e, no uso brasileiro aceito por muitas gramáticas, *Quero lhe falar*. Com **atrativo**, o pronome vai para antes do auxiliar ou depois do principal: *Não lhe quero falar* / *Não quero falar-lhe*.\n\nCom **particípio**, ==o pronome nunca vai depois do particípio==: fica com o auxiliar (*Tinha-se preparado*, ou, com atrativo, *Não se tinha preparado*).",
+   "exemplos": [
+    {
+     "f": "**Vou-me** preparar / Vou **preparar-me**.",
+     "nota": "Sem atrativo e com infinitivo: as duas formas são corretas.",
+     "ok": true
+    },
+    {
+     "f": "**Não** posso **ajudá-lo** hoje.",
+     "nota": "Com atrativo, o pronome pode ficar depois do infinitivo.",
+     "ok": true
+    },
+    {
+     "f": "**Havia-se** esquecido do prazo.",
+     "nota": "Com particípio, o pronome se liga ao auxiliar.",
+     "ok": true
+    },
+    {
+     "f": "Havia esquecido-se do prazo.",
+     "nota": "Errado: não há ênclise ao particípio.",
+     "ok": false
+    }
+   ],
+   "naProva": "As bancas oferecem várias posições do pronome na mesma locução e perguntam qual **altera a correção**. Com infinitivo e gerúndio, quase tudo é aceito; o erro mora na **ênclise ao particípio** e no pronome depois do auxiliar quando há atrativo (“Não posso-me atrasar”, rejeitado pela gramática tradicional). Lembre: próclise não leva hífen; ênclise e mesóclise levam."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "Colocação",
+   "Exemplo"
+  ],
+  [
+   "Palavra atrativa antes do verbo",
+   "Próclise obrigatória",
+   "Não **me** disseram."
+  ],
+  [
+   "Início de frase",
+   "Ênclise",
+   "**Disseram-me** que sim."
+  ],
+  [
+   "Imperativo afirmativo",
+   "Ênclise",
+   "**Sente-se**, por favor."
+  ],
+  [
+   "Futuro sem atrativo, verbo no início",
+   "Mesóclise",
+   "**Far-se-á** a revisão."
+  ],
+  [
+   "Futuro com atrativo",
+   "Próclise",
+   "Ninguém **se** fará de rogado."
+  ],
+  [
+   "Em + gerúndio",
+   "Próclise",
+   "Em **se** tratando de prazos..."
+  ],
+  [
+   "Particípio",
+   "Nunca ênclise; pronome no auxiliar",
+   "**Tinha-se** preparado."
+  ],
+  [
+   "Infinitivo com negação",
+   "Próclise ou ênclise (facultativo)",
+   "para não **o** ver / para não **vê-lo**"
+  ],
+  [
+   "Locução com infinitivo, sem atrativo",
+   "Várias posições aceitas",
+   "**Quero-lhe** falar / quero **falar-lhe**"
+  ]
+ ],
+ "pegadinhas": [
+  "Começar frase com pronome (“Me parece que...”): erro na norma-padrão",
+  "Fazer **ênclise com futuro** (“direi-lhe”, “faria-se”)",
+  "Fazer **ênclise com particípio** (“tinha feito-se”)",
+  "Usar mesóclise **com atrativo** (“não far-se-á”)",
+  "Esquecer que a **vírgula** depois do advérbio quebra a atração"
+ ],
+ "pontos": [
+  "Atrativo antes do verbo obriga a próclise",
+  "Não se inicia frase com pronome oblíquo",
+  "Mesóclise só no futuro e sem atrativo",
+  "Futuro e particípio nunca aceitam ênclise",
+  "Infinitivo com negação: as duas posições são aceitas"
+ ],
+ "exemplos": [
+  {
+   "t": "Substitua “ao requerente” por pronome: “O secretário entregará o documento ao requerente amanhã.”",
+   "exp": "Verbo no futuro, com sujeito expresso antes e sem atrativo. Duas saídas aceitas:\n\n- mesóclise: “O secretário **entregar-lhe-á** o documento amanhã”\n- próclise: “O secretário **lhe entregará** o documento amanhã”\n\nO que não pode é “entregará-lhe”."
+  },
+  {
+   "t": "Corrija: “Se pede aos candidatos que cheguem cedo.”",
+   "exp": "O pronome inicia a frase e não há atrativo antes dele. Desloque para a ênclise: “**Pede-se** aos candidatos que cheguem cedo.”"
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Em qual frase a próclise é obrigatória?",
+   "alts": [
+    "Entregaram-me o processo.",
+    "Entregar-me-ão o processo.",
+    "Ontem, entregaram-me o processo.",
+    "Sempre me entregam o processo."
+   ],
+   "ans": "D",
+   "exp": "O advérbio “sempre”, sem vírgula, atrai o pronome."
+  },
+  {
+   "q": "Assinale a frase adequada à norma-padrão:",
+   "alts": [
+    "Me empresta a caneta?",
+    "Te encontro no fórum.",
+    "Encontrei-o no fórum.",
+    "Lhe devo um favor."
+   ],
+   "ans": "C",
+   "exp": "As demais começam com pronome oblíquo, o que a norma-padrão não admite."
+  },
+  {
+   "q": "Assinale a frase correta:",
+   "alts": [
+    "Farei-lhe uma proposta.",
+    "Far-lhe-ei uma proposta.",
+    "Não far-lhe-ei uma proposta.",
+    "Faria-lhe uma proposta."
+   ],
+   "ans": "B",
+   "exp": "Futuro do presente, verbo iniciando a frase e sem atrativo: mesóclise."
+  },
+  {
+   "q": "Qual forma está ERRADA?",
+   "alts": [
+    "Tinha esforçado-se.",
+    "Tinha-se esforçado.",
+    "Não se tinha esforçado.",
+    "Ele se tinha esforçado."
+   ],
+   "ans": "A",
+   "exp": "Não existe ênclise ao particípio."
+  },
+  {
+   "q": "Em “Prefiro não comentar o assunto para não o expor”, trocar “não o expor” por “não expô-lo”:",
+   "alts": [
+    "gera erro de colocação",
+    "exige acento grave",
+    "mantém a correção",
+    "torna obrigatória a mesóclise"
+   ],
+   "ans": "C",
+   "exp": "Com infinitivo antecedido de negação, próclise e ênclise são aceitas."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um servidor redigiu um aviso com cinco frases. Assinale a única que respeita a norma-padrão quanto à colocação pronominal:",
+   "alts": [
+    "Me procurem na sala 12 em caso de dúvida.",
+    "Os documentos que entregaram-me estão incompletos.",
+    "Ninguém se ausentará sem autorização.",
+    "Informaremos-lhes o resultado por e-mail.",
+    "Haviam enviado-nos a convocação."
+   ],
+   "ans": "C",
+   "exp": "“Ninguém” é atrativo e o pronome fica antes do verbo, mesmo no futuro. Nas demais: procurem-me; que me entregaram; informar-lhes-emos; haviam-nos enviado."
+  },
+  {
+   "tipo": "me",
+   "q": "Em “O candidato que se apresentar após o horário será eliminado”, a próclise ocorre porque:",
+   "alts": [
+    "o verbo está no infinitivo",
+    "a frase é interrogativa",
+    "o pronome relativo “que” atrai o pronome oblíquo",
+    "o verbo está no futuro do presente",
+    "o sujeito está posposto ao verbo"
+   ],
+   "ans": "C",
+   "exp": "Pronomes relativos são palavras atrativas e exigem a próclise."
+  },
+  {
+   "tipo": "me",
+   "q": "Considere a frase: “A comissão divulgará o resultado amanhã.” Ao substituir “o resultado” por pronome, obtém-se uma forma correta em:",
+   "alts": [
+    "A comissão divulgará-o amanhã.",
+    "A comissão divulgá-lo-á amanhã.",
+    "A comissão divulgará-lo amanhã.",
+    "A comissão divulga-lo-á amanhã.",
+    "A comissão divulgar-o-á amanhã."
+   ],
+   "ans": "B",
+   "exp": "Na mesóclise, o pronome entra entre o infinitivo e a terminação: divulgar + o + á → divulgá-lo-á (o R cai e o pronome vira “lo”). A próclise “o divulgará” também seria aceita, mas não está entre as opções."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que a colocação pronominal na locução verbal está INCORRETA segundo a gramática tradicional:",
+   "alts": [
+    "Devo-lhe explicar o procedimento.",
+    "Devo explicar-lhe o procedimento.",
+    "Não lhe devo explicar o procedimento.",
+    "Tenho-lhe explicado o procedimento.",
+    "Tenho explicado-lhe o procedimento."
+   ],
+   "ans": "E",
+   "exp": "Com particípio (explicado) não se admite ênclise. O pronome deve ficar junto do auxiliar: tenho-lhe explicado."
+  },
+  {
+   "tipo": "me",
+   "q": "“Em se tratando de prazos processuais, todo cuidado é pouco.” A posição do pronome se justifica porque:",
+   "alts": [
+    "a preposição “em” seguida de gerúndio atrai o pronome",
+    "o verbo está no imperativo",
+    "há vírgula depois do verbo",
+    "todo gerúndio exige próclise",
+    "a frase é optativa"
+   ],
+   "ans": "A",
+   "exp": "A construção “em + gerúndio” exige próclise. Gerúndio sem “em” e sem atrativo pede ênclise."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que a ênclise está de acordo com a norma-padrão:",
+   "alts": [
+    "Nada disseram-me sobre a mudança.",
+    "Quem avisou-te do prazo?",
+    "Tudo resolveu-se na reunião.",
+    "Apresentaram-se os novos servidores ontem.",
+    "Embora esforçasse-se, não foi aprovado."
+   ],
+   "ans": "D",
+   "exp": "Em D, o verbo inicia a oração e não há atrativo: ênclise correta. Nas demais há atrativos (nada, quem, tudo, embora) que exigem próclise: nada me disseram; quem te avisou; tudo se resolveu; embora se esforçasse."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase “Quando o encontrei, já havia saído o resultado”, a próclise é obrigatória em razão da conjunção subordinativa “quando”.",
+   "ans": "C",
+   "exp": "Conjunções subordinativas são palavras atrativas e exigem a próclise."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em “Far-se-á a revisão das notas na próxima semana”, a forma “Fará-se a revisão” seria igualmente correta.",
+   "ans": "E",
+   "exp": "Verbo no futuro não admite ênclise. Sem atrativo e com o verbo iniciando a frase, a mesóclise é obrigatória."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "O que é próclise?",
+   "b": "Pronome antes do verbo. Obrigatória quando há palavra atrativa."
+  },
+  {
+   "f": "Posso começar a frase com “me”?",
+   "b": "Não, na norma-padrão. Use ênclise: “Disseram-me”."
+  },
+  {
+   "f": "Quando usar mesóclise?",
+   "b": "Futuro do presente ou do pretérito, sem atrativo: “Dir-lhe-ei”."
+  },
+  {
+   "f": "Particípio aceita ênclise?",
+   "b": "Nunca. O pronome fica com o auxiliar: “Tinha-se ferido”."
+  },
+  {
+   "f": "Vírgula depois do advérbio muda algo?",
+   "b": "Sim: a pausa quebra a atração. “Ontem, disseram-me”."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "TRF3 (Escola de Magistrados) – Colocação pronominal: mesóclise e ênclise",
+   "url": "https://www.trf3.jus.br/emag/emagconecta/conexaoemag-lingua-portuguesa/colocacao-pronominal-iii-mesoclise-e-enclise"
+  },
+  {
+   "titulo": "Gran Cursos – Colocação pronominal para concursos",
+   "url": "https://blog.grancursosonline.com.br/colocacao-pronominal-para-concursos-ebook/"
+  },
+  {
+   "titulo": "Toda Matéria – Colocação pronominal em locuções verbais",
+   "url": "https://www.todamateria.com.br/colocacao-pronominal-em-locucoes-verbais/"
+  },
+  {
+   "titulo": "Norma Culta – Colocação pronominal: próclise, mesóclise e ênclise",
+   "url": "https://www.normaculta.com.br/colocacao-pronominal/"
+  },
+  {
+   "titulo": "Português.com.br – Colocação pronominal",
+   "url": "https://www.portugues.com.br/gramatica/colocacao-pronominal-.html"
+  }
+ ],
+ "videos": []
+}

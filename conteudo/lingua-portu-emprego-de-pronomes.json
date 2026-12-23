@@ -1,0 +1,446 @@
+{
+ "nome": "Emprego de pronomes",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-emprego-de-pronomes",
+ "atualizado": "2026-12-23",
+ "autor": "Claude",
+ "objetivos": [
+  "Escolher entre pronome reto e oblíquo (eu/mim, o/lhe)",
+  "Usar este, esse e aquele no tempo e no texto",
+  "Empregar corretamente os relativos cujo, onde e quem"
+ ],
+ "preTeste": {
+  "q": "Assinale a frase CORRETA segundo a norma-padrão:",
+  "alts": [
+   "O chefe deixou o processo para mim analisar.",
+   "Eu lhe vi ontem na reunião.",
+   "Este é o servidor cujo o pai se aposentou.",
+   "Entre mim e você não há desentendimento.",
+   "A cidade onde vou amanhã é distante."
+  ],
+  "ans": "D",
+  "exp": "Depois da preposição “entre”, usa-se o oblíquo tônico: “entre mim e você”. Nas demais: “para eu analisar” (eu é sujeito do infinitivo); “eu o vi” (ver é VTD); “cujo pai” (sem artigo); “aonde vou” (verbo de movimento)."
+ },
+ "abertura": "Pronome parece assunto fácil, mas é um dos campeões de pegadinha. Ele está em quase toda frase de prova: retomando ideias, ligando orações, substituindo nomes. Por isso a banca não precisa de uma questão inteira sobre o tema para cobrar: basta trocar um “o” por um “lhe” ou um “esse” por um “este” e perguntar se a frase continua correta.\n\nNesta aula vamos ver os cinco usos que mais caem: **eu x mim**, **o x lhe**, os **demonstrativos** no tempo e no texto, os **relativos** (com destaque para *cujo* e *onde*) e os cuidados com **possessivos e pronomes de tratamento**.",
+ "topicos": [
+  {
+   "h": "Eu ou mim? Reto x oblíquo",
+   "curto": "Eu x mim",
+   "conceito": "Os pronomes **retos** (eu, tu, ele, nós, vós, eles) fazem papel de **sujeito**. Os **oblíquos tônicos** (mim, ti, si, conosco...) vêm sempre depois de **preposição** e funcionam como complemento.\n\nA confusão nasce quando aparece uma preposição antes de um verbo no infinitivo. Aí a pergunta é uma só: o pronome é quem pratica a ação? Se for, ele é sujeito e ==sujeito pede pronome reto: “para eu fazer”==. O velho lembrete ajuda: *mim* não faz nada, *mim* não conjuga verbo.\n\nJá depois de preposição **sem** verbo para conjugar, o certo é o oblíquo: *entre mim e ti*, *para mim*, *sem mim*.",
+   "exemplos": [
+    {
+     "f": "O diretor enviou o ofício para **eu** assinar.",
+     "nota": "Quem vai assinar? Eu. O pronome é sujeito de “assinar”, então fica no caso reto.",
+     "ok": true
+    },
+    {
+     "f": "Trouxeram o processo para mim analisar.",
+     "nota": "Errado: “mim” não pode ser sujeito de “analisar”. O certo é “para eu analisar”.",
+     "ok": false
+    },
+    {
+     "f": "Para **mim**, analisar esse processo é tarefa simples.",
+     "nota": "Correto. Aqui “para mim” significa “na minha opinião”; o sujeito de “é” é “analisar esse processo”. A vírgula denuncia isso.",
+     "ok": true
+    },
+    {
+     "f": "Isso fica entre **mim** e você.",
+     "nota": "Depois de “entre”, sem verbo para o pronome conjugar, usa-se o oblíquo tônico.",
+     "ok": true
+    }
+   ],
+   "naProva": "A banca adora a frase **“para mim, ...”** com vírgula para ver se você corrige sem pensar. Antes de marcar erro, pergunte: o pronome é sujeito do infinitivo? Outra pegadinha é **“com nós”**: o normal é *conosco*, mas *com nós* é aceito quando vem reforçado por *todos, mesmos, próprios, outros* ou numeral (“com nós dois”)."
+  },
+  {
+   "h": "O, a ou lhe? Objeto direto x indireto",
+   "curto": "O x lhe",
+   "conceito": "Os oblíquos átonos **o, a, os, as** substituem o **objeto direto** (complemento sem preposição). Já **lhe, lhes** substituem o **objeto indireto** que indica pessoa, aquele que vem com a preposição *a* (ou *para*).\n\nPor isso, a regra é: ==verbo transitivo direto pede o/a; verbo transitivo indireto pede lhe==. “Eu conheço o diretor” vira “eu **o** conheço”; “eu obedeço ao diretor” vira “eu **lhe** obedeço”.\n\nO pronome também muda de forma conforme o final do verbo:\n- terminado em **r, s, z**: some a letra e vira **-lo, -la** (*vender + o = vendê-lo*)\n- terminado em **som nasal** (am, em, ão, õe): vira **-no, -na** (*fizeram + o = fizeram-no*)",
+   "exemplos": [
+    {
+     "f": "Eu **o** vi na reunião.",
+     "nota": "“Ver” é transitivo direto (quem vê, vê alguém). Logo, “o”.",
+     "ok": true
+    },
+    {
+     "f": "Eu lhe vi na reunião.",
+     "nota": "Errado: “lhe” não pode ser objeto direto. Muito comum na fala, mas condenado pela norma-padrão.",
+     "ok": false
+    },
+    {
+     "f": "Entreguei-**lhe** os documentos.",
+     "nota": "Entregar algo **a alguém**: o “lhe” ocupa o lugar de “a alguém”.",
+     "ok": true
+    },
+    {
+     "f": "É preciso revisar o edital → É preciso **revisá-lo**.",
+     "nota": "Infinitivo terminado em R: cai o R, entra -lo, e o verbo ganha acento quando precisa.",
+     "ok": true
+    }
+   ],
+   "naProva": "Questões de **reescrita** pedem para trocar um termo por pronome. Antes de escolher, descubra a **regência do verbo**: ele pede preposição ou não? Atenção aos verbos que enganam: *obedecer, responder, agradecer (a alguém)* pedem **lhe**; *ajudar, convidar, visitar, conhecer* pedem **o/a**."
+  },
+  {
+   "h": "Este, esse, aquele: espaço, tempo e texto",
+   "curto": "Demonstrativos",
+   "conceito": "Os demonstrativos situam algo em relação às pessoas do discurso. No **espaço**: *este* fica perto de quem fala, *esse* perto de quem ouve, *aquele* longe dos dois. No **tempo**: *este* é o tempo presente (*este ano*), *esse* é um passado ou futuro próximo, *aquele* é um tempo distante.\n\nNo **texto**, que é o que mais cai, a lógica é: ==“este” anuncia o que ainda vai ser dito; “esse” retoma o que já foi dito==. O primeiro é catafórico (aponta para frente), o segundo anafórico (aponta para trás).\n\nQuando você retoma **dois termos** citados antes, *este* se refere ao mais próximo (o último) e *aquele* ao mais distante (o primeiro).",
+   "exemplos": [
+    {
+     "f": "O objetivo é **este**: ser aprovado ainda neste ano.",
+     "nota": "“Este” anuncia a informação que vem depois dos dois-pontos.",
+     "ok": true
+    },
+    {
+     "f": "Ser aprovado ainda neste ano: **esse** é o objetivo.",
+     "nota": "Agora a informação veio antes, então “esse” a retoma.",
+     "ok": true
+    },
+    {
+     "f": "Português e Matemática são decisivas; **esta** exige cálculo, **aquela** exige leitura.",
+     "nota": "“Esta” = Matemática (citada por último); “aquela” = Português (citada primeiro).",
+     "ok": true
+    },
+    {
+     "f": "Em 2010 mudei de cidade. Neste ano também comecei a trabalhar.",
+     "nota": "Errado: 2010 é passado já mencionado; o certo é “nesse ano” ou “naquele ano”.",
+     "ok": false
+    }
+   ],
+   "naProva": "FGV e Cebraspe costumam perguntar **a que termo o demonstrativo se refere** ou se a troca de *esse* por *este* mantém a correção. Olhe para onde o pronome aponta: para trás (esse/isso) ou para frente (este/isto). Na fala do dia a dia a distinção se perdeu, mas na prova ela vale."
+  },
+  {
+   "h": "Relativos: que, quem, cujo e onde",
+   "curto": "Relativos",
+   "conceito": "O pronome relativo **retoma um termo anterior** (o antecedente) e abre uma nova oração. *Que* é o coringa: serve para pessoa e coisa. *Quem* só se refere a pessoa e, como relativo, vem com preposição (*o chefe a quem respondo*).\n\n**Cujo** indica **posse** e liga o possuidor ao que é possuído. ==“Cujo” concorda com a coisa possuída e nunca vem seguido de artigo==: *o servidor cujos filhos*, nunca “cujo os filhos”. Se o verbo pedir preposição, ela vem antes: *o autor de cuja obra gosto*.\n\n**Onde** só retoma **lugar físico**. Para situações, épocas ou documentos, prefira *em que* ou *no qual*. E com verbo de movimento (ir, chegar), usa-se **aonde**.",
+   "exemplos": [
+    {
+     "f": "Este é o candidato **cuja** nota foi a maior.",
+     "nota": "Posse (a nota do candidato). “Cuja” concorda com “nota” e não leva artigo.",
+     "ok": true
+    },
+    {
+     "f": "Este é o candidato cuja a nota foi a maior.",
+     "nota": "Errado: “cujo” já carrega a ideia do artigo; “cuja a” é erro clássico.",
+     "ok": false
+    },
+    {
+     "f": "A reunião **em que** se decidiu o prazo foi tensa.",
+     "nota": "Reunião não é lugar físico, então “em que” é a escolha da norma culta, e não “onde”.",
+     "ok": true
+    },
+    {
+     "f": "A cidade **aonde** vamos fica no litoral.",
+     "nota": "Quem vai, vai **a** algum lugar: a preposição “a” + “onde” = aonde.",
+     "ok": true
+    }
+   ],
+   "naProva": "As bancas trocam *em que* por *onde* e perguntam se a correção se mantém: só se mantém quando o antecedente é **lugar**. Também pedem para juntar duas frases usando *cujo*: lembre de **apagar o artigo** e de levar a **preposição** exigida pelo verbo para antes do relativo."
+  },
+  {
+   "h": "Possessivos e pronomes de tratamento",
+   "curto": "Seu x dele",
+   "conceito": "O possessivo **seu** pode gerar **ambiguidade**, porque serve tanto para *você* quanto para *ele*. Em “O chefe disse ao estagiário que seu relatório estava ótimo”, o relatório é de quem? Para desfazer a dúvida, troque por **dele** ou **do estagiário**.\n\nCom os pronomes de tratamento (*você, Vossa Excelência, Vossa Senhoria*), embora a pessoa seja a com quem se fala, ==verbo e pronomes vão para a 3ª pessoa==: *Vossa Excelência decidiu* e *sua decisão*, nunca “vossa decisão”. Use *Vossa* para falar **com** a autoridade e *Sua* para falar **sobre** ela.\n\nNão misture pessoas: quem começa com *você* segue com *seu, lhe, o*, e não com *teu, te, contigo*.",
+   "exemplos": [
+    {
+     "f": "Vossa Excelência **receberá** o relatório em **sua** sala.",
+     "nota": "Verbo e possessivo na 3ª pessoa, embora se fale diretamente com a autoridade.",
+     "ok": true
+    },
+    {
+     "f": "Vossa Senhoria recebereis vosso pagamento.",
+     "nota": "Errado: pronome de tratamento leva verbo e possessivo na 3ª pessoa.",
+     "ok": false
+    },
+    {
+     "f": "Você esqueceu teu crachá.",
+     "nota": "Errado: mistura “você” (3ª pessoa) com “teu” (2ª). O certo é “seu crachá”.",
+     "ok": false
+    },
+    {
+     "f": "Sua Excelência, o Ministro, visitará o órgão amanhã.",
+     "nota": "Correto: aqui se fala **sobre** a autoridade, por isso “Sua”.",
+     "ok": true
+    }
+   ],
+   "naProva": "Em interpretação, a banca pergunta **a quem se refere** um possessivo; em redação oficial, cobra a concordância com os tratamentos. Uma reescrita que troca *seu* por *dele* costuma ser válida quando **elimina ambiguidade**, e o enunciado da FGV e do Cebraspe gosta de explorar justamente isso."
+  }
+ ],
+ "esquema": [
+  [
+   "Caso",
+   "Regra",
+   "Exemplo"
+  ],
+  [
+   "Pronome sujeito de infinitivo",
+   "Use o reto (eu, tu)",
+   "para **eu** fazer"
+  ],
+  [
+   "Depois de preposição, sem ser sujeito",
+   "Use o oblíquo tônico",
+   "entre **mim** e ti"
+  ],
+  [
+   "Verbo transitivo direto",
+   "o, a, os, as (lo, no)",
+   "eu **o** conheço; revisá-**lo**"
+  ],
+  [
+   "Verbo transitivo indireto (pessoa)",
+   "lhe, lhes",
+   "eu **lhe** obedeço"
+  ],
+  [
+   "Retomar algo já dito",
+   "esse, essa, isso",
+   "**Essa** foi a decisão."
+  ],
+  [
+   "Anunciar o que vem",
+   "este, esta, isto",
+   "O problema é **este**: ..."
+  ],
+  [
+   "Posse entre dois termos",
+   "cujo, sem artigo",
+   "o órgão **cujo** chefe"
+  ],
+  [
+   "Lugar físico / movimento",
+   "onde / aonde",
+   "a sala **onde** estou; **aonde** vou"
+  ],
+  [
+   "Pronome de tratamento",
+   "verbo e possessivo na 3ª pessoa",
+   "V. Exa. **decidiu** em **sua** sala"
+  ]
+ ],
+ "pegadinhas": [
+  "Corrigir **“para mim, estudar é fácil”**: aqui “mim” não é sujeito, e a frase está certa",
+  "Usar **lhe** como objeto direto (“eu lhe vi”, “eu lhe convido”)",
+  "Escrever **“cujo o”** ou **“cuja a”**: cujo nunca vem com artigo depois",
+  "Usar **onde** para situações e tempos (“a época onde...”); o certo é *em que*",
+  "Trocar **este** por **esse** sem perceber que muda a direção da referência no texto"
+ ],
+ "pontos": [
+  "Sujeito de infinitivo é pronome reto: para eu fazer",
+  "VTD pede o/a; VTI de pessoa pede lhe",
+  "Esse retoma o que foi dito; este anuncia o que vem",
+  "Cujo indica posse e não aceita artigo depois",
+  "Onde só para lugar; aonde com verbo de movimento",
+  "Tratamento: verbo e possessivo na 3ª pessoa"
+ ],
+ "exemplos": [
+  {
+   "t": "Reescreva juntando as orações com pronome relativo: “Visitei o órgão. Gosto muito do trabalho do órgão.”",
+   "exp": "Há posse (o trabalho **do órgão**) e o verbo “gostar” pede a preposição *de*.\n\nResultado: “Visitei o órgão **de cujo** trabalho gosto muito.”"
+  },
+  {
+   "t": "Substitua o termo destacado por pronome: “Os candidatos entregaram **as provas** ao fiscal.”",
+   "exp": "“As provas” é objeto direto. Como o verbo termina em som nasal (-am), o pronome vira **-nas**.\n\nResultado: “Os candidatos **entregaram-nas** ao fiscal” (ou, com próclise no português brasileiro, “os candidatos **as** entregaram”)."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Qual frase está de acordo com a norma-padrão?",
+   "alts": [
+    "Ela trouxe o livro para eu ler.",
+    "Ela trouxe o livro para mim ler.",
+    "Ela trouxe o livro para mim de ler.",
+    "Ela trouxe o livro para eu de ler."
+   ],
+   "ans": "A",
+   "exp": "O pronome é sujeito de “ler”, por isso fica no caso reto: “para eu ler”."
+  },
+  {
+   "q": "Complete: “Ao encontrar o novo diretor, eu ___ cumprimentei e ___ entreguei o relatório.”",
+   "alts": [
+    "lhe / o",
+    "lhe / lhe",
+    "o / o",
+    "o / lhe"
+   ],
+   "ans": "D",
+   "exp": "Cumprimentar alguém (VTD): “o”. Entregar algo a alguém (objeto indireto de pessoa): “lhe”."
+  },
+  {
+   "q": "Em “Disciplina e constância: ___ são as chaves da aprovação”, o demonstrativo adequado é:",
+   "alts": [
+    "estas",
+    "aquelas",
+    "essas",
+    "qualquer um, indiferentemente"
+   ],
+   "ans": "C",
+   "exp": "As palavras já foram ditas antes; o demonstrativo as retoma, então “essas”."
+  },
+  {
+   "q": "Assinale a frase correta:",
+   "alts": [
+    "O servidor cujo o cargo foi extinto.",
+    "O servidor cujo cargo foi extinto.",
+    "O servidor que o cargo foi extinto.",
+    "O servidor cujo qual cargo foi extinto."
+   ],
+   "ans": "B",
+   "exp": "Cujo indica posse e vem direto antes do substantivo, sem artigo."
+  },
+  {
+   "q": "Assinale a frase em que o relativo está adequado à norma culta:",
+   "alts": [
+    "O prédio onde funciona o setor foi reformado.",
+    "Foi um período onde houve muitas mudanças.",
+    "A lei onde consta a regra foi revogada.",
+    "Aquela é a reunião onde decidimos o prazo."
+   ],
+   "ans": "A",
+   "exp": "“Onde” só retoma lugar físico; “prédio” é lugar. Nos outros casos, use “em que” ou “no qual”."
+  },
+  {
+   "q": "Assinale a frase correta:",
+   "alts": [
+    "Vossa Excelência deveis assinar vosso despacho.",
+    "Vossa Excelência deve assinar vosso despacho.",
+    "Vossa Excelência deve assinar seu despacho.",
+    "Vossa Excelência deveis assinar seu despacho."
+   ],
+   "ans": "C",
+   "exp": "Pronomes de tratamento levam verbo e possessivo na 3ª pessoa."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Em um e-mail interno, um servidor escreveu: “Peço que deixem os processos na minha mesa para mim conferir e, depois, os encaminho ao setor jurídico.” Para adequar o trecho à norma-padrão, deve-se:",
+   "alts": [
+    "trocar “mim” por “eu”",
+    "trocar “os encaminho” por “lhes encaminho”",
+    "trocar “minha” por “mim”",
+    "trocar “deixem” por “deixe”",
+    "manter o trecho, pois está correto"
+   ],
+   "ans": "A",
+   "exp": "O pronome é sujeito do infinitivo “conferir”: “para eu conferir”. “Os encaminho” está correto, pois “encaminhar os processos” tem objeto direto."
+  },
+  {
+   "tipo": "me",
+   "q": "Considere: “O coordenador elogiou a equipe e, em seguida, ___ agradeceu pelo empenho; depois, ___ convidou para a confraternização.” Completam corretamente as lacunas:",
+   "alts": [
+    "a / lhe",
+    "lhe / lhe",
+    "a / a",
+    "lhe / a",
+    "lhe / o"
+   ],
+   "ans": "D",
+   "exp": "Agradecer **a alguém** (objeto indireto de pessoa): “lhe”. Convidar alguém (objeto direto, a equipe): “a”."
+  },
+  {
+   "tipo": "me",
+   "q": "“O concurso exige dois tipos de preparo: o teórico e o prático. ___ depende de resolução de questões; ___, de leitura da teoria.” Preenchem corretamente as lacunas, respeitando a retomada dos termos:",
+   "alts": [
+    "Aquele / este",
+    "Este / aquele",
+    "Esse / esse",
+    "Isto / aquilo",
+    "Aquele / esse"
+   ],
+   "ans": "B",
+   "exp": "Quem depende de questões é o preparo prático, citado por último: “este”. O teórico, citado primeiro, depende de leitura: “aquele”."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que o pronome relativo está empregado de acordo com a norma-padrão:",
+   "alts": [
+    "Este é o colega cujo o irmão passou no concurso.",
+    "Há situações onde a lei não é clara.",
+    "Esse é o edital de cujas regras discordei.",
+    "O cargo que eu aspiro exige nível superior.",
+    "É um tema onde as bancas insistem."
+   ],
+   "ans": "C",
+   "exp": "Discordar **de** algo: a preposição vem antes de “cujas”, que concorda com “regras” e não tem artigo. Nas demais: cujo irmão; situações em que; a que aspiro; tema em que."
+  },
+  {
+   "tipo": "me",
+   "q": "“A diretora conversou com a assessora e disse que seu projeto seria aprovado.” Para eliminar a ambiguidade, mantendo o sentido de que o projeto é da assessora, a melhor reescrita é:",
+   "alts": [
+    "“...e disse que o projeto dela seria aprovado.”",
+    "“...e disse que o seu projeto seria aprovado.”",
+    "“...e disse que o projeto da assessora seria aprovado.”",
+    "“...e disse que o projeto seria seu aprovado.”",
+    "“...e disse que vosso projeto seria aprovado.”"
+   ],
+   "ans": "C",
+   "exp": "“Dela” ainda poderia se referir à diretora ou à assessora. Só nomear “da assessora” desfaz a ambiguidade."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um ofício dirigido a um juiz, a frase adequada é:",
+   "alts": [
+    "Solicitamos a Vossa Excelência que envieis vossa manifestação.",
+    "Solicitamos a Vossa Excelência que envie sua manifestação.",
+    "Solicitamos a Sua Excelência que envieis sua manifestação.",
+    "Solicitamos a Vossa Excelência que envie vossa manifestação.",
+    "Solicitamos a Vossa Excelência que enviai sua manifestação."
+   ],
+   "ans": "B",
+   "exp": "Falando diretamente com a autoridade: “Vossa Excelência”, com verbo e possessivo na 3ª pessoa (envie, sua)."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase “Para mim, revisar o texto antes de enviar é indispensável”, o pronome “mim” está empregado de forma incorreta, devendo ser substituído por “eu”.",
+   "ans": "E",
+   "exp": "“Para mim” significa “na minha opinião” e não é sujeito de “revisar”. O sujeito de “é indispensável” é a oração “revisar o texto”. A frase está correta."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em “A proposta é esta: reduzir prazos sem perder qualidade”, o pronome “esta” antecipa uma informação que será apresentada em seguida no texto.",
+   "ans": "C",
+   "exp": "“Este/esta” tem valor catafórico: anuncia o que vem depois, como os dois-pontos confirmam."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "“Para mim fazer” ou “para eu fazer”?",
+   "b": "Para eu fazer: o pronome é sujeito do infinitivo."
+  },
+  {
+   "f": "“Eu lhe vi” está certo?",
+   "b": "Não. “Ver” é VTD e pede “o”: eu o vi."
+  },
+  {
+   "f": "Esse ou este para retomar o que já foi dito?",
+   "b": "Esse (anafórico). Este anuncia o que vem."
+  },
+  {
+   "f": "“Cujo” aceita artigo depois?",
+   "b": "Nunca: o candidato cuja nota (e não “cuja a nota”)."
+  },
+  {
+   "f": "Quando usar “onde”?",
+   "b": "Só para lugar físico. Para tempo e situação, use “em que”."
+  },
+  {
+   "f": "Vossa Excelência leva verbo em qual pessoa?",
+   "b": "3ª pessoa, com possessivo “sua”."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Gran Cursos – Pronome: classificação e emprego para concursos",
+   "url": "https://blog.grancursosonline.com.br/pronome/"
+  },
+  {
+   "titulo": "Nova Concursos – Pronomes que mais caem nas provas",
+   "url": "https://www.novaconcursos.com.br/portal/artigos/concurso-publico-pronomes-mais-caem-provas/"
+  },
+  {
+   "titulo": "Ache Concursos – Português para concursos: pronomes",
+   "url": "https://www.acheconcursos.com.br/artigos/portugues-para-concursos-pronomes-44353"
+  }
+ ],
+ "videos": []
+}

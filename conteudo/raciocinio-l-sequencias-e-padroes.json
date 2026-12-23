@@ -1,0 +1,401 @@
+{
+ "nome": "Sequências e padrões",
+ "materia": "raciocinio-logico",
+ "nivel": "medio",
+ "id": "raciocinio-l-sequencias-e-padroes",
+ "atualizado": "2026-12-23",
+ "autor": "Claude",
+ "objetivos": [
+  "Descobrir a regra de sequências numéricas e de letras",
+  "Separar sequências intercaladas e reconhecer recorrências",
+  "Achar termos distantes em ciclos usando o resto da divisão"
+ ],
+ "preTeste": {
+  "q": "Qual é o próximo termo da sequência 2, 5, 10, 17, 26, ...?",
+  "alts": [
+   "35",
+   "36",
+   "37",
+   "38",
+   "39"
+  ],
+  "ans": "C",
+  "exp": "As diferenças são 3, 5, 7, 9 (ímpares crescentes). A próxima é 11: 26 + 11 = 37. (Também é n² + 1.)"
+ },
+ "abertura": "Sequências são presença garantida em Raciocínio Lógico, especialmente em FCC, Vunesp e FGV. A banca mostra alguns termos de uma lista de números, letras, palavras ou figuras e pede o próximo, um termo distante ou a soma de alguns deles. Não existe fórmula mágica, mas existe um **roteiro de testes** que resolve a grande maioria.\n\nNesta aula você vai aprender esse roteiro: diferenças e razões, sequências intercaladas e recorrentes, letras e iniciais, e a técnica do **ciclo com resto da divisão**, que resolve as questões que pedem o termo de número 2.026, por exemplo.",
+ "topicos": [
+  {
+   "h": "Diferença ou razão: o primeiro teste",
+   "curto": "Diferenças",
+   "conceito": "Diante de uma sequência numérica, comece pelo mais simples. ==Calcule a diferença entre termos vizinhos; se não for constante, teste a razão (divisão)==.\n\n- diferença constante: é uma progressão aritmética (*5, 9, 13, 17*: soma 4)\n- razão constante: é uma progressão geométrica (*3, 6, 12, 24*: vezes 2)\n- diferenças que formam um padrão: olhe as **diferenças das diferenças**\n\nTambém vale reconhecer famílias famosas: quadrados (*1, 4, 9, 16*), cubos (*1, 8, 27, 64*) e primos (*2, 3, 5, 7, 11*). Nos quadrados, o termo é a posição ao quadrado, então o 10º termo é 100.",
+   "exemplos": [
+    {
+     "f": "7, 12, 17, 22, ?",
+     "nota": "Diferença constante de 5. Próximo: **27**."
+    },
+    {
+     "f": "3, 6, 12, 24, ?",
+     "nota": "Razão 2 (cada termo é o dobro). Próximo: **48**."
+    },
+    {
+     "f": "2, 3, 6, 11, 18, ?",
+     "nota": "Diferenças 1, 3, 5, 7: ímpares. Próxima diferença 9. Próximo: **27**."
+    },
+    {
+     "f": "1, 2, 6, 24, 120, ?",
+     "nota": "Multiplica por 2, 3, 4, 5... Próximo: 120 × 6 = **720**."
+    }
+   ],
+   "naProva": "Teste a regra em **todos** os termos, não só nos dois primeiros. As bancas montam sequências em que uma regra parece servir no começo e falha no meio. Se em 2 ou 3 minutos nada aparecer, marque a questão e volte depois."
+  },
+  {
+   "h": "Intercaladas e recorrentes",
+   "curto": "Intercaladas",
+   "conceito": "Quando a sequência “sobe e desce” sem lógica aparente, desconfie de **duas sequências misturadas**. ==Separe os termos das posições ímpares e das posições pares==: cada grupo costuma ter sua própria regra simples.\n\nOutro tipo comum é a **recorrência**: cada termo depende dos anteriores. O exemplo clássico é Fibonacci, em que cada termo é a soma dos dois anteriores (*1, 1, 2, 3, 5, 8, 13*). Há variações com a soma dos três anteriores ou com operações alternadas (soma 2, multiplica por 2...).",
+   "exemplos": [
+    {
+     "f": "5, 20, 8, 17, 11, 14, ?",
+     "nota": "Posições ímpares: 5, 8, 11 (+3). Pares: 20, 17, 14 (−3). O 7º termo é ímpar: **14**."
+    },
+    {
+     "f": "33, 31, 27, 25, 21, ?",
+     "nota": "Diferenças alternam −2 e −4. Próxima: −2. Resposta: **19**."
+    },
+    {
+     "f": "2, 3, 5, 8, 13, 21, ?",
+     "nota": "Cada termo é a soma dos dois anteriores: 13 + 21 = **34**."
+    },
+    {
+     "f": "1, 2, 3, 6, 11, 20, ?",
+     "nota": "Soma dos três anteriores: 6 + 11 + 20 = **37**."
+    }
+   ],
+   "naProva": "A Vunesp gosta de pedir a **soma** de termos distantes de uma sequência intercalada. Nesse caso, ache a regra de cada subsequência e descubra a qual delas pertence cada posição pedida (ímpar ou par). Não escreva 30 termos à mão se puder calcular."
+  },
+  {
+   "h": "Letras, iniciais e palavras",
+   "curto": "Letras",
+   "conceito": "Sequência de letras é sequência de números disfarçada. ==Troque cada letra pela sua posição no alfabeto e aplique os mesmos testes==. Atenção: desde o Acordo Ortográfico, o alfabeto oficial tem **26 letras**, com K, W e Y. Esquecê-las desloca toda a conta.\n\nOutro clássico são as **iniciais**: a sequência é formada pela primeira letra de palavras de uma lista conhecida.\n\n- meses: J, F, M, A, M, J, J, A, S, O, N, D\n- dias da semana: D, S, T, Q, Q, S, S\n- números por extenso: U, D, T, Q, C, S, S, O, N, D",
+   "exemplos": [
+    {
+     "f": "B, E, H, K, ?",
+     "nota": "Posições 2, 5, 8, 11 (+3). Próxima: 14 = **N**."
+    },
+    {
+     "f": "H, J, L, N, ?",
+     "nota": "8, 10, 12, 14 (+2). Próxima: 16 = **P**. Sem o K na contagem, você erraria."
+    },
+    {
+     "f": "J, F, M, A, M, ?",
+     "nota": "Iniciais dos meses. Depois de maio vem junho: **J**."
+    },
+    {
+     "f": "U, D, T, Q, C, S, S, O, ?",
+     "nota": "Um, dois, três... oito, nove: **N**."
+    }
+   ],
+   "naProva": "Antes de fazer contas, gaste cinco segundos perguntando: **essas letras são iniciais de algo?** Se não forem, numere o alfabeto no rascunho (A = 1 até Z = 26). FCC e FGV às vezes usam letras andando para trás ou pulando quantidades crescentes."
+  },
+  {
+   "h": "Ciclos e o resto da divisão",
+   "curto": "Ciclos",
+   "conceito": "Muitas sequências são um **bloco que se repete**: símbolos, letras de uma palavra, dias da semana, o último algarismo de potências. Para achar um termo distante, não precisa escrever tudo.\n\n==Divida a posição pedida pelo tamanho do bloco e use o resto==. O resto diz a posição dentro do bloco. Se o resto for **zero**, o termo é o **último** do bloco.\n\nNos dias da semana, o bloco tem 7. No último algarismo das potências de 3 (3, 9, 27, 81, 243...), o ciclo é 3, 9, 7, 1, de tamanho 4.",
+   "exemplos": [
+    {
+     "f": "A, B, C, D, E, A, B, C, ... Qual o 100º termo?",
+     "nota": "Bloco de 5. 100 ÷ 5 = 20, resto 0 → último do bloco: **E**."
+    },
+    {
+     "f": "Hoje é terça-feira. Que dia será daqui a 100 dias?",
+     "nota": "100 = 7 × 14 + 2. Andar 100 dias é como andar 2: **quinta-feira**."
+    },
+    {
+     "f": "Qual o último algarismo de 3⁵⁰?",
+     "nota": "Ciclo 3, 9, 7, 1 (tamanho 4). 50 = 4 × 12 + 2 → 2º do ciclo: **9**."
+    }
+   ],
+   "naProva": "Duas armadilhas: **resto zero** (é o último, não o primeiro) e **contar o dia de partida**. “Daqui a 100 dias” não conta o dia de hoje; já “o 10º plantão” significa 9 intervalos depois do primeiro. Leia com calma o que está sendo contado."
+  }
+ ],
+ "esquema": [
+  [
+   "Tipo",
+   "Como reconhecer",
+   "Exemplo"
+  ],
+  [
+   "Aritmética",
+   "Diferença constante",
+   "4, 9, 14, 19 (+5)"
+  ],
+  [
+   "Geométrica",
+   "Razão constante",
+   "2, 6, 18, 54 (×3)"
+  ],
+  [
+   "2ª ordem",
+   "Diferenças formam padrão",
+   "1, 2, 4, 7, 11 (+1, +2, +3...)"
+  ],
+  [
+   "Intercalada",
+   "Sobe e desce; separe ímpares e pares",
+   "5, 20, 8, 17, 11, 14"
+  ],
+  [
+   "Recorrente",
+   "Termo depende dos anteriores",
+   "Fibonacci: 1, 1, 2, 3, 5, 8"
+  ],
+  [
+   "Letras",
+   "Converta em posição (A = 1 ... Z = 26)",
+   "B, E, H, K → N"
+  ],
+  [
+   "Iniciais",
+   "Primeira letra de lista conhecida",
+   "J, F, M, A, M → J"
+  ],
+  [
+   "Ciclo",
+   "Posição ÷ tamanho do bloco; use o resto",
+   "Resto 0 = último do bloco"
+  ]
+ ],
+ "pegadinhas": [
+  "Esquecer **K, W e Y**: o alfabeto oficial tem 26 letras",
+  "Interpretar **resto zero** como o primeiro termo do bloco (é o último)",
+  "Aceitar uma regra que vale só para os primeiros termos",
+  "Contar o dia de partida (ou o primeiro evento) como um intervalo",
+  "Achar o termo pedido e esquecer que a questão pede a **soma** ou a **diferença** de termos"
+ ],
+ "pontos": [
+  "Comece testando diferença e razão entre vizinhos",
+  "Diferenças irregulares: olhe as diferenças das diferenças",
+  "Sobe e desce: separe posições ímpares e pares",
+  "Letras viram números; o alfabeto tem 26 letras",
+  "Ciclo: divida a posição pelo tamanho do bloco; resto 0 é o último"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Qual o próximo termo de 4, 9, 14, 19, ...?",
+   "exp": "Diferença constante de 5 (progressão aritmética).\n\n19 + 5 = **24**."
+  },
+  {
+   "t": "(Fácil) Qual o próximo termo de 2, 6, 18, 54, ...?",
+   "exp": "Cada termo é o anterior vezes 3.\n\n54 × 3 = **162**."
+  },
+  {
+   "t": "(Médio) Qual o próximo termo de 1, 3, 7, 15, 31, ...?",
+   "exp": "Diferenças: 2, 4, 8, 16 (dobram). A próxima é 32.\n\n31 + 32 = **63**. Outra leitura: cada termo é o dobro do anterior mais 1 (31 × 2 + 1 = 63)."
+  },
+  {
+   "t": "(Médio) Qual a próxima letra de B, E, I, N, ...?",
+   "exp": "Posições: B = 2, E = 5, I = 9, N = 14. Diferenças: 3, 4, 5.\n\nPróxima diferença: 6 → 14 + 6 = 20 = **T**."
+  },
+  {
+   "t": "(Nível banca) A palavra CONCURSO é escrita repetidamente: CONCURSOCONCURSO... Qual é a 2.026ª letra?",
+   "exp": "O bloco tem 8 letras. 2.026 ÷ 8 = 253, com resto 2 (8 × 253 = 2.024).\n\nResto 2 → segunda letra do bloco: **O**."
+  },
+  {
+   "t": "(Nível banca) Se 1º de março de certo ano caiu numa segunda-feira, em que dia da semana caiu 1º de junho do mesmo ano?",
+   "exp": "De 1º de março a 1º de junho passam: 31 (março) + 30 (abril) + 31 (maio) = 92 dias.\n\n92 = 7 × 13 + 1 → avança 1 dia da semana: **terça-feira**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Na sequência 11, 18, 25, 32, ..., o próximo termo é:",
+   "alts": [
+    "37",
+    "38",
+    "40",
+    "39"
+   ],
+   "ans": "D",
+   "exp": "Diferença constante de 7: 32 + 7 = 39."
+  },
+  {
+   "q": "Na sequência 1, 3, 6, 10, 15, ..., o próximo termo é:",
+   "alts": [
+    "18",
+    "20",
+    "21",
+    "25"
+   ],
+   "ans": "C",
+   "exp": "Diferenças 2, 3, 4, 5; a próxima é 6: 15 + 6 = 21."
+  },
+  {
+   "q": "Na sequência 3, 50, 6, 45, 9, 40, ..., o próximo termo é:",
+   "alts": [
+    "35",
+    "12",
+    "11",
+    "36"
+   ],
+   "ans": "B",
+   "exp": "Posições ímpares: 3, 6, 9 (+3). O 7º termo é posição ímpar: 12."
+  },
+  {
+   "q": "Com o alfabeto de 26 letras, a próxima letra em C, F, I, L, ... é:",
+   "alts": [
+    "O",
+    "N",
+    "P",
+    "M"
+   ],
+   "ans": "A",
+   "exp": "Posições 3, 6, 9, 12 (+3). Próxima: 15 = O."
+  },
+  {
+   "q": "Na repetição ★ ◆ ● ★ ◆ ● ..., o 60º símbolo é:",
+   "alts": [
+    "★",
+    "◆",
+    "●",
+    "impossível saber"
+   ],
+   "ans": "C",
+   "exp": "Bloco de 3. 60 ÷ 3 = 20, resto 0: último do bloco, ●."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Considere a sequência 3, 5, 9, 17, 33, ... O próximo termo é:",
+   "alts": [
+    "49",
+    "57",
+    "63",
+    "65",
+    "66"
+   ],
+   "ans": "D",
+   "exp": "As diferenças são 2, 4, 8, 16 (dobram). A próxima é 32: 33 + 32 = 65."
+  },
+  {
+   "tipo": "me",
+   "q": "Na sequência 10, 2, 13, 4, 16, 8, ..., a soma dos dois próximos termos é:",
+   "alts": [
+    "27",
+    "31",
+    "35",
+    "37",
+    "41"
+   ],
+   "ans": "C",
+   "exp": "Posições ímpares: 10, 13, 16 (+3) → 19. Posições pares: 2, 4, 8 (×2) → 16. Soma: 19 + 16 = 35."
+  },
+  {
+   "tipo": "me",
+   "q": "Considerando o alfabeto oficial de 26 letras, qual é a próxima letra da sequência A, C, F, J, O, ...?",
+   "alts": [
+    "T",
+    "U",
+    "S",
+    "V",
+    "X"
+   ],
+   "ans": "B",
+   "exp": "Posições 1, 3, 6, 10, 15: diferenças 2, 3, 4, 5. A próxima diferença é 6: 21 = U."
+  },
+  {
+   "tipo": "me",
+   "q": "A palavra PROVA é escrita repetidamente, sem espaços: PROVAPROVAPROVA... A 103ª letra escrita é:",
+   "alts": [
+    "A",
+    "P",
+    "V",
+    "R",
+    "O"
+   ],
+   "ans": "E",
+   "exp": "Bloco de 5 letras. 103 = 5 × 20 + 3. Resto 3 → terceira letra: O."
+  },
+  {
+   "tipo": "me",
+   "q": "Em uma sequência, a partir do terceiro termo, cada termo é a soma dos dois anteriores. Se os dois primeiros termos são 4 e 7, o sétimo termo é:",
+   "alts": [
+    "76",
+    "65",
+    "70",
+    "81",
+    "94"
+   ],
+   "ans": "A",
+   "exp": "4, 7, 11, 18, 29, 47, 76. O sétimo termo é 76."
+  },
+  {
+   "tipo": "me",
+   "q": "Um técnico faz plantão a cada 6 dias. O primeiro plantão foi numa segunda-feira. Em que dia da semana será o 10º plantão?",
+   "alts": [
+    "Segunda-feira",
+    "Quarta-feira",
+    "Sexta-feira",
+    "Sábado",
+    "Domingo"
+   ],
+   "ans": "D",
+   "exp": "Do 1º ao 10º plantão há 9 intervalos: 9 × 6 = 54 dias. 54 = 7 × 7 + 5. Segunda + 5 dias = sábado."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na sequência 1, 4, 9, 16, 25, ..., o 10º termo é 100.",
+   "ans": "C",
+   "exp": "Cada termo é o quadrado da sua posição. O 10º termo é 10² = 100."
+  },
+  {
+   "tipo": "ce",
+   "q": "Considerando o alfabeto oficial de 26 letras, na sequência D, G, J, M, ..., a próxima letra é O.",
+   "ans": "E",
+   "exp": "Posições 4, 7, 10, 13 (+3). A próxima é 16 = P, e não O."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Qual o primeiro teste em uma sequência numérica?",
+   "b": "Diferença entre vizinhos; depois, razão."
+  },
+  {
+   "f": "A sequência sobe e desce sem lógica. O que fazer?",
+   "b": "Separar posições ímpares e pares."
+  },
+  {
+   "f": "Quantas letras tem o alfabeto oficial?",
+   "b": "26, incluindo K, W e Y."
+  },
+  {
+   "f": "Como achar o 500º termo de um ciclo?",
+   "b": "Dividir 500 pelo tamanho do bloco e usar o resto."
+  },
+  {
+   "f": "Resto zero no ciclo significa o quê?",
+   "b": "O termo é o último do bloco."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Direção Concursos (Prof. Arthur Lima) – Raciocínio lógico: sequências, aula em PDF",
+   "url": "https://vali.qconcursos.com/odin/topics/a3e89c46-fea0-4af4-8cd1-307113a0b6f0.pdf"
+  },
+  {
+   "titulo": "Cursa – Sequências lógicas: como descobrir o padrão em números, letras e figuras",
+   "url": "https://cursa.app/pt/artigo/sequencias-logicas-como-descobrir-o-padrao-em-numeros-letras-e-figuras"
+  },
+  {
+   "titulo": "Concursos no Brasil – Qual é a próxima letra da sequência J F M A M?",
+   "url": "https://concursosnobrasil.com/artigo/qual-e-a-proxima-letra-da-sequencia-j-f-m-a-m/"
+  },
+  {
+   "titulo": "Concursos no Brasil – Sequência 33, 31, 27, 25, 21: qual o próximo número?",
+   "url": "https://concursosnobrasil.com/artigo/considerando-a-sequencia-333127-25-21-qual-e-o-proximo-numero/"
+  },
+  {
+   "titulo": "Cursos do Portal – Resto da divisão: o ciclo que resolve a questão",
+   "url": "https://cursosdoportal.com.br/noticias/resto-da-divisao-o-ciclo-que-resolve-a-questao"
+  }
+ ],
+ "videos": []
+}
