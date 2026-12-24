@@ -1,0 +1,412 @@
+{
+ "nome": "Verdades e mentiras",
+ "materia": "raciocinio-logico",
+ "nivel": "medio",
+ "id": "raciocinio-l-verdades-e-mentiras",
+ "atualizado": "2026-12-24",
+ "autor": "Claude",
+ "objetivos": [
+  "Aplicar as regras de quem sempre fala a verdade e de quem sempre mente",
+  "Encontrar afirmações contraditórias para resolver o problema rápido",
+  "Testar hipóteses e suspeitos de forma organizada"
+ ],
+ "preTeste": {
+  "q": "Uma pessoa que sempre mente afirma: “Eu tenho carro e tenho moto.” Pode-se concluir com certeza que essa pessoa:",
+  "alts": [
+   "não tem carro nem moto",
+   "tem carro, mas não tem moto",
+   "não tem carro ou não tem moto",
+   "tem moto, mas não tem carro",
+   "tem carro e moto"
+  ],
+  "ans": "C",
+  "exp": "A fala do mentiroso é falsa, então vale a negação dela. A negação de “A e B” é “não A ou não B”. Não dá para garantir qual das duas coisas falta, só que pelo menos uma falta."
+ },
+ "abertura": "Os problemas de **verdades e mentiras** são os enigmas do “quem está mentindo?”: suspeitos de um crime, habitantes de uma ilha onde uns sempre mentem, caixas com etiquetas enganosas. Eles caem muito em provas de tribunais, polícias e órgãos de controle, porque testam o raciocínio puro, sem fórmula.\n\nA boa notícia é que existe método. Nesta aula você vai aprender as regras do jogo, o teste de hipóteses, o atalho das afirmações contraditórias e a tabela de suspeitos, que resolve quase qualquer questão de culpado.",
+ "topicos": [
+  {
+   "h": "As regras do jogo",
+   "curto": "Regras",
+   "conceito": "Quase todo problema parte da mesma convenção: ==quem diz a verdade só fala coisas verdadeiras, e quem mente só fala coisas falsas==. Não existe meio-termo, a não ser que o enunciado diga.\n\nDaí saem três consequências práticas:\n\n- A fala de quem mente deve ser **negada** para virar informação útil. E a negação segue as regras da lógica: negar “A e B” dá “não A **ou** não B”.\n- Ninguém pode dizer “**eu sou mentiroso**”. Se fosse sincero, estaria mentindo; se fosse mentiroso, estaria dizendo a verdade. As duas saídas se contradizem.\n- Já a frase “**eu digo a verdade**” pode sair da boca de qualquer um, então ela, sozinha, não informa nada.\n\nOutra regra útil: se A diz “B mente”, então A e B são de **tipos diferentes**. Se A diz “B diz a verdade”, os dois são do **mesmo tipo**.",
+   "exemplos": [
+    {
+     "f": "Um mentiroso diz: “Todos os candidatos foram aprovados.”",
+     "nota": "A verdade é a negação: **algum candidato não foi aprovado**. Não dá para dizer que nenhum foi."
+    },
+    {
+     "f": "Um habitante da ilha diz: “Eu sou mentiroso.”",
+     "nota": "**Situação impossível**: nem o sincero nem o mentiroso pode dizer isso."
+    },
+    {
+     "f": "Rita diz: “Lia mente.”",
+     "nota": "Se Rita é sincera, Lia mente. Se Rita mente, Lia é sincera. Em qualquer caso, **são de tipos diferentes**."
+    },
+    {
+     "f": "Um mentiroso diz: “Se chover, eu fico em casa.” Logo, se chover, ele sai.",
+     "nota": "Errado. A negação de “se A, então B” é “**A e não B**”: choveu e ele não ficou em casa.",
+     "ok": false
+    }
+   ],
+   "naProva": "FCC e FGV costumam pedir “o que é necessariamente verdade” a partir da fala de um mentiroso. A pegadinha é dar uma alternativa forte demais: negar “todos foram” com “nenhum foi”. A negação correta é sempre a mais fraca: “**algum não foi**”. Revise as negações de *e*, *ou*, *se... então* e *todo*."
+  },
+  {
+   "h": "O método da hipótese",
+   "curto": "Hipótese",
+   "conceito": "Quando você não sabe por onde começar, **chute e confira**. Suponha que uma pessoa diz a verdade e siga as consequências, uma por uma. Se aparecer uma **contradição** (alguém tendo que ser sincero e mentiroso ao mesmo tempo), a hipótese está errada e você testa a outra.\n\nIsso funciona porque cada pessoa só tem duas possibilidades. Se uma delas leva ao absurdo, ==a que sobra é obrigatoriamente a verdadeira==.\n\nDica de ordem: comece pela pessoa que **fala sobre mais gente** ou que aparece em mais falas. Ela amarra o problema mais rápido.",
+   "exemplos": [
+    {
+     "f": "Ana: “Bia mente.” Bia: “Ana mente e Caio diz a verdade.” Caio: “Ana diz a verdade.” Hipótese 1: Ana é sincera.",
+     "nota": "Então Bia mente, e Caio (que confirma Ana) é sincero. A fala de Bia (“Ana mente e Caio é sincero”) é falsa, porque Ana não mente. Bate: Bia mente mesmo. **Hipótese consistente.**"
+    },
+    {
+     "f": "Hipótese 2: Ana mente.",
+     "nota": "Então Bia é sincera e Caio mente (ele confirmou Ana). Mas a fala de Bia diz que Caio é sincero: falsa. Bia teria de mentir e ser sincera ao mesmo tempo. **Contradição: hipótese descartada.**"
+    },
+    {
+     "f": "Conclusão",
+     "nota": "**Ana e Caio dizem a verdade; Bia mente.**"
+    }
+   ],
+   "naProva": "As questões costumam ter três ou quatro personagens. Não tente resolver tudo de cabeça: escreva “V” ou “M” ao lado de cada nome a cada hipótese. E teste **todas** as hipóteses quando a pergunta for “quantas pessoas dizem a verdade”, porque o enunciado garante uma resposta só, e conferir evita erro bobo."
+  },
+  {
+   "h": "O atalho das afirmações contraditórias",
+   "curto": "Contradição",
+   "conceito": "Duas afirmações são **contraditórias** quando uma é exatamente a negação da outra: “Foi Davi” e “Não foi Davi”, ou “Bruno mente” dita sobre quem disse “Foi Davi”. Nesse caso, ==uma delas é verdadeira e a outra é falsa, sempre==.\n\nEsse fato é ouro nos problemas que dizem “**apenas um diz a verdade**”. Se já existe um par contraditório, a única verdade está dentro dele. Logo, **todos os outros mentem**, e as falas deles, negadas, revelam a resposta.\n\nO mesmo vale ao contrário: se “apenas um mente”, a mentira está no par contraditório, e todos os de fora dizem a verdade.",
+   "exemplos": [
+    {
+     "f": "Um entre quatro suspeitos é culpado, e só um diz a verdade. A: “Foi B.” B: “Foi D.” C: “Não fui eu.” D: “B está mentindo.”",
+     "nota": "B e D se contradizem (D diz que é falso que foi D). A verdade está entre eles, então **A e C mentem**."
+    },
+    {
+     "f": "C mente ao dizer “Não fui eu”.",
+     "nota": "Logo, **C é o culpado**. Conferindo: “Foi B” (falsa), “Foi D” (falsa), “Não fui eu” (falsa), “B mente” (verdadeira). Uma só verdade. ✔"
+    },
+    {
+     "f": "“Foi Rui” e “Foi Sil” são contraditórias.",
+     "nota": "Não são. As duas podem ser falsas (se o culpado for um terceiro). Contraditórias são as que **não podem** ser ambas falsas nem ambas verdadeiras.",
+     "ok": false
+    }
+   ],
+   "naProva": "Antes de qualquer cálculo, **procure o par contraditório**. Em muitas questões de FCC, Vunesp e Cebraspe ele está lá, de propósito, e resolve o problema em uma linha. A armadilha é tomar por contraditórias duas falas apenas incompatíveis, como “foi A” e “foi B”, que podem ser falsas juntas."
+  },
+  {
+   "h": "A tabela de suspeitos",
+   "curto": "Culpado",
+   "conceito": "Quando há um culpado entre poucos suspeitos e o enunciado diz quantas falas são verdadeiras, existe um método que nunca falha: **testar cada suspeito como culpado**.\n\nMonte uma tabela: nas linhas, “se o culpado for X”; nas colunas, a fala de cada pessoa. Marque V ou F em cada célula e conte as verdades da linha. ==A linha que bate com o número dado no enunciado é a resposta==.\n\nÉ um método mais lento que o atalho da contradição, mas é mecânico e seguro. Com três ou quatro suspeitos, leva menos de dois minutos.",
+   "exemplos": [
+    {
+     "f": "Um entre Duda, Edu e Fábio é culpado, e exatamente dois dizem a verdade. Duda: “Foi Edu.” Edu: “Não fui eu.” Fábio: “Foi Duda.”",
+     "nota": "Vamos testar cada um como culpado."
+    },
+    {
+     "f": "Culpado = Duda",
+     "nota": "Duda (F), Edu (V), Fábio (V) → **2 verdades**. ✔"
+    },
+    {
+     "f": "Culpado = Edu",
+     "nota": "Duda (V), Edu (F), Fábio (F) → 1 verdade. ✘"
+    },
+    {
+     "f": "Culpado = Fábio",
+     "nota": "Duda (F), Edu (V), Fábio (F) → 1 verdade. ✘ Resposta: **Duda**."
+    }
+   ],
+   "naProva": "As bancas variam o número de verdades (“apenas um mente”, “só dois falam a verdade”) para que você não decore um padrão. A tabela se adapta a todos. Leia com atenção se o enunciado conta **quem diz a verdade** ou **quem mente**: confundir os dois inverte a resposta."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "O que fazer",
+   "Exemplo"
+  ],
+  [
+   "Fala de mentiroso",
+   "Negar a frase inteira",
+   "“A e B” vira “não A ou não B”"
+  ],
+  [
+   "“Eu sou mentiroso”",
+   "Impossível no problema",
+   "Ninguém pode dizer isso"
+  ],
+  [
+   "“X mente”",
+   "Quem fala e X são de tipos diferentes",
+   "Rita: “Lia mente”"
+  ],
+  [
+   "“X diz a verdade”",
+   "Quem fala e X são do mesmo tipo",
+   "Caio: “Ana é sincera”"
+  ],
+  [
+   "Par contraditório",
+   "Exatamente um é verdadeiro",
+   "“Foi D” × “B mente”"
+  ],
+  [
+   "Só um diz a verdade",
+   "A verdade está no par; os outros mentem",
+   "Negue as falas de fora"
+  ],
+  [
+   "Só um mente",
+   "A mentira está no par; os outros falam a verdade",
+   "Use as falas de fora"
+  ],
+  [
+   "Sem pista clara",
+   "Hipótese e contradição",
+   "Suponha que A é sincero"
+  ],
+  [
+   "Um culpado entre poucos",
+   "Tabela: testa cada suspeito",
+   "Conta as verdades por linha"
+  ]
+ ],
+ "pegadinhas": [
+  "Negar “todos foram” com “**nenhum** foi”: a negação é “**algum não** foi”",
+  "Tratar como contraditórias falas que só são incompatíveis, como “foi A” e “foi B”",
+  "Confundir “apenas um **mente**” com “apenas um diz a **verdade**”",
+  "Parar na primeira hipótese que funciona sem conferir todas as falas",
+  "Achar que “eu digo a verdade” revela o tipo de quem fala"
+ ],
+ "pontos": [
+  "Quem é sincero só fala verdades; quem mente só fala mentiras",
+  "A fala do mentiroso deve ser negada com as regras da lógica",
+  "Ninguém pode dizer “eu sou mentiroso”",
+  "De duas afirmações contraditórias, exatamente uma é verdadeira",
+  "Sem pista, teste hipóteses e descarte as que geram contradição",
+  "Com um culpado entre poucos, teste cada suspeito numa tabela"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Em uma ilha, cada pessoa sempre diz a verdade ou sempre mente. Lu diz: “Eu e meu irmão Téo somos mentirosos.” O que se conclui?",
+   "exp": "Se Lu fosse sincera, ela seria mentirosa (pela própria fala): contradição. Então **Lu mente**.\n\nComo a fala é falsa, não é verdade que os dois mentem. Lu mente, então quem não mente é Téo.\n\nConclusão: **Lu mente e Téo diz a verdade**."
+  },
+  {
+   "t": "(Fácil) Três caixas têm etiquetas, e só uma etiqueta é verdadeira. Caixa 1: “O prêmio está aqui.” Caixa 2: “O prêmio não está aqui.” Caixa 3: “O prêmio não está na caixa 1.” Onde está o prêmio?",
+   "exp": "As etiquetas 1 e 3 são contraditórias: uma é verdadeira e a outra é falsa.\n\nComo só existe uma verdade e ela está no par, a etiqueta 2 é falsa. Se “o prêmio não está aqui” é falso, **o prêmio está na caixa 2**.\n\nConferindo: etiqueta 1 (F), 2 (F), 3 (V). Uma só verdade. ✔"
+  },
+  {
+   "t": "(Médio) Em uma ilha de cavaleiros (sempre falam a verdade) e valetes (sempre mentem), A diz: “Pelo menos um de nós dois é valete”, referindo-se a ele e a B. Quem é quem?",
+   "exp": "Se A fosse valete, a frase seria verdadeira (ele mesmo é valete), e valete não fala verdade. Contradição.\n\nEntão A é cavaleiro e a frase é verdadeira: pelo menos um é valete. Como não é A, **B é valete**.\n\nConclusão: **A é cavaleiro e B é valete**."
+  },
+  {
+   "t": "(Médio) Um entre A, B e C quebrou a impressora, e exatamente dois dizem a verdade. A: “Foi B.” B: “Foi C.” C: “Não fui eu.” Quem quebrou?",
+   "exp": "Testando cada um como culpado:\n\n- Culpado A: A (F), B (F), C (V) → 1 verdade. ✘\n- Culpado B: A (V), B (F), C (V) → **2 verdades**. ✔\n- Culpado C: A (F), B (V), C (F) → 1 verdade. ✘\n\nResposta: **B**."
+  },
+  {
+   "t": "(Banca) Um entre quatro servidores (Paulo, Quésia, Raul e Sara) apagou um arquivo, e apenas um deles mente. Paulo: “Foi Raul.” Quésia: “Não fui eu.” Raul: “Foi Sara.” Sara: “Raul está mentindo.” Quem apagou?",
+   "exp": "Raul e Sara se contradizem: um deles mente e o outro diz a verdade.\n\nComo só há uma mentira e ela está nesse par, **Paulo e Quésia dizem a verdade**.\n\nPaulo diz que foi Raul: **Raul apagou o arquivo**.\n\nConferindo: Paulo (V), Quésia (V), Raul (F, não foi Sara), Sara (V, Raul mente). Uma só mentira. ✔"
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Em problemas de verdades e mentiras, quem é mentiroso:",
+   "alts": [
+    "às vezes diz a verdade",
+    "sempre diz frases falsas",
+    "só mente sobre si mesmo",
+    "diz a verdade quando perguntado"
+   ],
+   "ans": "B",
+   "exp": "Salvo aviso do enunciado, o mentiroso só faz afirmações falsas."
+  },
+  {
+   "q": "Um mentiroso diz: “Todos os processos foram arquivados.” É verdade que:",
+   "alts": [
+    "nenhum processo foi arquivado",
+    "algum processo não foi arquivado",
+    "todos os processos estão ativos",
+    "só um processo foi arquivado"
+   ],
+   "ans": "B",
+   "exp": "A negação de “todos foram” é “algum não foi”."
+  },
+  {
+   "q": "Numa ilha de sinceros e mentirosos, a frase que ninguém pode dizer é:",
+   "alts": [
+    "“Eu sou sincero.”",
+    "“Eu sou mentiroso.”",
+    "“Meu vizinho mente.”",
+    "“Hoje é segunda.”"
+   ],
+   "ans": "B",
+   "exp": "Se um sincero dissesse, mentiria; se um mentiroso dissesse, falaria a verdade. Contradição nos dois casos."
+  },
+  {
+   "q": "Qual par de afirmações é contraditório?",
+   "alts": [
+    "“Foi Ana” e “Foi Bia”",
+    "“Foi Ana” e “Não foi Ana”",
+    "“Ana mente” e “Bia mente”",
+    "“Foi Ana” e “Ana é sincera”"
+   ],
+   "ans": "B",
+   "exp": "Uma é a negação exata da outra: exatamente uma é verdadeira."
+  },
+  {
+   "q": "X diz: “Y mente.” Y diz: “X e eu somos mentirosos.” Testando as hipóteses, conclui-se que:",
+   "alts": [
+    "X e Y são sinceros",
+    "X e Y mentem",
+    "X é sincero e Y mente",
+    "X mente e Y é sincero"
+   ],
+   "ans": "C",
+   "exp": "Se Y fosse sincero, ele seria mentiroso pela própria fala: contradição. Então Y mente, e não é verdade que os dois mentem; logo X é sincero. Confere com X dizendo que Y mente."
+  },
+  {
+   "q": "Um entre A, B e C é culpado, e exatamente dois dizem a verdade. A: “Foi C.” B: “Não fui eu.” C: “Foi B.” Quem é culpado?",
+   "alts": [
+    "A",
+    "B",
+    "C",
+    "Impossível saber"
+   ],
+   "ans": "C",
+   "exp": "Tabela: culpado A → A (F), B (V), C (F) = 1 verdade. Culpado B → A (F), B (F), C (V) = 1. Culpado C → A (V), B (V), C (F) = 2 ✔. Resposta: C."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um entre quatro funcionários (Ana, Beto, Clara e Dino) deixou a porta do arquivo aberta. Questionados, disseram: Ana: “Foi Beto.” Beto: “Foi Clara.” Clara: “Beto está mentindo.” Dino: “Não foi Ana.” Sabendo que apenas um deles diz a verdade, quem deixou a porta aberta?",
+   "alts": [
+    "Ana",
+    "Beto",
+    "Clara",
+    "Dino",
+    "Não é possível determinar"
+   ],
+   "ans": "A",
+   "exp": "Beto e Clara se contradizem, então a única verdade está entre eles, e Ana e Dino mentem. Se Dino mente ao dizer “não foi Ana”, **foi Ana**. Conferindo: Ana (F), Beto (F), Clara (V), Dino (F)."
+  },
+  {
+   "tipo": "me",
+   "q": "Em uma ilha, cavaleiros sempre dizem a verdade e valetes sempre mentem. O habitante A diz: “B é valete.” O habitante B diz: “A e eu somos do mesmo tipo.” Conclui-se que:",
+   "alts": [
+    "A e B são cavaleiros",
+    "A e B são valetes",
+    "A é cavaleiro e B é valete",
+    "A é valete e B é cavaleiro",
+    "a situação é impossível"
+   ],
+   "ans": "C",
+   "exp": "A diz que B é valete, então os dois são de tipos diferentes. Logo, a fala de B (“somos do mesmo tipo”) é falsa, e B é valete. Como são de tipos diferentes, A é cavaleiro."
+  },
+  {
+   "tipo": "me",
+   "q": "Um prêmio está atrás de uma de três portas, e apenas uma das inscrições é verdadeira. Porta A: “O prêmio não está aqui.” Porta B: “O prêmio está na porta A.” Porta C: “O prêmio não está na porta B.” O prêmio está:",
+   "alts": [
+    "na porta A",
+    "na porta B",
+    "na porta C",
+    "nas portas A ou C",
+    "em nenhuma das portas"
+   ],
+   "ans": "B",
+   "exp": "As inscrições A e B são contraditórias, então a única verdade está entre elas, e a inscrição C é falsa. Se “não está na porta B” é falso, o prêmio **está na porta B**. Conferindo: A (V), B (F), C (F)."
+  },
+  {
+   "tipo": "me",
+   "q": "Um servidor que sempre mente afirmou: “Todos os relatórios foram entregues e o prazo foi cumprido.” A partir dessa fala, é necessariamente verdade que:",
+   "alts": [
+    "nenhum relatório foi entregue e o prazo não foi cumprido",
+    "algum relatório não foi entregue ou o prazo não foi cumprido",
+    "algum relatório não foi entregue e o prazo não foi cumprido",
+    "todos os relatórios foram entregues, mas o prazo não foi cumprido",
+    "nenhum relatório foi entregue"
+   ],
+   "ans": "B",
+   "exp": "A fala é falsa, então vale sua negação. Negar “A e B” dá “não A ou não B”, e negar “todos foram” dá “algum não foi”. Resultado: algum relatório não foi entregue **ou** o prazo não foi cumprido."
+  },
+  {
+   "tipo": "me",
+   "q": "Cada uma de três pessoas sempre diz a verdade ou sempre mente. X diz: “Y mente.” Y diz: “Z mente.” Z diz: “X e Y mentem.” Quantas dessas pessoas dizem a verdade?",
+   "alts": [
+    "Nenhuma",
+    "Uma",
+    "Duas",
+    "Três",
+    "A situação é impossível"
+   ],
+   "ans": "B",
+   "exp": "Suponha X sincero: Y mente, então Z é sincero (Y disse que Z mente). Mas Z diz que X mente: contradição. Logo X mente, Y é sincero e Z mente. Conferindo Z: “X e Y mentem” é falso, porque Y não mente. ✔ Só **uma** pessoa (Y) diz a verdade."
+  },
+  {
+   "tipo": "me",
+   "q": "Léo, Mia e Nei discutem quem é o mais velho dos três, e apenas um deles diz a verdade. Léo: “Eu não sou o mais velho.” Mia: “Léo é o mais velho.” Nei: “Eu não sou o mais velho.” O mais velho é:",
+   "alts": [
+    "Léo",
+    "Mia",
+    "Nei",
+    "Léo ou Nei",
+    "Não é possível determinar"
+   ],
+   "ans": "C",
+   "exp": "Léo e Mia se contradizem, então a única verdade está entre eles, e Nei mente. Se é falso que Nei não é o mais velho, **Nei é o mais velho**. Conferindo: Léo (V), Mia (F), Nei (F)."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em uma ilha em que cada habitante sempre diz a verdade ou sempre mente, um habitante que afirme “Eu sou mentiroso” é, necessariamente, alguém que diz a verdade.",
+   "ans": "E",
+   "exp": "Ninguém pode fazer essa afirmação. Se fosse sincero, estaria dizendo que mente (falso); se fosse mentiroso, estaria dizendo algo verdadeiro. A situação é impossível."
+  },
+  {
+   "tipo": "ce",
+   "q": "Um entre João, Lia e Ivo é o autor de uma falha, e apenas um deles mente. João: “Não fui eu.” Lia: “Foi João.” Ivo: “Foi Lia.” Nessa situação, conclui-se que Lia é a autora da falha.",
+   "ans": "C",
+   "exp": "João e Lia se contradizem, então a mentira está entre eles e Ivo diz a verdade: foi Lia. Conferindo: João (V, não foi ele), Lia (F), Ivo (V). Uma só mentira. ✔"
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Como usar a fala de um mentiroso?",
+   "b": "Negue a frase inteira, com as regras de negação da lógica."
+  },
+  {
+   "f": "Alguém pode dizer “eu sou mentiroso”?",
+   "b": "Não. A frase gera contradição para os dois tipos."
+  },
+  {
+   "f": "A diz “B mente”. O que se conclui?",
+   "b": "A e B são de tipos diferentes."
+  },
+  {
+   "f": "O que são afirmações contraditórias?",
+   "b": "Uma é a negação da outra: exatamente uma é verdadeira."
+  },
+  {
+   "f": "Só um diz a verdade e há um par contraditório. E aí?",
+   "b": "A verdade está no par; todos os outros mentem."
+  },
+  {
+   "f": "Método seguro para problemas de culpado?",
+   "b": "Tabela: testar cada suspeito e contar as verdades."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Problemas de verdades e mentiras",
+   "url": "https://concursos.estrategia.com/portal/problemas-verdades-mentiras/"
+  },
+  {
+   "titulo": "Ratão da Matemática – Verdades e mentiras: como resolver questões de quem está mentindo",
+   "url": "https://rataodamatematica.com.br/blog/verdades-e-mentiras"
+  },
+  {
+   "titulo": "Nova Concursos – Raciocínio lógico para concursos",
+   "url": "https://www.novaconcursos.com.br/portal/artigos/raciocinio-logico-para-concursos/"
+  },
+  {
+   "titulo": "Cursa – Raciocínio lógico com cavaleiros e mentirosos (exercícios)",
+   "url": "https://cursa.app/pt/exercicios/raciocinio-logico/raciocinio-logico-com-cavaleiros-e-mentirosos"
+  }
+ ],
+ "videos": []
+}

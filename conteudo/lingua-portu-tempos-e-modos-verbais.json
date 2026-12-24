@@ -1,0 +1,434 @@
+{
+ "nome": "Tempos e modos verbais",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-tempos-e-modos-verbais",
+ "atualizado": "2026-12-24",
+ "autor": "Claude",
+ "objetivos": [
+  "Reconhecer o que cada modo verbal expressa",
+  "Identificar o valor de cada tempo dentro do texto",
+  "Fazer a correlação correta entre os tempos e formar o imperativo"
+ ],
+ "preTeste": {
+  "q": "Assinale a frase que respeita a correlação de tempos da norma-padrão:",
+  "alts": [
+   "Se eu tivesse tempo, faço o curso.",
+   "Se eu tiver tempo, faria o curso.",
+   "Se eu tivesse tempo, faria o curso.",
+   "Quando eu ter tempo, farei o curso.",
+   "Se eu tenho tempo, faria o curso."
+  ],
+  "ans": "C",
+  "exp": "Condição no pretérito imperfeito do subjuntivo (“tivesse”) pede consequência no futuro do pretérito (“faria”). “Se eu tiver” combina com “farei”, e “quando eu ter” não existe: o certo é “quando eu tiver”."
+ },
+ "abertura": "Tempos e modos verbais parecem um assunto de decoreba, mas a prova raramente pede para você recitar conjugação. O que a banca quer saber é se você entende **o que o verbo está dizendo** no texto: se o fato é certo ou só possível, se já aconteceu ou ainda vai acontecer, se é uma ordem ou um pedido educado.\n\nNesta aula vamos ver o que cada modo expressa, os valores dos tempos que mais caem, a correlação entre eles (o famoso “se eu tivesse... faria”), a formação do imperativo e os verbos irregulares que mais derrubam candidato.",
+ "topicos": [
+  {
+   "h": "Os três modos: certeza, possibilidade e ordem",
+   "curto": "Modos",
+   "conceito": "O **modo** mostra a atitude de quem fala diante do fato. Pense assim: ==indicativo é certeza, subjuntivo é possibilidade e imperativo é ordem ou pedido==.\n\nO **indicativo** apresenta o fato como real, seja no passado, no presente ou no futuro. O **subjuntivo** coloca o fato no campo da dúvida, do desejo ou da hipótese; por isso ele quase sempre aparece em orações que dependem de outra, depois de palavras como *que*, *se*, *caso*, *quando*, *embora*. O **imperativo** serve para mandar, pedir, aconselhar ou dar instruções.\n\nPor isso a troca de modo muda o sentido. “Sei que ele **chegou**” afirma um fato. “Espero que ele **tenha chegado**” só deseja.",
+   "exemplos": [
+    {
+     "f": "O servidor **concluiu** o relatório.",
+     "nota": "Indicativo: o fato é apresentado como certo."
+    },
+    {
+     "f": "Talvez o servidor **conclua** o relatório hoje.",
+     "nota": "Subjuntivo: “talvez” joga o fato para o campo da possibilidade."
+    },
+    {
+     "f": "**Conclua** o relatório até sexta.",
+     "nota": "Imperativo: uma ordem ou instrução."
+    },
+    {
+     "f": "Embora ele **estuda** muito, não passou.",
+     "nota": "Errado: “embora” exige subjuntivo. O certo é “embora ele **estude**”.",
+     "ok": false
+    }
+   ],
+   "naProva": "As bancas pedem para você dizer **que ideia o modo expressa** num trecho do texto (certeza, hipótese, desejo, ordem) ou trocam o modo numa reescrita para ver se o sentido mudou. Se a reescrita troca “é provável que **ocorra**” por “**ocorre**”, o fato deixou de ser possível e virou certo: o sentido mudou."
+  },
+  {
+   "h": "Os tempos do indicativo e seus valores",
+   "curto": "Indicativo",
+   "conceito": "Cada tempo tem um uso “de dicionário”, mas o texto pode dar a ele outros valores. É isso que a banca cobra. Os principais:\n\n- **Presente**: o que acontece agora, mas também o que é habitual (“Ele **acorda** às seis”), verdades gerais (“A água **ferve** a 100 °C”), futuro próximo (“Amanhã **viajo**”) e o **presente histórico**, que narra o passado como se fosse agora, para dar vivacidade (“Em 1500, Cabral **chega** ao Brasil”).\n- **Pretérito perfeito**: ação passada e concluída (“Ele **saiu**”).\n- **Pretérito imperfeito**: ação passada que durava ou se repetia, um hábito (“Quando criança, ele **jogava** bola todo dia”). Também aparece como fórmula de polidez (“**Queria** pedir um favor”).\n- **Pretérito mais-que-perfeito**: um passado anterior a outro passado (“Quando cheguei, o ônibus já **partira**” ou “já **tinha partido**”).\n- **Futuro do presente**: o que vai acontecer depois de agora (“O edital **sairá** em março”).\n- **Futuro do pretérito**: fato que dependeria de uma condição (“Eu **viajaria**”), pedido educado (“**Gostaria** de falar com o diretor”) e informação não confirmada, muito usada na imprensa (“O suspeito **teria fugido** pelos fundos”).\n\nO segredo é ==perguntar que efeito o tempo produz no texto==, e não só dar o nome dele.",
+   "exemplos": [
+    {
+     "f": "Em 1889, a monarquia **cai** e a República **é proclamada**.",
+     "nota": "Presente histórico: narra o passado com o verbo no presente para aproximar o leitor."
+    },
+    {
+     "f": "Segundo a polícia, o carro **estaria** em alta velocidade.",
+     "nota": "Futuro do pretérito com valor de incerteza: o jornal não assume a informação como certa."
+    },
+    {
+     "f": "Naquela época, os processos **tramitavam** em papel.",
+     "nota": "Pretérito imperfeito: hábito ou situação que durava no passado."
+    },
+    {
+     "f": "Quando a fiscalização chegou, a empresa já **fechara** as portas.",
+     "nota": "Mais-que-perfeito simples: o fechamento aconteceu antes da chegada, que também é passada. Equivale a “já tinha fechado”."
+    }
+   ],
+   "naProva": "FGV, Cebraspe e FCC adoram perguntar o **valor** do tempo num trecho: “a forma verbal *teria sido* indica...” (incerteza, hipótese). Outra cobrança comum é a troca entre formas equivalentes: “partira” por “tinha partido” mantém o sentido; “partiu” por “partira” pode apagar a ideia de anterioridade. Cuidado também com a terminação: *-ram* é passado (“fizeram”) e *-rão* é futuro (“farão”)."
+  },
+  {
+   "h": "Subjuntivo e correlação de tempos",
+   "curto": "Correlação",
+   "conceito": "O subjuntivo tem três tempos simples:\n\n- **Presente**: “que eu **faça**”, “que nós **façamos**”\n- **Pretérito imperfeito**: “se eu **fizesse**”, “se nós **fizéssemos**”\n- **Futuro**: “quando eu **fizer**”, “quando nós **fizermos**”\n\nComo o subjuntivo vive em orações dependentes, ele precisa **combinar** com o tempo da oração principal. É a **correlação verbal**. A regra central: ==imperfeito do subjuntivo combina com futuro do pretérito; futuro do subjuntivo combina com futuro do presente==.\n\nA lógica é a de um par de engrenagens. “Se eu **estudasse**, **passaria**” fala de algo hipotético, pouco provável. “Se eu **estudar**, **passarei**” fala de algo possível, que ainda pode acontecer. Do mesmo modo: “Espero que você **venha**” (presente com presente) e “Esperava que você **viesse**” (passado com imperfeito).\n\nNa fala do dia a dia, muita gente diz “se eu pudesse, eu **ia**”, com o imperfeito do indicativo no lugar do futuro do pretérito. É aceito no registro informal, mas na norma-padrão a prova espera “eu **iria**”.",
+   "exemplos": [
+    {
+     "f": "Se o candidato **revisasse** a prova, **encontraria** o erro.",
+     "nota": "Imperfeito do subjuntivo + futuro do pretérito: hipótese.",
+     "ok": true
+    },
+    {
+     "f": "Quando o resultado **sair**, **publicaremos** a lista.",
+     "nota": "Futuro do subjuntivo + futuro do presente: fato futuro possível.",
+     "ok": true
+    },
+    {
+     "f": "Se o candidato revisar a prova, encontraria o erro.",
+     "nota": "Correlação quebrada: “revisar” (futuro do subjuntivo) pede “encontrará”.",
+     "ok": false
+    },
+    {
+     "f": "O chefe pediu que todos **chegassem** cedo.",
+     "nota": "Principal no passado (“pediu”) leva o subjuntivo para o imperfeito (“chegassem”).",
+     "ok": true
+    }
+   ],
+   "naProva": "Questão clássica: a banca propõe trocar um verbo do texto, por exemplo “se houver” por “se houvesse”, e pergunta se a frase continua correta. Só continua se o outro verbo também mudar (“haverá” vira “haveria”). Toda vez que um dos verbos do par mudar, confira o parceiro."
+  },
+  {
+   "h": "Como se forma o imperativo",
+   "curto": "Imperativo",
+   "conceito": "O imperativo não tem a 1ª pessoa do singular, porque ninguém dá ordem a si mesmo. Ele é montado com peças de outros tempos:\n\n- **Afirmativo**: as formas de **tu** e **vós** vêm do **presente do indicativo sem o -s final** (tu falas → **fala** tu; vós falais → **falai** vós). As demais (você, nós, vocês) vêm do **presente do subjuntivo** (**fale** você, **falemos** nós, **falem** vocês).\n- **Negativo**: ==todas as pessoas vêm do presente do subjuntivo==, precedidas de “não” (não **fales** tu, não **fale** você).\n\nO porquê da mistura: *você* é pronome de tratamento e leva o verbo para a 3ª pessoa, que no imperativo é emprestada do subjuntivo. Por isso a norma-padrão pede **uniformidade**: ou “**Vem** cá, tu”, ou “**Venha** cá, você”. Misturar “Vem cá, você” é comum na fala, mas a prova aponta como desvio.",
+   "exemplos": [
+    {
+     "f": "**Faze** tu o teu trabalho. / **Faça** você o seu trabalho.",
+     "nota": "“Faze” vem de “tu fazes” sem o -s; “faça” vem do presente do subjuntivo."
+    },
+    {
+     "f": "Não **faças** isso, meu filho.",
+     "nota": "Negativo com “tu”: forma do subjuntivo (“que tu faças”).",
+     "ok": true
+    },
+    {
+     "f": "Não faz isso, meu filho.",
+     "nota": "Na norma-padrão, o negativo não usa a forma do indicativo.",
+     "ok": false
+    },
+    {
+     "f": "Senhor candidato, **preencha** o cartão e **entregue**-o ao fiscal.",
+     "nota": "Tratamento formal (o senhor) pede 3ª pessoa: preencha, entregue.",
+     "ok": true
+    }
+   ],
+   "naProva": "Vunesp e FCC costumam trazer instruções, placas ou avisos e perguntar qual frase está de acordo com a norma. O erro escondido quase sempre é a **mistura de pessoas**: “**Leia** o edital e **guarda** o comprovante” mistura você e tu. Uniformize: “leia... guarde”."
+  },
+  {
+   "h": "Os verbos irregulares que mais derrubam",
+   "curto": "Irregulares",
+   "conceito": "Alguns verbos têm conjugação traiçoeira, e as bancas voltam sempre a eles. O caso campeão é a dupla **ver** e **vir** no futuro do subjuntivo: ==quando eu **vir** (de ver) e quando eu **vier** (de vir)==. Muita gente diz “quando eu ver”, mas essa forma não existe na norma-padrão.\n\nOs **derivados** seguem o verbo de origem. Se *ter* faz “ele teve”, então *manter*, *deter* e *obter* fazem “ele **manteve**”, “**deteve**”, “**obteve**”. Se *pôr* faz “se ele pusesse”, então *propor* e *compor* fazem “se ele **propusesse**”, “**compusesse**”. Se *vir* faz “ele veio”, então *intervir* faz “ele **interveio**” (e não “interviu”). E *rever* e *prever* seguem *ver*: “quando ele **revir**”, “**previr**”.\n\nTambém há o verbo **reaver**, que só tem as formas em que aparece o *v*, e copia o verbo *haver* nessas formas: “ele **reouve**”, “se ele **reouver**” (e nunca “reaveu”).",
+   "exemplos": [
+    {
+     "f": "Quando você **vir** o resultado, me avise.",
+     "nota": "Verbo *ver* no futuro do subjuntivo: “vir”.",
+     "ok": true
+    },
+    {
+     "f": "Se ele **vier** amanhã, assinamos o contrato.",
+     "nota": "Verbo *vir* no futuro do subjuntivo: “vier”.",
+     "ok": true
+    },
+    {
+     "f": "O juiz interviu na audiência.",
+     "nota": "*Intervir* segue *vir*: o certo é “**interveio**”.",
+     "ok": false
+    },
+    {
+     "f": "Se a empresa manter o preço, fecharemos negócio.",
+     "nota": "*Manter* segue *ter*: “se a empresa **mantiver**”.",
+     "ok": false
+    },
+    {
+     "f": "O cidadão **reouve** os valores pagos a mais.",
+     "nota": "*Reaver* segue *haver* (houve → reouve).",
+     "ok": true
+    }
+   ],
+   "naProva": "Essas formas aparecem em questões de “assinale a frase correta” ou em reescritas. Quando vir um derivado (manter, propor, intervir, prever), conjugue mentalmente o verbo de origem primeiro. Se ficar estranho, desconfie: a forma estranha costuma ser a correta."
+  }
+ ],
+ "esquema": [
+  [
+   "Tempo/modo",
+   "Valor principal",
+   "Exemplo"
+  ],
+  [
+   "Presente do indicativo",
+   "Agora, hábito, verdade geral, presente histórico",
+   "Em 1500, Cabral chega ao Brasil."
+  ],
+  [
+   "Pretérito perfeito",
+   "Passado concluído",
+   "Ele assinou o termo."
+  ],
+  [
+   "Pretérito imperfeito",
+   "Passado durativo ou habitual; polidez",
+   "Ele trabalhava ali. / Queria pedir..."
+  ],
+  [
+   "Mais-que-perfeito",
+   "Passado anterior a outro passado",
+   "Já partira (tinha partido)."
+  ],
+  [
+   "Futuro do presente",
+   "Fato posterior ao momento da fala",
+   "O edital sairá."
+  ],
+  [
+   "Futuro do pretérito",
+   "Hipótese, polidez, incerteza",
+   "O réu teria fugido."
+  ],
+  [
+   "Imperfeito do subj. + fut. do pretérito",
+   "Hipótese pouco provável",
+   "Se estudasse, passaria."
+  ],
+  [
+   "Futuro do subj. + fut. do presente",
+   "Possibilidade futura",
+   "Se estudar, passará."
+  ],
+  [
+   "Imperativo negativo",
+   "Todo do presente do subjuntivo",
+   "Não faças / Não faça."
+  ]
+ ],
+ "pegadinhas": [
+  "Escrever “quando eu **ver**” no lugar de “quando eu **vir**” (verbo ver) ou trocar por “quando eu **vier**” (verbo vir)",
+  "Trocar um verbo da condição e esquecer de ajustar o outro: “se **houvesse**... **haverá**”",
+  "Achar que todo presente indica o momento atual: o **presente histórico** narra o passado",
+  "Misturar **tu** e **você** no imperativo: “Vem cá, você”",
+  "Conjugar derivados como verbos regulares: “interviu”, “se ele manter”, “se ele propor”"
+ ],
+ "pontos": [
+  "Indicativo é certeza; subjuntivo, possibilidade; imperativo, ordem ou pedido",
+  "Futuro do pretérito pode indicar hipótese, polidez ou informação não confirmada",
+  "Se + imperfeito do subjuntivo pede futuro do pretérito",
+  "Imperativo negativo vem todo do presente do subjuntivo",
+  "Quando eu vir (ver) / quando eu vier (vir)",
+  "Derivados seguem o verbo de origem: manteve, interveio, propusesse"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "Em “Talvez o processo seja arquivado”, o modo do verbo expressa:",
+   "alts": [
+    "Certeza",
+    "Possibilidade",
+    "Ordem",
+    "Fato passado"
+   ],
+   "ans": "B",
+   "exp": "“Talvez” pede o subjuntivo (“seja”), que apresenta o fato como possível."
+  },
+  {
+   "q": "Em “O prefeito teria desviado verbas, segundo a denúncia”, o futuro do pretérito indica:",
+   "alts": [
+    "Ordem",
+    "Fato certo",
+    "Informação não confirmada",
+    "Hábito"
+   ],
+   "ans": "C",
+   "exp": "O futuro do pretérito, aqui, mostra que quem escreve não assume a informação como certa."
+  },
+  {
+   "q": "Complete: “Se o servidor ___ o prazo, ___ multado.”",
+   "alts": [
+    "perdesse / será",
+    "perder / seria",
+    "perdesse / seria",
+    "perde / seria"
+   ],
+   "ans": "C",
+   "exp": "Imperfeito do subjuntivo (“perdesse”) combina com futuro do pretérito (“seria”)."
+  },
+  {
+   "q": "A forma correta do imperativo negativo para “você” é:",
+   "alts": [
+    "Não faz isso.",
+    "Não faça isso.",
+    "Não fazes isso.",
+    "Não fazei isso."
+   ],
+   "ans": "B",
+   "exp": "O imperativo negativo vem todo do presente do subjuntivo: “que você faça” → “não faça”."
+  },
+  {
+   "q": "Assinale a frase correta:",
+   "alts": [
+    "Quando eu ver o resultado, aviso.",
+    "Quando eu vir o resultado, aviso.",
+    "Quando eu vier o resultado, aviso.",
+    "Quando eu veja o resultado, aviso."
+   ],
+   "ans": "B",
+   "exp": "Futuro do subjuntivo de *ver* é “vir”. “Vier” é do verbo *vir* (chegar)."
+  },
+  {
+   "q": "Assinale a forma correta do verbo intervir:",
+   "alts": [
+    "O síndico interviu na briga.",
+    "O síndico interveu na briga.",
+    "O síndico interveio na briga.",
+    "O síndico intervinhou na briga."
+   ],
+   "ans": "C",
+   "exp": "*Intervir* segue *vir*: “ele veio” → “ele interveio”."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Leia o trecho de uma notícia: “De acordo com testemunhas, o motorista **teria avançado** o sinal vermelho antes da colisão.” O emprego da forma verbal destacada tem como efeito:",
+   "alts": [
+    "indicar uma ordem dada ao motorista",
+    "apresentar o fato como certo e comprovado",
+    "atribuir a informação a outros, sem que o jornal a confirme",
+    "indicar uma ação habitual do motorista",
+    "expressar um desejo do jornalista"
+   ],
+   "ans": "C",
+   "exp": "O futuro do pretérito composto é o recurso típico da imprensa para relatar algo ainda não confirmado, atribuído a terceiros (“de acordo com testemunhas”)."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um relatório lê-se: “Quando a auditoria chegou, os documentos já **haviam sido destruídos**.” Mantendo o sentido e a correção, a forma destacada pode ser substituída por:",
+   "alts": [
+    "foram destruídos",
+    "seriam destruídos",
+    "tinham sido destruídos",
+    "serão destruídos",
+    "eram destruídos"
+   ],
+   "ans": "C",
+   "exp": "“Haviam sido” e “tinham sido” formam o mais-que-perfeito composto, que indica um passado anterior a outro passado (“chegou”). “Foram” apagaria a ideia de anterioridade."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que a correlação entre os tempos verbais está de acordo com a norma-padrão:",
+   "alts": [
+    "Se o órgão contratar mais servidores, o atendimento melhoraria.",
+    "Caso houvesse recursos, a obra será concluída.",
+    "Se a lei fosse cumprida, não haveria tantas filas.",
+    "Quando o sistema voltasse, retomaremos o trabalho.",
+    "Se o candidato estudar, seria aprovado."
+   ],
+   "ans": "C",
+   "exp": "“Fosse” (imperfeito do subjuntivo) combina com “haveria” (futuro do pretérito). Nas demais o par está quebrado: contratar/melhorará, houvesse/seria, voltar/retomaremos, estudar/será."
+  },
+  {
+   "tipo": "me",
+   "q": "Um cartaz da biblioteca traz: “___ o livro no prazo e não ___ as páginas.” Considerando o tratamento “você” e a norma-padrão, as lacunas são preenchidas por:",
+   "alts": [
+    "Devolve / risca",
+    "Devolva / risque",
+    "Devolve / risques",
+    "Devolva / risca",
+    "Devolvas / risque"
+   ],
+   "ans": "B",
+   "exp": "Com “você”, o afirmativo vem do presente do subjuntivo (“devolva”), e o negativo também (“não risque”). As outras misturam tu e você."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a frase em que o verbo está conjugado conforme a norma-padrão:",
+   "alts": [
+    "Se a comissão propor mudanças, analisaremos.",
+    "Quando você ver o fiscal, entregue a prova.",
+    "O delegado interviu para acalmar os ânimos.",
+    "Se a empresa mantiver o contrato, não haverá demissões.",
+    "Ele reaveu o carro apreendido."
+   ],
+   "ans": "D",
+   "exp": "*Manter* segue *ter*: “se mantiver”. Corrigindo as demais: propuser, vir, interveio, reouve."
+  },
+  {
+   "tipo": "me",
+   "q": "No trecho “Em 1964, o país **mergulha** em um longo período de exceção”, o presente do indicativo foi empregado para:",
+   "alts": [
+    "indicar um fato que ocorre no momento da fala",
+    "narrar um fato passado de modo mais vivo",
+    "expressar uma verdade científica",
+    "indicar um fato futuro certo",
+    "expressar uma ordem"
+   ],
+   "ans": "B",
+   "exp": "É o presente histórico: o fato é passado (1964), mas o verbo no presente aproxima o leitor da narrativa."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase “Se o governo reduzisse os juros, o consumo aumentaria”, a substituição de “reduzisse” por “reduzir” manteria a correção gramatical, desde que “aumentaria” fosse substituído por “aumentará”.",
+   "ans": "C",
+   "exp": "O futuro do subjuntivo (“reduzir”) pede futuro do presente (“aumentará”). Com os dois ajustes, a frase fica correta, embora passe de hipótese improvável para possibilidade real."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em “Gostaria de solicitar a revisão da nota”, o futuro do pretérito indica que a solicitação depende de uma condição expressa no texto.",
+   "ans": "E",
+   "exp": "Não há condição alguma. Aqui o futuro do pretérito é uma fórmula de **polidez**, que suaviza o pedido."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Qual a diferença entre “quando eu vir” e “quando eu vier”?",
+   "b": "“Vir” é o futuro do subjuntivo de ver; “vier”, de vir (chegar)."
+  },
+  {
+   "f": "Se + imperfeito do subjuntivo combina com qual tempo?",
+   "b": "Com o futuro do pretérito: “Se pudesse, iria”."
+  },
+  {
+   "f": "De onde vem o imperativo negativo?",
+   "b": "Todo do presente do subjuntivo: não faças, não faça, não façamos."
+  },
+  {
+   "f": "Três valores do futuro do pretérito?",
+   "b": "Hipótese (viajaria), polidez (gostaria) e informação não confirmada (teria fugido)."
+  },
+  {
+   "f": "O que é presente histórico?",
+   "b": "Presente usado para narrar fato passado com mais vivacidade: “Em 1822, D. Pedro proclama a independência”."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Gran Cursos – O que é tempo verbal?",
+   "url": "https://blog.grancursosonline.com.br/o-que-e-tempo-verbal/"
+  },
+  {
+   "titulo": "Estratégia Concursos – 7 questões de tempo verbal em concursos públicos",
+   "url": "https://www.estrategiaconcursos.com.br/blog/7-questoes-tempo-verbal-concursos-publicos/"
+  },
+  {
+   "titulo": "Estratégia Vestibulares – Correlação de tempos e modos verbais",
+   "url": "https://vestibulares.estrategia.com/portal/materias/portugues/correlacao-de-tempos-e-modos-verbais/"
+  },
+  {
+   "titulo": "Direção Concursos – Emprego dos tempos e modos verbais (aula do prof. José Maria)",
+   "url": "https://www.direcaoconcursos.com.br/artigos/concurso-correios-lingua-portuguesa-aula-5"
+  }
+ ],
+ "videos": []
+}

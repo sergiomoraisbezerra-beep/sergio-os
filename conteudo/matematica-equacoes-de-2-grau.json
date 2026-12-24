@@ -1,0 +1,415 @@
+{
+ "nome": "Equações do 2º grau",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-equacoes-de-2-grau",
+ "atualizado": "2026-12-24",
+ "autor": "Claude",
+ "objetivos": [
+  "Resolver equações incompletas sem usar Bhaskara",
+  "Usar o discriminante, Bhaskara e soma e produto com segurança",
+  "Montar e resolver problemas que viram equação do 2º grau"
+ ],
+ "preTeste": {
+  "q": "Quais são as raízes da equação x² − 3x − 10 = 0?",
+  "alts": [
+   "2 e 5",
+   "−2 e 5",
+   "2 e −5",
+   "−2 e −5",
+   "1 e 10"
+  ],
+  "ans": "B",
+  "exp": "Procure dois números com soma 3 e produto −10: são 5 e −2. Conferindo: 25 − 15 − 10 = 0 e 4 + 6 − 10 = 0."
+ },
+ "abertura": "A equação do 2º grau é a ferramenta que aparece quando o problema tem uma **área**, um **produto** de duas quantidades ou um número “vezes ele mesmo”. Nas provas de nível médio ela cai sozinha, em contas diretas, e também escondida dentro de problemas de idade, de terreno e de divisão de contas.\n\nNesta aula vamos ver como resolver as incompletas em segundos, quando e como usar Bhaskara, o atalho da soma e produto, e como transformar um texto em equação sem cair nas armadilhas de sinal e de raiz que não serve.",
+ "topicos": [
+  {
+   "h": "O que é e como resolver as incompletas",
+   "curto": "Incompletas",
+   "conceito": "Equação do 2º grau é toda equação que pode ser escrita como ==ax² + bx + c = 0, com a ≠ 0==. O *a* não pode ser zero porque, sem o x², a equação vira do 1º grau. Os números *a*, *b* e *c* são os **coeficientes**.\n\nQuando *b* ou *c* é zero, a equação é **incompleta**, e há caminhos mais curtos que Bhaskara:\n\n- **Sem o b** (ax² + c = 0): isole o x² e tire a raiz. Não esqueça do **±**, porque tanto 7 quanto −7 ao quadrado dão 49.\n- **Sem o c** (ax² + bx = 0): coloque o **x em evidência**. Um produto só dá zero se um dos fatores for zero, então uma raiz é sempre **x = 0**.\n\nO erro clássico na segunda forma é dividir os dois lados por x. Parece inofensivo, mas você joga fora justamente a raiz zero.",
+   "exemplos": [
+    {
+     "f": "x² − 49 = 0",
+     "nota": "x² = 49 → x = ±7. As raízes são **7 e −7**."
+    },
+    {
+     "f": "3x² − 12x = 0",
+     "nota": "Evidência: 3x(x − 4) = 0. Então 3x = 0 → **x = 0**, ou x − 4 = 0 → **x = 4**."
+    },
+    {
+     "f": "x² + 9 = 0",
+     "nota": "x² = −9. Nenhum número real ao quadrado dá negativo: **não há raiz real**."
+    },
+    {
+     "f": "x² = 5x → dividindo por x, x = 5",
+     "nota": "Errado: a divisão por x apagou a raiz 0. O certo é x² − 5x = 0 → x(x − 5) = 0 → **x = 0 ou x = 5**.",
+     "ok": false
+    }
+   ],
+   "naProva": "As bancas gostam de oferecer só a raiz positiva entre as alternativas e colocar “a soma das raízes” no enunciado. Em x² − 49 = 0, a soma das raízes é **zero** (7 + (−7)), e não 7. Leia o que foi pedido: uma raiz, as raízes ou alguma conta com elas."
+  },
+  {
+   "h": "Discriminante (Δ) e fórmula de Bhaskara",
+   "curto": "Bhaskara",
+   "conceito": "Para a equação completa, o primeiro passo é calcular o **discriminante**: Δ = b² − 4ac. Ele tem esse nome porque **discrimina**, isto é, separa os casos:\n\n- **Δ > 0**: duas raízes reais diferentes.\n- **Δ = 0**: uma única raiz real. Os livros dizem também “duas raízes reais iguais” (raiz dupla); as duas formas de dizer são aceitas.\n- **Δ < 0**: nenhuma raiz real, porque não existe raiz quadrada real de número negativo.\n\nDepois vem a fórmula: ==x = (−b ± √Δ) / 2a==. O ± é o que gera as duas raízes: uma com + e outra com −.\n\nCuidado com o **sinal de b**. Se b = −5, então −b = +5. E b² é sempre positivo: (−5)² = 25.",
+   "exemplos": [
+    {
+     "f": "x² − 5x + 6 = 0",
+     "nota": "a = 1, b = −5, c = 6. Δ = 25 − 24 = 1. x = (5 ± 1)/2 → **x = 3 ou x = 2**."
+    },
+    {
+     "f": "2x² + 3x − 2 = 0",
+     "nota": "Δ = 9 − 4 · 2 · (−2) = 9 + 16 = 25. x = (−3 ± 5)/4 → **x = 1/2 ou x = −2**."
+    },
+    {
+     "f": "x² − 6x + 9 = 0",
+     "nota": "Δ = 36 − 36 = 0. x = 6/2 → **x = 3** (raiz dupla)."
+    },
+    {
+     "f": "x² + 2x + 5 = 0",
+     "nota": "Δ = 4 − 20 = −16 < 0 → **não há raiz real**."
+    }
+   ],
+   "naProva": "Muitas questões nem pedem as raízes, só **quantas** são, ou para que valor de um parâmetro (k, m) a equação tem raiz dupla ou não tem raiz. Nesses casos, basta montar a condição com o Δ: raiz dupla → Δ = 0; nenhuma raiz real → Δ < 0; duas raízes distintas → Δ > 0."
+  },
+  {
+   "h": "O atalho da soma e produto",
+   "curto": "Soma e produto",
+   "conceito": "Somando e multiplicando as duas raízes que saem de Bhaskara, chega-se a duas relações muito úteis: ==soma S = −b/a e produto P = c/a==.\n\nQuando **a = 1** e as raízes são inteiras, isso vira um joguinho rápido: em x² − Sx + P = 0, basta achar dois números que somem S e multipliquem P. É bem mais rápido que Bhaskara.\n\nAs relações também servem para o caminho de volta: conhecendo as raízes, você monta a equação **x² − Sx + P = 0**. E servem para calcular expressões com as raízes **sem descobrir as raízes**, o que as bancas adoram.\n\nDois limites: o atalho só faz sentido quando há raízes reais (confira o Δ se tiver dúvida), e quando as raízes são frações, Bhaskara costuma ser mais seguro.",
+   "exemplos": [
+    {
+     "f": "x² − 7x + 10 = 0",
+     "nota": "S = 7 e P = 10. Dois números que somam 7 e multiplicam 10: **2 e 5**."
+    },
+    {
+     "f": "x² + x − 12 = 0",
+     "nota": "S = −1 e P = −12. Produto negativo: um positivo e um negativo. **3 e −4** (3 − 4 = −1; 3 · (−4) = −12)."
+    },
+    {
+     "f": "Equação de raízes 4 e −1",
+     "nota": "S = 3 e P = −4 → **x² − 3x − 4 = 0**."
+    },
+    {
+     "f": "Em 2x² − 8x + 3 = 0, calcule 1/x₁ + 1/x₂.",
+     "nota": "1/x₁ + 1/x₂ = (x₁ + x₂)/(x₁ · x₂) = S/P. S = 8/2 = 4 e P = 3/2. Logo, 4 ÷ 3/2 = **8/3**."
+    }
+   ],
+   "naProva": "Fique atento ao sinal: a soma é **−b/a**, não b/a. Em x² + x − 12 = 0, a soma é −1. Outra cobrança comum é a **soma dos quadrados** das raízes: x₁² + x₂² = S² − 2P. Ela vem de (x₁ + x₂)² = x₁² + 2x₁x₂ + x₂²."
+  },
+  {
+   "h": "Do texto para a equação",
+   "curto": "Problemas",
+   "conceito": "Nos problemas, o trabalho é traduzir o português para a matemática. O roteiro:\n\n- Chame de **x** o que o problema pede (ou o que for mais simples).\n- Escreva as outras quantidades **em função de x** (o comprimento é x + 3, o número seguinte é x + 1).\n- Monte a igualdade, passe tudo para um lado e resolva.\n- ==Confira se cada raiz faz sentido no contexto==.\n\nEsse último passo é o que mais derruba. A equação não sabe que *x* é uma largura ou uma idade, então pode devolver um número negativo. Medida, idade e quantidade de pessoas não podem ser negativas, e essa raiz é descartada. Já um “número” qualquer pode ser negativo: aí as duas raízes valem.",
+   "exemplos": [
+    {
+     "f": "Um retângulo tem comprimento 3 m maior que a largura e área de 40 m². Quais as medidas?",
+     "nota": "Largura x, comprimento x + 3. x(x + 3) = 40 → x² + 3x − 40 = 0. Δ = 9 + 160 = 169. x = (−3 ± 13)/2 → 5 ou −8. Largura não é negativa: **5 m por 8 m**."
+    },
+    {
+     "f": "O produto de dois números naturais consecutivos é 132. Quais são?",
+     "nota": "x(x + 1) = 132 → x² + x − 132 = 0. Δ = 1 + 528 = 529 = 23². x = (−1 ± 23)/2 → 11 ou −12. Como são naturais: **11 e 12**."
+    },
+    {
+     "f": "O quadrado de um número menos o seu dobro é 15. Qual é o número?",
+     "nota": "x² − 2x − 15 = 0 → S = 2 e P = −15 → **5 ou −3**. Aqui o número pode ser negativo, então os dois servem."
+    }
+   ],
+   "naProva": "Vunesp, FGV e Cesgranrio escondem a equação em situações do dia a dia: cadeiras em filas, terrenos, idades e contas divididas entre amigos. Muitas vezes as alternativas trazem a raiz descartada ou uma medida intermediária (a largura, quando foi pedido o perímetro). Termine respondendo **exatamente** o que foi pedido."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "O que fazer",
+   "Exemplo"
+  ],
+  [
+   "Falta o b (ax² + c = 0)",
+   "Isola x² e tira a raiz com ±",
+   "x² − 16 = 0 → ±4"
+  ],
+  [
+   "Falta o c (ax² + bx = 0)",
+   "x em evidência; uma raiz é 0",
+   "x² − 3x = 0 → 0 e 3"
+  ],
+  [
+   "Equação completa",
+   "Δ = b² − 4ac e depois Bhaskara",
+   "x = (−b ± √Δ)/2a"
+  ],
+  [
+   "Δ > 0",
+   "Duas raízes reais distintas",
+   "x² − 5x + 6 → 2 e 3"
+  ],
+  [
+   "Δ = 0",
+   "Uma raiz real (dupla)",
+   "x² − 6x + 9 → 3"
+  ],
+  [
+   "Δ < 0",
+   "Nenhuma raiz real",
+   "x² + 2x + 5"
+  ],
+  [
+   "Soma e produto",
+   "S = −b/a e P = c/a",
+   "x² − 7x + 10 → 2 e 5"
+  ],
+  [
+   "Montar pela raiz",
+   "x² − Sx + P = 0",
+   "raízes 4 e −1 → x² − 3x − 4"
+  ],
+  [
+   "Problema com medida",
+   "Descarta raiz negativa",
+   "x = 5 ou −8 → 5"
+  ]
+ ],
+ "pegadinhas": [
+  "Esquecer o **±** ao tirar a raiz: x² = 49 tem duas raízes, 7 e −7",
+  "Dividir por x e perder a raiz **zero** em equações como x² = 5x",
+  "Errar o sinal de b: em x² − 5x + 6, −b = **+5**, e a soma das raízes é **+5**",
+  "Manter a raiz negativa quando x é medida, idade ou quantidade",
+  "Responder a largura quando a questão pediu o **perímetro** ou a **área**"
+ ],
+ "pontos": [
+  "Forma geral: ax² + bx + c = 0, com a ≠ 0",
+  "Incompletas se resolvem isolando x² ou com x em evidência",
+  "Δ = b² − 4ac decide quantas raízes reais existem",
+  "Bhaskara: x = (−b ± √Δ) / 2a",
+  "Soma = −b/a e produto = c/a",
+  "No problema, descarte a raiz que não faz sentido"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Resolva 5x² − 80 = 0.",
+   "exp": "Isole o x²: 5x² = 80 → x² = 16.\n\nTire a raiz com ±: **x = 4 ou x = −4**.\n\nConferindo: 5 · 16 − 80 = 0."
+  },
+  {
+   "t": "(Fácil) Resolva x² − 10x + 21 = 0 por soma e produto.",
+   "exp": "a = 1, então S = 10 e P = 21.\n\nDois números que multiplicam 21 e somam 10: 3 e 7.\n\nRaízes: **3 e 7**. Conferindo: 9 − 30 + 21 = 0 e 49 − 70 + 21 = 0."
+  },
+  {
+   "t": "(Médio) Para qual valor de k a equação x² − 8x + k = 0 tem uma única raiz real?",
+   "exp": "Raiz única → Δ = 0.\n\nΔ = (−8)² − 4 · 1 · k = 64 − 4k.\n\n64 − 4k = 0 → **k = 16**. A equação fica x² − 8x + 16 = 0, com raiz 4."
+  },
+  {
+   "t": "(Médio) O número 3 é raiz de x² + bx − 18 = 0. Encontre b e a outra raiz.",
+   "exp": "Produto das raízes: P = c/a = −18. Se uma é 3, a outra é −18 ÷ 3 = **−6**.\n\nSoma: 3 + (−6) = −3. Como S = −b/a = −b, temos −b = −3 → **b = 3**.\n\nConferindo com x = 3: 9 + 9 − 18 = 0."
+  },
+  {
+   "t": "(Banca) Um grupo de amigos ia dividir igualmente uma conta de R$ 240,00. Como dois deles foram embora sem pagar, cada um dos outros pagou R$ 20,00 a mais. Quantos amigos havia no grupo?",
+   "exp": "Seja n o número de amigos. Cada um pagaria 240/n; com dois a menos, cada um pagou 240/(n − 2).\n\nA diferença é 20: 240/(n − 2) − 240/n = 20.\n\nMultiplique tudo por n(n − 2): 240n − 240(n − 2) = 20n(n − 2) → 480 = 20n² − 40n.\n\nDivida por 20: n² − 2n − 24 = 0. Δ = 4 + 96 = 100. n = (2 ± 10)/2 → 6 ou −4.\n\nNão existe grupo com −4 pessoas: **6 amigos**. Conferindo: 240 ÷ 6 = 40 e 240 ÷ 4 = 60, diferença de 20."
+  },
+  {
+   "t": "(Banca) Sem calcular as raízes, determine a soma dos quadrados das raízes de x² − 5x + 3 = 0.",
+   "exp": "S = 5 e P = 3.\n\nComo (x₁ + x₂)² = x₁² + x₂² + 2x₁x₂, temos x₁² + x₂² = S² − 2P.\n\nx₁² + x₂² = 25 − 6 = **19**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Qual destas é uma equação do 2º grau?",
+   "alts": [
+    "3x + 2 = 0",
+    "0x² + 4x − 1 = 0",
+    "2x² − x = 0",
+    "x³ − 1 = 0"
+   ],
+   "ans": "C",
+   "exp": "2x² − x = 0 tem a = 2 ≠ 0 e grau 2. Com a = 0, como em 0x² + 4x − 1, ela vira do 1º grau."
+  },
+  {
+   "q": "As raízes de x² − 25 = 0 são:",
+   "alts": [
+    "5 apenas",
+    "−5 apenas",
+    "5 e −5",
+    "0 e 25"
+   ],
+   "ans": "C",
+   "exp": "x² = 25 → x = ±5. Não esqueça do ±."
+  },
+  {
+   "q": "Quantas raízes reais distintas tem x² + 4x + 4 = 0?",
+   "alts": [
+    "Nenhuma",
+    "Uma",
+    "Duas",
+    "Três"
+   ],
+   "ans": "B",
+   "exp": "Δ = 16 − 16 = 0: uma única raiz real (x = −2), também chamada raiz dupla."
+  },
+  {
+   "q": "As raízes de 2x² − 5x + 2 = 0 são:",
+   "alts": [
+    "1 e 2",
+    "2 e 1/2",
+    "−2 e −1/2",
+    "1/2 e 1"
+   ],
+   "ans": "B",
+   "exp": "Δ = 25 − 16 = 9. x = (5 ± 3)/4 → 8/4 = 2 ou 2/4 = 1/2."
+  },
+  {
+   "q": "A soma das raízes de 2x² − 10x + 3 = 0 é:",
+   "alts": [
+    "−5",
+    "5",
+    "3/2",
+    "10"
+   ],
+   "ans": "B",
+   "exp": "S = −b/a = −(−10)/2 = 5."
+  },
+  {
+   "q": "Um terreno retangular tem área 48 m² e o comprimento é 2 m maior que a largura. A largura é:",
+   "alts": [
+    "4 m",
+    "6 m",
+    "8 m",
+    "−8 m"
+   ],
+   "ans": "B",
+   "exp": "x(x + 2) = 48 → x² + 2x − 48 = 0 → x = 6 ou x = −8. Largura não é negativa: 6 m."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "O conjunto solução da equação x² − 9x + 20 = 0, nos reais, é:",
+   "alts": [
+    "{−4, −5}",
+    "{4, 5}",
+    "{2, 10}",
+    "{−2, 10}",
+    "{1, 20}"
+   ],
+   "ans": "B",
+   "exp": "Soma 9 e produto 20: os números são 4 e 5. Conferindo: 16 − 36 + 20 = 0."
+  },
+  {
+   "tipo": "me",
+   "q": "Um terreno retangular tem 60 m² de área, e seu comprimento mede 2 m a menos que o dobro da largura. O perímetro desse terreno, em metros, é:",
+   "alts": [
+    "16",
+    "28",
+    "32",
+    "36",
+    "60"
+   ],
+   "ans": "C",
+   "exp": "Largura x, comprimento 2x − 2. x(2x − 2) = 60 → 2x² − 2x − 60 = 0 → x² − x − 30 = 0 → x = 6 ou x = −5. Largura 6 m e comprimento 10 m. Perímetro: 2 · (6 + 10) = 32 m."
+  },
+  {
+   "tipo": "me",
+   "q": "A soma das raízes da equação 3x² − 12x + 7 = 0 é:",
+   "alts": [
+    "−4",
+    "4",
+    "7/3",
+    "−12",
+    "12"
+   ],
+   "ans": "B",
+   "exp": "Δ = 144 − 84 = 60 > 0, então há duas raízes reais. S = −b/a = 12/3 = 4. A alternativa 7/3 é o produto."
+  },
+  {
+   "tipo": "me",
+   "q": "A equação x² + 4x + m = 0 não possui raízes reais se, e somente se:",
+   "alts": [
+    "m < 4",
+    "m = 4",
+    "m > 4",
+    "m > −4",
+    "m < −4"
+   ],
+   "ans": "C",
+   "exp": "Sem raiz real → Δ < 0. Δ = 16 − 4m < 0 → 16 < 4m → m > 4."
+  },
+  {
+   "tipo": "me",
+   "q": "O produto da idade de Ana hoje pela idade que ela terá daqui a 5 anos é 84. A idade atual de Ana é:",
+   "alts": [
+    "5 anos",
+    "6 anos",
+    "7 anos",
+    "12 anos",
+    "14 anos"
+   ],
+   "ans": "C",
+   "exp": "x(x + 5) = 84 → x² + 5x − 84 = 0. Δ = 25 + 336 = 361 = 19². x = (−5 + 19)/2 = 7 (a outra raiz, −12, não serve). Conferindo: 7 · 12 = 84."
+  },
+  {
+   "tipo": "me",
+   "q": "Um auditório tem 300 cadeiras dispostas em filas, todas com o mesmo número de cadeiras. Em cada fila há 5 cadeiras a mais do que o número de filas. Quantas cadeiras há em cada fila?",
+   "alts": [
+    "12",
+    "15",
+    "20",
+    "25",
+    "30"
+   ],
+   "ans": "C",
+   "exp": "n filas com n + 5 cadeiras: n(n + 5) = 300 → n² + 5n − 300 = 0. Δ = 25 + 1200 = 1225 = 35². n = (−5 + 35)/2 = 15 filas, então 15 + 5 = 20 cadeiras por fila. A alternativa 15 é o número de filas."
+  },
+  {
+   "tipo": "ce",
+   "q": "A equação x² − 4x + 4 = 0 possui duas raízes reais distintas.",
+   "ans": "E",
+   "exp": "Δ = 16 − 16 = 0: a equação tem uma única raiz real (x = 2), a raiz dupla. Não são distintas."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se 2 e −5 são as raízes da equação x² + bx + c = 0, então b + c = −7.",
+   "ans": "C",
+   "exp": "S = 2 + (−5) = −3 = −b → b = 3. P = 2 · (−5) = −10 = c. Logo, b + c = 3 − 10 = −7."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Fórmula do discriminante?",
+   "b": "Δ = b² − 4ac."
+  },
+  {
+   "f": "O que acontece se Δ < 0?",
+   "b": "A equação não tem raízes reais."
+  },
+  {
+   "f": "Fórmula de Bhaskara?",
+   "b": "x = (−b ± √Δ) / 2a."
+  },
+  {
+   "f": "Soma e produto das raízes?",
+   "b": "S = −b/a e P = c/a."
+  },
+  {
+   "f": "Como resolver ax² + bx = 0?",
+   "b": "Coloque x em evidência: x(ax + b) = 0 → x = 0 ou x = −b/a."
+  },
+  {
+   "f": "Como achar x₁² + x₂² sem as raízes?",
+   "b": "x₁² + x₂² = S² − 2P."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Prepara Enem – Equação do 2º grau",
+   "url": "https://www.preparaenem.com/matematica/equacao-do-2-grau.htm"
+  },
+  {
+   "titulo": "Prepara Enem – Soma e produto",
+   "url": "https://www.preparaenem.com/matematica/soma-e-produto.htm"
+  },
+  {
+   "titulo": "Toda Matéria – Exercícios sobre equação do 2º grau",
+   "url": "https://www.todamateria.com.br/equacao-do-2-grau-exercicios/"
+  }
+ ],
+ "videos": []
+}

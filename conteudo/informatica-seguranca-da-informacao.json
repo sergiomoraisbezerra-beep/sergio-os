@@ -1,0 +1,444 @@
+{
+ "nome": "Segurança da informação",
+ "materia": "informatica",
+ "nivel": "medio",
+ "id": "informatica-seguranca-da-informacao",
+ "atualizado": "2026-12-24",
+ "autor": "Claude",
+ "objetivos": [
+  "Diferenciar os princípios da segurança da informação",
+  "Associar cada mecanismo (hash, criptografia, assinatura, backup) ao princípio que protege",
+  "Entender o papel de firewall, antivírus, VPN e autenticação multifator"
+ ],
+ "preTeste": {
+  "q": "Um servidor recebe um arquivo e quer ter certeza de que ele não foi alterado no caminho. O princípio de segurança envolvido é a:",
+  "alts": [
+   "confidencialidade",
+   "disponibilidade",
+   "integridade",
+   "irretratabilidade",
+   "legalidade"
+  ],
+  "ans": "C",
+  "exp": "Integridade é a garantia de que a informação não foi modificada sem autorização. Confidencialidade trata de quem pode ler; disponibilidade, de poder acessar quando precisar."
+ },
+ "abertura": "Segurança da informação é presença garantida na parte de Informática de quase todo edital, do nível médio aos cargos de tribunal. As questões costumam ser curtas e conceituais: a banca descreve uma situação e pergunta qual princípio foi atingido, ou afirma que uma ferramenta faz algo que ela não faz.\n\nNesta aula vamos ver os princípios (o famoso **CID** e seus “primos”), qual mecanismo protege cada um, como funciona a criptografia com chaves e a assinatura digital, a diferença entre autenticação e autorização e o que firewall, antivírus e VPN fazem de verdade. Malwares e backup têm aulas próprias na trilha.",
+ "topicos": [
+  {
+   "h": "Os princípios: CID e companhia",
+   "curto": "Princípios",
+   "conceito": "A base de tudo é a tríade **CID**:\n\n- **Confidencialidade**: só quem tem autorização **acessa** a informação.\n- **Integridade**: a informação **não é alterada** sem autorização, e continua completa e exata.\n- **Disponibilidade**: a informação está **acessível quando** quem tem direito precisa dela.\n\nÀ tríade costumam se somar dois princípios, formando os cinco pilares:\n\n- **Autenticidade**: a garantia de que a informação **vem de quem diz que vem**.\n- **Irretratabilidade** ou **não repúdio**: o autor **não pode negar** que fez aquilo (enviou, assinou).\n\nUm jeito de memorizar: ==confidencialidade responde “quem pode ver?”, integridade responde “foi mexido?”, disponibilidade responde “está no ar?”==. Autenticidade e não repúdio olham para o **autor**.",
+   "exemplos": [
+    {
+     "f": "Um hacker lê os e-mails da diretoria, sem alterar nada.",
+     "nota": "Quebra de **confidencialidade**: alguém sem autorização teve acesso."
+    },
+    {
+     "f": "Um funcionário muda o valor de uma nota fiscal no sistema.",
+     "nota": "Quebra de **integridade**: a informação foi alterada indevidamente."
+    },
+    {
+     "f": "O site do órgão sai do ar por um ataque de negação de serviço (DoS).",
+     "nota": "Quebra de **disponibilidade**: ninguém consegue acessar."
+    },
+    {
+     "f": "Um cidadão assina digitalmente um requerimento e depois diz que nunca o enviou.",
+     "nota": "A assinatura garante a **irretratabilidade**: ele não pode negar a autoria."
+    }
+   ],
+   "naProva": "A cobrança típica (Cebraspe, FGV, FCC) é um caso concreto seguido da pergunta “qual princípio foi violado?”. O par que mais confunde é **integridade × autenticidade**. Pergunte: o problema é o **conteúdo ter sido mudado** (integridade) ou **não se saber quem mandou** (autenticidade)? Numa questão da FGV, conferir se o arquivo recebido é igual ao enviado foi gabaritado como integridade."
+  },
+  {
+   "h": "Qual mecanismo protege qual princípio",
+   "curto": "Mecanismos",
+   "conceito": "Cada princípio tem suas ferramentas típicas, e a banca adora cruzar uma coisa com a outra:\n\n- **Criptografia** → confidencialidade. Embaralha o conteúdo para que só quem tem a chave consiga ler.\n- **Hash** (resumo) → integridade. É uma “impressão digital” do arquivo: se um único caractere mudar, o hash muda completamente.\n- **Assinatura digital** → autenticidade, integridade e não repúdio.\n- **Backup, redundância, nobreak, servidores espelhados** → disponibilidade.\n- **Controle de acesso, senhas, biometria** → confidencialidade e autenticidade.\n\nO ponto que mais cai: ==a assinatura digital, sozinha, não garante confidencialidade==. Ela prova quem assinou e que nada foi mudado, mas o documento assinado pode continuar legível por qualquer um. Para sigilo, é preciso também cifrar.",
+   "exemplos": [
+    {
+     "f": "O site de download mostra o hash SHA-256 do instalador.",
+     "nota": "Serve para conferir a **integridade**: se o hash do arquivo baixado for igual, ele não foi alterado."
+    },
+    {
+     "f": "O órgão mantém uma cópia dos servidores em outro prédio.",
+     "nota": "Redundância protege a **disponibilidade** em caso de desastre."
+    },
+    {
+     "f": "“A assinatura digital garante o sigilo do documento.”",
+     "nota": "Errado: assinatura garante autoria, integridade e não repúdio, **não sigilo**.",
+     "ok": false
+    },
+    {
+     "f": "“A criptografia do conteúdo protege a confidencialidade.”",
+     "nota": "Correto: sem a chave, o conteúdo fica ilegível.",
+     "ok": true
+    }
+   ],
+   "naProva": "Desconfie de afirmações que atribuem a um mecanismo **todos** os princípios, ou o princípio errado. As mais comuns: “hash garante confidencialidade” (errado, garante integridade), “assinatura digital garante confidencialidade” (errado) e “backup garante integridade” (o foco do backup é disponibilidade, poder recuperar o dado)."
+  },
+  {
+   "h": "Criptografia, assinatura e certificado digital",
+   "curto": "Criptografia",
+   "conceito": "Há dois tipos de criptografia:\n\n- **Simétrica**: uma **única chave** cifra e decifra. É rápida, mas exige combinar a chave em segredo antes. Exemplos: AES, 3DES.\n- **Assimétrica** (de chave pública): cada pessoa tem um **par de chaves**, uma **pública** (divulgada) e uma **privada** (só dela). O que uma chave cifra, só a outra do par abre. Exemplo: RSA.\n\nA regra que a prova cobra é saber qual chave se usa em cada caso:\n\n- Para **sigilo**: cifra-se com a **pública do destinatário**; só a privada dele abre.\n- Para **assinar**: o remetente usa a **própria chave privada**; qualquer um confere com a pública dele.\n\nResumo: ==sigilo usa a chave do destinatário; assinatura usa a chave privada do remetente==.\n\nO **certificado digital** é o documento eletrônico que liga uma chave pública a uma pessoa ou empresa. Ele é emitido e assinado por uma **Autoridade Certificadora (AC)**, tem prazo de validade e pode ser revogado. No Brasil, a estrutura oficial é a **ICP-Brasil**, cuja AC-Raiz é o ITI.",
+   "exemplos": [
+    {
+     "f": "Maria quer mandar um arquivo sigiloso para João.",
+     "nota": "Ela cifra com a **chave pública de João**. Só a chave privada de João decifra."
+    },
+    {
+     "f": "João quer provar que foi ele quem enviou o parecer.",
+     "nota": "Ele assina com a **própria chave privada**. Quem recebe confere com a chave pública de João."
+    },
+    {
+     "f": "“Na criptografia assimétrica, a mensagem cifrada com a chave pública é aberta pela mesma chave pública.”",
+     "nota": "Errado: o que a pública cifra, só a **privada** do par abre.",
+     "ok": false
+    },
+    {
+     "f": "O cadeado do navegador (HTTPS) indica que o site apresentou um certificado digital.",
+     "nota": "O certificado autentica o site, e a conexão TLS cifra os dados no caminho.",
+     "ok": true
+    }
+   ],
+   "naProva": "O Cebraspe adora afirmações do tipo “na assinatura digital, o remetente usa a chave pública do destinatário”. Está errado: assinatura usa a **privada do remetente**. Outra cobrança: na prática, os sistemas **combinam** os dois tipos, usando a assimétrica para trocar uma chave simétrica, que então cifra o conteúdo, por ser mais rápida."
+  },
+  {
+   "h": "Autenticação, autorização e dois fatores",
+   "curto": "Autenticação",
+   "conceito": "**Autenticação** é provar **quem você é**. **Autorização** é definir **o que você pode fazer** depois de identificado. Primeiro o sistema autentica, depois autoriza. ==Entrar com senha é autenticação; ter permissão para editar uma pasta é autorização==.\n\nOs fatores de autenticação se dividem em três grupos:\n\n- Algo que você **sabe**: senha, PIN, resposta secreta.\n- Algo que você **tem**: token, cartão, celular que recebe um código.\n- Algo que você **é**: biometria (digital, rosto, íris).\n\nA **autenticação em dois fatores** (ou **multifator**, MFA) combina fatores de **grupos diferentes**. O porquê: se roubarem sua senha, o ladrão ainda precisa do seu celular. Por isso, senha + outra senha **não** é dois fatores, porque as duas são “algo que você sabe”.",
+   "exemplos": [
+    {
+     "f": "Senha + código enviado por aplicativo no celular.",
+     "nota": "Dois fatores: **sabe** + **tem**.",
+     "ok": true
+    },
+    {
+     "f": "Senha + pergunta secreta (“nome do primeiro pet”).",
+     "nota": "Não é dois fatores: as duas coisas são “algo que você **sabe**”.",
+     "ok": false
+    },
+    {
+     "f": "Cartão do banco + digital no caixa eletrônico.",
+     "nota": "Dois fatores: **tem** + **é**.",
+     "ok": true
+    },
+    {
+     "f": "O estagiário entra no sistema, mas não consegue aprovar pagamentos.",
+     "nota": "Ele foi **autenticado**, mas não tem **autorização** para aprovar."
+    }
+   ],
+   "naProva": "A confusão entre **autenticação** e **autorização** é chamada pelos professores de erro clássico de prova. Também cai a classificação de um fator (“a biometria é algo que o usuário **é**”) e afirmações de que duas senhas formam autenticação de dois fatores, o que está errado."
+  },
+  {
+   "h": "Firewall, antivírus e VPN",
+   "curto": "Ferramentas",
+   "conceito": "Cada ferramenta tem um trabalho, e a banca vive atribuindo a uma o trabalho da outra.\n\n- **Firewall**: um “porteiro” da rede. Ele **filtra o tráfego** que entra e sai, liberando ou bloqueando conexões conforme regras (portas, endereços, programas). Pode ser um programa no computador (firewall pessoal) ou um equipamento na rede.\n- **Antivírus** (antimalware): procura, bloqueia e **remove programas maliciosos** já presentes em arquivos e na memória.\n- **VPN**: cria um **túnel criptografado** através de uma rede pública, como a internet, para que o tráfego viaje protegido. É o que permite acessar a rede do órgão de casa com segurança.\n- **IDS e IPS**: o IDS **detecta** e avisa sobre tentativas de invasão; o IPS também **bloqueia**.\n\nA regra que mais cai: ==firewall não é antivírus. Ele não remove vírus de arquivos==; ele controla conexões. Os dois se completam, por isso a recomendação é usar ambos.",
+   "exemplos": [
+    {
+     "f": "O firewall bloqueou uma tentativa de acesso remoto vinda da internet.",
+     "nota": "Exatamente o papel dele: **filtrar conexões**.",
+     "ok": true
+    },
+    {
+     "f": "“O firewall removeu o vírus do pendrive.”",
+     "nota": "Errado: remover malware de arquivos é tarefa do **antivírus**.",
+     "ok": false
+    },
+    {
+     "f": "O servidor em teletrabalho acessa o sistema interno por VPN.",
+     "nota": "A VPN cria um **túnel cifrado** sobre a internet.",
+     "ok": true
+    },
+    {
+     "f": "“Com antivírus atualizado, o firewall é dispensável.”",
+     "nota": "Errado: o antivírus não impede ataques pela rede que o firewall barraria. Um não substitui o outro.",
+     "ok": false
+    }
+   ],
+   "naProva": "Cebraspe e Vunesp gostam de frases absolutas como “o firewall impede **qualquer** tipo de ataque” ou “o antivírus garante **total** proteção”. Em segurança, nenhuma ferramenta garante tudo: palavras como *sempre*, *nunca*, *qualquer* e *total* costumam marcar o item errado."
+  }
+ ],
+ "esquema": [
+  [
+   "Princípio ou ferramenta",
+   "O que garante ou faz",
+   "Exemplo de mecanismo ou caso"
+  ],
+  [
+   "Confidencialidade",
+   "Só autorizados acessam",
+   "Criptografia, controle de acesso"
+  ],
+  [
+   "Integridade",
+   "Informação não alterada",
+   "Hash, assinatura digital"
+  ],
+  [
+   "Disponibilidade",
+   "Acesso quando precisar",
+   "Backup, redundância, nobreak"
+  ],
+  [
+   "Autenticidade",
+   "Origem é quem diz ser",
+   "Certificado e assinatura digital, MFA"
+  ],
+  [
+   "Não repúdio",
+   "Autor não pode negar",
+   "Assinatura digital"
+  ],
+  [
+   "Criptografia para sigilo",
+   "Cifra com a pública do destinatário",
+   "Só a privada dele abre"
+  ],
+  [
+   "Assinatura digital",
+   "Usa a privada do remetente",
+   "Confere com a pública dele"
+  ],
+  [
+   "Firewall",
+   "Filtra o tráfego de rede",
+   "Bloqueia conexões; não remove vírus"
+  ],
+  [
+   "VPN",
+   "Túnel criptografado",
+   "Acesso remoto seguro à rede interna"
+  ]
+ ],
+ "pegadinhas": [
+  "Afirmar que a **assinatura digital** garante **confidencialidade**",
+  "Confundir **integridade** (conteúdo não mudou) com **autenticidade** (origem confirmada)",
+  "Dizer que o **firewall** remove vírus ou substitui o antivírus",
+  "Trocar as chaves: na assinatura, o remetente usa a **própria privada**, não a pública do destinatário",
+  "Chamar de dois fatores a combinação **senha + pergunta secreta**"
+ ],
+ "pontos": [
+  "CID: confidencialidade, integridade e disponibilidade",
+  "Autenticidade confirma a origem; não repúdio impede negar a autoria",
+  "Hash protege a integridade; criptografia, a confidencialidade",
+  "Assinatura digital não garante sigilo",
+  "Assinar usa a chave privada do remetente; sigilo usa a pública do destinatário",
+  "Dois fatores exigem fatores de grupos diferentes",
+  "Firewall filtra conexões; quem remove malware é o antivírus"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "Um ataque de negação de serviço tira o portal do ar. Qual princípio foi atingido?",
+   "alts": [
+    "Confidencialidade",
+    "Integridade",
+    "Disponibilidade",
+    "Autenticidade"
+   ],
+   "ans": "C",
+   "exp": "Sem acesso ao serviço, a disponibilidade foi comprometida."
+  },
+  {
+   "q": "O princípio que impede o autor de negar que enviou uma mensagem é o(a):",
+   "alts": [
+    "disponibilidade",
+    "irretratabilidade",
+    "confidencialidade",
+    "integridade"
+   ],
+   "ans": "B",
+   "exp": "Irretratabilidade, ou não repúdio, impede a negação da autoria."
+  },
+  {
+   "q": "A função hash é usada principalmente para garantir a:",
+   "alts": [
+    "confidencialidade",
+    "disponibilidade",
+    "integridade",
+    "autorização"
+   ],
+   "ans": "C",
+   "exp": "O hash muda se o arquivo mudar, permitindo verificar se houve alteração."
+  },
+  {
+   "q": "A assinatura digital NÃO garante, por si só, a:",
+   "alts": [
+    "autenticidade",
+    "integridade",
+    "irretratabilidade",
+    "confidencialidade"
+   ],
+   "ans": "D",
+   "exp": "O documento assinado pode ser lido por qualquer um. Para sigilo, é preciso cifrá-lo."
+  },
+  {
+   "q": "Para assinar digitalmente um documento, o remetente usa:",
+   "alts": [
+    "sua chave privada",
+    "sua chave pública",
+    "a chave pública do destinatário",
+    "a chave privada do destinatário"
+   ],
+   "ans": "A",
+   "exp": "Só o remetente tem a própria chave privada; qualquer pessoa confere com a pública dele."
+  },
+  {
+   "q": "Qual combinação é autenticação de dois fatores?",
+   "alts": [
+    "Senha + PIN",
+    "Senha + pergunta secreta",
+    "Senha + código no celular",
+    "Duas senhas diferentes"
+   ],
+   "ans": "C",
+   "exp": "Senha é algo que você sabe; o celular é algo que você tem. Grupos diferentes."
+  },
+  {
+   "q": "Qual afirmação sobre o firewall está correta?",
+   "alts": [
+    "Remove vírus de arquivos",
+    "Filtra o tráfego de rede segundo regras",
+    "Substitui o antivírus",
+    "Garante proteção total"
+   ],
+   "ans": "B",
+   "exp": "O firewall controla conexões que entram e saem. Remover malware é tarefa do antivírus."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um auditor recebeu, por e-mail, a planilha de um setor e comparou o resumo (hash) do arquivo recebido com o resumo informado pelo remetente, verificando que eram iguais. Com esse procedimento, o auditor verificou a:",
+   "alts": [
+    "confidencialidade",
+    "disponibilidade",
+    "integridade",
+    "legalidade",
+    "privacidade"
+   ],
+   "ans": "C",
+   "exp": "Hashes iguais indicam que o conteúdo não foi alterado no caminho: integridade. Confidencialidade exigiria cifrar o arquivo."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um órgão público, os servidores assinam digitalmente os pareceres com certificado ICP-Brasil. Essa medida garante, principalmente:",
+   "alts": [
+    "confidencialidade e disponibilidade",
+    "autenticidade, integridade e não repúdio",
+    "apenas disponibilidade",
+    "confidencialidade e integridade, apenas",
+    "sigilo absoluto do parecer"
+   ],
+   "ans": "B",
+   "exp": "A assinatura digital prova a autoria, garante que o conteúdo não mudou e impede que o autor negue a assinatura. Ela não torna o documento sigiloso."
+  },
+  {
+   "tipo": "me",
+   "q": "Carla precisa enviar a Pedro um arquivo que só ele possa ler, usando criptografia assimétrica. Ela deve cifrar o arquivo com:",
+   "alts": [
+    "a chave privada de Carla",
+    "a chave pública de Carla",
+    "a chave pública de Pedro",
+    "a chave privada de Pedro",
+    "uma chave simétrica qualquer, sem combinar com Pedro"
+   ],
+   "ans": "C",
+   "exp": "O que a chave pública de Pedro cifra, só a chave privada dele decifra, e só Pedro tem essa chave. Carla não tem acesso à privada de Pedro."
+  },
+  {
+   "tipo": "me",
+   "q": "Para acessar o sistema de um tribunal, o servidor digita a senha e, em seguida, informa um código gerado por um aplicativo instalado em seu celular. Esse procedimento é um exemplo de:",
+   "alts": [
+    "autorização por perfil",
+    "autenticação de dois fatores",
+    "criptografia simétrica",
+    "assinatura digital",
+    "controle de disponibilidade"
+   ],
+   "ans": "B",
+   "exp": "Combina algo que o usuário sabe (senha) com algo que ele tem (celular): autenticação de dois fatores."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa correta sobre ferramentas de segurança:",
+   "alts": [
+    "O firewall remove vírus presentes em arquivos do computador.",
+    "O antivírus atualizado dispensa o uso de firewall.",
+    "A VPN cria um túnel criptografado sobre uma rede pública.",
+    "O firewall impede qualquer tipo de ataque à rede.",
+    "O IDS bloqueia automaticamente todos os ataques detectados."
+   ],
+   "ans": "C",
+   "exp": "A VPN protege o tráfego criando um canal cifrado sobre a internet. Firewall não remove vírus nem impede qualquer ataque; antivírus não substitui firewall; o IDS detecta e alerta, quem bloqueia é o IPS."
+  },
+  {
+   "tipo": "me",
+   "q": "Um servidor consegue entrar no sistema de protocolo com seu login e senha, mas, ao tentar excluir um processo, recebe a mensagem “acesso negado”. A situação ilustra a diferença entre:",
+   "alts": [
+    "integridade e disponibilidade",
+    "autenticação e autorização",
+    "criptografia simétrica e assimétrica",
+    "confidencialidade e não repúdio",
+    "backup e redundância"
+   ],
+   "ans": "B",
+   "exp": "Ele foi autenticado (o sistema sabe quem ele é), mas não tem autorização para excluir processos."
+  },
+  {
+   "tipo": "ce",
+   "q": "A assinatura digital de um documento garante sua autenticidade e integridade, mas não garante, por si só, a sua confidencialidade.",
+   "ans": "C",
+   "exp": "Correto. A assinatura prova autoria e ausência de alteração, mas o conteúdo continua legível. Para sigilo, o documento precisa ser cifrado."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na criptografia simétrica, utiliza-se um par de chaves, uma pública e outra privada, o que dispensa o compartilhamento prévio de uma chave secreta entre as partes.",
+   "ans": "E",
+   "exp": "A descrição é da criptografia **assimétrica**. Na simétrica há uma única chave secreta, que precisa ser combinada antes entre as partes."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "O que significa CID?",
+   "b": "Confidencialidade, integridade e disponibilidade."
+  },
+  {
+   "f": "Hash protege qual princípio?",
+   "b": "Integridade."
+  },
+  {
+   "f": "Assinatura digital garante sigilo?",
+   "b": "Não. Garante autenticidade, integridade e não repúdio."
+  },
+  {
+   "f": "Com que chave se assina digitalmente?",
+   "b": "Com a chave privada do remetente."
+  },
+  {
+   "f": "Quais são os três grupos de fatores de autenticação?",
+   "b": "Algo que você sabe, algo que você tem e algo que você é."
+  },
+  {
+   "f": "Firewall remove vírus?",
+   "b": "Não. Ele filtra o tráfego de rede; quem remove malware é o antivírus."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Gran Cursos – Princípios da segurança da informação: conheça os 5 pilares",
+   "url": "https://blog.grancursosonline.com.br/principios-da-seguranca-da-informacao/"
+  },
+  {
+   "titulo": "Gran Cursos – Propriedades da segurança da informação",
+   "url": "https://blog.grancursosonline.com.br/propriedades-da-seguranca-da-informacao/amp/"
+  },
+  {
+   "titulo": "Cursa – Segurança da informação para concursos: conceitos, ameaças e boas práticas",
+   "url": "https://cursa.app/pt/artigo/seguranca-da-informacao-para-concursos-conceitos-ameacas-e-boas-praticas-que-mais-caem"
+  },
+  {
+   "titulo": "CERT.br – Cartilha de Segurança para Internet",
+   "url": "https://cartilha.cert.br/livro/cartilha-seguranca-internet.pdf"
+  }
+ ],
+ "videos": []
+}

@@ -1,0 +1,403 @@
+{
+ "nome": "Vozes verbais",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-vozes-verbais",
+ "atualizado": "2026-12-24",
+ "autor": "Claude",
+ "objetivos": [
+  "Reconhecer as vozes ativa, passiva e reflexiva",
+  "Converter a voz ativa em passiva mantendo o tempo verbal",
+  "Distinguir o SE apassivador do SE índice de indeterminação"
+ ],
+ "preTeste": {
+  "q": "Em “Os documentos foram entregues pelo estagiário”, o verbo está na voz:",
+  "alts": [
+   "ativa",
+   "passiva analítica",
+   "passiva sintética",
+   "reflexiva",
+   "reflexiva recíproca"
+  ],
+  "ans": "B",
+  "exp": "Há verbo auxiliar *ser* + particípio (“foram entregues”) e um agente da passiva (“pelo estagiário”). O sujeito “os documentos” sofre a ação."
+ },
+ "abertura": "Vozes verbais é um assunto que parece só de gramática, mas está o tempo todo nas provas de reescrita. A banca pega uma frase do texto, passa da voz ativa para a passiva e pergunta se a correção e o sentido foram mantidos. E ainda usa o assunto para cobrar concordância: o clássico “vende-se” ou “vendem-se”.\n\nNesta aula você vai ver as três vozes, a passiva analítica e a regra de ouro da conversão, a passiva sintética com o pronome SE e os verbos que não aceitam a passiva.",
+ "topicos": [
+  {
+   "h": "As três vozes do verbo",
+   "curto": "Vozes",
+   "conceito": "A voz mostra a relação entre o **sujeito** e a **ação** do verbo. A pergunta é: o sujeito faz ou sofre a ação?\n\n- **Ativa**: o sujeito **pratica** a ação (sujeito agente).\n- **Passiva**: o sujeito **sofre** a ação (sujeito paciente).\n- **Reflexiva**: o sujeito **pratica e sofre** a ação ao mesmo tempo, com um pronome do tipo *me, te, se, nos*.\n\nA reflexiva tem uma variação, a **recíproca**: dois ou mais sujeitos agem um sobre o outro. Para testar, tente acrescentar “**um ao outro**” ou “**mutuamente**”.\n\nO ponto central: ==na passiva, quem faz a ação deixa de ser o sujeito==. O sujeito passa a ser quem recebe a ação, e quem a pratica vira o **agente da passiva**, introduzido por *por* (ou *pelo, pela*).",
+   "exemplos": [
+    {
+     "f": "A comissão **publicou** o edital.",
+     "nota": "Ativa: a comissão (sujeito) praticou a ação."
+    },
+    {
+     "f": "O edital **foi publicado** pela comissão.",
+     "nota": "Passiva: o edital (sujeito) sofreu a ação; “pela comissão” é o agente da passiva."
+    },
+    {
+     "f": "O candidato **se preparou** durante meses.",
+     "nota": "Reflexiva: ele preparou a si mesmo."
+    },
+    {
+     "f": "Os dois rivais **se cumprimentaram** no fim do debate.",
+     "nota": "Reflexiva recíproca: um cumprimentou o outro."
+    }
+   ],
+   "naProva": "As bancas pedem para identificar a voz ou o papel do sujeito (agente ou paciente). Cuidado: um sujeito que sofre algo “no sentido” nem sempre está na voz passiva. Em “O paciente **morreu**”, o verbo é intransitivo e está na voz ativa. A voz é gramatical: depende da estrutura, não do sentido de “sofrer”."
+  },
+  {
+   "h": "Passiva analítica e a regra da conversão",
+   "curto": "Analítica",
+   "conceito": "A **passiva analítica** se forma com o verbo **ser** (às vezes *estar* ou *ficar*) + o **particípio** do verbo principal: “foi publicado”, “serão analisados”.\n\nPara converter da ativa para a passiva:\n\n- O **objeto direto** da ativa vira o **sujeito** da passiva.\n- O **sujeito** da ativa vira o **agente da passiva** (com *por*).\n- O verbo *ser* assume ==o mesmo tempo e modo do verbo da ativa==, e o particípio concorda com o novo sujeito.\n\nA lógica do tempo verbal é simples: a passiva só muda o ponto de vista, não o momento do fato. Se a ativa está no futuro (“analisará”), a passiva também precisa estar (“serão analisados”). Nas locuções, o auxiliar se mantém e o *ser* entra no meio: “**tinha analisado**” → “**tinham sido analisados**”; “**está analisando**” → “**estão sendo analisados**”.",
+   "exemplos": [
+    {
+     "f": "A banca **corrige** as provas. → As provas **são corrigidas** pela banca.",
+     "nota": "Presente → presente (“são”). O particípio concorda com “as provas”: corrigid**as**.",
+     "ok": true
+    },
+    {
+     "f": "A banca **corrigiu** as provas. → As provas **foram corrigidas** pela banca.",
+     "nota": "Pretérito perfeito → pretérito perfeito (“foram”).",
+     "ok": true
+    },
+    {
+     "f": "A banca **corrigirá** as provas. → As provas foram corrigidas pela banca.",
+     "nota": "Errado: o futuro virou passado. O certo é “**serão corrigidas**”.",
+     "ok": false
+    },
+    {
+     "f": "Os técnicos **tinham instalado** os equipamentos. → Os equipamentos **tinham sido instalados** pelos técnicos.",
+     "nota": "O auxiliar “tinham” se mantém, e o *ser* entra no particípio (“sido”).",
+     "ok": true
+    }
+   ],
+   "naProva": "É a cobrança mais frequente em FGV, FCC e Cebraspe: “a transposição para a voz passiva mantém a correção e o sentido?”. Confira três coisas: o **tempo** do *ser* é o mesmo do verbo original? O **particípio** concorda com o novo sujeito? O agente da passiva corresponde ao antigo sujeito?"
+  },
+  {
+   "h": "Passiva sintética e o pronome SE",
+   "curto": "Sintética",
+   "conceito": "A **passiva sintética** tem a mesma ideia da analítica, mas usa o pronome **SE** (chamado **apassivador**) junto de um verbo transitivo direto: “**Vendem-se** casas” equivale a “Casas **são vendidas**”.\n\nComo “casas” é o **sujeito**, o verbo concorda com ele: ==VTD + SE → o verbo concorda com o sujeito (vende-se uma casa; vendem-se casas)==. A passiva sintética normalmente não traz agente expresso.\n\nJá com verbo **transitivo indireto** (que pede preposição), **intransitivo** ou **de ligação**, o SE é **índice de indeterminação do sujeito**. Não há sujeito com quem concordar, e o verbo fica **sempre no singular**: “**Precisa-se de** técnicos”, “**Vive-se** bem aqui”.\n\nO teste mais seguro é tentar a passiva analítica. Se der certo (“técnicos são precisados”? não dá), o SE é apassivador.",
+   "exemplos": [
+    {
+     "f": "**Alugam-se** salas comerciais.",
+     "nota": "VTD + SE apassivador. Teste: “Salas são alugadas”. Sujeito plural, verbo no plural.",
+     "ok": true
+    },
+    {
+     "f": "Aluga-se salas comerciais.",
+     "nota": "Errado na norma-padrão: o sujeito “salas” pede o verbo no plural.",
+     "ok": false
+    },
+    {
+     "f": "**Necessita-se de** voluntários.",
+     "nota": "“Necessitar de” é VTI: SE indeterminador, verbo no singular.",
+     "ok": true
+    },
+    {
+     "f": "Tratam-se de casos graves.",
+     "nota": "Errado: “tratar de” é VTI, então “**Trata-se** de casos graves”.",
+     "ok": false
+    }
+   ],
+   "naProva": "Essa é uma das pegadinhas favoritas de todas as bancas, e cai como questão de concordância. Olhe para o que vem depois do verbo: **sem preposição** (sujeito) → concorde; **com preposição** (*de, em, a*) → singular. E a conversão sintética ↔ analítica também é cobrada: “**Divulgaram-se** os nomes” = “Os nomes **foram divulgados**”."
+  },
+  {
+   "h": "Quando não existe voz passiva",
+   "curto": "Limites",
+   "conceito": "Só pode virar passiva o verbo que tem **objeto direto**, porque é o objeto direto que vira sujeito. Por isso, ==em regra, só verbos transitivos diretos (ou diretos e indiretos) admitem a voz passiva==.\n\nVerbos intransitivos (“chegar”, “morrer”), de ligação (“ser”, “estar” como ligação) e transitivos indiretos (“gostar de”, “precisar de”, “assistir a” no sentido de ver) não formam passiva. A exceção tradicional, aceita pelas gramáticas, são **obedecer** e **desobedecer**: apesar de pedirem a preposição *a*, admitem “as regras **foram obedecidas**”.\n\nOutra confusão comum: **ter/haver + particípio** não é passiva. É só um **tempo composto** da voz ativa (“ele **tinha saído**”). Passiva analítica precisa do verbo *ser* (ou *estar/ficar*).",
+   "exemplos": [
+    {
+     "f": "O diretor **gostou** do projeto.",
+     "nota": "“Gostar de” é VTI: **não há** passiva (“o projeto foi gostado” não existe)."
+    },
+    {
+     "f": "As normas **foram desobedecidas** pelos motoristas.",
+     "nota": "Exceção tradicional: *desobedecer* admite passiva.",
+     "ok": true
+    },
+    {
+     "f": "O servidor **tinha saído** quando o chefe chegou.",
+     "nota": "Tempo composto da voz ativa. *Sair* é intransitivo; não há passiva."
+    },
+    {
+     "f": "O filme foi assistido por milhões de pessoas.",
+     "nota": "Na norma-padrão tradicional, “assistir a” (ver) é VTI e não forma passiva. As bancas costumam marcar como desvio.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca propõe passar para a passiva uma frase com verbo VTI e pergunta se a reescrita está correta. Antes de qualquer coisa, verifique se o verbo tem **objeto direto**. Sem ele, a conversão é impossível (salvo obedecer e desobedecer)."
+  }
+ ],
+ "esquema": [
+  [
+   "Caso",
+   "Regra",
+   "Exemplo"
+  ],
+  [
+   "Voz ativa",
+   "Sujeito pratica a ação",
+   "A banca corrigiu as provas."
+  ],
+  [
+   "Passiva analítica",
+   "Ser + particípio (+ agente)",
+   "As provas foram corrigidas pela banca."
+  ],
+  [
+   "Passiva sintética",
+   "VTD + SE; verbo concorda",
+   "Corrigiram-se as provas."
+  ],
+  [
+   "SE indeterminador",
+   "VTI/VI + SE; verbo no singular",
+   "Precisa-se de fiscais."
+  ],
+  [
+   "Reflexiva",
+   "Sujeito pratica e sofre",
+   "Ele se feriu."
+  ],
+  [
+   "Reflexiva recíproca",
+   "Ação mútua (um ao outro)",
+   "Eles se abraçaram."
+  ],
+  [
+   "Conversão: tempo",
+   "Ser no mesmo tempo da ativa",
+   "corrigirá → serão corrigidas"
+  ],
+  [
+   "Locução",
+   "Mantém o auxiliar e insere o ser",
+   "tinha feito → tinha sido feito"
+  ],
+  [
+   "Sem objeto direto",
+   "Não admite passiva",
+   "Gostou do projeto (VTI)"
+  ]
+ ],
+ "pegadinhas": [
+  "Mudar o **tempo verbal** na conversão: “analisará” → “foram analisados”",
+  "Deixar o verbo no singular na passiva sintética: “Aluga-se salas”",
+  "Pôr no plural o verbo com SE indeterminador: “Precisam-se de técnicos”",
+  "Achar que **ter + particípio** é voz passiva",
+  "Passar para a passiva um verbo **transitivo indireto** (gostar de, assistir a)"
+ ],
+ "pontos": [
+  "Ativa: sujeito pratica; passiva: sofre; reflexiva: pratica e sofre",
+  "Passiva analítica: ser + particípio, com agente opcional",
+  "Na conversão, o ser assume o tempo do verbo da ativa",
+  "Passiva sintética: VTD + SE, verbo concorda com o sujeito",
+  "Com VTI, o SE indetermina o sujeito e o verbo fica no singular",
+  "Em regra, só verbo com objeto direto forma passiva"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "Em “Os vizinhos se ajudaram durante a enchente”, a voz é:",
+   "alts": [
+    "ativa",
+    "passiva analítica",
+    "passiva sintética",
+    "reflexiva recíproca"
+   ],
+   "ans": "D",
+   "exp": "Um ajudou o outro: ação mútua, voz reflexiva recíproca."
+  },
+  {
+   "q": "Qual forma está na passiva analítica?",
+   "alts": [
+    "O fiscal anulou a prova.",
+    "A prova foi anulada pelo fiscal.",
+    "Anulou-se a prova.",
+    "O fiscal se anulou."
+   ],
+   "ans": "B",
+   "exp": "Verbo *ser* + particípio (“foi anulada”) e agente (“pelo fiscal”)."
+  },
+  {
+   "q": "A passiva de “O setor enviará os ofícios” é:",
+   "alts": [
+    "Os ofícios foram enviados pelo setor.",
+    "Os ofícios serão enviados pelo setor.",
+    "Os ofícios seriam enviados pelo setor.",
+    "Os ofícios são enviados pelo setor."
+   ],
+   "ans": "B",
+   "exp": "“Enviará” é futuro do presente, então o *ser* também vai ao futuro: “serão”."
+  },
+  {
+   "q": "Assinale a frase correta:",
+   "alts": [
+    "Vende-se terrenos.",
+    "Vendem-se terrenos.",
+    "Vendem-se de terrenos.",
+    "Vendem terrenos-se."
+   ],
+   "ans": "B",
+   "exp": "VTD + SE apassivador: o verbo concorda com o sujeito “terrenos”."
+  },
+  {
+   "q": "Assinale a frase correta:",
+   "alts": [
+    "Precisam-se de motoristas.",
+    "Precisa-se de motoristas.",
+    "Precisam-se motoristas.",
+    "Precisa-se motoristas."
+   ],
+   "ans": "B",
+   "exp": "“Precisar de” é VTI: SE índice de indeterminação, verbo no singular."
+  },
+  {
+   "q": "Qual frase NÃO pode ser passada para a voz passiva?",
+   "alts": [
+    "O juiz assinou a sentença.",
+    "A equipe concluiu o relatório.",
+    "Os alunos gostaram da aula.",
+    "O prefeito sancionou a lei."
+   ],
+   "ans": "C",
+   "exp": "“Gostar de” é transitivo indireto: não tem objeto direto para virar sujeito."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Considere a frase: “A comissão analisará os recursos na próxima semana.” A transposição para a voz passiva, mantendo-se o sentido e a correção, é:",
+   "alts": [
+    "Os recursos foram analisados pela comissão na próxima semana.",
+    "Os recursos serão analisados pela comissão na próxima semana.",
+    "Os recursos seriam analisados pela comissão na próxima semana.",
+    "O recurso será analisado pela comissão na próxima semana.",
+    "Analisar-se-á os recursos pela comissão na próxima semana."
+   ],
+   "ans": "B",
+   "exp": "O futuro do presente (“analisará”) pede “serão” + particípio concordando com “os recursos”. A alternativa E erra a concordância (o certo seria “analisar-se-ão”) e não usa agente na sintética."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um relatório, lê-se: “Os técnicos tinham instalado os novos equipamentos antes da vistoria.” Na voz passiva, o trecho fica:",
+   "alts": [
+    "Os novos equipamentos tinham instalado os técnicos antes da vistoria.",
+    "Os novos equipamentos foram instalados pelos técnicos antes da vistoria.",
+    "Os novos equipamentos tinham sido instalados pelos técnicos antes da vistoria.",
+    "Os novos equipamentos tinha sido instalado pelos técnicos antes da vistoria.",
+    "Os novos equipamentos seriam instalados pelos técnicos antes da vistoria."
+   ],
+   "ans": "C",
+   "exp": "A locução “tinham instalado” (mais-que-perfeito composto) vira “tinham sido instalados”: o auxiliar se mantém, entra o *sido* e o particípio concorda com “equipamentos”. “Foram” mudaria o tempo."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que o pronome SE é partícula apassivadora:",
+   "alts": [
+    "Precisa-se de técnicos em informática.",
+    "Vive-se bem nesta cidade.",
+    "Alugam-se salas no centro.",
+    "Trata-se de um caso grave.",
+    "A servidora se feriu no expediente."
+   ],
+   "ans": "C",
+   "exp": "“Alugar” é VTD, e “salas” é o sujeito: “Salas são alugadas”. Em A e D o verbo é VTI, em B é intransitivo (SE indeterminador), e em E o SE é reflexivo."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a opção que preenche corretamente as lacunas: “No novo edital, ___ vagas temporárias e ___ de profissionais com experiência.”",
+   "alts": [
+    "oferece-se / necessitam-se",
+    "oferecem-se / necessita-se",
+    "oferece-se / necessita-se",
+    "oferecem-se / necessitam-se",
+    "oferecem / necessitam-se"
+   ],
+   "ans": "B",
+   "exp": "“Oferecer” é VTD: SE apassivador, verbo concorda com “vagas” (oferecem-se). “Necessitar de” é VTI: SE indeterminador, verbo no singular (necessita-se)."
+  },
+  {
+   "tipo": "me",
+   "q": "Em qual frase há voz reflexiva recíproca?",
+   "alts": [
+    "O estagiário se cortou com o papel.",
+    "Os dois candidatos se cumprimentaram após a prova.",
+    "Corrigiram-se os gabaritos.",
+    "O relatório foi revisado pela chefia.",
+    "Ela se olhou no espelho."
+   ],
+   "ans": "B",
+   "exp": "Um candidato cumprimentou o outro: ação mútua. Em A e E a reflexiva é simples (a pessoa age sobre si mesma); C é passiva sintética; D, passiva analítica."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a frase que NÃO admite transposição para a voz passiva, segundo a norma-padrão:",
+   "alts": [
+    "O diretor aprovou o projeto.",
+    "O fiscal recolheu as provas.",
+    "O diretor gostou do projeto.",
+    "Os motoristas desobedeceram às normas.",
+    "O órgão publicou o resultado."
+   ],
+   "ans": "C",
+   "exp": "“Gostar de” é VTI e não forma passiva. Note que D admite: *desobedecer* é a exceção tradicional (“as normas foram desobedecidas”)."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase “Divulgaram-se os nomes dos aprovados”, a forma verbal está na voz passiva sintética, e a reescrita “Os nomes dos aprovados foram divulgados” preserva o sentido e a correção gramatical.",
+   "ans": "C",
+   "exp": "“Divulgar” é VTD, o SE é apassivador e “os nomes” é o sujeito. A versão analítica usa o mesmo tempo (pretérito perfeito: “foram divulgados”)."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em “O servidor tinha saído quando o chefe chegou”, a forma “tinha saído” está na voz passiva analítica.",
+   "ans": "E",
+   "exp": "Ter + particípio forma tempo composto da voz **ativa**. Além disso, “sair” é intransitivo e não admite passiva."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Como se forma a passiva analítica?",
+   "b": "Verbo ser (ou estar/ficar) + particípio, com agente opcional: “foi publicado pela comissão”."
+  },
+  {
+   "f": "Na conversão para a passiva, o que acontece com o tempo verbal?",
+   "b": "O verbo ser assume o mesmo tempo e modo do verbo da ativa."
+  },
+  {
+   "f": "Vende-se ou vendem-se casas?",
+   "b": "Vendem-se casas: VTD + SE apassivador, verbo concorda com o sujeito."
+  },
+  {
+   "f": "Trata-se ou tratam-se de casos graves?",
+   "b": "Trata-se: “tratar de” é VTI, SE indeterminador, verbo no singular."
+  },
+  {
+   "f": "Ter + particípio é voz passiva?",
+   "b": "Não. É tempo composto da voz ativa: “tinha saído”."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Gran Cursos – Voz passiva analítica x sintética: entenda de vez",
+   "url": "https://blog.grancursosonline.com.br/voz-passiva-analitica-x-sintetica-entenda-de-vez/amp/"
+  },
+  {
+   "titulo": "Gran Cursos – Vozes do verbo",
+   "url": "https://blog.grancursosonline.com.br/vozes-do-verbo/"
+  },
+  {
+   "titulo": "Toda Matéria – Vozes verbais",
+   "url": "https://www.todamateria.com.br/vozes-verbais/"
+  },
+  {
+   "titulo": "Toda Matéria – Voz passiva",
+   "url": "https://www.todamateria.com.br/voz-passiva/"
+  }
+ ],
+ "videos": []
+}
