@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-24",
  "items": [
   {
    "id": "receita-federal-2026",
-   "titulo": "Receita Federal: FGV contratada e edital de 146 vagas é iminente",
-   "resumo": "A FGV foi oficializada como banca para 30 vagas de Auditor-Fiscal e 116 de Analista-Tributário. O edital é esperado até o fim de dezembro, pois a autorização vence em 3 de janeiro.",
+   "titulo": "Receita Federal: edital publicado e inscrições abertas até 4 de fevereiro",
+   "resumo": "A FGV recebe inscrições para 30 vagas de Auditor-Fiscal e 116 de Analista-Tributário até 4/2/2027. A prova objetiva será em 21 de março, em todas as capitais e no DF.",
    "orgao": "Receita Federal do Brasil",
    "banca": "FGV",
    "uf": "DF",
@@ -13,23 +13,107 @@
     "fiscal",
     "contábil"
    ],
-   "status": "banca definida",
-   "publicado": "2026-12-16",
-   "datas": {},
+   "status": "inscrições abertas",
+   "publicado": "2026-12-21",
+   "datas": {
+    "edital": "2026-12-18",
+    "inscIni": "2026-12-21",
+    "inscFim": "2027-02-04",
+    "prova": "2027-03-21"
+   },
    "vagas": 146,
-   "salario": "R$ 22.921,71 (auditor, vencimento)",
+   "salario": "R$ 12.735,99 a R$ 22.921,71",
    "escolaridade": "Superior",
-   "fonte": "Estratégia Concursos",
-   "url": "https://concursos.estrategia.com/portal/concurso-receita-federal/",
+   "fonte": "Nova Concursos",
+   "url": "https://www.novaconcursos.com.br/portal/noticias/edital-receita-federal-publicado-146-vagas/",
    "tags": [
     "federal",
     "financeira"
    ]
   },
   {
+   "id": "pc-to-2026",
+   "titulo": "PC-TO: edital publicado com 452 vagas e salários de até R$ 21,9 mil",
+   "resumo": "O Cebraspe abriu concurso para Oficial Investigador, Perito e Delegado, com inscrições de 11/1 a 1/2/2027. As provas serão em 18 e 25 de abril, em Palmas, Araguaína e Gurupi.",
+   "orgao": "Polícia Civil do Tocantins",
+   "banca": "Cebraspe",
+   "uf": "TO",
+   "esfera": "estadual",
+   "area": [
+    "policial"
+   ],
+   "status": "edital publicado",
+   "publicado": "2026-12-18",
+   "datas": {
+    "edital": "2026-12-18",
+    "inscIni": "2027-01-11",
+    "inscFim": "2027-02-01",
+    "prova": "2027-04-18"
+   },
+   "vagas": 452,
+   "salario": "R$ 7.917,97 a R$ 21.901,70",
+   "escolaridade": "Superior",
+   "fonte": "NC News",
+   "url": "https://ncnews.com.br/2026/12/18/concurso-pc-to-2026-oferece-452-vagas-salarios-ate-r-21-9/",
+   "tags": [
+    "TO"
+   ]
+  },
+  {
+   "banca": "",
+   "datas": {
+    "inscIni": "2026-12-16",
+    "inscFim": "2027-01-08",
+    "prova": "2027-01-31"
+   },
+   "escolaridade": "Superior",
+   "id": "prefeitura-guarai-to-2026",
+   "titulo": "Guaraí (TO): 104 vagas para professores com inscrições até 8 de janeiro",
+   "resumo": "A prefeitura abriu seleção para professores de várias disciplinas, com salário de até R$ 5.130. A prova objetiva está marcada para 31 de janeiro de 2027.",
+   "orgao": "Prefeitura de Guaraí",
+   "uf": "TO",
+   "esfera": "municipal",
+   "area": [
+    "educação"
+   ],
+   "status": "inscrições abertas",
+   "publicado": "2026-12-15",
+   "vagas": 104,
+   "salario": "até R$ 5.130,00",
+   "fonte": "Ache Concursos",
+   "url": "https://www.acheconcursos.com.br/concursos-tocantins/concurso-da-prefeitura-de-guarai-to-100-vagas-professores-95376",
+   "tags": [
+    "TO"
+   ]
+  },
+  {
+   "banca": "Cesgranrio",
+   "datas": {},
+   "escolaridade": "Superior",
+   "id": "sefaz-ba-2026",
+   "titulo": "Sefaz-BA: contrato com a Cesgranrio publicado para 187 vagas",
+   "resumo": "O contrato com a Cesgranrio saiu no Diário Oficial em 12/12, para 100 vagas de Auditor Fiscal e 87 de Agente de Tributos. O edital ainda não tem data.",
+   "orgao": "Secretaria da Fazenda da Bahia",
+   "uf": "BA",
+   "esfera": "estadual",
+   "area": [
+    "fiscal",
+    "contábil"
+   ],
+   "status": "banca definida",
+   "publicado": "2026-12-15",
+   "vagas": 187,
+   "salario": "R$ 10.724,38 a R$ 15.607,13",
+   "fonte": "Gran Cursos",
+   "url": "https://blog.grancursosonline.com.br/concurso-sefaz-ba/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
    "id": "trt3-mg-2026",
    "titulo": "TRT3 (MG): Órgão Especial autoriza novo concurso",
-   "resumo": "O tribunal aprovou em outubro a abertura de concurso para técnico e analista e criou grupo de trabalho. A banca deve ser contratada até março de 2027.",
+   "resumo": "O TRT3 já tem comissão organizadora para seleção de técnico e analista em cadastro de reserva. A escolha da banca está prevista até março de 2027.",
    "orgao": "Tribunal Regional do Trabalho da 3ª Região",
    "banca": "",
    "uf": "MG",
@@ -220,8 +304,8 @@
   },
   {
    "id": "sefaz-rs-2026",
-   "titulo": "Sefaz-RS: FCC escolhida, mas edital pode ficar para 2027",
-   "resumo": "A FCC foi definida como banca em setembro para cargos da Receita Estadual. A nova gestão sinalizou que pode adiar o edital para 2027.",
+   "titulo": "Sefaz-RS: futuro secretário sinaliza adiar edital da FCC",
+   "resumo": "A FCC já está contratada para cerca de 46 vagas de auditor e analista tributário. O próximo secretário da Fazenda indicou preferir que a nova gestão reavalie o edital antes de publicá-lo.",
    "orgao": "Secretaria da Fazenda do Rio Grande do Sul",
    "banca": "FCC",
    "uf": "RS",
@@ -230,20 +314,21 @@
     "fiscal"
    ],
    "status": "banca definida",
-   "publicado": "2026-12-10",
+   "publicado": "2026-12-09",
    "datas": {},
    "salario": "até R$ 45 mil",
    "escolaridade": "Superior",
-   "fonte": "Guruja",
-   "url": "https://guruja.com.br/concursos-fiscais-e-controle-2026-inscricoes-abertas-e-provas-proximas-guruja/",
+   "fonte": "Gran Cursos",
+   "url": "https://blog.grancursosonline.com.br/concurso-sefaz-rs-possivel-adiamento/",
    "tags": [
     "financeira"
-   ]
+   ],
+   "vagas": 46
   },
   {
    "id": "tj-to-servidores",
    "titulo": "TJ-TO: concurso para técnico e analista em preparação",
-   "resumo": "O Tribunal de Justiça do Tocantins tem comissão formada para concurso de técnico e analista judiciário. Ainda não há banca nem edital.",
+   "resumo": "O Pleno autorizou o concurso e uma equipe foi recomposta em dezembro para contratar a banca. A seleção deve ser para cadastro de reserva de técnico e analista judiciário.",
    "orgao": "Tribunal de Justiça do Tocantins",
    "banca": "",
    "uf": "TO",
@@ -255,12 +340,13 @@
    "status": "previsto",
    "publicado": "2026-12-09",
    "datas": {},
-   "escolaridade": "Superior",
+   "escolaridade": "Médio/Superior",
    "fonte": "Gran Cursos Online",
    "url": "https://blog.grancursosonline.com.br/concursos-tribunais/",
    "tags": [
     "TO"
-   ]
+   ],
+   "salario": "R$ 13.690,64 a R$ 21.275,56"
   },
   {
    "id": "trf3-2026",
@@ -392,32 +478,123 @@
    ]
   },
   {
-   "id": "pc-to-2026",
-   "titulo": "PC-TO: Cebraspe contratada, edital de 452 vagas é aguardado",
-   "resumo": "O contrato com o Cebraspe saiu no Diário Oficial em 16/11 e o governo prometeu o edital para dezembro. São vagas de delegado, perito e oficial investigador, todas de nível superior.",
-   "orgao": "Polícia Civil do Tocantins",
-   "banca": "Cebraspe",
-   "uf": "TO",
+   "banca": "",
+   "datas": {},
+   "escolaridade": "Superior",
+   "id": "cge-am-auditor-2026",
+   "titulo": "CGE-AM: comissão formada para 50 vagas de Auditor de Controle Interno",
+   "resumo": "A Controladoria do Amazonas prepara a contratação da banca para concurso de auditor, com salário inicial de R$ 13,7 mil. O edital ainda não tem data oficial.",
+   "orgao": "Controladoria-Geral do Estado do Amazonas",
+   "uf": "AM",
    "esfera": "estadual",
    "area": [
-    "policial"
+    "controle",
+    "contábil"
    ],
-   "status": "banca definida",
-   "publicado": "2026-11-27",
-   "datas": {},
-   "vagas": 452,
-   "salario": "até R$ 21.901,70",
-   "escolaridade": "Superior",
-   "fonte": "Folha Dirigida (Qconcursos)",
-   "url": "https://folha.qconcursos.com/n/concurso-pc-to-2026-ldo-2027-aprovada",
+   "status": "previsto",
+   "publicado": "2026-12-01",
+   "vagas": 50,
+   "salario": "R$ 13.700,00",
+   "fonte": "Magistrar",
+   "url": "https://magistrarcursos.com.br/blog/concursos-de-controle-dezembro/",
    "tags": [
-    "TO"
+    "financeira"
+   ]
+  },
+  {
+   "banca": "",
+   "datas": {},
+   "escolaridade": "Superior",
+   "id": "tce-am-2026",
+   "titulo": "TCE-AM: concurso autorizado para auditor técnico e procuradores",
+   "resumo": "O Tribunal de Contas do Amazonas autorizou seleção para Auditor Técnico de Controle Externo, analista e procuradores. Vagas e banca ainda não foram divulgadas.",
+   "orgao": "Tribunal de Contas do Estado do Amazonas",
+   "uf": "AM",
+   "esfera": "estadual",
+   "area": [
+    "controle",
+    "jurídica"
+   ],
+   "status": "autorizado",
+   "publicado": "2026-12-01",
+   "salario": "R$ 11.534,07 (auditor técnico)",
+   "fonte": "Magistrar",
+   "url": "https://magistrarcursos.com.br/blog/concursos-de-controle-dezembro/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "banca": "",
+   "datas": {},
+   "escolaridade": "Superior",
+   "id": "tce-ap-2026",
+   "titulo": "TCE-AP: concurso para Auditor de Controle Externo autorizado",
+   "resumo": "O Tribunal de Contas do Amapá designou a coordenação do concurso e tem previsão orçamentária. Número de vagas e banca ainda estão indefinidos.",
+   "orgao": "Tribunal de Contas do Estado do Amapá",
+   "uf": "AP",
+   "esfera": "estadual",
+   "area": [
+    "controle"
+   ],
+   "status": "autorizado",
+   "publicado": "2026-12-01",
+   "salario": "R$ 8.659,12",
+   "fonte": "Magistrar",
+   "url": "https://magistrarcursos.com.br/blog/concursos-de-controle-dezembro/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "banca": "",
+   "datas": {},
+   "escolaridade": "Superior",
+   "id": "iss-belem-auditor",
+   "titulo": "ISS Belém: nova comissão para 60 vagas de Auditor Fiscal",
+   "resumo": "A prefeitura de Belém formou nova comissão para o concurso de Auditor Fiscal da Receita Municipal, com 20 vagas imediatas e 40 de reserva. A banca ainda não foi escolhida.",
+   "orgao": "Prefeitura de Belém",
+   "uf": "PA",
+   "esfera": "municipal",
+   "area": [
+    "fiscal"
+   ],
+   "status": "previsto",
+   "publicado": "2026-12-01",
+   "vagas": 60,
+   "fonte": "Magistrar",
+   "url": "https://magistrarcursos.com.br/blog/concursos-fiscais-dezembro/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "banca": "",
+   "datas": {},
+   "escolaridade": "Superior",
+   "id": "iss-bh-analista-fazendario",
+   "titulo": "ISS Belo Horizonte: comissão instituída para Analista Fazendário",
+   "resumo": "BH criou comissão para concurso de Analista Fazendário, com salário de até R$ 11,2 mil para 40 horas. Banca e vagas ainda estão em estudo.",
+   "orgao": "Prefeitura de Belo Horizonte",
+   "uf": "MG",
+   "esfera": "municipal",
+   "area": [
+    "fiscal",
+    "financeira"
+   ],
+   "status": "previsto",
+   "publicado": "2026-12-01",
+   "salario": "R$ 8.866,80 a R$ 11.259,42",
+   "fonte": "Magistrar",
+   "url": "https://magistrarcursos.com.br/blog/concursos-fiscais-dezembro/",
+   "tags": [
+    "financeira"
    ]
   },
   {
    "id": "cge-to-analista-controle-interno",
    "titulo": "CGE-TO: comissão formada para concurso de Analista de Controle Interno",
-   "resumo": "A Controladoria-Geral do Tocantins já tem comissão para o concurso, com 40 vagas previstas de nível superior. A banca ainda não foi escolhida.",
+   "resumo": "A Controladoria-Geral do Tocantins prepara o primeiro concurso para Analista de Controle Interno, com 30 vagas imediatas e 10 de reserva. O termo de referência para contratar a banca está em elaboração.",
    "orgao": "Controladoria-Geral do Estado do Tocantins",
    "banca": "",
    "uf": "TO",
@@ -464,8 +641,8 @@
   },
   {
    "id": "camara-paraiso-do-tocantins-2026",
-   "titulo": "Câmara de Paraíso do Tocantins: inscrições vão até 18 de dezembro",
-   "resumo": "O edital tem 14 vagas imediatas, do nível fundamental ao superior, incluindo Agente de Contratação. A prova objetiva está marcada para 17 de janeiro.",
+   "titulo": "Câmara de Paraíso do Tocantins: inscrições encerradas, prova em 17 de janeiro",
+   "resumo": "O prazo para se inscrever nas 14 vagas terminou em 18/12. A prova objetiva está marcada para 17 de janeiro de 2027.",
    "orgao": "Câmara Municipal de Paraíso do Tocantins",
    "banca": "Instituto ICAP",
    "uf": "TO",
@@ -473,7 +650,7 @@
    "area": [
     "administrativa"
    ],
-   "status": "inscrições abertas",
+   "status": "inscrições encerradas",
    "publicado": "2026-11-14",
    "datas": {
     "inscIni": "2026-11-18",
@@ -516,8 +693,8 @@
   },
   {
    "id": "sefaz-sp-apofp-2026",
-   "titulo": "Sefaz-SP: prova para analista de orçamento e finanças em 20/12",
-   "resumo": "O concurso de APOFP tem 60 vagas de nível superior, com provas objetiva e discursiva no domingo, 20 de dezembro.",
+   "titulo": "Sefaz-SP: prova de analista de orçamento e finanças aplicada em 20/12",
+   "resumo": "A FCC aplicou em 20 de dezembro a prova para 60 vagas de Analista de Planejamento, Orçamento e Finanças Públicas. Os próximos passos são gabarito e resultado.",
    "orgao": "Secretaria da Fazenda e Planejamento de São Paulo",
    "banca": "FCC",
    "uf": "SP",
@@ -526,7 +703,7 @@
     "financeira",
     "fiscal"
    ],
-   "status": "inscrições encerradas",
+   "status": "prova realizada",
    "publicado": "2026-11-04",
    "datas": {
     "inscIni": "2026-10-05",
@@ -673,8 +850,8 @@
   },
   {
    "id": "sefaz-al-auditor-2026",
-   "titulo": "Sefaz-AL: prova de Auditor Fiscal em 20 de dezembro",
-   "resumo": "São 40 vagas imediatas e 60 de reserva para auditor fiscal. A discursiva está prevista para janeiro.",
+   "titulo": "Sefaz-AL: prova de Auditor Fiscal aplicada em 20 de dezembro",
+   "resumo": "As provas do concurso para 40 vagas de Auditor Fiscal foram marcadas para 20/12. A próxima etapa é a divulgação de gabaritos e resultados pelo Cebraspe.",
    "orgao": "Secretaria da Fazenda de Alagoas",
    "banca": "Cebraspe",
    "uf": "AL",
@@ -682,7 +859,7 @@
    "area": [
     "fiscal"
    ],
-   "status": "inscrições encerradas",
+   "status": "prova realizada",
    "publicado": "2026-10-27",
    "datas": {
     "inscIni": "2026-09-17",
