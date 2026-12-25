@@ -1,0 +1,429 @@
+{
+ "nome": "Sistemas lineares",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-sistemas-lineares",
+ "atualizado": "2026-12-25",
+ "autor": "Claude",
+ "objetivos": [
+  "Resolver sistemas 2x2 por substituição e por adição",
+  "Classificar um sistema em SPD, SPI ou SI",
+  "Transformar um problema em texto em um sistema e resolvê-lo"
+ ],
+ "preTeste": {
+  "q": "Dois números somam 12 e a diferença entre eles é 2. O maior deles é:",
+  "alts": [
+   "5",
+   "6",
+   "7",
+   "8",
+   "10"
+  ],
+  "ans": "C",
+  "exp": "x + y = 12 e x − y = 2. Somando: 2x = 14 → x = 7 (e y = 5)."
+ },
+ "abertura": "Sistema linear é a ferramenta para quando o problema tem **duas ou mais incógnitas ao mesmo tempo**: o preço do caderno e o da caneta, a quantidade de carros e de motos, a idade de três irmãos. Em concurso, ele quase nunca aparece “pelado”: vem disfarçado de historinha, e o trabalho está em montar as equações certas.\n\nNesta aula você vai aprender a montar o sistema, resolver pelos dois métodos mais rápidos (substituição e adição), classificar sistemas sem resolvê-los e usar alguns atalhos que as bancas adoram premiar.",
+ "topicos": [
+  {
+   "h": "O que é um sistema e o que é solução",
+   "curto": "Conceito",
+   "conceito": "Uma **equação linear** tem incógnitas com expoente 1 e sem multiplicação entre elas, como 2x + 3y = 12. Um **sistema linear** é um grupo dessas equações que precisam valer **juntas**.\n\nPor isso, ==a solução é o valor de cada incógnita que satisfaz todas as equações ao mesmo tempo==. Um par que serve em só uma delas não é solução.\n\nEssa ideia dá um atalho valioso: quando as alternativas trazem pares prontos, você pode simplesmente **testar** cada um nas equações. Muitas vezes isso é mais rápido que resolver.",
+   "exemplos": [
+    {
+     "f": "x + y = 20 e x − y = 4",
+     "nota": "Testando x = 12 e y = 8: 12 + 8 = 20 ✓ e 12 − 8 = 4 ✓. É a solução.",
+     "ok": true
+    },
+    {
+     "f": "x + 2y = 7 e 3x − y = 7, com o par (3, 2)",
+     "nota": "3 + 4 = 7 ✓ e 9 − 2 = 7 ✓. O par (3, 2) é solução."
+    },
+    {
+     "f": "x + y = 10 e x − y = 2, com o par (5, 5)",
+     "nota": "5 + 5 = 10 ✓, mas 5 − 5 = 0 ≠ 2. Não é solução: falhou numa equação.",
+     "ok": false
+    }
+   ],
+   "naProva": "Em múltipla escolha, as bancas (Vunesp e Cesgranrio, principalmente) costumam colocar entre as alternativas um par que satisfaz **apenas uma** das equações. Ao testar, confira sempre as duas."
+  },
+  {
+   "h": "Método da substituição",
+   "curto": "Substituição",
+   "conceito": "A ideia é transformar duas equações com duas incógnitas em **uma equação com uma incógnita**, que você já sabe resolver.\n\n- Isole uma incógnita em uma das equações (prefira a que tem **coeficiente 1**, para fugir das frações).\n- Substitua essa expressão na outra equação.\n- Resolva a equação do 1º grau que sobrou.\n- Volte para descobrir a outra incógnita.\n\nEsse método brilha quando uma das equações já vem quase isolada, como y = 2x − 1.",
+   "exemplos": [
+    {
+     "f": "y = 2x − 1 e 3x + 2y = 12",
+     "nota": "Substituindo: 3x + 2(2x − 1) = 12 → 3x + 4x − 2 = 12 → 7x = 14 → **x = 2**. Então y = 2·2 − 1 = **3**."
+    },
+    {
+     "f": "x + 3y = 10 e 2x − y = 6",
+     "nota": "Isole x: x = 10 − 3y. Na outra: 2(10 − 3y) − y = 6 → 20 − 7y = 6 → y = 2. Logo **x = 4, y = 2**. Conferindo: 8 − 2 = 6 ✓."
+    },
+    {
+     "f": "2(10 − 3y) − y = 6 → 20 − 6y − y = 6 → y = −2",
+     "nota": "Errado: 20 − 7y = 6 dá −7y = −14, ou seja, y = **+2**. Cuidado com o sinal ao passar o 20.",
+     "ok": false
+    }
+   ],
+   "naProva": "O erro que mais derruba candidatos é **esquecer de distribuir** o número pelos dois termos do parêntese: 2(10 − 3y) é 20 − 6y, e não 20 − 3y. Escreva o passo intermediário, mesmo com pressa."
+  },
+  {
+   "h": "Método da adição (eliminação)",
+   "curto": "Adição",
+   "conceito": "Aqui você soma as equações, membro a membro, para **sumir com uma incógnita**. Isso só funciona se os coeficientes dela forem **opostos** (como +2y e −2y).\n\nQuando não forem, multiplique uma ou as duas equações por números que os tornem opostos. ==Multiplicar uma equação inteira por um número diferente de zero não muda a solução==, porque os dois lados continuam iguais.\n\nÉ o método mais rápido quando nenhuma incógnita tem coeficiente 1.",
+   "exemplos": [
+    {
+     "f": "3x + 2y = 16 e 5x − 2y = 16",
+     "nota": "Já há +2y e −2y. Somando: 8x = 32 → **x = 4**. Na primeira: 12 + 2y = 16 → **y = 2**."
+    },
+    {
+     "f": "2x + 3y = 12 e 3x + 2y = 13",
+     "nota": "Multiplique a 1ª por 3 e a 2ª por −2: 6x + 9y = 36 e −6x − 4y = −26. Somando: 5y = 10 → **y = 2**. Então 2x + 6 = 12 → **x = 3**."
+    },
+    {
+     "f": "x + y = 9 e x − y = 3",
+     "nota": "Somando: 2x = 12 → x = 6. Subtraindo a 2ª da 1ª: 2y = 6 → y = 3. Somar e subtrair resolve sistemas de “soma e diferença” em segundos."
+    }
+   ],
+   "naProva": "Ao multiplicar uma equação, multiplique **todos** os termos, inclusive o que está depois do sinal de igual. Esquecer o termo independente é a armadilha mais comum nas contas de prova."
+  },
+  {
+   "h": "Classificação: SPD, SPI e SI",
+   "curto": "Classificação",
+   "conceito": "Nem todo sistema tem uma resposta só. Existem três situações:\n\n- **SPD** (possível e determinado): uma única solução. No gráfico, duas retas que se cruzam.\n- **SPI** (possível e indeterminado): infinitas soluções. As retas são coincidentes.\n- **SI** (impossível): nenhuma solução. Retas paralelas que nunca se encontram.\n\nNo sistema 2x2 dá para classificar só olhando os coeficientes de a₁x + b₁y = c₁ e a₂x + b₂y = c₂:\n\n- Se a₁/a₂ ≠ b₁/b₂ → **SPD**.\n- Se a₁/a₂ = b₁/b₂ = c₁/c₂ → **SPI** (uma equação é múltipla da outra).\n- Se a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → **SI**.\n\nEm termos de determinante: ==D ≠ 0 garante SPD; D = 0 indica SPI ou SI==, e é preciso olhar os termos independentes para decidir.",
+   "exemplos": [
+    {
+     "f": "x + y = 5 e 2x + 2y = 10",
+     "nota": "1/2 = 1/2 = 5/10. A segunda é o dobro da primeira: **SPI**."
+    },
+    {
+     "f": "x + y = 5 e x + y = 8",
+     "nota": "Mesmo lado esquerdo, resultados diferentes: impossível. **SI**."
+    },
+    {
+     "f": "2x + y = 5 e x − y = 1",
+     "nota": "D = 2·(−1) − 1·1 = −3 ≠ 0. **SPD** (a solução é x = 2, y = 1)."
+    },
+    {
+     "f": "D = 0, logo o sistema é impossível.",
+     "nota": "Errado: D = 0 pode ser SPI também. É preciso conferir se os termos independentes seguem a mesma proporção.",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe gosta de itens do tipo “se o determinante é nulo, o sistema não tem solução” — **errado**, pode ter infinitas. Já FCC e Vunesp pedem o valor de um parâmetro *k* que torna o sistema impossível: iguale as razões dos coeficientes e depois confira que a dos termos independentes é diferente."
+  },
+  {
+   "h": "Problemas em texto e o atalho dos sistemas 3x3",
+   "curto": "Problemas",
+   "conceito": "A maior parte das questões de concurso é contextualizada. O roteiro é sempre o mesmo:\n\n- Dê nome às incógnitas (de preferência letras que lembrem o objeto: *c* para carro, *m* para moto).\n- Transforme cada informação do texto em uma equação.\n- Leia de novo **o que a pergunta pede**: às vezes não é x nem y, mas x + y ou 3x + 3y.\n\nQuando a banca pede uma combinação, muitas vezes ==somar ou subtrair as equações dá a resposta direto==, sem descobrir cada incógnita. Isso vale muito nos sistemas 3x3 “simétricos”, em que cada equação traz a soma de dois valores: some tudo, divida por 2 e você terá a soma total.",
+   "exemplos": [
+    {
+     "f": "2 sanduíches + 1 suco = R$ 19 e 1 sanduíche + 2 sucos = R$ 14. Quanto custam 1 sanduíche e 1 suco?",
+     "nota": "Somando: 3s + 3j = 33 → **s + j = 11**. Nem precisou achar cada preço (que são R$ 8 e R$ 3)."
+    },
+    {
+     "f": "A + B = 70, B + C = 80 e A + C = 90 (pesos em kg)",
+     "nota": "Somando tudo: 2(A + B + C) = 240 → A + B + C = 120. Então C = 120 − 70 = **50**, A = 120 − 80 = **40** e B = 120 − 90 = **30**."
+    },
+    {
+     "f": "Um estacionamento tem carros e motos: 30 veículos e 80 rodas.",
+     "nota": "c + m = 30 e 4c + 2m = 80. Da 1ª, m = 30 − c → 4c + 60 − 2c = 80 → 2c = 20 → **10 carros e 20 motos**."
+    }
+   ],
+   "naProva": "Vunesp e Cesgranrio adoram perguntar uma **combinação** (“quanto custam 3 garfos e 3 colheres?”). Antes de resolver tudo, veja se somar ou subtrair as equações já entrega o pedido. Economiza tempo e reduz chances de erro de conta."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "O que fazer",
+   "Exemplo"
+  ],
+  [
+   "Uma incógnita com coeficiente 1",
+   "Substituição",
+   "x = 10 − 3y"
+  ],
+  [
+   "Coeficientes opostos ou fáceis de igualar",
+   "Adição",
+   "+2y e −2y somam zero"
+  ],
+  [
+   "Soma e diferença de dois números",
+   "Some e subtraia as equações",
+   "x + y = 9; x − y = 3"
+  ],
+  [
+   "a₁/a₂ ≠ b₁/b₂",
+   "SPD (uma solução)",
+   "2x + y = 5; x − y = 1"
+  ],
+  [
+   "Todas as razões iguais",
+   "SPI (infinitas)",
+   "x + y = 5; 2x + 2y = 10"
+  ],
+  [
+   "Razões das incógnitas iguais, termo independente diferente",
+   "SI (nenhuma)",
+   "x + y = 5; x + y = 8"
+  ],
+  [
+   "3x3 com somas de pares",
+   "Some tudo e divida por 2",
+   "A+B, B+C, A+C"
+  ],
+  [
+   "Pergunta pede combinação",
+   "Tente somar/subtrair antes",
+   "3s + 3j = 33 → s + j = 11"
+  ]
+ ],
+ "pegadinhas": [
+  "Testar um par em **só uma** equação e marcar como solução",
+  "Esquecer de multiplicar o **termo independente** ao ajustar uma equação",
+  "Achar que **D = 0** significa sempre sistema impossível",
+  "Responder x quando a pergunta pedia **x + y** ou outra combinação",
+  "Errar o sinal ao distribuir um número negativo no parêntese"
+ ],
+ "pontos": [
+  "Solução satisfaz todas as equações ao mesmo tempo",
+  "Substituição: isole a incógnita de coeficiente 1",
+  "Adição: deixe coeficientes opostos e some",
+  "Razões todas iguais → SPI; só o termo independente diferente → SI",
+  "D ≠ 0 → SPD; D = 0 → SPI ou SI",
+  "Sistema 3x3 de somas: some tudo e divida por 2"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Resolva: 2x + y = 11 e x − y = 1.",
+   "exp": "Os coeficientes de y já são opostos. Somando: 3x = 12 → **x = 4**.\n\nNa segunda equação: 4 − y = 1 → **y = 3**.\n\nConferindo: 2·4 + 3 = 11 ✓."
+  },
+  {
+   "t": "(Fácil) Um teatro vendeu 50 ingressos, entre inteiras de R$ 40 e meias de R$ 20, arrecadando R$ 1.600. Quantas inteiras foram vendidas?",
+   "exp": "i + m = 50 e 40i + 20m = 1.600.\n\nDivida a segunda por 20: 2i + m = 80.\n\nSubtraia a primeira: (2i + m) − (i + m) = 80 − 50 → **i = 30** inteiras (e 20 meias).\n\nConferindo: 30·40 + 20·20 = 1.200 + 400 = 1.600 ✓."
+  },
+  {
+   "t": "(Médio) Num sítio há galinhas e coelhos: 35 cabeças e 94 pés. Quantos são os coelhos?",
+   "exp": "g + c = 35 e 2g + 4c = 94.\n\nMultiplique a primeira por 2: 2g + 2c = 70.\n\nSubtraia da segunda: 2c = 24 → **c = 12** coelhos (e 23 galinhas).\n\nConferindo: 23·2 + 12·4 = 46 + 48 = 94 ✓."
+  },
+  {
+   "t": "(Médio) Classifique o sistema x + 2y = 3 e 2x + 4y = 7.",
+   "exp": "Razões: 1/2 = 2/4 = 0,5, mas 3/7 ≈ 0,43.\n\nAs incógnitas estão na mesma proporção e o termo independente não: **sistema impossível (SI)**.\n\nOutra forma de ver: o dobro da 1ª dá 2x + 4y = 6, que não pode ser igual a 7."
+  },
+  {
+   "t": "(Banca) Três amigos, juntos dois a dois, têm: Ana e Beto, R$ 10; Beto e Caio, R$ 14; Ana e Caio, R$ 12. Quanto tem Beto?",
+   "exp": "A + B = 10, B + C = 14, A + C = 12.\n\nSomando: 2(A + B + C) = 36 → A + B + C = 18.\n\nBeto = total − (Ana + Caio) = 18 − 12 = **R$ 6**. (Ana = 4 e Caio = 8.)"
+  },
+  {
+   "t": "(Banca) Para que valor de k o sistema kx + 2y = 1 e 3x + 6y = 5 é impossível?",
+   "exp": "Para não ser SPD, as razões das incógnitas devem ser iguais: k/3 = 2/6 → **k = 1**.\n\nConfira o termo independente: 1/5 = 0,2, diferente de 2/6 ≈ 0,33. Então, com k = 1, o sistema é **SI**.\n\n(Pelo determinante: D = 6k − 6 = 0 → k = 1.)"
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "O par (2, 3) é solução de qual sistema?",
+   "alts": [
+    "x + y = 5 e x − y = 1",
+    "x + y = 5 e 2x + y = 7",
+    "x + y = 6 e x − y = −1",
+    "2x + y = 8 e x + y = 4"
+   ],
+   "ans": "B",
+   "exp": "2 + 3 = 5 ✓ e 2·2 + 3 = 7 ✓. Nos outros, alguma equação falha."
+  },
+  {
+   "q": "No sistema y = x + 2 e 2x + y = 11, o valor de x é:",
+   "alts": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "ans": "B",
+   "exp": "2x + (x + 2) = 11 → 3x = 9 → x = 3 (e y = 5)."
+  },
+  {
+   "q": "No sistema 4x + 3y = 18 e 2x − 3y = 0, somando as equações obtém-se:",
+   "alts": [
+    "6x = 18",
+    "6x = 0",
+    "2x = 18",
+    "6y = 18"
+   ],
+   "ans": "A",
+   "exp": "+3y e −3y se anulam: 6x = 18 → x = 3 (e y = 2)."
+  },
+  {
+   "q": "O sistema 3x − y = 2 e 6x − 2y = 4 é:",
+   "alts": [
+    "SPD",
+    "SPI",
+    "SI",
+    "Não linear"
+   ],
+   "ans": "B",
+   "exp": "3/6 = −1/−2 = 2/4: todas as razões iguais. A segunda é o dobro da primeira."
+  },
+  {
+   "q": "Se o determinante da matriz dos coeficientes é diferente de zero, o sistema é:",
+   "alts": [
+    "SI",
+    "SPI",
+    "SPD",
+    "SPI ou SI"
+   ],
+   "ans": "C",
+   "exp": "D ≠ 0 garante solução única."
+  },
+  {
+   "q": "Se x + y = 9, y + z = 11 e x + z = 10, então x + y + z vale:",
+   "alts": [
+    "10",
+    "15",
+    "20",
+    "30"
+   ],
+   "ans": "B",
+   "exp": "Somando: 2(x + y + z) = 30 → x + y + z = 15."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Em uma papelaria, 3 cadernos e 2 canetas custam R$ 41, enquanto 2 cadernos e 3 canetas custam R$ 34. O preço de 1 caderno mais 1 caneta é:",
+   "alts": [
+    "R$ 13",
+    "R$ 14",
+    "R$ 15",
+    "R$ 16",
+    "R$ 17"
+   ],
+   "ans": "C",
+   "exp": "Somando as equações: 5c + 5p = 75 → c + p = 15. (O caderno custa R$ 11 e a caneta, R$ 4: 33 + 8 = 41 ✓ e 22 + 12 = 34 ✓.)"
+  },
+  {
+   "tipo": "me",
+   "q": "Um setor vai distribuir brindes aos servidores. Se cada um receber 3 brindes, sobram 18; se cada um receber 5, faltam 10. O total de brindes é:",
+   "alts": [
+    "60",
+    "48",
+    "56",
+    "64",
+    "70"
+   ],
+   "ans": "A",
+   "exp": "Com n servidores: 3n + 18 = 5n − 10 → 2n = 28 → n = 14. Brindes: 3·14 + 18 = 60 (conferindo: 5·14 − 10 = 60)."
+  },
+  {
+   "tipo": "me",
+   "q": "O sistema formado pelas equações 2x − 3y = 4 e 4x − 6y = 8 é:",
+   "alts": [
+    "possível e determinado, com x = 2 e y = 0",
+    "possível e indeterminado",
+    "impossível",
+    "possível e determinado, com x = 0",
+    "homogêneo"
+   ],
+   "ans": "B",
+   "exp": "A segunda equação é o dobro da primeira (2/4 = −3/−6 = 4/8). As duas representam a mesma reta: infinitas soluções. O par (2, 0) é só uma delas."
+  },
+  {
+   "tipo": "me",
+   "q": "No pátio de um órgão há 40 veículos, entre carros e motos, somando 130 rodas. O número de motos é:",
+   "alts": [
+    "25",
+    "20",
+    "18",
+    "15",
+    "10"
+   ],
+   "ans": "D",
+   "exp": "c + m = 40 e 4c + 2m = 130. Dobrando a primeira: 2c + 2m = 80. Subtraindo: 2c = 50 → c = 25, logo m = 15."
+  },
+  {
+   "tipo": "me",
+   "q": "Considere o sistema x + ky = 3 e 2x + 6y = 5. O valor de k que torna o sistema impossível é:",
+   "alts": [
+    "6",
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "ans": "E",
+   "exp": "Razões das incógnitas iguais: 1/2 = k/6 → k = 3. Termo independente: 3/5 ≠ 1/2. Logo, com k = 3, o sistema é impossível."
+  },
+  {
+   "tipo": "me",
+   "q": "A soma das idades de Lia e Rui é 30; a de Rui e Téo é 36; a de Lia e Téo é 34. A idade de Téo é:",
+   "alts": [
+    "14",
+    "16",
+    "18",
+    "20",
+    "22"
+   ],
+   "ans": "D",
+   "exp": "Somando: 2(L + R + T) = 100 → L + R + T = 50. Téo = 50 − (L + R) = 50 − 30 = 20."
+  },
+  {
+   "tipo": "ce",
+   "q": "O sistema x + y = 7 e 2x + 2y = 10 não admite solução.",
+   "ans": "C",
+   "exp": "1/2 = 1/2, mas 7/10 ≠ 1/2. Dobrando a primeira, teríamos 2x + 2y = 14, que contradiz 2x + 2y = 10: sistema impossível."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se o determinante da matriz dos coeficientes de um sistema linear 2x2 é igual a zero, o sistema é necessariamente impossível.",
+   "ans": "E",
+   "exp": "D = 0 indica que o sistema não é SPD, mas ele pode ser SPI (infinitas soluções) ou SI. É preciso analisar os termos independentes."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Quando usar substituição?",
+   "b": "Quando alguma incógnita tem coeficiente 1 ou já vem isolada."
+  },
+  {
+   "f": "Quando usar adição?",
+   "b": "Quando dá para deixar os coeficientes de uma incógnita opostos e somar."
+  },
+  {
+   "f": "Como saber se um 2x2 é SPI?",
+   "b": "Todas as razões (a₁/a₂, b₁/b₂, c₁/c₂) são iguais: uma equação é múltipla da outra."
+  },
+  {
+   "f": "Como saber se um 2x2 é SI?",
+   "b": "a₁/a₂ = b₁/b₂, mas c₁/c₂ é diferente."
+  },
+  {
+   "f": "Atalho para A+B, B+C, A+C?",
+   "b": "Some as três, divida por 2 e subtraia cada par do total."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Estratégia Vestibulares – Sistemas lineares",
+   "url": "https://vestibulares.estrategia.com/portal/materias/matematica/sistemas-lineares/"
+  },
+  {
+   "titulo": "Estratégia Militares – Sistemas lineares e não lineares",
+   "url": "https://militares.estrategia.com/portal/materias-e-dicas/matematica/sistemas-lineares-e-nao-lineares-voce-sabe-como-eles-funcionam/"
+  },
+  {
+   "titulo": "Gran Questões – Questões de concurso sobre sistemas lineares",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-sistemas-lineares-403903"
+  },
+  {
+   "titulo": "Toda Matéria – Sistemas lineares",
+   "url": "https://www.todamateria.com.br/sistemas-lineares/"
+  },
+  {
+   "titulo": "Toda Matéria – Escalonamento de sistemas lineares",
+   "url": "https://www.todamateria.com.br/escalonamento-de-sistemas-lineares/"
+  }
+ ],
+ "videos": []
+}

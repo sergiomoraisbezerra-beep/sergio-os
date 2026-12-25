@@ -1,0 +1,446 @@
+{
+ "nome": "Termos da oração",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-termos-da-oracao",
+ "atualizado": "2026-12-25",
+ "autor": "Claude",
+ "objetivos": [
+  "Reconhecer sujeito e predicado e classificar cada um",
+  "Distinguir objeto, complemento nominal e adjunto adnominal",
+  "Identificar adjunto adverbial, aposto e vocativo e pontuá-los"
+ ],
+ "preTeste": {
+  "q": "Na frase “Choveu muito durante a madrugada”, o sujeito é:",
+  "alts": [
+   "simples: “a madrugada”",
+   "oculto: “ele”",
+   "indeterminado",
+   "inexistente (oração sem sujeito)",
+   "composto"
+  ],
+  "ans": "D",
+  "exp": "Verbos que indicam fenômenos da natureza, como chover, são impessoais: a oração não tem sujeito. “Durante a madrugada” é adjunto adverbial de tempo."
+ },
+ "abertura": "Análise sintática parece assunto de escola, mas é ela que sustenta quase toda a gramática da prova. **Concordância, regência, crase e vírgula** dependem de você saber quem é o sujeito, o que é complemento e o que é só um acessório. Quem domina os termos da oração resolve essas questões com muito mais segurança.\n\nNesta aula vamos montar a oração peça por peça: primeiro os **termos essenciais** (sujeito e predicado), depois os **integrantes** (os complementos) e, por fim, os **acessórios** (adjuntos, aposto e vocativo). Em cada etapa, você verá como a banca tenta confundir.",
+ "topicos": [
+  {
+   "h": "Sujeito: quem está no centro da frase",
+   "curto": "Sujeito",
+   "conceito": "O **sujeito** é o termo com o qual o verbo concorda. Por isso, a melhor forma de achá-lo é perguntar ao verbo “quem?” ou “o quê?”. A resposta, esteja onde estiver na frase, é o sujeito.\n\nOs tipos que caem:\n\n- **Simples**: um núcleo (“O servidor chegou”).\n- **Composto**: dois ou mais núcleos (“O servidor e a chefe chegaram”).\n- **Oculto ou desinencial**: não aparece, mas a terminação do verbo revela quem é (“Chegamos cedo” → nós).\n- **Indeterminado**: existe alguém, mas não dá para saber quem. Aparece com verbo na 3ª pessoa do plural sem referência (“Roubaram o carro”) ou com verbo + *se* que não seja transitivo direto (“Precisa-se de técnicos”).\n- **Inexistente**: ==verbos impessoais não têm sujeito==: fenômenos da natureza (chover, ventar), *haver* no sentido de existir e *fazer* indicando tempo.\n\nA diferença entre oculto e indeterminado está na pergunta: dá para saber quem fez? Se a desinência ou o contexto revela, é oculto. Se ninguém sabe, é indeterminado.",
+   "exemplos": [
+    {
+     "f": "Ao final da reunião, **saíram** apressados **os dois diretores**.",
+     "nota": "Quem saiu? “Os dois diretores”. Sujeito simples (núcleo “diretores”), posposto ao verbo."
+    },
+    {
+     "f": "**Estudamos** a tarde inteira.",
+     "nota": "Sujeito oculto: a desinência “-mos” mostra que é *nós*."
+    },
+    {
+     "f": "**Falaram** mal de você na reunião.",
+     "nota": "Verbo na 3ª do plural sem ninguém a quem se referir: sujeito indeterminado."
+    },
+    {
+     "f": "**Há** muitos candidatos inscritos.",
+     "nota": "*Haver* = existir: oração sem sujeito. “Muitos candidatos” é objeto direto.",
+     "ok": true
+    },
+    {
+     "f": "Em “Há muitos candidatos”, o sujeito é “muitos candidatos”.",
+     "nota": "Errado: *haver* impessoal não tem sujeito.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca adora **inverter a ordem** (sujeito depois do verbo) e perguntar quem é o sujeito, ou trocar “sujeito oculto” por “indeterminado” nas alternativas. Outra armadilha frequente é dizer que *haver* tem sujeito: no sentido de existir, o termo que vem depois dele é **objeto direto**."
+  },
+  {
+   "h": "Predicado e predicativo",
+   "curto": "Predicado",
+   "conceito": "O **predicado** é tudo o que se diz sobre o sujeito. O que define o tipo dele é o verbo.\n\n- **Verbal**: o núcleo é um verbo que indica ação (“O técnico consertou a impressora”).\n- **Nominal**: o verbo é **de ligação** (ser, estar, parecer, permanecer, ficar, continuar, andar) e o núcleo é um nome que atribui estado ou qualidade ao sujeito (“O técnico está cansado”).\n- **Verbo-nominal**: tem dois núcleos, uma ação e um estado ao mesmo tempo (“O técnico chegou cansado”).\n\nO nome que dá a qualidade se chama **predicativo**. Ele pode se referir ao sujeito (“está cansado”) ou ao objeto (“Considero o edital confuso”). ==Verbo de ligação não traz ação: ele só liga o sujeito à sua característica==.\n\nUm teste útil: troque o verbo por *ser* ou *estar*. Se a frase continuar fazendo sentido sem perder a ideia de ação, você provavelmente está diante de um verbo de ligação.",
+   "exemplos": [
+    {
+     "f": "A sala **permaneceu vazia**.",
+     "nota": "*Permanecer* = verbo de ligação; “vazia” é predicativo do sujeito. Predicado nominal."
+    },
+    {
+     "f": "Os candidatos **saíram** da prova **aliviados**.",
+     "nota": "Ação (saíram) + estado (aliviados): predicado verbo-nominal."
+    },
+    {
+     "f": "O júri **julgou** o réu **culpado**.",
+     "nota": "“Culpado” caracteriza o objeto “o réu”: predicativo do objeto."
+    },
+    {
+     "f": "Ele **anda** pelo corredor.",
+     "nota": "Aqui *andar* é ação (caminhar), não ligação. Compare com “Ele anda triste”, em que é verbo de ligação."
+    }
+   ],
+   "naProva": "O mesmo verbo pode mudar de classificação conforme o contexto: “ficou em casa” (ação/permanência num lugar) x “ficou nervoso” (ligação). As bancas cobram isso em alternativas do tipo “o verbo X é de ligação”. Sempre olhe o que vem depois dele."
+  },
+  {
+   "h": "Complementos do verbo: objeto direto, objeto indireto e agente da passiva",
+   "curto": "Objetos",
+   "conceito": "Alguns verbos não se bastam: quem *entrega*, entrega alguma coisa. Esses verbos são **transitivos** e pedem complemento.\n\n- **Objeto direto (OD)**: liga-se ao verbo sem preposição obrigatória (“Assinei o contrato”).\n- **Objeto indireto (OI)**: vem com preposição exigida pelo verbo (“Preciso **de** ajuda”, “Obedeça **às** regras”).\n- **Agente da passiva**: na voz passiva analítica, indica quem praticou a ação, quase sempre com *por* (“O contrato foi assinado **pelo diretor**”).\n\nExiste ainda o **objeto direto preposicionado**: o verbo é transitivo direto, mas a preposição aparece por ênfase ou clareza, como em “Amar **a** Deus” ou “Estimo **a** todos”. A preposição ali não é exigida pelo verbo, por isso continua sendo OD.\n\n==O que define OD ou OI é a exigência do verbo, não a mera presença de preposição==.",
+   "exemplos": [
+    {
+     "f": "O órgão **enviou** o ofício **ao ministério**.",
+     "nota": "Enviar algo (OD: “o ofício”) a alguém (OI: “ao ministério”). Verbo transitivo direto e indireto."
+    },
+    {
+     "f": "Todos **gostaram** do resultado.",
+     "nota": "Quem gosta, gosta *de*: “do resultado” é objeto indireto."
+    },
+    {
+     "f": "A proposta foi aprovada **pela comissão**.",
+     "nota": "Voz passiva analítica: “pela comissão” é agente da passiva. O sujeito é “a proposta”."
+    },
+    {
+     "f": "Em “Respeito a todos”, “a todos” é objeto indireto.",
+     "nota": "Errado: *respeitar* é transitivo direto (respeito alguém). É objeto direto preposicionado.",
+     "ok": false
+    }
+   ],
+   "naProva": "Duas armadilhas clássicas: confundir **agente da passiva com sujeito** (o sujeito da passiva é quem *sofre* a ação) e chamar de OI qualquer termo com preposição. A pergunta certa é sempre: o verbo exige essa preposição?"
+  },
+  {
+   "h": "Complemento nominal x adjunto adnominal",
+   "curto": "CN x AA",
+   "conceito": "Os dois se ligam a um nome e, muitas vezes, vêm com preposição. A diferença está no papel.\n\nO **complemento nominal (CN)** completa o sentido de um nome, como o objeto completa o verbo. Ele é sempre preposicionado e se liga a **substantivo abstrato, adjetivo ou advérbio** (“medo **do escuro**”, “favorável **à proposta**”, “longe **de casa**”).\n\nO **adjunto adnominal (AA)** só caracteriza, determina ou indica posse. Pode vir com ou sem preposição (“**o** carro **novo**”, “a casa **do vizinho**”).\n\nO critério decisivo, quando o nome é abstrato e há preposição: ==se o termo é paciente (sofre a ação), é CN; se é agente ou dono, é AA==.\n\n- “A leitura **do aluno**” → o aluno lê → agente → AA.\n- “A leitura **do edital**” → o edital é lido → paciente → CN.",
+   "exemplos": [
+    {
+     "f": "O combate **à corrupção** é prioridade.",
+     "nota": "A corrupção é combatida (paciente): complemento nominal."
+    },
+    {
+     "f": "As críticas **do relator** foram duras.",
+     "nota": "O relator critica (agente): adjunto adnominal."
+    },
+    {
+     "f": "Ela estava confiante **na aprovação**.",
+     "nota": "Termo ligado a adjetivo: sempre complemento nominal."
+    },
+    {
+     "f": "A janela **de vidro** quebrou.",
+     "nota": "Substantivo concreto (janela): o termo preposicionado é adjunto adnominal."
+    }
+   ],
+   "naProva": "FGV e FCC gostam de pôr lado a lado duas expressões com a mesma preposição (“a invenção **do rádio**” x “a invenção **do cientista**”) e pedir a função. Faça o teste de voz passiva: “o rádio foi inventado” (CN); “o cientista inventou” (AA)."
+  },
+  {
+   "h": "Adjunto adverbial, aposto e vocativo",
+   "curto": "Acessórios",
+   "conceito": "Os termos acessórios acrescentam informação, mas a oração sobrevive sem eles.\n\n- **Adjunto adverbial**: indica circunstância (tempo, lugar, modo, causa, finalidade...). Liga-se ao verbo, a um adjetivo ou a outro advérbio (“Saímos **cedo**”).\n- **Aposto**: explica, especifica ou resume outro termo. O explicativo vem entre vírgulas (“Brasília, **a capital federal**, fica no Centro-Oeste”).\n- **Vocativo**: é o chamamento. Não pertence nem ao sujeito nem ao predicado e ==vem sempre separado por vírgula== (“**Senhores**, a sessão vai começar”).\n\nQuanto à vírgula do adjunto adverbial: deslocado para o início, ele costuma vir separado; se for curto, a vírgula é **facultativa** (“Amanhã haverá reunião” e “Amanhã, haverá reunião” estão corretas). Se for longo, ela é recomendada.",
+   "exemplos": [
+    {
+     "f": "**Por causa da chuva**, a prova atrasou.",
+     "nota": "Adjunto adverbial de causa, deslocado e longo: vírgula recomendada."
+    },
+    {
+     "f": "João, **o novo analista**, assumiu o setor.",
+     "nota": "“O novo analista” explica João: aposto explicativo."
+    },
+    {
+     "f": "**João**, assuma o setor.",
+     "nota": "Aqui João é chamado: vocativo. Note que o verbo está no imperativo."
+    },
+    {
+     "f": "Os servidores, chegaram cedo.",
+     "nota": "Errado: não se separa o sujeito do verbo por vírgula, mesmo que pareça uma pausa natural.",
+     "ok": false
+    }
+   ],
+   "naProva": "A diferença entre **aposto e vocativo** é a pergunta favorita das bancas: o aposto explica alguém de quem se fala; o vocativo chama alguém com quem se fala. Também caem muito itens dizendo que a vírgula entre sujeito e verbo seria “opcional”: ela é proibida."
+  }
+ ],
+ "esquema": [
+  [
+   "Termo",
+   "Função",
+   "Exemplo"
+  ],
+  [
+   "Sujeito",
+   "Termo com que o verbo concorda",
+   "**Os fiscais** chegaram."
+  ],
+  [
+   "Oração sem sujeito",
+   "Verbos impessoais (haver = existir, fazer = tempo, fenômenos)",
+   "**Faz** dois anos."
+  ],
+  [
+   "Predicativo",
+   "Qualidade atribuída ao sujeito ou ao objeto",
+   "O prazo está **curto**."
+  ],
+  [
+   "Objeto direto",
+   "Complemento sem preposição exigida",
+   "Li **o edital**."
+  ],
+  [
+   "Objeto indireto",
+   "Complemento com preposição exigida pelo verbo",
+   "Preciso **de tempo**."
+  ],
+  [
+   "Agente da passiva",
+   "Quem pratica a ação na passiva analítica",
+   "Foi aprovado **pela banca**."
+  ],
+  [
+   "Complemento nominal",
+   "Completa nome; valor paciente; sempre com preposição",
+   "Medo **da prova**."
+  ],
+  [
+   "Adjunto adnominal",
+   "Caracteriza o nome; valor agente ou posse",
+   "A casa **do vizinho**."
+  ],
+  [
+   "Aposto / vocativo",
+   "Explica um termo / chama o interlocutor",
+   "Ana, **a chefe**... / **Ana**, venha."
+  ]
+ ],
+ "pegadinhas": [
+  "Achar que *haver* (existir) tem sujeito: o termo que vem depois é **objeto direto**",
+  "Chamar de objeto indireto o **objeto direto preposicionado** (“Amo a Deus”)",
+  "Confundir **agente da passiva** com sujeito: o sujeito da passiva sofre a ação",
+  "Classificar como complemento nominal um termo com valor de **agente** (“a crítica do relator” é adjunto adnominal)",
+  "Separar **sujeito e verbo** com vírgula"
+ ],
+ "pontos": [
+  "Pergunte ao verbo “quem?” ou “o quê?” para achar o sujeito",
+  "Verbos impessoais formam oração sem sujeito",
+  "Verbo de ligação + predicativo = predicado nominal",
+  "OD ou OI depende da preposição exigida pelo verbo",
+  "Nome abstrato + preposição: paciente é CN, agente é AA",
+  "Vocativo chama; aposto explica"
+ ],
+ "exemplos": [
+  {
+   "t": "Classifique o sujeito: “Vive-se bem nesta cidade.”",
+   "exp": "*Viver* é intransitivo e o *se* não apassiva nada: é **índice de indeterminação do sujeito**. Sujeito indeterminado."
+  },
+  {
+   "t": "Analise “a defesa do réu” em duas frases: “A defesa do réu foi brilhante” (falando do advogado) e “A defesa do réu cabe ao advogado”.",
+   "exp": "Sem contexto, a expressão é ambígua. Se o réu é **defendido**, “do réu” é paciente → **complemento nominal**. Se o réu é quem se defende ou a defesa pertence a ele, tem valor de agente/posse → **adjunto adnominal**. A banca costuma dar contexto para desfazer a dúvida."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Em “Na reunião, apresentaram os resultados os coordenadores”, o sujeito é:",
+   "alts": [
+    "“Na reunião”",
+    "“os resultados”",
+    "“os coordenadores”",
+    "indeterminado"
+   ],
+   "ans": "C",
+   "exp": "Quem apresentou? Os coordenadores. O sujeito está posposto."
+  },
+  {
+   "q": "Qual oração NÃO tem sujeito?",
+   "alts": [
+    "Existem falhas no sistema.",
+    "Houve falhas no sistema.",
+    "Ocorreram falhas no sistema.",
+    "As falhas surgiram ontem."
+   ],
+   "ans": "B",
+   "exp": "*Haver* no sentido de existir/ocorrer é impessoal. *Existir* e *ocorrer* têm sujeito (“falhas”)."
+  },
+  {
+   "q": "Em “O candidato parecia tranquilo”, o predicado é:",
+   "alts": [
+    "verbal",
+    "nominal",
+    "verbo-nominal",
+    "inexistente"
+   ],
+   "ans": "B",
+   "exp": "*Parecer* é verbo de ligação e “tranquilo” é predicativo do sujeito."
+  },
+  {
+   "q": "Em “Respondi ao e-mail do chefe”, “ao e-mail” é:",
+   "alts": [
+    "objeto direto",
+    "objeto indireto",
+    "complemento nominal",
+    "adjunto adverbial"
+   ],
+   "ans": "B",
+   "exp": "*Responder* (dar resposta a algo) exige a preposição *a*: objeto indireto."
+  },
+  {
+   "q": "Em “A venda de imóveis caiu”, “de imóveis” é:",
+   "alts": [
+    "adjunto adnominal",
+    "objeto indireto",
+    "complemento nominal",
+    "agente da passiva"
+   ],
+   "ans": "C",
+   "exp": "Imóveis são vendidos (paciente), ligados ao substantivo abstrato “venda”: complemento nominal."
+  },
+  {
+   "q": "Em “Doutor, o paciente acordou”, “Doutor” é:",
+   "alts": [
+    "sujeito",
+    "aposto",
+    "vocativo",
+    "adjunto adnominal"
+   ],
+   "ans": "C",
+   "exp": "É um chamamento ao interlocutor: vocativo."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Em um relatório interno, lê-se: “Faltaram, no último mês, três servidores às sessões de treinamento.” O sujeito da oração é:",
+   "alts": [
+    "“no último mês”",
+    "“três servidores”",
+    "“às sessões de treinamento”",
+    "oculto",
+    "inexistente"
+   ],
+   "ans": "B",
+   "exp": "Quem faltou? Três servidores. O sujeito está depois do verbo, que concorda com ele (faltaram)."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que o termo destacado é complemento nominal.",
+   "alts": [
+    "A sala **de reuniões** estava fechada.",
+    "O parecer **do auditor** foi aceito.",
+    "A substituição **das peças** levou um dia.",
+    "O livro **da biblioteca** sumiu.",
+    "Comprei uma mesa **de madeira**."
+   ],
+   "ans": "C",
+   "exp": "As peças são substituídas (valor paciente) e “substituição” é substantivo abstrato: complemento nominal. Nos demais, há posse, agente ou característica (adjunto adnominal)."
+  },
+  {
+   "tipo": "me",
+   "q": "“O novo sistema foi implantado pela equipe de tecnologia.” O termo “pela equipe de tecnologia” exerce a função de:",
+   "alts": [
+    "sujeito",
+    "objeto indireto",
+    "adjunto adverbial de meio",
+    "agente da passiva",
+    "complemento nominal"
+   ],
+   "ans": "D",
+   "exp": "A oração está na voz passiva analítica (foi implantado); quem pratica a ação é o agente da passiva."
+  },
+  {
+   "tipo": "me",
+   "q": "Em qual frase o verbo destacado é de ligação?",
+   "alts": [
+    "Os documentos **ficaram** na gaveta.",
+    "O diretor **anda** pelos corredores.",
+    "A situação **continua** delicada.",
+    "Ela **virou** a página.",
+    "Eles **estão** no auditório."
+   ],
+   "ans": "C",
+   "exp": "Em “continua delicada”, o verbo liga o sujeito à qualidade “delicada” (predicativo). Nas outras, os verbos indicam ação ou lugar."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que há sujeito indeterminado.",
+   "alts": [
+    "Choveu muito ontem.",
+    "Precisa-se de motoristas.",
+    "Vendem-se terrenos.",
+    "Chegamos atrasados.",
+    "Há vagas abertas."
+   ],
+   "ans": "B",
+   "exp": "*Precisar de* é transitivo indireto; o *se* indetermina o sujeito. Em “vendem-se terrenos”, o sujeito é “terrenos” (passiva sintética); “choveu” e “há” formam orações sem sujeito; “chegamos” tem sujeito oculto."
+  },
+  {
+   "tipo": "me",
+   "q": "“Senhores candidatos, o tempo de prova, quatro horas, começa agora.” Os termos “Senhores candidatos” e “quatro horas” são, respectivamente:",
+   "alts": [
+    "sujeito e aposto",
+    "vocativo e aposto",
+    "aposto e vocativo",
+    "vocativo e adjunto adverbial",
+    "sujeito e predicativo"
+   ],
+   "ans": "B",
+   "exp": "“Senhores candidatos” é um chamamento (vocativo). “Quatro horas” explica “o tempo de prova” (aposto explicativo)."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na oração “Faz três meses que o processo está parado”, a expressão “três meses” é o sujeito do verbo *fazer*.",
+   "ans": "E",
+   "exp": "*Fazer* indicando tempo decorrido é impessoal: não há sujeito. “Três meses” é objeto direto, e por isso o verbo fica no singular."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em “O juiz considerou a prova ilícita”, o termo “ilícita” é predicativo do objeto.",
+   "ans": "C",
+   "exp": "“Ilícita” atribui uma qualidade ao objeto direto “a prova” por meio do verbo *considerar*: predicativo do objeto."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Como achar o sujeito?",
+   "b": "Pergunte ao verbo “quem?” ou “o quê?”. A resposta é o sujeito, antes ou depois do verbo."
+  },
+  {
+   "f": "Quais verbos formam oração sem sujeito?",
+   "b": "Fenômenos da natureza, *haver* = existir e *fazer*/*haver* indicando tempo."
+  },
+  {
+   "f": "CN ou AA em “o amor de mãe”?",
+   "b": "A mãe ama (agente): adjunto adnominal. Em “o amor à pátria”, a pátria é amada: complemento nominal."
+  },
+  {
+   "f": "O que é objeto direto preposicionado?",
+   "b": "OD de verbo transitivo direto com preposição não exigida: “Amar a Deus”."
+  },
+  {
+   "f": "Aposto ou vocativo?",
+   "b": "Aposto explica um termo; vocativo chama o interlocutor. Ambos costumam vir entre vírgulas."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Estratégia Militares – Análise sintática: conceitos, funções e exemplos",
+   "url": "https://militares.estrategia.com/portal/materias-e-dicas/portugues/analise-sintatica-conceitos-funcoes-e-exemplos-praticos/"
+  },
+  {
+   "titulo": "Estratégia Militares – Termos integrantes do período simples",
+   "url": "https://militares.estrategia.com/portal/materias-e-dicas/portugues/termos-integrantes-do-periodo-simples-quais-sao-e-como-funcionam/"
+  },
+  {
+   "titulo": "Direção Concursos – Diferenças entre adjunto adnominal e complemento nominal",
+   "url": "https://www.direcaoconcursos.com.br/artigos/diferencas-entre-adjunto-adnominal-complemento-nominal"
+  },
+  {
+   "titulo": "Gran Cursos – Adjunto adnominal ou complemento nominal?",
+   "url": "https://blog.grancursosonline.com.br/adjunto-adnominal-ou-complemento-nominal/"
+  },
+  {
+   "titulo": "Toda Matéria – Termos constituintes da oração",
+   "url": "https://www.todamateria.com.br/termos-constituintes-da-oracao/"
+  },
+  {
+   "titulo": "Toda Matéria – Adjunto adnominal e complemento nominal: qual a diferença?",
+   "url": "https://www.todamateria.com.br/adjunto-adnominal-e-complemento-nominal-diferenca/"
+  },
+  {
+   "titulo": "InfoEscola – Termos integrantes da oração",
+   "url": "https://www.infoescola.com/portugues/termos-integrantes-da-oracao"
+  }
+ ],
+ "videos": []
+}

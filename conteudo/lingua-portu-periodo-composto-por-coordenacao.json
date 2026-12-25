@@ -1,0 +1,426 @@
+{
+ "nome": "Período composto por coordenação",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-periodo-composto-por-coordenacao",
+ "atualizado": "2026-12-25",
+ "autor": "Claude",
+ "objetivos": [
+  "Reconhecer orações coordenadas assindéticas e sindéticas",
+  "Identificar o valor de cada conjunção coordenativa, inclusive os casos especiais",
+  "Trocar conectivos sem alterar o sentido e pontuar corretamente"
+ ],
+ "preTeste": {
+  "q": "Em “O candidato estudou muito, mas não foi aprovado”, a segunda oração expressa ideia de:",
+  "alts": [
+   "adição",
+   "conclusão",
+   "oposição",
+   "explicação",
+   "alternância"
+  ],
+  "ans": "C",
+  "exp": "“Mas” é conjunção adversativa: a segunda oração contraria a expectativa criada pela primeira."
+ },
+ "abertura": "O período composto por coordenação é um dos assuntos mais “práticos” da prova. As bancas raramente pedem só o nome da oração: elas querem saber se você entende **a relação de sentido** entre as ideias e se consegue **trocar um conectivo por outro** sem mudar o significado. Isso aparece em questões de reescrita, de interpretação e de pontuação.\n\nNesta aula vamos ver o que é coordenação, as orações sem e com conjunção, os cinco tipos de sindéticas e os casos que mais derrubam candidatos: o *e* com valor de oposição, o *pois* que muda de sentido conforme a posição e as vírgulas.",
+ "topicos": [
+  {
+   "h": "O que é coordenação",
+   "curto": "Conceito",
+   "conceito": "Um **período composto** tem mais de uma oração (ou seja, mais de um verbo ou locução verbal). Na **coordenação**, as orações são **sintaticamente independentes**: nenhuma exerce função sintática na outra. Elas apenas ficam lado a lado, como vagões ligados.\n\nIsso é o oposto da **subordinação**, em que uma oração funciona como termo da outra (sujeito, objeto, adjunto...).\n\nUm teste simples: ==se você separar as orações com ponto e cada uma continuar com sentido completo, provavelmente é coordenação==. A ligação entre elas pode ser feita só pela pontuação ou por uma conjunção coordenativa.",
+   "exemplos": [
+    {
+     "f": "Cheguei ao órgão, liguei o computador, abri o sistema.",
+     "nota": "Três orações independentes, ligadas só por vírgulas. Cada uma faz sentido sozinha."
+    },
+    {
+     "f": "O prazo acabou, mas o relatório não ficou pronto.",
+     "nota": "Duas orações independentes, ligadas pela conjunção “mas”."
+    },
+    {
+     "f": "Espero que o relatório fique pronto.",
+     "nota": "Aqui “que o relatório fique pronto” é o objeto de “espero”: isso é subordinação, não coordenação.",
+     "ok": false
+    }
+   ],
+   "naProva": "Algumas questões pedem para identificar qual período é composto por coordenação e colocam entre as alternativas um período com oração subordinada. Procure se alguma oração está “completando” a outra. Se estiver, não é coordenação."
+  },
+  {
+   "h": "Assindéticas e sindéticas",
+   "curto": "Com e sem conectivo",
+   "conceito": "As coordenadas se dividem pela presença da conjunção (*síndeto*, em grego, quer dizer “ligação”).\n\n- **Assindéticas**: sem conjunção. Vêm separadas por vírgula, ponto e vírgula ou dois-pontos.\n- **Sindéticas**: introduzidas por uma **conjunção coordenativa**, que indica a relação de sentido.\n\nAtenção: a oração assindética não tem conectivo, mas **tem relação de sentido**. O leitor a deduz pelo contexto. Por isso as bancas pedem: ==que conjunção poderia ser inserida sem mudar o sentido?==",
+   "exemplos": [
+    {
+     "f": "Estudei bastante; passei na prova.",
+     "nota": "Assindética. A relação implícita é de conclusão/consequência: “Estudei bastante, **por isso** passei”."
+    },
+    {
+     "f": "Não saia agora: está chovendo forte.",
+     "nota": "Assindética. Os dois-pontos sugerem explicação: “**pois** está chovendo forte”."
+    },
+    {
+     "f": "Ele leu o edital e fez a inscrição.",
+     "nota": "Sindética aditiva, introduzida por “e”."
+    }
+   ],
+   "naProva": "Cebraspe e FGV gostam de itens como “o ponto e vírgula poderia ser substituído por *portanto*, precedido de vírgula, sem prejuízo do sentido”. Para julgar, descubra primeiro a relação lógica entre as duas ideias."
+  },
+  {
+   "h": "Os cinco tipos de sindéticas",
+   "curto": "Tipos",
+   "conceito": "Cada tipo é definido pela relação de sentido que a conjunção estabelece:\n\n- **Aditiva** (soma): *e, nem* (= e não), *não só... mas também, bem como*.\n- **Adversativa** (oposição, quebra de expectativa): *mas, porém, contudo, todavia, entretanto, no entanto*.\n- **Alternativa** (escolha ou alternância): *ou, ou... ou, ora... ora, quer... quer, seja... seja*.\n- **Conclusiva** (conclusão): *logo, portanto, por isso, assim, então, por conseguinte*.\n- **Explicativa** (justificativa): *pois* (antes do verbo), *porque, que, porquanto*.\n\n==Dentro de um mesmo grupo, as conjunções costumam ser intercambiáveis==: trocar *mas* por *contudo* mantém o sentido; trocar *mas* por *portanto*, não.",
+   "exemplos": [
+    {
+     "f": "Não estudou nem descansou.",
+     "nota": "“Nem” = e não: **aditiva**."
+    },
+    {
+     "f": "O sistema é moderno; contudo, apresenta falhas.",
+     "nota": "Quebra de expectativa: **adversativa**."
+    },
+    {
+     "f": "Ora chove, ora faz sol.",
+     "nota": "Alternância: **alternativa**."
+    },
+    {
+     "f": "Os prazos foram cumpridos; logo, o contrato será renovado.",
+     "nota": "Conclusão: **conclusiva**."
+    },
+    {
+     "f": "Leve o guarda-chuva, que vai chover.",
+     "nota": "Justifica a ordem anterior: **explicativa**."
+    }
+   ],
+   "naProva": "A questão mais clássica de FCC, Vunesp e FGV é a **substituição de conectivo**: “a palavra *porém* poderia ser substituída, sem alteração de sentido, por...”. A resposta é sempre outra conjunção do mesmo grupo. Decore os grupos, não as listas soltas."
+  },
+  {
+   "h": "Casos especiais: o “e” adversativo e o “pois” que muda de lado",
+   "curto": "Casos especiais",
+   "conceito": "A classificação depende do **sentido**, e não só da palavra. Dois casos caem sempre.\n\n**1. O “e” com valor adversativo.** Normalmente o *e* soma. Mas, quando une ideias opostas, ele ganha valor de *mas*: “Estudou muito **e** não passou”. Aqui o *e* pode ser trocado por *mas* sem perda de sentido.\n\n**2. O “pois” anteposto ou posposto ao verbo.** ==Antes do verbo, *pois* é explicativo; depois do verbo, e geralmente entre vírgulas, é conclusivo==.\n\n- “Saia cedo, **pois** o trânsito está ruim.” → explicativo (= porque).\n- “O trânsito está ruim; saia, **pois**, mais cedo.” → conclusivo (= portanto).\n\nOutro detalhe: *porém, contudo, todavia, entretanto* e *portanto* podem se **deslocar** dentro da oração (“O plano era bom; faltou, porém, dinheiro”). Já *mas* fica sempre no início da oração.",
+   "exemplos": [
+    {
+     "f": "Ele prometeu ajudar e não apareceu.",
+     "nota": "Ideias opostas: “e” com valor **adversativo** (= mas não apareceu)."
+    },
+    {
+     "f": "O servidor está doente, pois faltou à reunião.",
+     "nota": "“Pois” antes do verbo: **explicativo**. A segunda oração justifica a afirmação da primeira."
+    },
+    {
+     "f": "Os candidatos estudaram; serão, pois, aprovados.",
+     "nota": "“Pois” depois do verbo e entre vírgulas: **conclusivo** (= portanto)."
+    },
+    {
+     "f": "O plano era bom, faltou mas dinheiro.",
+     "nota": "Errado: “mas” não pode ser deslocado. O certo seria “mas faltou dinheiro” ou “faltou, porém, dinheiro”.",
+     "ok": false
+    }
+   ],
+   "naProva": "As bancas adoram afirmar que o *e* “tem valor de adição” num trecho em que ele claramente opõe ideias. E, em questões de reescrita, deslocam o *pois* para depois do verbo para mudar o sentido de explicação para conclusão. Leia sempre a relação lógica entre as orações."
+  },
+  {
+   "h": "Pontuação nas orações coordenadas",
+   "curto": "Vírgula",
+   "conceito": "As regras de vírgula na coordenação são poucas e caem muito:\n\n- **Assindéticas**: separadas por vírgula (ou ponto e vírgula, dois-pontos).\n- **Adversativas, conclusivas e explicativas**: em regra, vêm precedidas de vírgula (“Estudou, mas não passou”).\n- **Conjunção deslocada** (porém, contudo, portanto, pois conclusivo...) no meio da oração: ==fica entre vírgulas==.\n- **Aditiva com “e”**: normalmente sem vírgula. Mas, quando as orações têm **sujeitos diferentes**, a vírgula antes do *e* é recomendada para evitar ambiguidade (“O diretor saiu, e os servidores continuaram trabalhando”). Também se usa vírgula quando o *e* se repete (polissíndeto) ou tem valor adversativo.\n\nSobre o *e* com sujeitos diferentes, as gramáticas divergem: algumas tratam a vírgula como facultativa, outras como recomendada. Em prova, as duas formas costumam ser aceitas; o erro seria afirmar que ela é **proibida**.",
+   "exemplos": [
+    {
+     "f": "O processo foi analisado, e a decisão sai amanhã.",
+     "nota": "Sujeitos diferentes (“o processo” e “a decisão”): vírgula antes do “e” recomendada.",
+     "ok": true
+    },
+    {
+     "f": "O auditor revisou as contas e assinou o parecer.",
+     "nota": "Mesmo sujeito: sem vírgula antes do “e”.",
+     "ok": true
+    },
+    {
+     "f": "A proposta era boa; a comissão, entretanto, a rejeitou.",
+     "nota": "Conjunção deslocada: fica isolada entre vírgulas."
+    },
+    {
+     "f": "Estudou muito mas, não passou.",
+     "nota": "Errado: a vírgula vem antes do “mas”, não depois.",
+     "ok": false
+    }
+   ],
+   "naProva": "Cebraspe cobra muito itens de “a supressão da vírgula prejudicaria a correção gramatical”. Com conjunção deslocada, tirar só uma das vírgulas é erro: elas vêm **em par**. Já com o *e* entre sujeitos diferentes, retirar a vírgula costuma ser considerado aceitável."
+  }
+ ],
+ "esquema": [
+  [
+   "Tipo",
+   "Conjunções principais",
+   "Exemplo"
+  ],
+  [
+   "Assindética",
+   "Nenhuma (vírgula, ; ou :)",
+   "Cheguei, vi, venci."
+  ],
+  [
+   "Aditiva",
+   "e, nem, não só... mas também",
+   "Leu e assinou."
+  ],
+  [
+   "Adversativa",
+   "mas, porém, contudo, todavia, entretanto",
+   "Tentou, mas falhou."
+  ],
+  [
+   "Alternativa",
+   "ou, ou... ou, ora... ora, quer... quer",
+   "Ora ri, ora chora."
+  ],
+  [
+   "Conclusiva",
+   "logo, portanto, por isso, pois (após o verbo)",
+   "Estudou; passará, pois."
+  ],
+  [
+   "Explicativa",
+   "pois (antes do verbo), porque, que",
+   "Corra, que o ônibus vai sair."
+  ],
+  [
+   "“E” adversativo",
+   "e = mas, com ideias opostas",
+   "Prometeu e não veio."
+  ],
+  [
+   "Conjunção deslocada",
+   "Entre vírgulas",
+   "Faltou, porém, verba."
+  ]
+ ],
+ "pegadinhas": [
+  "Classificar como aditivo o **e** que une ideias opostas (é adversativo)",
+  "Ignorar a **posição do pois**: antes do verbo explica, depois conclui",
+  "Trocar conjunções de **grupos diferentes** achando que o sentido se mantém",
+  "Deslocar o **mas** para o meio da oração (só porém, contudo, todavia... se deslocam)",
+  "Retirar apenas **uma** das vírgulas que isolam a conjunção deslocada"
+ ],
+ "pontos": [
+  "Coordenadas são sintaticamente independentes",
+  "Assindética não tem conjunção, mas tem relação de sentido",
+  "Conjunções do mesmo grupo podem ser trocadas entre si",
+  "O “e” pode ter valor adversativo",
+  "Pois antes do verbo explica; depois do verbo conclui",
+  "Conjunção deslocada fica entre vírgulas"
+ ],
+ "exemplos": [
+  {
+   "t": "Reescreva “O sistema caiu; os atendimentos foram suspensos” com uma conjunção que explicite a relação.",
+   "exp": "A segunda oração é consequência da primeira: “O sistema caiu; **por isso** os atendimentos foram suspensos” ou “O sistema caiu, **portanto** os atendimentos foram suspensos”. Usar *mas* mudaria o sentido."
+  },
+  {
+   "t": "Classifique: “Não falte à prova, porque a reposição não é permitida.”",
+   "exp": "A segunda oração **justifica** o conselho da primeira (que está no imperativo): coordenada sindética **explicativa**. A conjunção poderia ser trocada por *pois* ou *que*."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "No período “Cheguei cedo, organizei a mesa, comecei o trabalho”, as orações são:",
+   "alts": [
+    "subordinadas",
+    "coordenadas assindéticas",
+    "coordenadas sindéticas aditivas",
+    "principais"
+   ],
+   "ans": "B",
+   "exp": "Orações independentes, sem conjunção, separadas por vírgulas."
+  },
+  {
+   "q": "Em “Choveu muito: a cidade alagou”, que conjunção explicita a relação sem mudar o sentido?",
+   "alts": [
+    "mas",
+    "ou",
+    "por isso",
+    "nem"
+   ],
+   "ans": "C",
+   "exp": "A segunda oração é conclusão/consequência da primeira: “Choveu muito, por isso a cidade alagou”."
+  },
+  {
+   "q": "Qual conjunção substitui “porém” sem alteração de sentido?",
+   "alts": [
+    "portanto",
+    "todavia",
+    "pois",
+    "ou"
+   ],
+   "ans": "B",
+   "exp": "*Porém* e *todavia* são adversativas."
+  },
+  {
+   "q": "Em “Treinou o ano inteiro e perdeu a final”, o “e” tem valor:",
+   "alts": [
+    "aditivo",
+    "adversativo",
+    "conclusivo",
+    "alternativo"
+   ],
+   "ans": "B",
+   "exp": "As ideias se opõem (treinar muito x perder): equivale a “mas perdeu”."
+  },
+  {
+   "q": "Em “O prazo terminou; o pedido será, pois, indeferido”, o “pois” é:",
+   "alts": [
+    "explicativo",
+    "aditivo",
+    "conclusivo",
+    "adversativo"
+   ],
+   "ans": "C",
+   "exp": "Posposto ao verbo e entre vírgulas: equivale a *portanto*."
+  },
+  {
+   "q": "Qual frase está corretamente pontuada?",
+   "alts": [
+    "O projeto, contudo foi aprovado.",
+    "O projeto contudo, foi aprovado.",
+    "O projeto, contudo, foi aprovado.",
+    "O projeto contudo foi, aprovado."
+   ],
+   "ans": "C",
+   "exp": "Conjunção deslocada vem isolada por um par de vírgulas."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "“A equipe trabalhou durante o fim de semana, mas o sistema não ficou pronto a tempo.” Sem alteração de sentido, a conjunção “mas” poderia ser substituída por:",
+   "alts": [
+    "portanto",
+    "pois",
+    "no entanto",
+    "ou",
+    "logo"
+   ],
+   "ans": "C",
+   "exp": "“Mas” é adversativa; “no entanto” também. As demais são conclusivas (portanto, logo), explicativa (pois) e alternativa (ou)."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que o “e” tem valor adversativo.",
+   "alts": [
+    "Abriu a porta e entrou.",
+    "Estudou Português e Matemática.",
+    "Prometeu entregar ontem e até agora nada.",
+    "Leu o edital e fez a inscrição.",
+    "Chegou cedo e tomou café."
+   ],
+   "ans": "C",
+   "exp": "Prometer entregar e não entregar são ideias opostas: o “e” equivale a “mas”. Nas outras, há simples adição."
+  },
+  {
+   "tipo": "me",
+   "q": "Em “Os servidores estão satisfeitos, pois o novo horário foi aprovado”, a oração introduzida por “pois” é:",
+   "alts": [
+    "coordenada sindética conclusiva",
+    "coordenada sindética explicativa",
+    "coordenada sindética adversativa",
+    "coordenada assindética",
+    "coordenada sindética aditiva"
+   ],
+   "ans": "B",
+   "exp": "O “pois” está antes do verbo e introduz uma justificativa: oração explicativa."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a reescrita que mantém o sentido de “O orçamento é limitado; portanto, a obra será feita em etapas.”",
+   "alts": [
+    "O orçamento é limitado, mas a obra será feita em etapas.",
+    "O orçamento é limitado, ou a obra será feita em etapas.",
+    "O orçamento é limitado, porque a obra será feita em etapas.",
+    "O orçamento é limitado, nem a obra será feita em etapas.",
+    "O orçamento é limitado; a obra será, por isso, feita em etapas."
+   ],
+   "ans": "E",
+   "exp": "“Portanto” e “por isso” são conclusivas. As outras introduzem oposição, alternância, explicação invertida ou negação."
+  },
+  {
+   "tipo": "me",
+   "q": "Qual período apresenta oração coordenada sindética alternativa?",
+   "alts": [
+    "Quer chova, quer faça sol, a obra continua.",
+    "Ou você entrega o relatório hoje, ou perde o prazo.",
+    "Ele não só estudou, mas também ensinou.",
+    "Saiu cedo, logo chegou a tempo.",
+    "Fique calmo, que tudo dará certo."
+   ],
+   "ans": "B",
+   "exp": "“Ou... ou” liga duas orações independentes indicando alternativa. Em A, as orações com “quer... quer” dependem da principal “a obra continua”; C é aditiva; D, conclusiva; E, explicativa."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a frase corretamente pontuada.",
+   "alts": [
+    "O diretor aprovou a proposta mas, a comissão a vetou.",
+    "O diretor, aprovou a proposta, e a comissão a vetou.",
+    "O diretor aprovou a proposta; a comissão, no entanto, a vetou.",
+    "O diretor aprovou a proposta; a comissão no entanto, a vetou.",
+    "O diretor aprovou, a proposta mas a comissão a vetou."
+   ],
+   "ans": "C",
+   "exp": "Conjunção deslocada (“no entanto”) entre um par de vírgulas. Em A, a vírgula está depois do “mas”; em B, separa sujeito e verbo; em D, falta uma vírgula do par; em E, separa verbo e objeto."
+  },
+  {
+   "tipo": "ce",
+   "q": "No período “O candidato estava nervoso; esqueceu, pois, parte do conteúdo”, o vocábulo “pois” poderia ser substituído por “portanto”, sem alteração do sentido.",
+   "ans": "C",
+   "exp": "O “pois” está posposto ao verbo e entre vírgulas: tem valor conclusivo, equivalente a “portanto”."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em “Os servidores pediram reajuste e o governo negou”, a inserção de vírgula antes do “e” configuraria erro gramatical.",
+   "ans": "E",
+   "exp": "As orações têm sujeitos diferentes e o “e” tem nuance adversativa: a vírgula antes do “e” é admitida (e recomendada)."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Coordenação ou subordinação?",
+   "b": "Coordenação: orações independentes. Subordinação: uma oração exerce função na outra."
+  },
+  {
+   "f": "Quais são os cinco tipos de sindéticas?",
+   "b": "Aditiva, adversativa, alternativa, conclusiva e explicativa."
+  },
+  {
+   "f": "Quando o “e” é adversativo?",
+   "b": "Quando une ideias opostas e pode ser trocado por “mas”."
+  },
+  {
+   "f": "“Pois” explicativo ou conclusivo?",
+   "b": "Antes do verbo: explicativo. Depois do verbo (entre vírgulas): conclusivo."
+  },
+  {
+   "f": "Vírgula antes do “e”?",
+   "b": "Em geral não; recomendada com sujeitos diferentes, polissíndeto ou valor adversativo."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Estratégia Militares – Período composto: relações de coordenação",
+   "url": "https://militares.estrategia.com/portal/materias-e-dicas/portugues/periodo-composto-entenda-as-relacoes-de-coordenacao/"
+  },
+  {
+   "titulo": "Estratégia Vestibulares – Relações de coordenação: tipos e aplicações",
+   "url": "https://vestibulares.estrategia.com/portal/materias/portugues/relacoes-coordenacao-tipos-aplicacoes/"
+  },
+  {
+   "titulo": "Concursos no Brasil – Orações coordenadas",
+   "url": "https://concursosnobrasil.com/escola/oracoes-coordenadas/"
+  },
+  {
+   "titulo": "Toda Matéria – Período composto por coordenação",
+   "url": "https://www.todamateria.com.br/periodo-composto-por-coordenacao/"
+  },
+  {
+   "titulo": "InfoEscola – Conjunções coordenativas",
+   "url": "https://www.infoescola.com/portugues/conjuncao-coordenativa/"
+  }
+ ],
+ "videos": []
+}

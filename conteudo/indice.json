@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "aulas": [
   "lingua-portu-concordancia-verbal",
   "matematica-f-juros-simples",
@@ -38,6 +38,11 @@
   "matematica-equacoes-de-2-grau",
   "raciocinio-l-verdades-e-mentiras",
   "informatica-seguranca-da-informacao",
-  "lingua-portu-vozes-verbais"
+  "lingua-portu-vozes-verbais",
+  "lingua-portu-termos-da-oracao",
+  "matematica-sistemas-lineares",
+  "raciocinio-l-principio-fundamental-da-contagem",
+  "informatica-malwares-e-golpes",
+  "lingua-portu-periodo-composto-por-coordenacao"
  ]
 }

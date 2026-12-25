@@ -1,0 +1,422 @@
+{
+ "nome": "Princípio fundamental da contagem",
+ "materia": "raciocinio-logico",
+ "nivel": "medio",
+ "id": "raciocinio-l-principio-fundamental-da-contagem",
+ "atualizado": "2026-12-25",
+ "autor": "Claude",
+ "objetivos": [
+  "Decidir quando multiplicar e quando somar possibilidades",
+  "Montar o problema em casas, começando pela restrição",
+  "Usar a contagem pelo complementar em problemas de “pelo menos um”"
+ ],
+ "preTeste": {
+  "q": "Uma pessoa tem 3 camisas e 5 bermudas. De quantas maneiras diferentes ela pode se vestir usando uma camisa e uma bermuda?",
+  "alts": [
+   "8",
+   "15",
+   "10",
+   "25",
+   "3"
+  ],
+  "ans": "B",
+  "exp": "São duas escolhas em sequência (camisa E bermuda): 3 · 5 = 15."
+ },
+ "abertura": "O princípio fundamental da contagem (PFC) é a porta de entrada da análise combinatória e da probabilidade. Quase toda questão de “de quantas maneiras...” se resolve com ele, mesmo as que parecem pedir fórmula de arranjo ou permutação. Por isso, quem domina o PFC acerta questões de combinatória **sem decorar fórmulas**.\n\nNesta aula você vai aprender quando multiplicar e quando somar, o método das casas (ou “tracinhos”), como lidar com restrições como o zero na frente e os números pares, e o truque do complementar para problemas de “pelo menos um”.",
+ "topicos": [
+  {
+   "h": "Princípio multiplicativo: etapas em sequência",
+   "curto": "Multiplicação",
+   "conceito": "Se uma tarefa é feita em **etapas sucessivas e independentes**, e a primeira pode ser feita de *m* maneiras e a segunda de *n* maneiras, então a tarefa inteira pode ser feita de ==m · n maneiras==.\n\nPor que multiplicar? Porque **cada** escolha da primeira etapa se combina com **todas** as escolhas da segunda. Com 3 camisas e 4 calças, cada camisa forma 4 conjuntos: 3 vezes 4.\n\nA pista no enunciado costuma ser a ideia de **“e”**: escolher a camisa *e* a calça, o primeiro dígito *e* o segundo.",
+   "exemplos": [
+    {
+     "f": "Restaurante com 2 entradas, 3 pratos principais e 2 sobremesas. Quantos menus completos?",
+     "nota": "2 · 3 · 2 = **12** menus."
+    },
+    {
+     "f": "Senha de 4 dígitos (0 a 9), podendo repetir.",
+     "nota": "Cada posição tem 10 opções: 10 · 10 · 10 · 10 = **10.000** senhas."
+    },
+    {
+     "f": "Placa no padrão Mercosul: letra, letra, letra, número, letra, número, número.",
+     "nota": "26 · 26 · 26 · 10 · 26 · 10 · 10 = 26⁴ · 10³ = **456.976.000** placas."
+    },
+    {
+     "f": "Com 3 camisas e 4 calças, há 3 + 4 = 7 conjuntos.",
+     "nota": "Errado: são escolhas em sequência (camisa e calça). O certo é 3 · 4 = 12.",
+     "ok": false
+    }
+   ],
+   "naProva": "O erro mais cobrado é **somar quando deveria multiplicar**. As bancas sempre colocam a soma entre as alternativas. Pergunte-se: “uma escolha completa exige passar por todas as etapas?”. Se sim, multiplique."
+  },
+  {
+   "h": "Princípio aditivo: caminhos alternativos",
+   "curto": "Adição",
+   "conceito": "Se a tarefa pode ser feita **de um jeito ou de outro**, e esses jeitos não têm nada em comum, você **soma** as possibilidades.\n\nA pista é a ideia de **“ou”**: viajar de ônibus *ou* de avião; escolher um livro de romance *ou* um de aventura. Uma escolha completa usa **só um** dos caminhos.\n\nCuidado: as palavras “e” e “ou” ajudam, mas não decidem sozinhas. O que importa é entender se a escolha passa por **todas** as etapas (multiplica) ou por **uma** das opções (soma). E, se os casos se sobrepõem, ==desconte o que foi contado duas vezes==.",
+   "exemplos": [
+    {
+     "f": "De uma cidade a outra há 5 linhas de ônibus ou 3 voos diários. Quantas formas de viajar?",
+     "nota": "Ou um, ou outro: 5 + 3 = **8**."
+    },
+    {
+     "f": "De A a B: 3 ônibus ou 2 trens. De B a C: 4 metrôs. Quantos trajetos de A a C passando por B?",
+     "nota": "Primeiro trecho: 3 + 2 = 5 opções. Depois, 4. Total: 5 · 4 = **20**. Soma e multiplicação juntas."
+    },
+    {
+     "f": "Números de dois algarismos que começam com 4 ou terminam com 7.",
+     "nota": "Começam com 4: 10 (40 a 49). Terminam com 7: 9 (17, 27, ..., 97). O 47 foi contado duas vezes: 10 + 9 − 1 = **18**."
+    }
+   ],
+   "naProva": "FCC e Vunesp gostam de misturar os dois princípios num mesmo problema, como caminhos com trechos alternativos. Monte por etapas: some dentro de cada etapa, multiplique entre as etapas."
+  },
+  {
+   "h": "Método das casas e restrições",
+   "curto": "Restrições",
+   "conceito": "Desenhe uma **casa** (ou tracinho) para cada posição a ser preenchida e escreva nela quantas opções existem. Depois, multiplique.\n\nA regra de ouro: ==comece sempre pela casa que tem restrição==. Se você preencher as casas livres primeiro, pode “gastar” justamente as opções de que a casa restrita precisava, e a conta sai errada.\n\nA restrição mais comum é o **zero na frente**: um número de três algarismos não pode começar com zero (012 é, na prática, um número de dois algarismos). Outra é **“algarismos distintos”**: a cada casa preenchida, sobra uma opção a menos.",
+   "exemplos": [
+    {
+     "f": "Números de 3 algarismos distintos com os dígitos 0, 1, 2, 3, 4 e 5.",
+     "nota": "Centena: 5 (não pode o 0). Dezena: 5 (agora o 0 pode, mas não repete a centena). Unidade: 4. Total: 5 · 5 · 4 = **100**."
+    },
+    {
+     "f": "Números de 3 algarismos distintos usando 0 a 9.",
+     "nota": "Centena: 9 (sem o 0). Dezena: 9. Unidade: 8. Total: **648**."
+    },
+    {
+     "f": "Com 0 a 5, distintos: 6 · 5 · 4 = 120 números de 3 algarismos.",
+     "nota": "Errado: esse cálculo inclui números começando com 0. O certo é 100.",
+     "ok": false
+    }
+   ],
+   "naProva": "Quando o enunciado diz “números” de *n* algarismos e o zero está entre os dígitos disponíveis, a banca **quer** que você lembre da restrição. Sempre há uma alternativa com o cálculo que ignora o zero."
+  },
+  {
+   "h": "Quando a restrição se divide em casos: números pares",
+   "curto": "Casos",
+   "conceito": "Às vezes duas restrições brigam pela mesma casa. O exemplo clássico é contar **números pares com algarismos distintos** quando o zero está disponível: a unidade precisa ser par, e a centena não pode ser zero.\n\nO problema é que, se a unidade for 0, a centena tem uma opção a mais do que se a unidade for 2, 4, 6 ou 8. Não dá para fazer uma conta só.\n\nA saída é ==separar em casos, contar cada um e somar== (é o princípio aditivo de novo). Separe pelo valor que muda a conta das outras casas: aqui, “termina em 0” e “termina em outro par”.",
+   "exemplos": [
+    {
+     "f": "Pares de 3 algarismos distintos com 0 a 9 — caso 1: termina em 0.",
+     "nota": "Unidade: 1 (o zero). Centena: 9. Dezena: 8. Total: **72**."
+    },
+    {
+     "f": "Caso 2: termina em 2, 4, 6 ou 8.",
+     "nota": "Unidade: 4. Centena: 8 (nem o 0 nem o algarismo usado na unidade). Dezena: 8. Total: 4 · 8 · 8 = **256**."
+    },
+    {
+     "f": "Total de pares de 3 algarismos distintos.",
+     "nota": "72 + 256 = **328**."
+    },
+    {
+     "f": "Pares de 3 algarismos distintos com 1, 2, 3, 4 e 5 (sem zero).",
+     "nota": "Sem zero não há conflito: unidade 2 opções (2 ou 4), depois 4 e 3. Total: 2 · 4 · 3 = **24**."
+    }
+   ],
+   "naProva": "Se o conjunto de dígitos tem zero e a questão pede pares (ou múltiplos de 5), desconfie: provavelmente precisa dividir em casos. Sem zero, uma conta só resolve."
+  },
+  {
+   "h": "Contagem pelo complementar: “pelo menos um”",
+   "curto": "Complementar",
+   "conceito": "Contar diretamente “pelo menos um” costuma dar trabalho: são muitos casos (exatamente um, exatamente dois...). O caminho esperto é contar **o contrário**.\n\n==Pelo menos um = total − nenhum==. O “nenhum” costuma ser uma conta só.\n\nO mesmo raciocínio vale para “com algum algarismo repetido”: o contrário é “todos distintos”, que se conta fácil pelo método das casas.",
+   "exemplos": [
+    {
+     "f": "Lançando uma moeda 3 vezes, quantas sequências têm pelo menos uma coroa?",
+     "nota": "Total: 2³ = 8. Nenhuma coroa: só “cara, cara, cara” (1). Resposta: 8 − 1 = **7**."
+    },
+    {
+     "f": "Senhas de 4 dígitos com pelo menos um dígito repetido.",
+     "nota": "Total: 10⁴ = 10.000. Todos distintos: 10 · 9 · 8 · 7 = 5.040. Resposta: 10.000 − 5.040 = **4.960**."
+    }
+   ],
+   "naProva": "Cebraspe e FGV usam muito “pelo menos”, “no mínimo um” e “ao menos um”. Ao ver essas expressões, pense primeiro no complementar. O mesmo truque reaparece em probabilidade."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "O que fazer",
+   "Exemplo"
+  ],
+  [
+   "Etapas em sequência (“e”)",
+   "Multiplicar",
+   "3 camisas e 4 calças: 12"
+  ],
+  [
+   "Caminhos alternativos (“ou”)",
+   "Somar",
+   "5 ônibus ou 3 voos: 8"
+  ],
+  [
+   "Casos com sobreposição",
+   "Somar e descontar o comum",
+   "10 + 9 − 1 = 18"
+  ],
+  [
+   "Há restrição numa posição",
+   "Começar por ela",
+   "Centena sem o 0"
+  ],
+  [
+   "Algarismos distintos",
+   "Uma opção a menos a cada casa",
+   "9 · 9 · 8 = 648"
+  ],
+  [
+   "Restrições em conflito",
+   "Dividir em casos e somar",
+   "Pares: 72 + 256"
+  ],
+  [
+   "“Pelo menos um”",
+   "Total − nenhum",
+   "8 − 1 = 7"
+  ]
+ ],
+ "pegadinhas": [
+  "**Somar** quando as escolhas são em sequência (deveria multiplicar)",
+  "Esquecer que o **zero não pode abrir** um número",
+  "Preencher primeiro as casas livres e deixar a **restrita** por último",
+  "Fazer uma conta só para **números pares** quando o zero está disponível",
+  "Contar “pelo menos um” caso a caso e se perder: use o **complementar**"
+ ],
+ "pontos": [
+  "Etapas em sequência: multiplique",
+  "Caminhos alternativos sem sobreposição: some",
+  "Comece pela casa com restrição",
+  "Zero não pode ser o primeiro algarismo",
+  "Restrições em conflito: separe em casos e some",
+  "Pelo menos um = total − nenhum"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Uma lanchonete oferece 4 sanduíches, 3 bebidas e 2 sobremesas. Quantos combos com um item de cada tipo são possíveis?",
+   "exp": "Três etapas em sequência: 4 · 3 · 2 = **24** combos."
+  },
+  {
+   "t": "(Fácil) Uma prova tem 6 questões de certo ou errado. De quantas maneiras é possível preenchê-la, respondendo todas?",
+   "exp": "Cada questão tem 2 opções: 2 · 2 · 2 · 2 · 2 · 2 = 2⁶ = **64** gabaritos possíveis."
+  },
+  {
+   "t": "(Médio) Quantos números de 4 algarismos distintos podem ser formados com 1, 2, 3, 4, 5 e 6?",
+   "exp": "Não há zero, então não há restrição na primeira casa.\n\n6 · 5 · 4 · 3 = **360** números."
+  },
+  {
+   "t": "(Médio) Quantos números ímpares de 3 algarismos distintos podem ser formados com 1, 2, 3, 4, 5, 6 e 7?",
+   "exp": "Comece pela restrição: a unidade deve ser ímpar (1, 3, 5 ou 7) → 4 opções.\n\nCentena: sobram 6 dígitos → 6. Dezena: 5.\n\nTotal: 4 · 6 · 5 = **120**."
+  },
+  {
+   "t": "(Banca) De um grupo de 8 servidores, entre eles Ana, serão escolhidos um coordenador e um vice. Ana não aceita ser coordenadora, mas pode ser vice. Quantas escolhas são possíveis?",
+   "exp": "Comece pela restrição: coordenador → 7 opções (todos menos Ana).\n\nVice: qualquer um dos 7 que sobraram (incluindo Ana) → 7.\n\nTotal: 7 · 7 = **49**. (Conferindo pelo complementar: 8 · 7 = 56 no total, menos 7 em que Ana é coordenadora = 49.)"
+  },
+  {
+   "t": "(Banca) Quantos números de 100 a 999 têm pelo menos um algarismo repetido?",
+   "exp": "Total de números de 3 algarismos: 999 − 100 + 1 = 900.\n\nCom todos os algarismos distintos: 9 · 9 · 8 = 648.\n\nPelo complementar: 900 − 648 = **252**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Há 5 modelos de celular e 3 planos. Quantas combinações de um modelo com um plano?",
+   "alts": [
+    "8",
+    "15",
+    "53",
+    "125"
+   ],
+   "ans": "B",
+   "exp": "Escolhas em sequência: 5 · 3 = 15."
+  },
+  {
+   "q": "Um aluno pode fazer 4 cursos de manhã ou 3 cursos à tarde, escolhendo só um curso. Quantas opções ele tem?",
+   "alts": [
+    "7",
+    "12",
+    "1",
+    "43"
+   ],
+   "ans": "A",
+   "exp": "Ou de manhã, ou à tarde, sem sobreposição: 4 + 3 = 7."
+  },
+  {
+   "q": "Ao contar números de 3 algarismos distintos com 0 a 9, por qual casa se deve começar?",
+   "alts": [
+    "Pela unidade",
+    "Pela dezena",
+    "Pela centena",
+    "Tanto faz"
+   ],
+   "ans": "C",
+   "exp": "A centena tem restrição (não pode ser 0): comece por ela."
+  },
+  {
+   "q": "Quantos números de 2 algarismos distintos podem ser formados com 0, 1, 2 e 3?",
+   "alts": [
+    "16",
+    "12",
+    "9",
+    "6"
+   ],
+   "ans": "C",
+   "exp": "Dezena: 3 (sem o 0). Unidade: 3 (qualquer um, menos o usado). 3 · 3 = 9."
+  },
+  {
+   "q": "Quantos números pares de 2 algarismos distintos podem ser formados com 0, 1, 2 e 3?",
+   "alts": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "ans": "C",
+   "exp": "Termina em 0: dezena 3 opções → 3. Termina em 2: dezena 2 opções (1 ou 3) → 2. Total: 3 + 2 = 5 (10, 20, 30, 12, 32)."
+  },
+  {
+   "q": "Quantas sequências de 2 lançamentos de um dado têm pelo menos um 6?",
+   "alts": [
+    "6",
+    "11",
+    "12",
+    "36"
+   ],
+   "ans": "B",
+   "exp": "Total: 36. Nenhum 6: 5 · 5 = 25. Pelo menos um 6: 36 − 25 = 11."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um sistema exige senhas formadas por 2 letras distintas (de 26) seguidas de 3 algarismos distintos. A quantidade de senhas possíveis é:",
+   "alts": [
+    "468.000",
+    "676.000",
+    "67.600",
+    "260.000",
+    "6.760.000"
+   ],
+   "ans": "A",
+   "exp": "Letras: 26 · 25. Algarismos: 10 · 9 · 8. Total: 650 · 720 = 468.000. A alternativa 676.000 permitiria repetição."
+  },
+  {
+   "tipo": "me",
+   "q": "Da cidade A à cidade B há 3 estradas, e de B à cidade C há 4 estradas. Também existem 2 linhas aéreas diretas de A para C. De quantas maneiras é possível ir de A até C?",
+   "alts": [
+    "9",
+    "12",
+    "14",
+    "24",
+    "26"
+   ],
+   "ans": "C",
+   "exp": "Por terra, passando por B: 3 · 4 = 12. Ou pelo ar: 2. Total: 12 + 2 = 14."
+  },
+  {
+   "tipo": "me",
+   "q": "Quantos números pares de três algarismos distintos podem ser formados com os dígitos 0, 1, 2, 3 e 4?",
+   "alts": [
+    "36",
+    "30",
+    "27",
+    "24",
+    "48"
+   ],
+   "ans": "B",
+   "exp": "Termina em 0: centena 4 opções, dezena 3 → 12. Termina em 2 ou 4: unidade 2, centena 3 (nem 0 nem a unidade), dezena 3 → 18. Total: 12 + 18 = 30."
+  },
+  {
+   "tipo": "me",
+   "q": "Cinco servidores, entre eles João, vão formar uma fila para atendimento. Se João deve ocupar o primeiro lugar, o número de filas possíveis é:",
+   "alts": [
+    "120",
+    "60",
+    "20",
+    "24",
+    "5"
+   ],
+   "ans": "D",
+   "exp": "A primeira casa é fixa (João, 1 opção). As outras 4 pessoas se distribuem: 4 · 3 · 2 · 1 = 24."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma moeda é lançada 4 vezes. O número de sequências de resultados com pelo menos uma cara é:",
+   "alts": [
+    "4",
+    "8",
+    "12",
+    "16",
+    "15"
+   ],
+   "ans": "E",
+   "exp": "Total: 2⁴ = 16. Nenhuma cara: 1 sequência. Pelo complementar: 16 − 1 = 15."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma bandeira tem 3 listras horizontais, que serão pintadas com 5 cores disponíveis. Cores podem se repetir, desde que listras vizinhas tenham cores diferentes. O número de bandeiras possíveis é:",
+   "alts": [
+    "125",
+    "100",
+    "60",
+    "80",
+    "20"
+   ],
+   "ans": "D",
+   "exp": "1ª listra: 5. 2ª: 4 (diferente da 1ª). 3ª: 4 (diferente só da 2ª; pode repetir a 1ª). Total: 5 · 4 · 4 = 80."
+  },
+  {
+   "tipo": "ce",
+   "q": "Com 4 camisas e 3 calças diferentes, é possível montar 7 conjuntos distintos de uma camisa e uma calça.",
+   "ans": "E",
+   "exp": "As escolhas são em sequência: 4 · 3 = 12 conjuntos. Somar seria o erro."
+  },
+  {
+   "tipo": "ce",
+   "q": "Com os dígitos 0, 1, 2 e 3, é possível formar exatamente 18 números de três algarismos distintos.",
+   "ans": "C",
+   "exp": "Centena: 3 (sem o 0). Dezena: 3. Unidade: 2. Total: 3 · 3 · 2 = 18."
+  }
+ ],
+ "cartoes": [
+  {
+   "f": "Quando multiplicar as possibilidades?",
+   "b": "Quando a escolha completa passa por todas as etapas, em sequência."
+  },
+  {
+   "f": "Quando somar?",
+   "b": "Quando a escolha usa um caminho ou outro, sem sobreposição."
+  },
+  {
+   "f": "Por qual casa começar?",
+   "b": "Pela que tem restrição (ex.: a primeira, que não aceita zero)."
+  },
+  {
+   "f": "Pares com algarismos distintos e zero disponível?",
+   "b": "Divida em “termina em 0” e “termina em outro par”, e some."
+  },
+  {
+   "f": "Como contar “pelo menos um”?",
+   "b": "Total menos o caso em que não há nenhum."
+  }
+ ],
+ "fontes": [
+  {
+   "titulo": "Estratégia Vestibulares – Princípio fundamental da contagem",
+   "url": "https://vestibulares.estrategia.com/portal/materias/matematica/principio-fundamental-da-contagem/"
+  },
+  {
+   "titulo": "Estratégia Militares – Análise combinatória: o que é e como usar",
+   "url": "https://militares.estrategia.com/portal/materias-e-dicas/matematica/analise-combinatoria-aprenda-o-que-e-e-como-usar/"
+  },
+  {
+   "titulo": "Gran Faculdade – Análise combinatória e probabilidade",
+   "url": "https://faculdade.grancursosonline.com.br/blog/analise-combinatoria-e-probabilidade/"
+  },
+  {
+   "titulo": "Toda Matéria – Princípio fundamental da contagem",
+   "url": "https://www.todamateria.com.br/principio-fundamental-da-contagem/"
+  },
+  {
+   "titulo": "Só Matemática – Princípio aditivo da contagem",
+   "url": "https://www.somatematica.com.br/fundam/contagem3.php"
+  }
+ ],
+ "videos": []
+}
