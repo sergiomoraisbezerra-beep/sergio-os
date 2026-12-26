@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "aulas": [
   "lingua-portu-concordancia-verbal",
   "matematica-f-juros-simples",
@@ -43,6 +43,11 @@
   "matematica-sistemas-lineares",
   "raciocinio-l-principio-fundamental-da-contagem",
   "informatica-malwares-e-golpes",
-  "lingua-portu-periodo-composto-por-coordenacao"
+  "lingua-portu-periodo-composto-por-coordenacao",
+  "lingua-portu-periodo-composto-por-subordinacao",
+  "matematica-funcoes-do-1-e-2-grau",
+  "raciocinio-l-arranjos-e-combinacoes",
+  "informatica-backup-e-nuvem",
+  "lingua-portu-concordancia-nominal"
  ]
 }

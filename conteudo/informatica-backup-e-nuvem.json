@@ -1,0 +1,348 @@
+{
+ "nome": "Backup e nuvem",
+ "materia": "informatica",
+ "nivel": "medio",
+ "id": "informatica-backup-e-nuvem",
+ "atualizado": "2026-12-26",
+ "autor": "Claude",
+ "objetivos": [
+  "Diferenciar backup completo, incremental e diferencial",
+  "Saber o que é preciso para restaurar cada tipo de backup",
+  "Reconhecer os modelos de serviço e de implantação da nuvem"
+ ],
+ "abertura": "Backup e computação em nuvem viraram figurinha carimbada nas provas de Informática, de prefeituras a tribunais. As questões costumam ser curtas, mas exigem precisão: a banca troca uma palavra na definição de backup diferencial ou dá um exemplo de serviço e pergunta se é IaaS, PaaS ou SaaS. Quem sabe o **porquê** de cada tipo não se perde.\n\nNesta aula vamos ver por que fazer backup e onde guardá-lo, os tipos de backup e como cada um trata os arquivos, o que é preciso para restaurar, e a parte de nuvem: modelos de serviço, modelos de implantação e a diferença entre **sincronizar** e **fazer backup**.",
+ "topicos": [
+  {
+   "h": "Por que e onde fazer backup",
+   "curto": "Conceito",
+   "conceito": "Backup é uma **cópia de segurança** dos dados, guardada para que possam ser recuperados se o original for perdido: falha de disco, exclusão por engano, roubo do equipamento ou ataque de *ransomware*. Ele protege principalmente a **disponibilidade** da informação.\n\nO lugar onde a cópia fica faz diferença. Uma cópia **local** (HD externo na mesma sala) é rápida de restaurar, mas não resiste a incêndio ou alagamento. Uma cópia **remota** (outro prédio, nuvem) sobrevive a esses desastres, mas a restauração é mais lenta e depende da rede.\n\nPor isso existe a ==regra 3-2-1==: ter pelo menos **3 cópias** dos dados (o original e mais duas), em **2 tipos diferentes** de mídia, com **1 cópia fora** do local principal.",
+   "exemplos": [
+    {
+     "f": "Um escritório guarda o backup num HD externo ligado ao mesmo computador.",
+     "nota": "Melhor que nada, mas um ransomware ou um incêndio pode atingir o original e a cópia ao mesmo tempo."
+    },
+    {
+     "f": "Original no servidor, cópia em fita no cofre do prédio e outra cópia em nuvem.",
+     "nota": "Três cópias, duas mídias diferentes, uma fora do local: atende à regra 3-2-1.",
+     "ok": true
+    },
+    {
+     "f": "Backup feito, missão cumprida: não é preciso testar a restauração.",
+     "nota": "Errado: backup que nunca foi testado pode estar corrompido ou incompleto. Testar a restauração faz parte do processo.",
+     "ok": false
+    }
+   ],
+   "naProva": "Cebraspe gosta de afirmar que manter o backup no mesmo equipamento ou local do original já garante a segurança. Não garante: o risco que atinge um atinge o outro. Lembre também que backups devem ser protegidos (por exemplo, com **criptografia**), porque contêm os mesmos dados sensíveis do original."
+  },
+  {
+   "h": "Completo, incremental e diferencial",
+   "curto": "Tipos",
+   "conceito": "Os três tipos principais diferem no **que** copiam:\n\n- **Completo** (ou normal, ou *full*): copia **todos** os arquivos selecionados, alterados ou não.\n- **Incremental**: copia só o que mudou ==desde o último backup de qualquer tipo== (completo ou incremental).\n- **Diferencial**: copia tudo o que mudou ==desde o último backup completo==.\n\nPara saber o que mudou, o sistema usa uma marcação nos arquivos, o **atributo de arquivamento**: ele é ligado quando o arquivo é criado ou alterado. O completo e o incremental **desligam** esse atributo depois de copiar (marcam o arquivo como “já copiado”). O diferencial **não desliga**, e é por isso que ele continua copiando os mesmos arquivos até o próximo completo.\n\nResultado prático: o incremental é pequeno e rápido todo dia; o diferencial vai **crescendo** ao longo da semana.",
+   "exemplos": [
+    {
+     "f": "Completo no domingo. Na segunda muda o arquivo A; na terça, o B. Incremental todo dia.",
+     "nota": "Segunda copia A. Terça copia só B (A já foi copiado e desmarcado)."
+    },
+    {
+     "f": "Mesmo cenário, mas com diferencial todo dia.",
+     "nota": "Segunda copia A. Terça copia A e B, porque tudo é medido a partir do completo de domingo."
+    },
+    {
+     "f": "O backup diferencial copia os arquivos alterados desde o último backup, de qualquer tipo.",
+     "nota": "Errado: essa é a definição do incremental. O diferencial toma como referência o último completo.",
+     "ok": false
+    }
+   ],
+   "naProva": "É aqui que as bancas mais trocam as definições. Grave a referência de cada um: incremental → **último backup**; diferencial → **último completo**. Quando a questão falar em atributo ou marcação, lembre: o diferencial é o único dos três que **não** desmarca os arquivos."
+  },
+  {
+   "h": "Restauração e os tipos cópia e diário",
+   "curto": "Restauração",
+   "conceito": "A escolha entre incremental e diferencial é uma troca: **quem economiza na hora de copiar paga na hora de restaurar**.\n\n- Com **incrementais**, é preciso o ==último completo e todos os incrementais feitos depois dele==, na ordem. Se um da sequência estiver danificado, a cadeia se quebra.\n- Com **diferenciais**, basta o ==último completo e o último diferencial==. A restauração é mais simples e mais rápida.\n\nAlgumas bancas (especialmente as que seguem a nomenclatura do Windows) cobram mais dois tipos:\n\n- **Cópia**: copia todos os arquivos selecionados, como o completo, mas **não desmarca** nada. Serve para uma cópia avulsa sem bagunçar a rotina.\n- **Diário**: copia os arquivos modificados **naquele dia**, também sem desmarcar.",
+   "exemplos": [
+    {
+     "f": "Completo no domingo, incrementais de segunda a quinta. O disco falha na sexta de manhã.",
+     "nota": "Restaurar: completo de domingo + incrementais de segunda, terça, quarta e quinta (5 conjuntos)."
+    },
+    {
+     "f": "Completo no domingo, diferenciais de segunda a quinta. Falha na sexta.",
+     "nota": "Restaurar: completo de domingo + diferencial de quinta (2 conjuntos)."
+    },
+    {
+     "f": "Para uma cópia extra antes de uma migração, sem afetar a rotina de incrementais, usa-se o backup de cópia.",
+     "nota": "Correto: como ele não desmarca os arquivos, o próximo incremental continua funcionando normalmente.",
+     "ok": true
+    }
+   ],
+   "naProva": "Questões de restauração dão um calendário e perguntam quais mídias são necessárias. Monte a linha do tempo no rascunho. E atenção à troca: o incremental é **mais rápido para fazer**; o diferencial é **mais rápido para restaurar**."
+  },
+  {
+   "h": "Computação em nuvem: IaaS, PaaS e SaaS",
+   "curto": "Serviços",
+   "conceito": "Computação em nuvem é o uso de recursos de computação (armazenamento, servidores, programas) **pela internet, sob demanda**, pagando pelo que se usa. As características que as bancas citam vêm da definição do NIST: autoatendimento sob demanda, amplo acesso pela rede, recursos compartilhados (*pooling*), **elasticidade** rápida e serviço medido.\n\nOs modelos de serviço dizem ==quanto o provedor entrega pronto==:\n\n- **IaaS** (infraestrutura): o provedor entrega máquinas virtuais, armazenamento e rede. O cliente instala e gerencia o resto. Exemplos: AWS, Azure e Google Cloud na oferta de servidores virtuais.\n- **PaaS** (plataforma): além da infraestrutura, vêm o sistema, o banco de dados e as ferramentas para **desenvolver** e hospedar aplicações. Exemplos: Heroku, Google App Engine.\n- **SaaS** (software): o aplicativo pronto, usado pelo navegador. Exemplos: Gmail, Google Workspace, Microsoft 365, Salesforce.",
+   "exemplos": [
+    {
+     "f": "Um órgão aluga servidores virtuais e espaço em disco para guardar seus backups.",
+     "nota": "Recurso de infraestrutura: **IaaS**."
+    },
+    {
+     "f": "Uma equipe de TI usa um ambiente pronto para desenvolver e testar um sistema, sem configurar servidores.",
+     "nota": "Ambiente de desenvolvimento: **PaaS**."
+    },
+    {
+     "f": "Servidores editam textos e planilhas pelo navegador no Microsoft 365.",
+     "nota": "Aplicativo pronto para o usuário final: **SaaS**."
+    }
+   ],
+   "naProva": "Uma forma de memorizar: na IaaS você ganha o “terreno”, na PaaS a “casa vazia” para construir, na SaaS a “casa mobiliada”. Ambiente de **desenvolvimento e testes** é PaaS; **armazenamento e máquinas virtuais**, IaaS; **programa pronto acessado pela web**, SaaS."
+  },
+  {
+   "h": "Modelos de implantação e sincronização",
+   "curto": "Implantação",
+   "conceito": "Os modelos de implantação dizem **quem usa** a nuvem:\n\n- **Pública**: oferecida a qualquer cliente por um provedor (Google, Microsoft, Amazon).\n- **Privada**: exclusiva de **uma** organização. Pode ficar dentro do próprio órgão ou ser hospedada por terceiros.\n- **Comunitária**: compartilhada por **várias organizações com interesses comuns** (por exemplo, órgãos de um mesmo setor).\n- **Híbrida**: combinação de duas ou mais das anteriores, integradas.\n\nNo dia a dia, OneDrive, Google Drive e Dropbox fazem **armazenamento e sincronização**. Cuidado: ==sincronizar não é o mesmo que fazer backup==. A sincronização espelha as mudanças, inclusive as ruins: se você apaga ou corrompe o arquivo no computador, a alteração vai para a nuvem também. O que salva, às vezes, é a lixeira ou o histórico de versões, que têm prazo.",
+   "exemplos": [
+    {
+     "f": "Vários tribunais compartilham uma mesma infraestrutura de nuvem, montada para atender às necessidades comuns deles.",
+     "nota": "Várias organizações com interesses em comum: nuvem **comunitária**."
+    },
+    {
+     "f": "Uma empresa mantém dados sigilosos em nuvem própria e usa um provedor público nos picos de acesso.",
+     "nota": "Combinação de privada com pública: **híbrida**."
+    },
+    {
+     "f": "Como meus arquivos sincronizam com o OneDrive, não preciso de backup.",
+     "nota": "Errado: uma exclusão ou um ransomware no computador se propaga para a cópia sincronizada.",
+     "ok": false
+    }
+   ],
+   "naProva": "Já caiu (Cebraspe) a afirmação de que a nuvem **híbrida** é a formada por organizações com interesses comuns. Está errada: essa é a **comunitária**. Outra armadilha: dizer que nuvem privada precisa ficar fisicamente dentro do órgão. Ela pode ser hospedada externamente, desde que seja exclusiva de uma organização."
+  }
+ ],
+ "esquema": [
+  ["Tipo", "O que copia / o que é", "Detalhe que cai"],
+  ["Completo", "Todos os arquivos selecionados", "Desmarca os arquivos"],
+  ["Incremental", "Alterados desde o último backup", "Restaura: completo + todos os incrementais"],
+  ["Diferencial", "Alterados desde o último completo", "Não desmarca; restaura: completo + último diferencial"],
+  ["Cópia", "Todos os selecionados", "Não desmarca; não afeta a rotina"],
+  ["Diário", "Alterados no dia", "Não desmarca"],
+  ["IaaS", "Infraestrutura (VMs, disco, rede)", "Armazenamento de backup"],
+  ["PaaS", "Plataforma para desenvolver", "Ambiente de testes"],
+  ["SaaS", "Software pronto pela web", "Gmail, Microsoft 365"],
+  ["Comunitária", "Várias organizações com interesses comuns", "Não confundir com híbrida"]
+ ],
+ "pegadinhas": [
+  "Trocar as definições: incremental é desde o **último backup**; diferencial, desde o **último completo**",
+  "Dizer que o diferencial desmarca os arquivos: ele é o único dos três que **não** desmarca",
+  "Achar que restaurar incremental exige só o último incremental: exige **todos** desde o completo",
+  "Chamar de híbrida a nuvem compartilhada por órgãos com interesses comuns: é **comunitária**",
+  "Tratar **sincronização** como backup"
+ ],
+ "pontos": [
+  "Regra 3-2-1: três cópias, duas mídias, uma fora do local",
+  "Incremental: desde o último backup; diferencial: desde o último completo",
+  "Incremental é mais rápido de fazer; diferencial é mais rápido de restaurar",
+  "IaaS entrega infraestrutura, PaaS plataforma, SaaS o software pronto",
+  "Nuvem comunitária é compartilhada por organizações com interesses comuns",
+  "Sincronizar não é fazer backup"
+ ],
+ "exemplos": [
+  {
+   "t": "Uma rotina faz backup completo no sábado e diferencial nos demais dias. Os arquivos foram perdidos na quarta-feira à tarde, depois do backup de quarta. O que restaurar?",
+   "exp": "Com diferencial, bastam o último completo e o último diferencial: **completo de sábado + diferencial de quarta**."
+  },
+  {
+   "t": "Um aplicativo de e-mail corporativo acessado pelo navegador, sem instalação, é exemplo de qual modelo de serviço?",
+   "exp": "O usuário recebe o programa pronto, e o provedor cuida de tudo por trás: **SaaS**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Pela regra 3-2-1, um backup bem planejado tem:",
+   "alts": [
+    "3 mídias, 2 cópias e 1 senha",
+    "3 cópias, 2 tipos de mídia e 1 cópia fora do local",
+    "3 backups por dia, 2 por noite e 1 semanal",
+    "3 servidores, 2 nuvens e 1 HD"
+   ],
+   "ans": "B",
+   "exp": "São pelo menos três cópias dos dados, em dois tipos de mídia, com uma delas guardada fora do local principal."
+  },
+  {
+   "q": "O backup que copia os arquivos alterados desde o último backup completo e não desmarca os arquivos é o:",
+   "alts": [
+    "Incremental",
+    "Normal",
+    "Diferencial",
+    "Diário"
+   ],
+   "ans": "C",
+   "exp": "O diferencial toma como referência o último completo e não desliga o atributo de arquivamento."
+  },
+  {
+   "q": "Qual tipo de backup deixa a restauração mais rápida e simples?",
+   "alts": [
+    "Incremental",
+    "Diferencial",
+    "Diário",
+    "Nenhum: todos são iguais"
+   ],
+   "ans": "B",
+   "exp": "Com diferencial, bastam dois conjuntos: o último completo e o último diferencial."
+  },
+  {
+   "q": "Um ambiente pronto para desenvolver, testar e hospedar aplicações é exemplo de:",
+   "alts": [
+    "IaaS",
+    "PaaS",
+    "SaaS",
+    "Nuvem comunitária"
+   ],
+   "ans": "B",
+   "exp": "PaaS entrega a plataforma (sistema, banco de dados, ferramentas) para quem desenvolve."
+  },
+  {
+   "q": "Órgãos de um mesmo setor que compartilham uma nuvem montada para suas necessidades comuns usam nuvem:",
+   "alts": [
+    "Pública",
+    "Privada",
+    "Híbrida",
+    "Comunitária"
+   ],
+   "ans": "D",
+   "exp": "Nuvem comunitária: compartilhada por várias organizações com interesses em comum."
+  },
+  {
+   "q": "Um usuário apagou por engano uma pasta que estava sincronizada com o Google Drive. O que tende a acontecer?",
+   "alts": [
+    "A pasta continua intacta na nuvem para sempre",
+    "A exclusão é replicada para a nuvem",
+    "A nuvem cria um backup completo automático",
+    "A pasta é restaurada sozinha no computador"
+   ],
+   "ans": "B",
+   "exp": "A sincronização espelha as alterações, inclusive exclusões. Por isso ela não substitui o backup."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "O responsável pela TI de uma prefeitura quer uma rotina diária em que cada cópia contenha todos os arquivos alterados desde o último backup completo, de modo que a restauração exija apenas dois conjuntos de mídia. O tipo de backup adequado para os dias entre os completos é o:",
+   "alts": [
+    "incremental",
+    "diferencial",
+    "de cópia",
+    "normal",
+    "diário"
+   ],
+   "ans": "B",
+   "exp": "O diferencial acumula tudo desde o último completo. Na restauração, bastam o completo e o último diferencial."
+  },
+  {
+   "tipo": "me",
+   "q": "Um órgão faz backup completo aos domingos e incremental de segunda a sábado. Houve perda de dados na sexta-feira, antes do backup do dia. Para recuperar os dados até o último backup disponível, é necessário restaurar:",
+   "alts": [
+    "apenas o backup completo de domingo",
+    "o backup completo de domingo e o incremental de quinta-feira",
+    "apenas o incremental de quinta-feira",
+    "o backup completo de domingo e os incrementais de segunda a quinta-feira",
+    "os incrementais de segunda a quinta-feira, sem o completo"
+   ],
+   "ans": "D",
+   "exp": "Cada incremental guarda só as mudanças desde o backup anterior. É preciso o completo e todos os incrementais seguintes, em ordem."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma secretaria passou a usar o Gmail e o Google Docs corporativos, acessados pelo navegador, sem instalar programas nem administrar servidores. Esse uso corresponde ao modelo de serviço:",
+   "alts": [
+    "IaaS",
+    "PaaS",
+    "SaaS",
+    "DaaS",
+    "nuvem privada"
+   ],
+   "ans": "C",
+   "exp": "O cliente usa o aplicativo pronto, e o provedor cuida da infraestrutura, das atualizações e da manutenção: SaaS. “Nuvem privada” é modelo de implantação, não de serviço."
+  },
+  {
+   "tipo": "me",
+   "q": "Entre as opções a seguir, a que melhor representa uma oferta típica de Infraestrutura como Serviço (IaaS) é:",
+   "alts": [
+    "editor de documentos on-line",
+    "serviço de e-mail via navegador",
+    "aluguel de máquinas virtuais e armazenamento para guardar backups",
+    "plataforma de criação de formulários prontos",
+    "aplicativo de videoconferência"
+   ],
+   "ans": "C",
+   "exp": "Máquinas virtuais e espaço de armazenamento são recursos de infraestrutura. As demais opções são softwares prontos (SaaS)."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma empresa guarda o original dos dados no servidor, uma cópia em HD externo no mesmo prédio e outra em um serviço de nuvem. Essa prática está de acordo com:",
+   "alts": [
+    "a regra 3-2-1 de backup",
+    "o backup diferencial",
+    "a nuvem comunitária",
+    "o modelo PaaS",
+    "o backup diário"
+   ],
+   "ans": "A",
+   "exp": "São três cópias (original + duas), em dois tipos de mídia (HD e nuvem), com uma delas fora do local: regra 3-2-1."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma equipe precisa fazer uma cópia completa e avulsa dos arquivos antes de migrar o servidor, sem interferir na rotina de backups incrementais já existente. O tipo de backup indicado é o:",
+   "alts": [
+    "normal",
+    "incremental",
+    "diferencial",
+    "de cópia",
+    "diário"
+   ],
+   "ans": "D",
+   "exp": "O backup de cópia copia todos os arquivos selecionados sem desmarcá-los. Assim, o próximo incremental continua copiando o que de fato mudou."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em uma rotina com backup completo semanal e backups diferenciais diários, o volume de cada backup diferencial tende a crescer ao longo da semana, até o próximo backup completo.",
+   "ans": "C",
+   "exp": "Como o diferencial não desmarca os arquivos, cada dia copia de novo tudo o que mudou desde o completo, mais as novas alterações."
+  },
+  {
+   "tipo": "ce",
+   "q": "Nuvens híbridas são aquelas estabelecidas por um grupo de organizações com interesses comuns, como requisitos de segurança e conformidade semelhantes.",
+   "ans": "E",
+   "exp": "Essa é a definição de nuvem comunitária. A híbrida é a combinação de dois ou mais modelos (por exemplo, privada e pública)."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Qual tipo de backup copia apenas os arquivos alterados desde o último backup realizado, seja ele completo ou não?",
+  "alts": [
+   "Completo",
+   "Diferencial",
+   "Incremental",
+   "Cópia",
+   "Espelhamento"
+  ],
+  "ans": "C",
+  "exp": "O incremental tem como referência o último backup de qualquer tipo. O diferencial tem como referência o último completo."
+ },
+ "cartoes": [
+  {"f": "Incremental copia o quê?", "b": "O que mudou desde o último backup (completo ou incremental)."},
+  {"f": "Diferencial copia o quê?", "b": "O que mudou desde o último backup completo."},
+  {"f": "O que é preciso para restaurar uma rotina com incrementais?", "b": "O último completo e todos os incrementais feitos depois dele."},
+  {"f": "Qual backup não desmarca os arquivos e copia tudo o que foi selecionado?", "b": "O backup de cópia."},
+  {"f": "IaaS, PaaS, SaaS: o que cada um entrega?", "b": "Infraestrutura; plataforma para desenvolver; software pronto."},
+  {"f": "Nuvem compartilhada por órgãos com interesses comuns?", "b": "Comunitária."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Prefeitura de Manaus – Cartilha de backup", "url": "https://www.manaus.am.gov.br/wp-content/uploads/2023/01/Backup.pdf"},
+  {"titulo": "Gran Questões – Questões de concurso sobre backup diferencial", "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/informatica-backup-diferencial-420669"},
+  {"titulo": "Red Hat – Tipos de backups (Introdução à administração de sistemas)", "url": "https://docs.redhat.com/pt-br/documentation/Red_Hat_Enterprise_Linux/4/html/introduction_to_system_administration/s2-disaster-backups-types"},
+  {"titulo": "Gran Cursos – Fundamentos da computação em nuvem: modelos de serviço e de implementação", "url": "https://blog.grancursosonline.com.br/fundamentos-da-computacao-em-nuvem-modelos-de-servico-e-de-implementacao/"},
+  {"titulo": "Gran Cursos – Cloud computing na administração pública", "url": "https://blog.grancursosonline.com.br/cloud-computing-na-administracao-publica/"},
+  {"titulo": "Google Cloud – O que é computação em nuvem?", "url": "https://cloud.google.com/learn/what-is-cloud-computing?hl=pt-BR"}
+ ]
+}

@@ -1,0 +1,350 @@
+{
+ "nome": "Período composto por subordinação",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-periodo-composto-por-subordinacao",
+ "atualizado": "2026-12-26",
+ "autor": "Claude",
+ "objetivos": [
+  "Reconhecer quando uma oração depende de outra",
+  "Classificar orações substantivas, adjetivas e adverbiais",
+  "Desenvolver e interpretar orações reduzidas"
+ ],
+ "abertura": "Período composto por subordinação aparece em quase toda prova de Português, às vezes de forma direta (“classifique a oração”) e muitas vezes disfarçado: a banca pede para trocar uma conjunção sem mudar o sentido, ou pergunta o que muda quando se tiram as vírgulas de uma oração. Quem entende a lógica da subordinação resolve essas questões sem decorar listas enormes.\n\nNesta aula você vai ver a ideia central (uma oração que funciona como termo de outra), os três grandes grupos — **substantivas**, **adjetivas** e **adverbiais** — e, no fim, as **orações reduzidas**, que são as mesmas orações sem conectivo.",
+ "topicos": [
+  {
+   "h": "A ideia central: uma oração dentro da outra",
+   "curto": "Ideia geral",
+   "conceito": "Na coordenação, as orações ficam lado a lado, cada uma com sentido próprio. Na subordinação é diferente: ==a oração subordinada exerce uma função sintática dentro da oração principal==. Ela vira sujeito, objeto, adjunto, complemento... só que em forma de oração.\n\nPor isso a subordinada sempre “depende” da principal. Se você a retira, a principal fica incompleta ou perde uma informação que fazia parte da estrutura dela.\n\nO jeito mais seguro de classificar é pensar no **termo equivalente**: troque a oração por uma palavra e veja que função essa palavra teria. Se vira um substantivo, é substantiva; se vira um adjetivo, é adjetiva; se vira um advérbio, é adverbial.",
+   "exemplos": [
+    {
+     "f": "Espero **que você volte**. → Espero **a sua volta**.",
+     "nota": "A oração equivale a um substantivo com função de objeto direto: oração substantiva."
+    },
+    {
+     "f": "O servidor **que chegou atrasado** perdeu a reunião. → O servidor **atrasado**...",
+     "nota": "A oração equivale a um adjetivo que caracteriza “servidor”: oração adjetiva."
+    },
+    {
+     "f": "**Quando a chuva parou**, saímos. → **Depois**, saímos.",
+     "nota": "A oração equivale a um advérbio de tempo: oração adverbial."
+    }
+   ],
+   "naProva": "A banca raramente pergunta só “é subordinada ou coordenada?”. Ela quer saber **qual função** a oração exerce. Faça sempre o teste da troca por um termo simples antes de olhar as alternativas."
+  },
+  {
+   "h": "Orações substantivas: as que valem um substantivo",
+   "curto": "Substantivas",
+   "conceito": "As substantivas costumam começar pelas conjunções integrantes **que** ou **se**. O teste clássico é trocar a oração inteira por ==ISSO==: se a frase continua de pé, você está diante de uma substantiva.\n\nDepois, descubra a função de ISSO na principal:\n\n- **Subjetiva**: sujeito (“É necessário *isso*”)\n- **Objetiva direta**: objeto direto (“Quero *isso*”)\n- **Objetiva indireta**: objeto indireto, com preposição (“Lembre-se *disso*”)\n- **Completiva nominal**: complemento de um nome (“Tenho certeza *disso*”)\n- **Predicativa**: depois de verbo de ligação (“O problema é *isso*”)\n- **Apositiva**: explica um termo, geralmente depois de dois-pontos (“Só peço uma coisa: *isso*”)\n\nUm detalhe importante: quando a oração é sujeito, o verbo da principal fica na **3ª pessoa do singular**.",
+   "exemplos": [
+    {
+     "f": "É fundamental **que todos assinem a ata**.",
+     "nota": "“É fundamental isso”: ISSO é sujeito. Oração subordinada substantiva subjetiva.",
+     "ok": true
+    },
+    {
+     "f": "Tenho certeza **de que o recurso será aceito**.",
+     "nota": "A preposição completa o substantivo “certeza”, e não um verbo: completiva nominal."
+    },
+    {
+     "f": "O diretor perguntou **se o prazo seria prorrogado**.",
+     "nota": "“Perguntou isso”: objeto direto. A conjunção “se” aqui é integrante, não condicional."
+    },
+    {
+     "f": "Tenho certeza de que o recurso será aceito → objetiva indireta.",
+     "nota": "Errado: a preposição liga-se ao nome “certeza”. Seria objetiva indireta se completasse um verbo, como em “Lembrei-me de que...”.",
+     "ok": false
+    }
+   ],
+   "naProva": "A armadilha preferida é a dupla **objetiva indireta x completiva nominal**: as duas têm preposição. Pergunte quem pede a preposição — se for um **verbo**, objetiva indireta; se for um **nome** (substantivo, adjetivo, advérbio), completiva nominal. Outra pegadinha: com oração subjetiva, o verbo da principal não vai ao plural."
+  },
+  {
+   "h": "Orações adjetivas: restritiva ou explicativa",
+   "curto": "Adjetivas",
+   "conceito": "As adjetivas são introduzidas por **pronome relativo** (que, o qual, quem, cujo, onde, quanto) e caracterizam um substantivo anterior, como um adjetivo faria.\n\nElas se dividem em duas, e a diferença é de **sentido**:\n\n- **Restritiva**: limita, separa uma parte do grupo. Vem ==sem vírgula==.\n- **Explicativa**: acrescenta uma informação sobre o grupo todo. Vem ==entre vírgulas==.\n\nPor isso a vírgula nunca é enfeite aqui. Tirar ou colocar vírgulas muda quem está sendo afirmado.",
+   "exemplos": [
+    {
+     "f": "Os candidatos **que estudaram** foram aprovados.",
+     "nota": "Restritiva: só uma parte dos candidatos (os que estudaram) foi aprovada."
+    },
+    {
+     "f": "Os candidatos, **que estudaram**, foram aprovados.",
+     "nota": "Explicativa: todos os candidatos estudaram e todos foram aprovados."
+    },
+    {
+     "f": "O servidor **cujo processo foi arquivado** recorreu.",
+     "nota": "“Cujo” é pronome relativo de posse e concorda com o termo seguinte (processo). Nunca use “cujo o”."
+    },
+    {
+     "f": "Brasília, **que é a capital do país**, foi inaugurada em 1960.",
+     "nota": "Nome próprio já é único: a adjetiva só pode ser explicativa, com vírgulas.",
+     "ok": true
+    }
+   ],
+   "naProva": "Cebraspe e FGV adoram perguntar: “a retirada das vírgulas prejudicaria o sentido?”. Prejudica, sim, porque a oração passa de explicativa a restritiva. Lembre também que o “que” relativo pode ser trocado por **o qual / a qual**; o “que” conjunção integrante, não."
+  },
+  {
+   "h": "Orações adverbiais: a conjunção dá o sentido",
+   "curto": "Adverbiais",
+   "conceito": "As adverbiais funcionam como adjunto adverbial e indicam uma circunstância. Quem define a classificação é ==a relação de sentido que a conjunção cria==, e não a posição da oração no período.\n\nAs nove que caem:\n\n- **Causal**: porque, visto que, já que, como (no início)\n- **Consecutiva**: tão/tanto/tal... que, de modo que\n- **Condicional**: se, caso, desde que, contanto que\n- **Concessiva**: embora, ainda que, mesmo que, por mais que\n- **Comparativa**: como, (mais/menos)... do que\n- **Conformativa**: conforme, segundo, consoante, como\n- **Final**: para que, a fim de que\n- **Proporcional**: à medida que, à proporção que, quanto mais...\n- **Temporal**: quando, enquanto, assim que, logo que\n\nRepare que **como** aparece em três grupos e **desde que** em dois. Por isso a banca nunca pergunta a conjunção isolada: ela pergunta o sentido no contexto.",
+   "exemplos": [
+    {
+     "f": "**Como o sistema caiu**, o prazo foi prorrogado.",
+     "nota": "“Como” no início, com ideia de motivo: causal (= visto que)."
+    },
+    {
+     "f": "O relatório foi feito **como a chefia orientou**.",
+     "nota": "Aqui “como” equivale a “conforme”: conformativa."
+    },
+    {
+     "f": "**Desde que assumiu o cargo**, ele chega cedo.",
+     "nota": "“Desde que” com ideia de tempo (a partir do momento em que): temporal."
+    },
+    {
+     "f": "Você será nomeado **desde que apresente os documentos**.",
+     "nota": "Agora “desde que” = “contanto que”: condicional. Repare no verbo no subjuntivo."
+    },
+    {
+     "f": "**Embora o prazo fosse curto**, a equipe entregou tudo.",
+     "nota": "Concessiva: um obstáculo que não impede o fato principal."
+    }
+   ],
+   "naProva": "O tipo de questão mais comum é a **substituição de conectivo**: “Embora” pode ser trocado por “Ainda que”, mas não por “Porque”. Atenção ao modo verbal: concessivas com embora/ainda que pedem **subjuntivo** (“embora seja”, nunca “embora é”). E não confunda **causa** (o motivo) com **consequência** (o resultado, introduzido por “tão... que”)."
+  },
+  {
+   "h": "Orações reduzidas: sem conectivo",
+   "curto": "Reduzidas",
+   "conceito": "Uma oração reduzida é uma subordinada que perdeu o conectivo e tem o verbo numa **forma nominal**: infinitivo (*estudar*), gerúndio (*estudando*) ou particípio (*estudado*). Ela continua com a mesma função; só mudou a forma.\n\nA chave para classificar é ==desenvolver a reduzida==: recoloque uma conjunção ou pronome relativo e conjugue o verbo. A oração desenvolvida mostra na hora qual é o tipo.\n\nAs substantivas só aparecem reduzidas de **infinitivo**. Já adjetivas e adverbiais podem ter as três formas.",
+   "exemplos": [
+    {
+     "f": "**Terminada a votação**, o presidente encerrou a sessão.",
+     "nota": "Desenvolvendo: “Quando terminou a votação”. Adverbial temporal reduzida de particípio."
+    },
+    {
+     "f": "**Sem estudar**, ninguém passa.",
+     "nota": "Desenvolvendo: “Se não estudar”. Adverbial condicional reduzida de infinitivo."
+    },
+    {
+     "f": "É importante **revisar o texto**.",
+     "nota": "“É importante isso”: substantiva subjetiva reduzida de infinitivo (= que se revise o texto)."
+    },
+    {
+     "f": "**Sendo servidor público**, ele deve seguir o código de ética.",
+     "nota": "Desenvolvendo: “Como é servidor público”. Adverbial causal reduzida de gerúndio."
+    }
+   ],
+   "naProva": "As bancas pedem para reescrever a reduzida “mantendo o sentido”. A armadilha é escolher uma conjunção de valor diferente: “Terminada a votação” é tempo, não concessão. Desconfie também do gerúndio: ele pode indicar tempo, causa, condição ou modo, e só o contexto decide."
+  }
+ ],
+ "esquema": [
+  ["Tipo", "Como reconhecer", "Exemplo"],
+  ["Substantiva", "Troca-se a oração por ISSO", "Quero que você venha."],
+  ["Subjetiva", "ISSO é o sujeito; verbo no singular", "É preciso que todos votem."],
+  ["Completiva nominal", "Preposição pedida por um nome", "Tenho medo de que falte luz."],
+  ["Adjetiva restritiva", "Pronome relativo, sem vírgula, limita", "Os alunos que faltaram..."],
+  ["Adjetiva explicativa", "Entre vírgulas, informação extra", "Os alunos, que faltaram, ..."],
+  ["Adverbial", "Conjunção com sentido de circunstância", "Embora chova, irei."],
+  ["Reduzida", "Sem conectivo; infinitivo, gerúndio ou particípio", "Feito o pedido, aguarde."]
+ ],
+ "pegadinhas": [
+  "Confundir **objetiva indireta** (preposição pedida por verbo) com **completiva nominal** (preposição pedida por nome)",
+  "Achar que tirar as vírgulas de uma adjetiva não muda o sentido: ela passa de **explicativa** a **restritiva**",
+  "Classificar **como** e **desde que** sem olhar o contexto: cada um tem mais de um valor",
+  "Trocar “embora” por conectivo que exige outro modo verbal ou outro sentido (“embora é” está errado)",
+  "Não desenvolver a **reduzida** antes de classificar"
+ ],
+ "pontos": [
+  "A subordinada exerce função sintática na principal",
+  "Substantivas: dá para trocar a oração por ISSO",
+  "Adjetiva restritiva vem sem vírgula; explicativa, entre vírgulas",
+  "Nas adverbiais, quem define o tipo é o sentido da conjunção",
+  "Reduzidas não têm conectivo e usam infinitivo, gerúndio ou particípio"
+ ],
+ "exemplos": [
+  {
+   "t": "Classifique a oração destacada: “O importante é **que o edital saia logo**.”",
+   "exp": "Troque por ISSO: “O importante é isso”. O verbo “é” é de ligação, então a oração é o predicativo do sujeito: **substantiva predicativa**."
+  },
+  {
+   "t": "Reescreva sem mudar o sentido: “Por estar doente, faltou à prova.”",
+   "exp": "A reduzida de infinitivo indica motivo. Desenvolvida: “**Porque estava doente**, faltou à prova” (ou “Como estava doente...”). Adverbial causal."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Na subordinação, a oração subordinada:",
+   "alts": [
+    "Tem sentido completo e independente",
+    "Exerce uma função sintática na oração principal",
+    "Aparece sempre depois da principal",
+    "É sempre introduzida por vírgula"
+   ],
+   "ans": "B",
+   "exp": "A subordinada funciona como um termo (sujeito, objeto, adjunto...) da principal. Ela pode vir antes ou depois dela."
+  },
+  {
+   "q": "Em “Ninguém duvida de que ele é competente”, a oração destacada é:",
+   "alts": [
+    "Completiva nominal",
+    "Objetiva direta",
+    "Objetiva indireta",
+    "Adjetiva restritiva"
+   ],
+   "ans": "C",
+   "exp": "Quem duvida, duvida DE algo: a preposição é pedida pelo verbo “duvidar”. Por isso é objetiva indireta."
+  },
+  {
+   "q": "Em “Os fiscais, que trabalharam no feriado, receberão folga”, a oração entre vírgulas indica que:",
+   "alts": [
+    "Só alguns fiscais trabalharam no feriado",
+    "Todos os fiscais trabalharam no feriado",
+    "Nenhum fiscal receberá folga",
+    "A oração é substantiva apositiva"
+   ],
+   "ans": "B",
+   "exp": "Entre vírgulas, a adjetiva é explicativa: a informação vale para o grupo todo."
+  },
+  {
+   "q": "Em “Conforme determina o regimento, a votação será secreta”, a oração destacada é adverbial:",
+   "alts": [
+    "Causal",
+    "Comparativa",
+    "Conformativa",
+    "Condicional"
+   ],
+   "ans": "C",
+   "exp": "“Conforme” indica acordo, conformidade com algo: conformativa."
+  },
+  {
+   "q": "Qual oração é reduzida?",
+   "alts": [
+    "Quando o chefe chegou",
+    "Ao sair do prédio",
+    "Que todos assinem",
+    "Embora estivesse cansado"
+   ],
+   "ans": "B",
+   "exp": "“Ao sair do prédio” não tem conectivo e tem o verbo no infinitivo. Desenvolvida: “Quando saiu do prédio”."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Em um comunicado interno lê-se: “É fundamental que todos os servidores atualizem o cadastro até sexta-feira.” A oração destacada “que todos os servidores atualizem o cadastro” classifica-se como subordinada substantiva:",
+   "alts": [
+    "objetiva direta",
+    "subjetiva",
+    "predicativa",
+    "completiva nominal",
+    "apositiva"
+   ],
+   "ans": "B",
+   "exp": "Trocando por ISSO: “É fundamental isso”. ISSO é o sujeito de “é fundamental”, portanto a oração é subjetiva."
+  },
+  {
+   "tipo": "me",
+   "q": "Considere: (I) “Os candidatos que apresentaram recurso tiveram a nota revista.” (II) “Os candidatos, que apresentaram recurso, tiveram a nota revista.” É correto afirmar que:",
+   "alts": [
+    "As duas frases têm exatamente o mesmo sentido.",
+    "Em I, todos os candidatos apresentaram recurso.",
+    "Em II, apenas parte dos candidatos teve a nota revista.",
+    "Em I, apenas os candidatos que recorreram tiveram a nota revista.",
+    "Em II, a oração entre vírgulas é substantiva apositiva."
+   ],
+   "ans": "D",
+   "exp": "Em I, a adjetiva é restritiva (sem vírgulas) e limita o grupo aos que recorreram. Em II, é explicativa: todos recorreram e todos tiveram a nota revista."
+  },
+  {
+   "tipo": "me",
+   "q": "“Como a conexão com o servidor caiu várias vezes, a audiência virtual foi remarcada.” O conectivo “como” estabelece relação de:",
+   "alts": [
+    "comparação",
+    "conformidade",
+    "causa",
+    "concessão",
+    "condição"
+   ],
+   "ans": "C",
+   "exp": "A queda da conexão é o motivo da remarcação. “Como” no início do período, equivalente a “visto que”, é causal."
+  },
+  {
+   "tipo": "me",
+   "q": "“Embora o prazo fosse curto, a equipe entregou o relatório completo.” Mantêm-se a correção e o sentido original substituindo “Embora” por:",
+   "alts": [
+    "Porque",
+    "Ainda que",
+    "Desde que",
+    "À medida que",
+    "Para que"
+   ],
+   "ans": "B",
+   "exp": "“Ainda que” também é concessiva e também pede subjuntivo (“fosse”). As demais mudam o sentido para causa, condição, proporção ou finalidade."
+  },
+  {
+   "tipo": "me",
+   "q": "“Encerrada a votação, o presidente proclamou o resultado.” A oração reduzida destacada, desenvolvida sem alteração de sentido, fica:",
+   "alts": [
+    "Embora a votação fosse encerrada",
+    "Caso a votação seja encerrada",
+    "Depois que a votação foi encerrada",
+    "Para que a votação fosse encerrada",
+    "Porque a votação seria encerrada"
+   ],
+   "ans": "C",
+   "exp": "O particípio indica um fato concluído antes da proclamação: valor temporal. “Depois que a votação foi encerrada” preserva esse sentido."
+  },
+  {
+   "tipo": "me",
+   "q": "Em qual alternativa a oração destacada é subordinada substantiva completiva nominal?",
+   "alts": [
+    "Lembrei-me de que a reunião era hoje.",
+    "O fiscal informou que o prazo acabou.",
+    "Tenho receio de que o sistema falhe.",
+    "Espero que todos compareçam.",
+    "Gostaria de que você revisasse o texto."
+   ],
+   "ans": "C",
+   "exp": "Em C, a preposição “de” completa o substantivo “receio”: completiva nominal. Em A e E, a preposição é pedida pelos verbos “lembrar-se” e “gostar” (objetivas indiretas); B e D são objetivas diretas."
+  },
+  {
+   "tipo": "ce",
+   "q": "No período “O servidor cujo processo foi arquivado apresentou recurso”, a oração introduzida por “cujo” é subordinada adjetiva restritiva.",
+   "ans": "C",
+   "exp": "“Cujo” é pronome relativo, e a oração, sem vírgulas, restringe de qual servidor se fala. É adjetiva restritiva."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em “Desde que assumiu a coordenação, ela reorganizou todo o setor”, a locução “desde que” expressa condição, podendo ser substituída por “contanto que”.",
+   "ans": "E",
+   "exp": "Aqui “desde que” tem valor temporal (a partir do momento em que). Trocar por “contanto que” mudaria o sentido e deixaria a frase incoerente."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Em “Espero que o resultado saia amanhã”, a oração “que o resultado saia amanhã” funciona como:",
+  "alts": [
+   "sujeito de “espero”",
+   "objeto direto de “espero”",
+   "adjunto adverbial de tempo",
+   "adjunto adnominal",
+   "aposto"
+  ],
+  "ans": "B",
+  "exp": "Quem espera, espera algo: “Espero isso”. A oração é objeto direto, ou seja, substantiva objetiva direta."
+ },
+ "cartoes": [
+  {"f": "Qual é o teste para reconhecer uma oração substantiva?", "b": "Trocar a oração por ISSO. Se a frase continua correta, é substantiva."},
+  {"f": "Objetiva indireta ou completiva nominal: como decidir?", "b": "Veja quem pede a preposição: verbo → objetiva indireta; nome → completiva nominal."},
+  {"f": "Adjetiva com vírgulas é restritiva ou explicativa?", "b": "Explicativa: acrescenta informação sobre o grupo todo."},
+  {"f": "Que valores pode ter “desde que”?", "b": "Condição (= contanto que) ou tempo (= a partir do momento em que)."},
+  {"f": "O que é uma oração reduzida?", "b": "Subordinada sem conectivo, com verbo no infinitivo, gerúndio ou particípio."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Estratégia Militares – Período composto: entenda as relações de subordinação", "url": "https://militares.estrategia.com/portal/materias-e-dicas/portugues/periodo-composto-entenda-as-relacoes-de-subordinacao/"},
+  {"titulo": "Estratégia Vestibulares – Adverbiais na sintaxe do período composto", "url": "https://vestibulares.estrategia.com/portal/materias/portugues/adverbiais-na-sintaxe-do-periodo-composto-classificacoes-e-usos/"},
+  {"titulo": "Estratégia Vestibulares – Orações subordinadas reduzidas", "url": "https://vestibulares.estrategia.com/portal/materias/portugues/oracoes-subordinadas-reduzidas-conceito-tipos-e-aplicacoes"},
+  {"titulo": "Toda Matéria – Período composto por subordinação", "url": "https://www.todamateria.com.br/periodo-composto-por-subordinacao/"},
+  {"titulo": "Toda Matéria – Orações reduzidas", "url": "https://www.todamateria.com.br/oracoes-reduzidas/"}
+ ]
+}

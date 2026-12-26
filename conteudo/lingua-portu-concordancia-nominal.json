@@ -1,0 +1,373 @@
+{
+ "nome": "Concordância nominal",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-concordancia-nominal",
+ "atualizado": "2026-12-26",
+ "autor": "Claude",
+ "objetivos": [
+  "Fazer adjetivos, artigos e pronomes concordarem com o substantivo",
+  "Resolver os casos de adjetivo ligado a mais de um substantivo",
+  "Dominar as palavras que variam ou não conforme a função"
+ ],
+ "abertura": "A concordância nominal parece fácil, porque fazemos quase tudo certo de ouvido. O problema é que as provas cobram justamente os casos em que o ouvido engana: *anexo*, *meio*, *bastante*, *é proibido*, *mesmo*. São poucas palavras, mas aparecem em todas as bancas, muitas vezes dentro de ofícios e comunicados, onde o erro passaria despercebido.\n\nNesta aula você vai ver a regra geral, o adjetivo que se refere a mais de um substantivo (onde existem duas formas corretas), as palavras que concordam como adjetivo, as que mudam de comportamento conforme a função e as expressões do tipo *é proibido*.",
+ "topicos": [
+  {
+   "h": "Regra geral e adjetivo com mais de um substantivo",
+   "curto": "Regra geral",
+   "conceito": "A regra geral é simples: ==artigos, adjetivos, pronomes e numerais concordam com o substantivo em gênero e número==. *As provas difíceis*, *um prazo curto*.\n\nA dúvida surge quando **um adjetivo se refere a dois ou mais substantivos**. Aí a posição decide:\n\n- **Adjetivo depois** dos substantivos: há duas formas aceitas. Ele pode concordar com o **mais próximo** ou ir para o **plural** (masculino plural, se os gêneros forem diferentes).\n- **Adjetivo antes** dos substantivos: em regra concorda com o **mais próximo**. Se os substantivos forem nomes próprios, vai para o plural (*os competentes Ana e Pedro*).\n\nPor que duas formas? Porque a língua admite tanto a concordância “lógica” (com todos) quanto a “atrativa” (com o vizinho). A banca pode cobrar qualquer uma, desde que o sentido fique claro.",
+   "exemplos": [
+    {
+     "f": "Comprei um terno e uma gravata **novos**.",
+     "nota": "Adjetivo depois, gêneros diferentes: masculino plural, qualificando os dois.",
+     "ok": true
+    },
+    {
+     "f": "Comprei um terno e uma gravata **nova**.",
+     "nota": "Também aceito: concorda com o mais próximo. Mas atenção: pode parecer que só a gravata é nova.",
+     "ok": true
+    },
+    {
+     "f": "Encontrei **velhas** amigas e colegas. / Encontrei **velho** colega e amiga.",
+     "nota": "Adjetivo antes: concorda com o substantivo mais próximo."
+    },
+    {
+     "f": "Estudo **as línguas inglesa e espanhola** / **a língua inglesa e a espanhola**.",
+     "nota": "Um substantivo com dois adjetivos: substantivo no plural, ou artigo repetido antes do segundo adjetivo. As duas formas estão certas."
+    }
+   ],
+   "naProva": "Quando a questão pede a forma que deixa claro que o adjetivo vale para **todos** os substantivos, a resposta é o **plural**. Se a banca só pergunta se a frase está correta, lembre que a concordância com o mais próximo também é aceita quando o adjetivo vem depois."
+  },
+  {
+   "h": "Palavras que concordam como adjetivo",
+   "curto": "Anexo e cia.",
+   "conceito": "Algumas palavras parecem fixas, mas são **adjetivos** e por isso variam. As que mais caem:\n\n- **anexo, incluso, apenso**: *seguem anexas as planilhas*; *vão inclusos os documentos*.\n- **obrigado**: concorda com quem fala. A mulher diz *obrigada*.\n- **mesmo, próprio**: *elas mesmas*, *eles próprios*.\n- **quite**: *estou quite*, *estamos quites*.\n- **junto**: *as caixas ficaram juntas*.\n\nO raciocínio é sempre o mesmo: ==se a palavra está qualificando um substantivo, ela concorda com ele==. Já a locução **em anexo** é invariável, porque funciona como advérbio.",
+   "exemplos": [
+    {
+     "f": "Seguem **anexos** os relatórios. / Segue **anexa** a declaração.",
+     "nota": "“Anexo” concorda com o substantivo a que se refere.",
+     "ok": true
+    },
+    {
+     "f": "Seguem **em anexo** as certidões.",
+     "nota": "“Em anexo” é locução adverbial: não varia.",
+     "ok": true
+    },
+    {
+     "f": "As servidoras **mesmo** assinaram o termo.",
+     "nota": "Errado: “mesmo” aqui reforça o substantivo e deve concordar: *as servidoras mesmas*. Fica invariável só quando significa *de fato*, *realmente* (“Elas assinaram mesmo”).",
+     "ok": false
+    },
+    {
+     "f": "“Muito **obrigada**”, disse a diretora.",
+     "nota": "Quem fala é mulher: obrigada."
+    }
+   ],
+   "naProva": "As bancas escondem esses casos em textos oficiais: “Encaminho anexo as notas fiscais” (o certo é *anexas*) ou “Seguem em anexas” (o certo é *em anexo*). Pergunte sempre: há preposição “em”? Se houver, não varia; se não houver, concorda."
+  },
+  {
+   "h": "Meio, bastante, só: depende da função",
+   "curto": "Meio, bastante",
+   "conceito": "Estas palavras têm duas vidas. ==Como advérbio, não variam; como adjetivo, numeral ou pronome, concordam==.\n\n- **meio**: no sentido de *um pouco*, ao lado de adjetivo, é advérbio e não varia (*ela está meio cansada*). No sentido de *metade*, concorda (*meia hora*, *meio-dia e meia*).\n- **bastante**: ao lado de adjetivo, verbo ou advérbio, significa *muito* e não varia (*elas são bastante dedicadas*). Ao lado de substantivo, significa *muitos* e concorda (*bastantes candidatos*).\n- **só**: significando *sozinho*, concorda (*elas ficaram sós*); significando *somente*, não varia (*só elas ficaram*). A locução *a sós* é fixa.\n\nUm teste rápido para *bastante*: troque por **muito**. Se o *muito* tiver que ir ao plural (*muitos candidatos*), *bastante* também vai.",
+   "exemplos": [
+    {
+     "f": "A servidora ficou **meio** preocupada com o prazo.",
+     "nota": "“Meio” = um pouco, modificando o adjetivo: invariável.",
+     "ok": true
+    },
+    {
+     "f": "A sessão começa ao meio-dia e **meia**.",
+     "nota": "Meia (hora), metade: numeral que concorda com “hora”, subentendida."
+    },
+    {
+     "f": "Havia **bastantes** dúvidas sobre o edital.",
+     "nota": "Ao lado do substantivo, = muitas: concorda.",
+     "ok": true
+    },
+    {
+     "f": "As candidatas estavam **bastantes** confiantes.",
+     "nota": "Errado: ao lado do adjetivo, “bastante” é advérbio (= muito). O certo é *bastante confiantes*.",
+     "ok": false
+    }
+   ],
+   "naProva": "A questão típica põe *meia cansada* ou *bastantes preparados* para ver se você confia no ouvido. Olhe a palavra **vizinha**: se for adjetivo, *meio* e *bastante* são advérbios e não variam."
+  },
+  {
+   "h": "Palavras que nunca variam",
+   "curto": "Invariáveis",
+   "conceito": "Outras palavras são **sempre invariáveis**, e o erro é justamente flexioná-las:\n\n- **menos**: não existe *menas*. *Menos pessoas*, *menos vagas*.\n- **alerta**: é advérbio (*estamos alerta*). Algumas gramáticas mais recentes já admitem *alertas* como adjetivo, mas a forma tradicional e mais segura em prova é a invariável.\n- **pseudo**: elemento que não varia (*pseudo-heroínas*).\n- **em anexo**, **a sós**: locuções fixas.\n- **possível** em expressões com *o mais / o menos*: ==concorda com o artigo==. *Casos o mais claros possível* (artigo singular), *casos os mais claros possíveis* (artigo plural).\n\nO motivo é sempre o mesmo: advérbios e locuções adverbiais não têm gênero nem número para concordar.",
+   "exemplos": [
+    {
+     "f": "Este ano houve **menos** inscrições.",
+     "nota": "“Menos” é invariável em qualquer contexto.",
+     "ok": true
+    },
+    {
+     "f": "Os vigilantes permaneceram **alerta** a noite toda.",
+     "nota": "Forma tradicional, invariável. É a que a banca espera, salvo indicação em contrário."
+    },
+    {
+     "f": "Apresente argumentos **o mais** convincentes **possível**.",
+     "nota": "Artigo “o” no singular: “possível” fica no singular. Com “os mais”, seria “possíveis”."
+    },
+    {
+     "f": "Havia **menas** pessoas na fila.",
+     "nota": "Errado: a forma “menas” não existe na norma-padrão.",
+     "ok": false
+    }
+   ],
+   "naProva": "O caso de *possível* é o preferido de FGV e FCC em questões mais difíceis. Não decida pelo substantivo: olhe o **artigo** que acompanha *mais* ou *menos*. Singular com singular, plural com plural."
+  },
+  {
+   "h": "É proibido, é necessário, é bom",
+   "curto": "É proibido",
+   "conceito": "Expressões formadas por **verbo ser + adjetivo** (*é proibido*, *é necessário*, *é bom*, *é preciso*) seguem uma regra que depende de um detalhe: ==se o substantivo vier com determinante (artigo, pronome), o adjetivo concorda; se vier sem determinante, fica no masculino singular==.\n\nPor quê? Sem artigo, o substantivo tem sentido **genérico**, indeterminado, e o adjetivo se refere à ideia como um todo. Com artigo, o substantivo fica **determinado**, e aí a concordância normal volta a valer.",
+   "exemplos": [
+    {
+     "f": "É **proibido** entrada de pessoas estranhas.",
+     "nota": "Sem artigo antes de “entrada”: masculino singular.",
+     "ok": true
+    },
+    {
+     "f": "É **proibida** a entrada de pessoas estranhas.",
+     "nota": "Com o artigo “a”: concorda com “entrada”.",
+     "ok": true
+    },
+    {
+     "f": "**É necessária** paciência.",
+     "nota": "Errado pela regra tradicional: sem determinante, o certo é *é necessário paciência*. Com determinante, ficaria *é necessária a paciência*.",
+     "ok": false
+    },
+    {
+     "f": "Água é **bom** para a saúde. / Esta água é **boa** para a saúde.",
+     "nota": "Mesma lógica: sem determinante, invariável; com o pronome “esta”, concorda."
+    }
+   ],
+   "naProva": "Na hora da prova, procure o **artigo** antes do substantivo. Questões de reescrita costumam acrescentar ou tirar o artigo para ver se você ajusta o adjetivo: “É proibido fumar” continua igual, mas “É proibida a venda” muda porque ganhou o “a”."
+  }
+ ],
+ "esquema": [
+  ["Caso", "Regra", "Exemplo"],
+  ["Regra geral", "Concorda com o substantivo", "As provas difíceis"],
+  ["Adjetivo depois de vários substantivos", "Plural ou o mais próximo", "Terno e gravata novos / nova"],
+  ["Adjetivo antes de vários substantivos", "Concorda com o mais próximo", "Velhas amigas e colegas"],
+  ["Anexo, incluso, obrigado, mesmo, quite", "Concordam como adjetivo", "Seguem anexas as notas"],
+  ["Em anexo, a sós", "Invariáveis", "Seguem em anexo as notas"],
+  ["Meio, bastante + adjetivo", "Advérbio: invariável", "Meio cansada; bastante atentas"],
+  ["Meio, bastante + substantivo", "Concordam", "Meia hora; bastantes vagas"],
+  ["Menos, alerta, pseudo", "Invariáveis", "Menos pessoas"],
+  ["É proibido / necessário / bom", "Com determinante concorda; sem, não", "É proibida a entrada / É proibido entrada"]
+ ],
+ "pegadinhas": [
+  "Flexionar **anexo** quando há a preposição *em* (“seguem em anexos”) ou deixar de flexioná-lo sem ela (“seguem anexo as notas”)",
+  "Escrever **meia** cansada ou **bastantes** preparados ao lado de adjetivo",
+  "Usar **menas**",
+  "Ignorar o **artigo** em *é proibido / é proibida*",
+  "Deixar **mesmo** invariável quando ele reforça um substantivo (*elas mesmas*)"
+ ],
+ "pontos": [
+  "O adjetivo concorda com o substantivo em gênero e número",
+  "Adjetivo depois de vários substantivos: plural ou o mais próximo",
+  "Anexo, obrigado, mesmo e quite concordam; em anexo não varia",
+  "Meio e bastante não variam ao lado de adjetivo",
+  "Menos é sempre invariável",
+  "É proibido: com artigo concorda; sem artigo, masculino singular"
+ ],
+ "exemplos": [
+  {
+   "t": "Corrija o trecho de um ofício: “Encaminho anexo as certidões e o comprovante.”",
+   "exp": "“Anexo” vem antes dos substantivos e concorda com o mais próximo, “as certidões”: **Encaminho anexas as certidões e o comprovante**. Outra saída é usar a locução invariável: “Encaminho em anexo as certidões e o comprovante”."
+  },
+  {
+   "t": "Escolha a forma correta: “Ela ficou (meio / meia) chateada depois de (meio / meia) hora de espera.”",
+   "exp": "O primeiro modifica o adjetivo “chateada” (= um pouco): **meio**. O segundo indica metade da hora: **meia**. Resultado: “Ela ficou meio chateada depois de meia hora de espera.”"
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Qual frase respeita a concordância nominal?",
+   "alts": [
+    "As provas estavam difícil.",
+    "Os prazos curtas atrapalharam.",
+    "As provas estavam difíceis.",
+    "Os prazo curtos atrapalharam."
+   ],
+   "ans": "C",
+   "exp": "O adjetivo “difíceis” concorda com o substantivo “provas”, feminino plural."
+  },
+  {
+   "q": "“Comprei uma mesa e um armário ___.” Qual opção deixa claro que os dois são antigos?",
+   "alts": [
+    "antiga",
+    "antigo",
+    "antigos",
+    "antigas"
+   ],
+   "ans": "C",
+   "exp": "O plural masculino abrange os dois substantivos de gêneros diferentes. “Antigo” também seria aceito, mas pareceria referir-se só ao armário."
+  },
+  {
+   "q": "Qual frase está correta?",
+   "alts": [
+    "Seguem anexo as fotos.",
+    "Seguem anexas as fotos.",
+    "Seguem em anexas as fotos.",
+    "Segue anexas as fotos."
+   ],
+   "ans": "B",
+   "exp": "“Anexas” concorda com “as fotos”, e o verbo vai ao plural com o sujeito “as fotos”."
+  },
+  {
+   "q": "Qual frase está correta?",
+   "alts": [
+    "Ela estava meia nervosa.",
+    "Eles estavam bastantes atentos.",
+    "Ela estava meio nervosa.",
+    "Havia bastante candidatos."
+   ],
+   "ans": "C",
+   "exp": "Ao lado de adjetivo, “meio” é advérbio e não varia. Em D, ao lado do substantivo, o certo seria “bastantes candidatos”."
+  },
+  {
+   "q": "Qual frase está correta?",
+   "alts": [
+    "Hoje há menas vagas.",
+    "Hoje há menos vagas.",
+    "Hoje há menos vaga disponíveis.",
+    "Hoje há menas vaga."
+   ],
+   "ans": "B",
+   "exp": "“Menos” é invariável e “menas” não existe na norma-padrão."
+  },
+  {
+   "q": "Qual frase está correta?",
+   "alts": [
+    "É proibido a entrada.",
+    "É proibida entrada.",
+    "É proibida a entrada.",
+    "São proibido entrada."
+   ],
+   "ans": "C",
+   "exp": "Com o artigo “a”, o adjetivo concorda com “entrada”: é proibida a entrada. Sem artigo, seria “é proibido entrada”."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Ao final de um memorando, o servidor precisa indicar os documentos que acompanham o texto. Assinale a alternativa em que a concordância está de acordo com a norma-padrão:",
+   "alts": [
+    "Seguem anexo as planilhas de custos.",
+    "Segue anexas as planilhas de custos.",
+    "Seguem em anexas as planilhas de custos.",
+    "Seguem anexas as planilhas de custos.",
+    "Segue em anexos as planilhas de custos."
+   ],
+   "ans": "D",
+   "exp": "Sem a preposição “em”, “anexo” é adjetivo e concorda com “as planilhas”; o verbo concorda com o mesmo sujeito: seguem anexas. Com “em anexo”, a locução seria invariável."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a frase em que a palavra destacada está empregada de acordo com a norma-padrão:",
+   "alts": [
+    "A coordenadora ficou meia preocupada com o atraso.",
+    "As candidatas estavam bastantes confiantes.",
+    "Houve bastante reclamações sobre o sistema.",
+    "A reunião terminou ao meio-dia e meia.",
+    "As servidoras estavam meias cansadas."
+   ],
+   "ans": "D",
+   "exp": "“Meia” refere-se a “meia hora”, metade: concorda. Nas demais, ao lado de adjetivo, “meio” e “bastante” são advérbios (meio preocupada, bastante confiantes, meio cansadas), e em C o certo é “bastantes reclamações”."
+  },
+  {
+   "tipo": "me",
+   "q": "Na placa de um órgão público está escrito: “É proibido entrada de pessoas sem crachá.” Se o texto for reescrito com artigo antes de “entrada”, a forma correta será:",
+   "alts": [
+    "É proibido a entrada de pessoas sem crachá.",
+    "É proibida a entrada de pessoas sem crachá.",
+    "São proibidas a entrada de pessoas sem crachá.",
+    "É proibidos a entrada de pessoas sem crachá.",
+    "Está proibido a entrada de pessoas sem crachá."
+   ],
+   "ans": "B",
+   "exp": "Com o determinante “a”, o substantivo fica determinado e o adjetivo passa a concordar com ele: proibida."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa INCORRETA quanto à concordância nominal:",
+   "alts": [
+    "Elas próprias revisaram o edital.",
+    "Estamos quites com a tesouraria.",
+    "As servidoras mesmo assinaram o termo de posse.",
+    "“Muito obrigada pela atenção”, disse a candidata.",
+    "Vão inclusas as notas fiscais."
+   ],
+   "ans": "C",
+   "exp": "“Mesmo”, reforçando o substantivo “as servidoras”, é adjetivo e deve concordar: as servidoras mesmas. As demais estão corretas."
+  },
+  {
+   "tipo": "me",
+   "q": "“A comissão pediu respostas o mais objetivas ___.” A lacuna é corretamente preenchida por:",
+   "alts": [
+    "possíveis",
+    "possível",
+    "possivelmente",
+    "possíveis de ser",
+    "o possível"
+   ],
+   "ans": "B",
+   "exp": "Na expressão com “o mais”, “possível” concorda com o artigo. Como o artigo é singular (“o”), fica “possível”. Com “as mais”, seria “possíveis”."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um relatório, lê-se: “A equipe analisou documentos e planilhas ___.” Para que o adjetivo se refira claramente aos dois substantivos, a lacuna deve ser preenchida por:",
+   "alts": [
+    "antiga",
+    "antigo",
+    "antigas",
+    "antigos",
+    "antiguíssima"
+   ],
+   "ans": "D",
+   "exp": "Com substantivos de gêneros diferentes, o plural que abrange ambos é o masculino: antigos. “Antigas” concordaria só com “planilhas”, o que é aceito, mas não deixa claro que os documentos também são antigos."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase “Os documentos seguem em anexos ao processo”, a concordância está correta, pois a palavra “anexos” concorda com “documentos”.",
+   "ans": "E",
+   "exp": "A locução “em anexo” é invariável. O correto é “seguem em anexo” ou, sem a preposição, “seguem anexos”."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em “Ainda há menos candidatas inscritas do que no ano passado”, a palavra “menos” está corretamente empregada no masculino, uma vez que é invariável.",
+   "ans": "C",
+   "exp": "“Menos” não se flexiona em gênero nem em número. A forma “menas” não existe na norma-padrão."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Assinale a frase correta segundo a norma-padrão:",
+  "alts": [
+   "Seguem anexo os comprovantes.",
+   "Ela estava meia cansada.",
+   "É proibida a entrada de animais.",
+   "Havia menas pessoas na fila.",
+   "As alunas mesmo fizeram o cartaz."
+  ],
+  "ans": "C",
+  "exp": "Com o artigo “a”, o adjetivo concorda com “entrada”. As demais deveriam ser: anexos; meio cansada; menos pessoas; as alunas mesmas."
+ },
+ "cartoes": [
+  {"f": "“Seguem anexo” ou “seguem anexos” os documentos?", "b": "Seguem anexos (adjetivo concorda). Com “em”: seguem em anexo (invariável)."},
+  {"f": "“Meio cansada” ou “meia cansada”?", "b": "Meio cansada: ao lado de adjetivo, “meio” é advérbio e não varia."},
+  {"f": "Quando “bastante” vai ao plural?", "b": "Quando acompanha substantivo e equivale a “muitos”: bastantes vagas."},
+  {"f": "“É proibido” ou “é proibida” a entrada?", "b": "É proibida a entrada (há artigo). Sem artigo: é proibido entrada."},
+  {"f": "Adjetivo depois de dois substantivos: qual a regra?", "b": "Pode ir ao plural ou concordar com o mais próximo."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "TRF3 – Escola de Magistrados (EMAG) – Concordância nominal (III)", "url": "https://www.trf3.jus.br/emag/emagconecta/conexaoemag-lingua-portuguesa/concordancia-nominal-iii"},
+  {"titulo": "Direção Concursos – O que é concordância nominal: saiba as principais regras", "url": "https://www.direcaoconcursos.com.br/artigos/o-que-e-concordancia-nominal"},
+  {"titulo": "Nova Concursos – Concordância nominal: regras e exemplos práticos", "url": "https://www.novaconcursos.com.br/portal/teoria/concordancia-nominal/"},
+  {"titulo": "Toda Matéria – Concordância nominal", "url": "https://www.todamateria.com.br/concordancia-nominal/"}
+ ]
+}

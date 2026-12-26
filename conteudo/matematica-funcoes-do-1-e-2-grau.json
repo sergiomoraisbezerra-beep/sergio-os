@@ -1,0 +1,363 @@
+{
+ "nome": "Funções do 1º e 2º grau",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-funcoes-do-1-e-2-grau",
+ "atualizado": "2026-12-26",
+ "autor": "Claude",
+ "objetivos": [
+  "Montar e interpretar a lei de uma função do 1º grau",
+  "Analisar raízes, concavidade e vértice da função do 2º grau",
+  "Resolver problemas de máximo, mínimo, custo e lucro"
+ ],
+ "abertura": "Funções caem em concurso quase sempre como **problema do dia a dia**: tarifa de táxi, plano de celular, custo de produção, lucro máximo, altura de um objeto lançado. A banca descreve a situação em palavras e espera que você monte a lei e tire dela a resposta. Quem domina meia dúzia de fórmulas e, principalmente, entende o que cada coeficiente significa, ganha pontos rápidos.\n\nNesta aula vamos ver a função do 1º grau (o que significam *a* e *b*, como achar a lei a partir de dois dados), a função do 2º grau (raízes, gráfico e vértice) e o estudo do sinal, que resolve as inequações.",
+ "topicos": [
+  {
+   "h": "Função do 1º grau: o significado de a e b",
+   "curto": "1º grau",
+   "conceito": "A função do 1º grau (ou **função afim**) tem a forma ==f(x) = ax + b, com a ≠ 0==. Seu gráfico é uma reta.\n\n- **a** é o **coeficiente angular** ou **taxa de variação**: quanto *y* muda quando *x* aumenta 1 unidade. Se a > 0, a função é **crescente**; se a < 0, é **decrescente**.\n- **b** é o **coeficiente linear**: o valor de *y* quando x = 0, ou seja, o ponto (0, b) onde a reta corta o eixo *y*.\n\nA **raiz** (ou zero) é o valor de *x* que faz f(x) = 0: basta resolver ax + b = 0, o que dá x = −b/a. Num problema, pense assim: *b* é a parte **fixa** e *a* é a parte que **varia por unidade**.",
+   "exemplos": [
+    {
+     "f": "Táxi: bandeirada de R$ 5,00 e R$ 2,50 por km. Quanto custa uma corrida de 10 km?",
+     "nota": "Parte fixa b = 5, parte variável a = 2,5. f(x) = 2,5x + 5 → f(10) = 25 + 5 = **R$ 30,00**."
+    },
+    {
+     "f": "f(x) = −3x + 12. Ela é crescente? Qual a raiz?",
+     "nota": "a = −3 < 0: **decrescente**. Raiz: −3x + 12 = 0 → x = **4**."
+    },
+    {
+     "f": "f(x) = 2x + 5 corta o eixo y no ponto (0, 2).",
+     "nota": "Errado: quem dá o corte no eixo y é o b. O ponto é (0, 5).",
+     "ok": false
+    }
+   ],
+   "naProva": "Muitas questões só pedem a interpretação: “o valor fixo é...”, “a cada unidade a mais, o custo aumenta...”. Não confunda o **coeficiente angular** (taxa) com o **linear** (valor inicial). E quando a banca pede para que f seja crescente, é só exigir a > 0."
+  },
+  {
+   "h": "Montando a lei a partir de dois dados",
+   "curto": "Achar a lei",
+   "conceito": "Muitas vezes a banca não dá a fórmula: dá dois pontos ou duas situações. Como a reta fica definida por dois pontos, isso basta.\n\nO caminho mais rápido é primeiro achar a taxa: ==a = (y₂ − y₁) / (x₂ − x₁)==. Depois, substitua um dos pontos na lei para descobrir *b*.\n\nEm problemas de custo e receita, a mesma lógica vale: o **custo** costuma ser fixo + variável (C = Cf + cv·x), a **receita** é preço × quantidade (R = p·x), e o **lucro** é ==L = R − C==.",
+   "exemplos": [
+    {
+     "f": "f(1) = 5 e f(4) = 14. Qual é a lei?",
+     "nota": "a = (14 − 5) / (4 − 1) = 9/3 = 3. Em f(1): 3 + b = 5 → b = 2. Lei: **f(x) = 3x + 2**. Conferindo: f(4) = 12 + 2 = 14 ✓"
+    },
+    {
+     "f": "Custo fixo R$ 800,00, custo de R$ 12,00 por peça e venda a R$ 20,00 por peça. Quantas peças para não ter prejuízo?",
+     "nota": "C = 800 + 12x; R = 20x; L = 20x − (800 + 12x) = 8x − 800. L = 0 → x = **100 peças** (ponto de equilíbrio)."
+    },
+    {
+     "f": "Corrida de 8 km custa R$ 30 e de 12 km custa R$ 42.",
+     "nota": "a = (42 − 30)/(12 − 8) = 3 por km; 30 = 3·8 + b → b = 6 de bandeirada. Lei: f(x) = 3x + 6."
+    }
+   ],
+   "naProva": "FCC, Vunesp e Cesgranrio gostam de dar duas situações e perguntar uma terceira. O erro mais comum é dividir o valor total pela distância (30 ÷ 8) achando que isso é o preço por km — isso ignora a parte fixa. Calcule sempre a **diferença** entre as situações."
+  },
+  {
+   "h": "Função do 2º grau: raízes e gráfico",
+   "curto": "2º grau",
+   "conceito": "A função do 2º grau (ou **quadrática**) tem a forma ==f(x) = ax² + bx + c, com a ≠ 0==. O gráfico é uma **parábola**.\n\n- O sinal de **a** define a concavidade: a > 0, “boca” para **cima**; a < 0, “boca” para **baixo**.\n- **c** é onde a parábola corta o eixo *y*: o ponto (0, c).\n- O **discriminante** Δ = b² − 4ac diz quantas raízes reais existem: Δ > 0, duas; Δ = 0, uma (raiz dupla); Δ < 0, nenhuma.\n\nAs raízes saem de Bhaskara: x = (−b ± √Δ) / 2a. Um atalho útil: a **soma** das raízes é −b/a e o **produto** é c/a.",
+   "exemplos": [
+    {
+     "f": "f(x) = x² − 5x + 6",
+     "nota": "Δ = 25 − 24 = 1. x = (5 ± 1)/2 → raízes **2 e 3**. Conferindo: soma 5 = −(−5)/1 ✓; produto 6 = 6/1 ✓. Corta o eixo y em (0, 6)."
+    },
+    {
+     "f": "f(x) = x² − 4x + 4",
+     "nota": "Δ = 16 − 16 = 0: uma raiz dupla, x = 4/2 = **2**. A parábola apenas toca o eixo x."
+    },
+    {
+     "f": "f(x) = x² + x + 1",
+     "nota": "Δ = 1 − 4 = −3 < 0: **sem raízes reais**. Como a > 0, a parábola fica inteira acima do eixo x."
+    },
+    {
+     "f": "f(x) = −2x² + 3x + 5 tem concavidade para cima porque c = 5 é positivo.",
+     "nota": "Errado: quem decide a concavidade é o a. Como a = −2, a boca é para baixo.",
+     "ok": false
+    }
+   ],
+   "naProva": "As bancas pedem para que uma função tenha **raiz dupla** (Δ = 0) ou **não tenha raízes reais** (Δ < 0) e perguntam o valor de um parâmetro. Monte o Δ com a letra e resolva a equação ou inequação. Cuidado com o sinal de b ao calcular b²: (−6)² = 36."
+  },
+  {
+   "h": "Vértice: o ponto de máximo ou de mínimo",
+   "curto": "Vértice",
+   "conceito": "O **vértice** é o ponto de virada da parábola. Suas coordenadas são ==xᵥ = −b/2a e yᵥ = −Δ/4a==. Na prática, depois de achar xᵥ, é mais rápido calcular yᵥ substituindo xᵥ na função.\n\nPor que o vértice importa? Porque ele dá o **valor máximo** (quando a < 0, a parábola “desce dos dois lados”) ou o **valor mínimo** (quando a > 0). Lucro máximo, área máxima, altura máxima, custo mínimo: tudo é vértice.\n\nAtenção à pergunta: xᵥ responde “**para que quantidade**” e yᵥ responde “**qual é o valor máximo/mínimo**”.",
+   "exemplos": [
+    {
+     "f": "f(x) = −x² + 6x + 7. Qual o valor máximo?",
+     "nota": "xᵥ = −6/(2·(−1)) = 3. f(3) = −9 + 18 + 7 = **16**. Conferindo por Δ: Δ = 36 + 28 = 64; −64/(−4) = 16 ✓"
+    },
+    {
+     "f": "Lucro L(x) = −2x² + 80x − 300. Qual quantidade maximiza o lucro e qual é o lucro máximo?",
+     "nota": "xᵥ = −80/(−4) = **20 unidades**. L(20) = −800 + 1600 − 300 = **500**."
+    },
+    {
+     "f": "Retângulo de perímetro 40 m. Qual a maior área possível?",
+     "nota": "Lados x e 20 − x. Área A = x(20 − x) = −x² + 20x. xᵥ = 10 → lados 10 e 10. Área máxima: **100 m²** (um quadrado)."
+    }
+   ],
+   "naProva": "Cebraspe gosta de itens como “o lucro máximo ocorre quando x = 20”, e a pegadinha é trocar xᵥ por yᵥ. Antes de marcar, veja se a pergunta é **onde** ocorre o máximo ou **quanto** ele vale. Confirme também o sinal de a: com a > 0 não existe máximo, só mínimo."
+  },
+  {
+   "h": "Estudo do sinal e inequações",
+   "curto": "Sinal",
+   "conceito": "Estudar o sinal é descobrir para quais valores de *x* a função é positiva, negativa ou zero. É isso que resolve inequações como x² − 2x − 3 ≤ 0.\n\n- **1º grau**: a reta muda de sinal na raiz. Com a > 0, é negativa antes da raiz e positiva depois.\n- **2º grau com duas raízes**: ==a função tem o sinal de a “fora” das raízes e o sinal contrário “entre” elas==.\n\nEssa regra vem direto do desenho: com a boca para cima, a parábola fica abaixo do eixo apenas no trecho entre as raízes.",
+   "exemplos": [
+    {
+     "f": "2x − 8 > 0",
+     "nota": "Raiz x = 4 e a > 0: a função é positiva depois da raiz. Solução: **x > 4**."
+    },
+    {
+     "f": "x² − 2x − 3 ≤ 0",
+     "nota": "Raízes: Δ = 4 + 12 = 16 → x = (2 ± 4)/2 → −1 e 3. Como a > 0, é negativa entre as raízes. Solução: **−1 ≤ x ≤ 3**."
+    },
+    {
+     "f": "Quantos inteiros satisfazem x² − 2x − 3 ≤ 0?",
+     "nota": "De −1 a 3: −1, 0, 1, 2, 3 → **5 inteiros** (as raízes entram por causa do “≤”)."
+    }
+   ],
+   "naProva": "A pegadinha é o sinal da desigualdade: com “<” as raízes ficam de fora; com “≤” entram. Outra é quando a < 0: aí a função é **positiva entre** as raízes. Faça sempre um esboço rápido da parábola antes de responder."
+  }
+ ],
+ "esquema": [
+  ["Item", "Fórmula / regra", "Exemplo"],
+  ["Lei do 1º grau", "f(x) = ax + b", "Táxi: 2,5x + 5"],
+  ["Taxa de variação", "a = (y₂ − y₁)/(x₂ − x₁)", "(14 − 5)/(4 − 1) = 3"],
+  ["Raiz do 1º grau", "x = −b/a", "−3x + 12 → x = 4"],
+  ["Lei do 2º grau", "f(x) = ax² + bx + c", "x² − 5x + 6"],
+  ["Discriminante", "Δ = b² − 4ac", "25 − 24 = 1"],
+  ["Raízes", "x = (−b ± √Δ)/2a", "2 e 3"],
+  ["Vértice", "xᵥ = −b/2a; yᵥ = −Δ/4a", "−x² + 6x + 7 → (3, 16)"],
+  ["Máximo ou mínimo", "a < 0 → máximo; a > 0 → mínimo", "Lucro máximo no vértice"],
+  ["Lucro", "L = R − C", "8x − 800"]
+ ],
+ "pegadinhas": [
+  "Dividir o valor total pela quantidade e esquecer a **parte fixa** (b) da função do 1º grau",
+  "Responder **xᵥ** quando a pergunta pede o valor máximo (**yᵥ**), ou o contrário",
+  "Decidir a concavidade pelo **c** em vez do **a**",
+  "Errar o sinal de b no Δ: (−6)² é **36**, não −36",
+  "Esquecer que, com “≤” ou “≥”, as raízes **entram** na solução"
+ ],
+ "pontos": [
+  "Na função afim, a é a taxa de variação e b é o valor inicial",
+  "a > 0: crescente; a < 0: decrescente",
+  "No 2º grau, o sinal de a define a concavidade e Δ define o número de raízes",
+  "Vértice: xᵥ = −b/2a e yᵥ = −Δ/4a",
+  "a < 0 dá ponto de máximo; a > 0 dá ponto de mínimo",
+  "Lucro = Receita − Custo"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Um plano de celular cobra R$ 40,00 fixos por mês mais R$ 0,50 por minuto excedente. Qual o valor da conta de quem excedeu 30 minutos?",
+   "exp": "Lei: f(x) = 0,5x + 40.\n\nf(30) = 0,5 · 30 + 40 = 15 + 40 = **R$ 55,00**."
+  },
+  {
+   "t": "(Fácil) Encontre as raízes de f(x) = x² − 7x + 10.",
+   "exp": "Δ = 49 − 40 = 9; √Δ = 3.\n\nx = (7 ± 3)/2 → x = 5 ou x = 2.\n\nConferindo por soma e produto: 5 + 2 = 7 = −b/a ✓; 5 · 2 = 10 = c/a ✓. Raízes: **2 e 5**."
+  },
+  {
+   "t": "(Médio) Uma reta passa pelos pontos (2, 1) e (6, 9). Qual é a lei da função e qual a sua raiz?",
+   "exp": "a = (9 − 1)/(6 − 2) = 8/4 = 2.\n\nNo ponto (2, 1): 1 = 2 · 2 + b → b = −3. Lei: **f(x) = 2x − 3**.\n\nRaiz: 2x − 3 = 0 → **x = 1,5**."
+  },
+  {
+   "t": "(Médio) A altura de uma bola, em metros, é h(t) = −5t² + 30t, com t em segundos. Qual a altura máxima e quando a bola volta ao chão?",
+   "exp": "tᵥ = −30/(2 · (−5)) = 3 s. h(3) = −45 + 90 = **45 m** de altura máxima.\n\nChão: h(t) = 0 → t(−5t + 30) = 0 → t = 0 (lançamento) ou **t = 6 s**."
+  },
+  {
+   "t": "(Banca) Uma loja vende x unidades de um produto ao preço p = 100 − 2x reais. Qual quantidade maximiza a receita e qual é a receita máxima?",
+   "exp": "Receita = preço × quantidade: R(x) = x(100 − 2x) = −2x² + 100x.\n\nxᵥ = −100/(2 · (−2)) = **25 unidades**.\n\nR(25) = −2 · 625 + 100 · 25 = −1250 + 2500 = **R$ 1.250,00**."
+  },
+  {
+   "t": "(Banca) A locadora A cobra R$ 50,00 fixos mais R$ 2,00 por km; a locadora B cobra R$ 20,00 fixos mais R$ 3,00 por km. A partir de quantos km a locadora A fica mais barata?",
+   "exp": "A mais barata: 50 + 2x < 20 + 3x → 30 < x.\n\nCom exatamente 30 km as duas custam R$ 110,00. A partir de **mais de 30 km**, A é mais vantajosa."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Na função f(x) = 4x + 9, o número 9 representa:",
+   "alts": [
+    "A taxa de variação",
+    "A raiz da função",
+    "O valor de f quando x = 0",
+    "O valor máximo da função"
+   ],
+   "ans": "C",
+   "exp": "b = 9 é o coeficiente linear: f(0) = 9, o ponto onde a reta corta o eixo y."
+  },
+  {
+   "q": "A função f(x) = (k − 5)x + 2 é decrescente quando:",
+   "alts": [
+    "k > 5",
+    "k < 5",
+    "k = 5",
+    "k > 2"
+   ],
+   "ans": "B",
+   "exp": "Decrescente exige a < 0: k − 5 < 0 → k < 5."
+  },
+  {
+   "q": "Se em f(x) = ax² + bx + c temos a < 0 e Δ < 0, então a parábola:",
+   "alts": [
+    "Tem boca para cima e duas raízes",
+    "Tem boca para baixo e não toca o eixo x",
+    "Tem boca para baixo e duas raízes",
+    "Tem boca para cima e uma raiz dupla"
+   ],
+   "ans": "B",
+   "exp": "a < 0: concavidade para baixo. Δ < 0: nenhuma raiz real, então a parábola fica inteira abaixo do eixo x."
+  },
+  {
+   "q": "O x do vértice de f(x) = 2x² − 12x + 1 é:",
+   "alts": [
+    "−3",
+    "6",
+    "3",
+    "12"
+   ],
+   "ans": "C",
+   "exp": "xᵥ = −b/2a = −(−12)/(2 · 2) = 12/4 = 3."
+  },
+  {
+   "q": "A função f(x) = 3x² − 6x + 8 possui:",
+   "alts": [
+    "Ponto de máximo",
+    "Ponto de mínimo",
+    "Máximo e mínimo",
+    "Nem máximo nem mínimo"
+   ],
+   "ans": "B",
+   "exp": "a = 3 > 0: concavidade para cima, então o vértice é ponto de mínimo."
+  },
+  {
+   "q": "Uma empresa tem receita R = 30x e custo C = 1200 + 18x. O lucro de 200 unidades é:",
+   "alts": [
+    "R$ 1.200",
+    "R$ 2.400",
+    "R$ 3.600",
+    "R$ 6.000"
+   ],
+   "ans": "A",
+   "exp": "L = 30x − (1200 + 18x) = 12x − 1200. L(200) = 2400 − 1200 = 1.200."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Em uma cidade, o preço de uma corrida de táxi é dado por uma função do 1º grau da distância percorrida. Uma corrida de 8 km custa R$ 30,00 e uma de 12 km custa R$ 42,00. Uma corrida de 20 km custará:",
+   "alts": [
+    "R$ 60,00",
+    "R$ 63,00",
+    "R$ 66,00",
+    "R$ 70,00",
+    "R$ 75,00"
+   ],
+   "ans": "C",
+   "exp": "a = (42 − 30)/(12 − 8) = 3 por km. 30 = 3 · 8 + b → b = 6. f(20) = 3 · 20 + 6 = 66."
+  },
+  {
+   "tipo": "me",
+   "q": "O valor mínimo da função f(x) = x² − 8x + 12 é:",
+   "alts": [
+    "−4",
+    "4",
+    "−12",
+    "0",
+    "12"
+   ],
+   "ans": "A",
+   "exp": "xᵥ = 8/2 = 4. f(4) = 16 − 32 + 12 = −4. Conferindo: Δ = 64 − 48 = 16; −16/4 = −4."
+  },
+  {
+   "tipo": "me",
+   "q": "O lucro mensal de uma pequena fábrica, em milhares de reais, é L(x) = −x² + 40x − 300, em que x é o número de lotes produzidos. A quantidade de lotes que maximiza o lucro e o lucro máximo são, respectivamente:",
+   "alts": [
+    "10 lotes e 75 mil",
+    "20 lotes e 100 mil",
+    "20 lotes e 400 mil",
+    "40 lotes e 300 mil",
+    "30 lotes e 100 mil"
+   ],
+   "ans": "B",
+   "exp": "xᵥ = −40/(2 · (−1)) = 20. L(20) = −400 + 800 − 300 = 100. Lucro máximo de 100 mil com 20 lotes."
+  },
+  {
+   "tipo": "me",
+   "q": "Para que a função f(x) = x² − 6x + k tenha uma única raiz real (raiz dupla), o valor de k deve ser:",
+   "alts": [
+    "3",
+    "6",
+    "9",
+    "12",
+    "36"
+   ],
+   "ans": "C",
+   "exp": "Raiz dupla exige Δ = 0: 36 − 4k = 0 → k = 9."
+  },
+  {
+   "tipo": "me",
+   "q": "Quantos números inteiros satisfazem a inequação x² − 5x + 4 < 0?",
+   "alts": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "Infinitos"
+   ],
+   "ans": "B",
+   "exp": "Raízes 1 e 4 (soma 5, produto 4). Como a > 0, a função é negativa entre as raízes: 1 < x < 4. Inteiros: 2 e 3. As raízes ficam de fora porque o sinal é “<”."
+  },
+  {
+   "tipo": "me",
+   "q": "A função f(x) = (2m − 6)x + 1 é decrescente para:",
+   "alts": [
+    "m > 3",
+    "m < 3",
+    "m = 3",
+    "m > −3",
+    "m < −3"
+   ],
+   "ans": "B",
+   "exp": "Decrescente exige coeficiente angular negativo: 2m − 6 < 0 → m < 3."
+  },
+  {
+   "tipo": "ce",
+   "q": "O gráfico da função f(x) = −2x² + 3x + 5 é uma parábola com concavidade voltada para cima.",
+   "ans": "E",
+   "exp": "O coeficiente a = −2 é negativo, logo a concavidade é voltada para baixo."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se f é uma função do 1º grau com f(0) = 4 e f(2) = 10, então f(5) = 19.",
+   "ans": "C",
+   "exp": "b = f(0) = 4. a = (10 − 4)/(2 − 0) = 3. f(5) = 15 + 4 = 19."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Se f(x) = 2x + 3, então f(4) vale:",
+  "alts": [
+   "9",
+   "10",
+   "11",
+   "14",
+   "24"
+  ],
+  "ans": "C",
+  "exp": "Substitua x por 4: 2 · 4 + 3 = 8 + 3 = 11."
+ },
+ "cartoes": [
+  {"f": "Em f(x) = ax + b, o que é o a?", "b": "A taxa de variação (coeficiente angular): quanto y muda a cada unidade de x."},
+  {"f": "Como achar a lei a partir de dois pontos?", "b": "a = (y₂ − y₁)/(x₂ − x₁); depois substitua um ponto para achar b."},
+  {"f": "O que o Δ informa na função do 2º grau?", "b": "Δ > 0: duas raízes; Δ = 0: uma; Δ < 0: nenhuma raiz real."},
+  {"f": "Fórmulas do vértice?", "b": "xᵥ = −b/2a e yᵥ = −Δ/4a (ou substitua xᵥ na função)."},
+  {"f": "Quando o vértice é ponto de máximo?", "b": "Quando a < 0 (concavidade para baixo)."},
+  {"f": "Sinal da quadrática com duas raízes?", "b": "Sinal de a fora das raízes; sinal contrário entre elas."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Estratégia Vestibulares – Função afim: o que é, gráfico e aplicações", "url": "https://vestibulares.estrategia.com/portal/materias/matematica/funcao-afim/"},
+  {"titulo": "eduCAPES – Funções matemáticas aplicadas em concursos públicos", "url": "https://educapes.capes.gov.br/bitstream/capes/918597/3/FUN%c3%87%c3%95ES%20MATEM%c3%81TICAS%20APLICADAS%20EM%20CONCURSOS.pdf"},
+  {"titulo": "Aprova Total – Função quadrática: resumo completo", "url": "https://aprovatotal.com.br/funcao-quadratica/"},
+  {"titulo": "Toda Matéria – Função quadrática", "url": "https://www.todamateria.com.br/funcao-quadratica/"}
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "nome": "Arranjos e combinações",
+ "materia": "raciocinio-logico",
+ "nivel": "medio",
+ "id": "raciocinio-l-arranjos-e-combinacoes",
+ "atualizado": "2026-12-26",
+ "autor": "Claude",
+ "objetivos": [
+  "Decidir se a ordem importa em um problema de contagem",
+  "Calcular arranjos e combinações simples",
+  "Resolver problemas com restrições e com “pelo menos um”"
+ ],
+ "abertura": "Arranjos e combinações são a parte da análise combinatória que mais derruba candidato, e quase nunca é por causa da conta. O erro está antes: decidir se a **ordem** dos elementos importa ou não. Cebraspe, FCC, FGV e Vunesp sabem disso e montam as alternativas com as duas respostas, a do arranjo e a da combinação.\n\nNesta aula você vai aprender o teste que resolve essa dúvida, as duas fórmulas (e por que uma deriva da outra) e as situações que mais aparecem em prova: comissões, cargos, grupos mistos, pessoas que devem ou não estar juntas e o famoso “pelo menos um”.",
+ "topicos": [
+  {
+   "h": "A pergunta decisiva: a ordem importa?",
+   "curto": "Ordem",
+   "conceito": "Os dois casos tratam de escolher **p** elementos entre **n** disponíveis, sem repetir. A diferença está numa única pergunta: ==se eu trocar a ordem dos escolhidos, o resultado muda?==\n\n- Se **muda**, é **arranjo**. Exemplo: presidente e vice. Ana presidente e Bruno vice é diferente de Bruno presidente e Ana vice.\n- Se **não muda**, é **combinação**. Exemplo: comissão de duas pessoas. {Ana, Bruno} e {Bruno, Ana} são a mesma comissão.\n\nFaça o teste na prática: escreva um resultado possível, inverta dois elementos e veja se você obteve algo novo. Se todos os elementos forem usados, o caso é de **permutação**, que é um arranjo em que p = n.",
+   "exemplos": [
+    {
+     "f": "Escolher 1º, 2º e 3º lugares entre 8 atletas.",
+     "nota": "Trocar quem é 1º e quem é 2º muda o pódio: **arranjo**."
+    },
+    {
+     "f": "Escolher 3 servidores para uma comissão.",
+     "nota": "A comissão {A, B, C} é a mesma que {C, A, B}: **combinação**."
+    },
+    {
+     "f": "Quantos apertos de mão entre 10 pessoas, cada uma cumprimentando todas as outras uma vez?",
+     "nota": "O aperto de Ana com Bruno é o mesmo que o de Bruno com Ana: **combinação** de 10, 2 a 2."
+    },
+    {
+     "f": "Senha de 4 dígitos distintos → combinação, porque são só números.",
+     "nota": "Errado: a senha 1234 é diferente de 4321. Ordem importa → **arranjo**.",
+     "ok": false
+    }
+   ],
+   "naProva": "Fique atento às palavras do enunciado. **Cargos, posições, funções diferentes, senhas, filas, classificações** indicam ordem. **Comissão, grupo, equipe, amostra, sorteio de prêmios iguais, apostas** indicam combinação. Na dúvida, faça o teste da troca."
+  },
+  {
+   "h": "Arranjo simples",
+   "curto": "Arranjo",
+   "conceito": "O arranjo de *n* elementos tomados *p* a *p* é ==A(n, p) = n! / (n − p)!==.\n\nNa prática, você nem precisa da fórmula: basta multiplicar **p** fatores decrescentes a partir de **n**. Para A(8, 3): 8 · 7 · 6. É exatamente o princípio fundamental da contagem, porque cada posição tem uma opção a menos que a anterior.\n\nLembrete: 0! = 1. Por isso A(n, n) = n!/0! = n!, que é a permutação.",
+   "exemplos": [
+    {
+     "f": "Pódio (ouro, prata, bronze) com 8 atletas.",
+     "nota": "A(8, 3) = 8 · 7 · 6 = **336** pódios."
+    },
+    {
+     "f": "Presidente, vice e tesoureiro escolhidos entre 10 pessoas.",
+     "nota": "A(10, 3) = 10 · 9 · 8 = **720**."
+    },
+    {
+     "f": "Código de 3 letras distintas usando as 26 letras.",
+     "nota": "A(26, 3) = 26 · 25 · 24 = **15.600** códigos."
+    }
+   ],
+   "naProva": "Se o enunciado permitir **repetição** (senha em que os dígitos podem se repetir), não é arranjo simples: cada posição tem as mesmas *n* opções, e o total é nᵖ. Uma senha de 4 dígitos com repetição tem 10⁴ = 10.000 possibilidades; sem repetição, 10 · 9 · 8 · 7 = 5.040."
+  },
+  {
+   "h": "Combinação simples",
+   "curto": "Combinação",
+   "conceito": "A combinação de *n* elementos tomados *p* a *p* é ==C(n, p) = n! / [p! · (n − p)!]==.\n\nVeja de onde vem o p! no denominador: o arranjo conta cada grupo **várias vezes**, uma para cada ordem possível dos seus *p* elementos. Como um grupo de *p* pessoas pode ser ordenado de p! maneiras, basta dividir: C(n, p) = A(n, p) / p!.\n\nUma propriedade que economiza conta: **C(n, p) = C(n, n − p)**. Escolher quem entra é o mesmo que escolher quem fica de fora.",
+   "exemplos": [
+    {
+     "f": "Comissão de 3 pessoas entre 10.",
+     "nota": "C(10, 3) = (10 · 9 · 8)/(3 · 2 · 1) = 720/6 = **120**."
+    },
+    {
+     "f": "Apertos de mão entre 12 pessoas.",
+     "nota": "C(12, 2) = (12 · 11)/2 = **66**."
+    },
+    {
+     "f": "C(10, 8)",
+     "nota": "Pela propriedade, C(10, 8) = C(10, 2) = (10 · 9)/2 = **45**. Muito mais rápido."
+    },
+    {
+     "f": "Mega-Sena: escolher 6 números entre 60.",
+     "nota": "C(60, 6) = **50.063.860** jogos simples possíveis. A ordem do sorteio não importa."
+    }
+   ],
+   "naProva": "Em prova, simplifique antes de multiplicar: em (10 · 9 · 8)/(3 · 2 · 1), corte o 9 com o 3 (sobra 3) e o 8 com o 2 (sobra 4) e chegue a 10 · 3 · 4 = 120. A pegadinha mais comum é a alternativa com o valor do **arranjo** (720), para quem esqueceu de dividir por p!."
+  },
+  {
+   "h": "Restrições: quem deve ou não estar no grupo",
+   "curto": "Restrições",
+   "conceito": "Quando o enunciado impõe uma condição, ==trate a restrição primeiro== e só depois conte o resto.\n\n- **Fulano deve estar**: coloque-o no grupo e escolha os demais entre os que sobraram.\n- **Fulano não pode estar**: retire-o da lista e escolha entre os restantes.\n- **Grupos mistos** (tantos homens e tantas mulheres): conte cada parte separadamente e **multiplique**, porque as escolhas acontecem juntas.\n- **Duas pessoas não podem estar juntas**: calcule o total e subtraia os grupos em que as duas aparecem.",
+   "exemplos": [
+    {
+     "f": "Comissão de 4 entre 10 pessoas, e Ana deve participar.",
+     "nota": "Ana já está; faltam 3 entre 9: C(9, 3) = 84."
+    },
+    {
+     "f": "Comissão de 4 entre 10 pessoas, e Ana não pode participar.",
+     "nota": "Escolha 4 entre os 9 restantes: C(9, 4) = 126. Conferindo: 84 + 126 = 210 = C(10, 4) ✓"
+    },
+    {
+     "f": "De 5 homens e 4 mulheres, formar equipe com 2 homens e 2 mulheres.",
+     "nota": "C(5, 2) · C(4, 2) = 10 · 6 = **60** equipes."
+    },
+    {
+     "f": "Comissão de 4 entre 10, mas Ana e Beto não podem estar juntos.",
+     "nota": "Total C(10, 4) = 210. Com os dois juntos: faltam 2 entre 8, C(8, 2) = 28. Resposta: 210 − 28 = **182**."
+    }
+   ],
+   "naProva": "No grupo misto, o erro clássico é **somar** C(5, 2) + C(4, 2) = 16. Lembre do princípio multiplicativo: você escolhe os homens **e** as mulheres. Já quando o problema separa casos que não acontecem juntos (“ou só homens ou só mulheres”), aí sim se soma."
+  },
+  {
+   "h": "“Pelo menos um”: use o complementar",
+   "curto": "Pelo menos um",
+   "conceito": "Contar diretamente “pelo menos uma mulher” obriga a somar vários casos (uma, duas, três...). O atalho é contar o contrário: ==pelo menos um = total − nenhum==.\n\nO raciocínio é simples: todo grupo ou tem nenhuma mulher ou tem pelo menos uma. Se você tira do total os grupos sem mulheres, sobram exatamente os que você quer.\n\nO mesmo vale para “no máximo” e “não pode ter todos”: pense em qual lado tem menos casos e conte esse.",
+   "exemplos": [
+    {
+     "f": "De 6 homens e 4 mulheres, quantas comissões de 3 têm pelo menos uma mulher?",
+     "nota": "Total: C(10, 3) = 120. Só homens: C(6, 3) = 20. Resposta: 120 − 20 = **100**."
+    },
+    {
+     "f": "Conferindo pelos casos: 1 mulher, 2 mulheres ou 3 mulheres.",
+     "nota": "C(4,1)·C(6,2) + C(4,2)·C(6,1) + C(4,3) = 4·15 + 6·6 + 4 = 60 + 36 + 4 = **100** ✓. Bem mais trabalhoso."
+    },
+    {
+     "f": "Pelo menos uma mulher = C(4, 1) · C(9, 2) = 4 · 36 = 144.",
+     "nota": "Errado: fixar “uma mulher” e escolher o resto entre todos conta o mesmo grupo várias vezes.",
+     "ok": false
+    }
+   ],
+   "naProva": "A conta errada da última linha (144) é uma das alternativas favoritas das bancas, porque parece lógica. Sempre que aparecer “pelo menos um”, desconfie da conta direta e use **total − nenhum**."
+  }
+ ],
+ "esquema": [
+  ["Situação", "O que usar", "Exemplo"],
+  ["A ordem muda o resultado", "Arranjo: A(n,p) = n!/(n−p)!", "Pódio de 8: 336"],
+  ["A ordem não muda", "Combinação: C(n,p) = n!/[p!(n−p)!]", "Comissão 3 de 10: 120"],
+  ["Usa todos os elementos, com ordem", "Permutação: n!", "Fila de 5: 120"],
+  ["Pode repetir, com ordem", "nᵖ", "Senha 4 dígitos: 10.000"],
+  ["Pessoa obrigatória", "Fixe-a e escolha o resto", "C(9, 3) = 84"],
+  ["Pessoa proibida", "Retire-a da lista", "C(9, 4) = 126"],
+  ["Grupo misto", "Multiplique as partes", "C(5,2)·C(4,2) = 60"],
+  ["“Pelo menos um”", "Total − nenhum", "120 − 20 = 100"]
+ ],
+ "pegadinhas": [
+  "Usar **arranjo** em comissão ou grupo, onde a ordem não importa",
+  "Esquecer de **dividir por p!** e marcar o valor do arranjo",
+  "**Somar** as partes de um grupo misto em vez de multiplicar",
+  "Calcular “pelo menos um” fixando um elemento e escolhendo o resto entre todos (conta grupos repetidos)",
+  "Tratar senha com repetição como arranjo simples"
+ ],
+ "pontos": [
+  "Se trocar a ordem muda o resultado, é arranjo; se não muda, é combinação",
+  "A(n, p) = n · (n − 1) · ... (p fatores)",
+  "C(n, p) = A(n, p) / p!",
+  "C(n, p) = C(n, n − p)",
+  "Em grupos mistos, multiplique as escolhas de cada parte",
+  "Pelo menos um = total − nenhum"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Uma sorveteria tem 6 sabores. Quantos potes diferentes com 2 sabores distintos podem ser montados?",
+   "exp": "Morango com chocolate é o mesmo pote que chocolate com morango: combinação.\n\nC(6, 2) = (6 · 5)/2 = **15** potes."
+  },
+  {
+   "t": "(Fácil) Em um concurso com 7 finalistas, quantos resultados possíveis há para 1º e 2º lugares?",
+   "exp": "Posições diferentes: arranjo.\n\nA(7, 2) = 7 · 6 = **42** resultados."
+  },
+  {
+   "t": "(Médio) Quantas diagonais tem um decágono (polígono de 10 lados)?",
+   "exp": "Cada segmento une 2 dos 10 vértices, sem ordem: C(10, 2) = 45 segmentos.\n\nDesses, 10 são lados, não diagonais: 45 − 10 = **35** diagonais."
+  },
+  {
+   "t": "(Médio) Há 8 pontos em um plano, sem três deles alinhados. Quantos triângulos podem ser formados com vértices nesses pontos?",
+   "exp": "Um triângulo é definido por 3 pontos, e a ordem não importa.\n\nC(8, 3) = (8 · 7 · 6)/(3 · 2 · 1) = 336/6 = **56** triângulos."
+  },
+  {
+   "t": "(Banca) Um órgão tem 7 técnicos e 5 analistas. Será formada uma equipe com 3 técnicos e 2 analistas. Quantas equipes são possíveis?",
+   "exp": "Técnicos: C(7, 3) = (7 · 6 · 5)/6 = 35.\n\nAnalistas: C(5, 2) = (5 · 4)/2 = 10.\n\nAs duas escolhas acontecem juntas: 35 · 10 = **350** equipes."
+  },
+  {
+   "t": "(Banca) De um grupo de 8 pessoas será formada uma comissão com 1 presidente e 2 membros sem cargo. Quantas comissões são possíveis?",
+   "exp": "Há uma parte com ordem (o presidente) e outra sem.\n\nPresidente: 8 opções. Membros: 2 entre os 7 restantes, C(7, 2) = 21.\n\nTotal: 8 · 21 = **168**. (Note que não é A(8, 3) = 336, porque os dois membros não têm cargos diferentes.)"
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Em qual situação a ordem dos escolhidos importa?",
+   "alts": [
+    "Escolher 3 livros para levar na viagem",
+    "Formar uma comissão de 4 servidores",
+    "Escolher diretor e vice-diretor",
+    "Sortear 2 prêmios iguais"
+   ],
+   "ans": "C",
+   "exp": "Diretor e vice são cargos diferentes: trocar as pessoas gera outro resultado. Os demais casos são combinações."
+  },
+  {
+   "q": "A(9, 2) vale:",
+   "alts": [
+    "18",
+    "36",
+    "72",
+    "81"
+   ],
+   "ans": "C",
+   "exp": "Dois fatores decrescentes a partir de 9: 9 · 8 = 72."
+  },
+  {
+   "q": "Se A(n, 3) = 210, quanto vale C(n, 3)?",
+   "alts": [
+    "35",
+    "70",
+    "105",
+    "630"
+   ],
+   "ans": "A",
+   "exp": "C(n, p) = A(n, p)/p! = 210/6 = 35. (De fato, n = 7: 7 · 6 · 5 = 210.)"
+  },
+  {
+   "q": "C(15, 13) é igual a:",
+   "alts": [
+    "C(15, 1)",
+    "C(15, 2)",
+    "C(13, 2)",
+    "A(15, 2)"
+   ],
+   "ans": "B",
+   "exp": "C(n, p) = C(n, n − p): C(15, 13) = C(15, 2) = 105."
+  },
+  {
+   "q": "De 4 homens e 3 mulheres, quantos casais (1 homem e 1 mulher) podem ser formados?",
+   "alts": [
+    "7",
+    "12",
+    "21",
+    "35"
+   ],
+   "ans": "B",
+   "exp": "Escolhe-se um homem e uma mulher: 4 · 3 = 12."
+  },
+  {
+   "q": "De 3 homens e 2 mulheres, quantas duplas têm pelo menos uma mulher?",
+   "alts": [
+    "3",
+    "6",
+    "7",
+    "10"
+   ],
+   "ans": "C",
+   "exp": "Total: C(5, 2) = 10. Duplas só de homens: C(3, 2) = 3. Pelo menos uma mulher: 10 − 3 = 7."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um setor com 12 servidores precisa formar uma comissão de 3 integrantes para conduzir um inventário. O número de comissões distintas possíveis é:",
+   "alts": [
+    "1.320",
+    "220",
+    "36",
+    "440",
+    "66"
+   ],
+   "ans": "B",
+   "exp": "Comissão sem cargos: combinação. C(12, 3) = (12 · 11 · 10)/6 = 1320/6 = 220. O valor 1.320 é o arranjo."
+  },
+  {
+   "tipo": "me",
+   "q": "Entre 9 candidatos, serão escolhidos um presidente, um secretário e um tesoureiro para a diretoria de uma associação. De quantas maneiras a diretoria pode ser formada?",
+   "alts": [
+    "84",
+    "252",
+    "729",
+    "504",
+    "27"
+   ],
+   "ans": "D",
+   "exp": "Cargos diferentes: arranjo. A(9, 3) = 9 · 8 · 7 = 504. O valor 84 é a combinação, que ignora os cargos."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma obra pública será acompanhada por uma equipe com 3 engenheiros e 2 arquitetos, escolhidos entre 5 engenheiros e 4 arquitetos disponíveis. O número de equipes possíveis é:",
+   "alts": [
+    "16",
+    "20",
+    "60",
+    "126",
+    "240"
+   ],
+   "ans": "C",
+   "exp": "C(5, 3) = 10 e C(4, 2) = 6. Como as escolhas são simultâneas, multiplica-se: 10 · 6 = 60. Somar daria 16, que está errado."
+  },
+  {
+   "tipo": "me",
+   "q": "De um grupo de 8 homens e 5 mulheres, deseja-se formar uma comissão de 4 pessoas com pelo menos uma mulher. O número de comissões possíveis é:",
+   "alts": [
+    "70",
+    "645",
+    "715",
+    "560",
+    "1.100"
+   ],
+   "ans": "B",
+   "exp": "Total: C(13, 4) = (13 · 12 · 11 · 10)/24 = 715. Só homens: C(8, 4) = 70. Pelo menos uma mulher: 715 − 70 = 645."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um torneio, 16 equipes se enfrentam em turno único, todas contra todas. O número total de partidas é:",
+   "alts": [
+    "240",
+    "256",
+    "32",
+    "120",
+    "16"
+   ],
+   "ans": "D",
+   "exp": "Cada partida é um par de equipes, e A x B é o mesmo jogo que B x A no turno único: C(16, 2) = (16 · 15)/2 = 120."
+  },
+  {
+   "tipo": "me",
+   "q": "Será formada uma comissão de 5 pessoas a partir de um grupo de 10, e Carla deve obrigatoriamente fazer parte dela. O número de comissões possíveis é:",
+   "alts": [
+    "126",
+    "252",
+    "210",
+    "3.024",
+    "84"
+   ],
+   "ans": "A",
+   "exp": "Carla já ocupa uma vaga. Faltam 4 integrantes entre as 9 pessoas restantes: C(9, 4) = (9 · 8 · 7 · 6)/24 = 126."
+  },
+  {
+   "tipo": "ce",
+   "q": "O número de combinações de 20 elementos tomados 18 a 18 é igual a 190.",
+   "ans": "C",
+   "exp": "C(20, 18) = C(20, 2) = (20 · 19)/2 = 190."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em uma corrida com 10 participantes, o número de resultados possíveis para os três primeiros lugares é 120.",
+   "ans": "E",
+   "exp": "As posições têm ordem: A(10, 3) = 10 · 9 · 8 = 720. O valor 120 é a combinação C(10, 3), que ignoraria quem ficou em 1º, 2º e 3º."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Em uma reunião com 4 pessoas, cada uma cumprimenta todas as outras com um aperto de mão, uma única vez. Quantos apertos de mão acontecem?",
+  "alts": [
+   "4",
+   "6",
+   "8",
+   "12",
+   "16"
+  ],
+  "ans": "B",
+  "exp": "Cada aperto envolve 2 pessoas, sem ordem: C(4, 2) = (4 · 3)/2 = 6. A resposta 12 conta cada aperto duas vezes."
+ },
+ "cartoes": [
+  {"f": "Como saber se é arranjo ou combinação?", "b": "Troque a ordem dos escolhidos: se o resultado muda, arranjo; se não muda, combinação."},
+  {"f": "Fórmula do arranjo simples?", "b": "A(n, p) = n!/(n − p)!, ou p fatores decrescentes a partir de n."},
+  {"f": "Fórmula da combinação simples?", "b": "C(n, p) = n!/[p!(n − p)!] = A(n, p)/p!"},
+  {"f": "Atalho para C(10, 8)?", "b": "C(n, p) = C(n, n − p): C(10, 8) = C(10, 2) = 45."},
+  {"f": "Como contar “pelo menos um”?", "b": "Total menos os casos com nenhum."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Gran Faculdade – Análise combinatória e probabilidade: fórmulas e exercícios", "url": "https://faculdade.grancursosonline.com.br/blog/analise-combinatoria-e-probabilidade/"},
+  {"titulo": "Quero Bolsa – Arranjo: tipos, fórmulas e exercícios resolvidos", "url": "https://querobolsa.com.br/enem/matematica/arranjo"},
+  {"titulo": "Significados – Arranjo e combinação: diferença e quando usar", "url": "https://www.significados.com.br/arranjo-e-combinacao/"}
+ ]
+}
