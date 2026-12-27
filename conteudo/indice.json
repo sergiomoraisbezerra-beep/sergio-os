@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "aulas": [
   "lingua-portu-concordancia-verbal",
   "matematica-f-juros-simples",
@@ -48,6 +48,11 @@
   "matematica-funcoes-do-1-e-2-grau",
   "raciocinio-l-arranjos-e-combinacoes",
   "informatica-backup-e-nuvem",
-  "lingua-portu-concordancia-nominal"
+  "lingua-portu-concordancia-nominal",
+  "lingua-portu-regencia-verbal-e-nominal",
+  "matematica-progressoes-aritmetica-e-geometrica",
+  "raciocinio-l-permutacoes",
+  "lingua-portu-pontuacao",
+  "raciocinio-l-probabilidade-basica"
  ]
 }

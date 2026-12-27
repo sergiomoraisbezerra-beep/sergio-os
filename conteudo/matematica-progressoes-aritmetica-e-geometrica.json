@@ -1,0 +1,419 @@
+{
+ "nome": "Progressões aritmética e geométrica",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-progressoes-aritmetica-e-geometrica",
+ "atualizado": "2026-12-27",
+ "autor": "Claude",
+ "objetivos": [
+  "Reconhecer uma PA e uma PG e achar a razão",
+  "Calcular qualquer termo e a soma dos termos",
+  "Resolver problemas do dia a dia modelados por progressões"
+ ],
+ "abertura": "Progressões são sequências com um **padrão fixo**: ou se soma sempre o mesmo número (PA), ou se multiplica sempre pelo mesmo número (PG). Elas aparecem nas provas disfarçadas de problemas práticos: economia que cresce todo mês, produção que aumenta, bactérias que dobram, juros. Cebraspe, FCC e Vunesp gostam de pedir um termo distante ou a soma de vários termos, coisas impossíveis de fazer “na mão” no tempo da prova.\n\nNesta aula vamos ver a PA (termo geral e soma), a PG (termo geral, soma finita e infinita) e, por fim, como reconhecer cada uma nos enunciados.",
+ "topicos": [
+  {
+   "h": "Progressão aritmética (PA)",
+   "curto": "PA",
+   "conceito": "Numa PA, cada termo é o anterior **mais** um número fixo, a **razão** (r). Para achar r, basta subtrair um termo do anterior: r = a₂ − a₁.\n\nPara chegar ao termo de posição n, você parte do primeiro e soma a razão (n − 1) vezes. Por isso, ==aₙ = a₁ + (n − 1) · r==. O “menos um” existe porque, do 1º ao 10º termo, você dá só 9 saltos.\n\nA fórmula também funciona entre dois termos quaisquer: aₙ = aₘ + (n − m) · r. É o atalho quando o enunciado não dá o primeiro termo.",
+   "exemplos": [
+    {
+     "f": "Na PA (5, 8, 11, …), qual é o 20º termo?",
+     "nota": "r = 8 − 5 = 3.\n\na₂₀ = 5 + 19 · 3 = 5 + 57 = **62**."
+    },
+    {
+     "f": "Numa PA, a₃ = 10 e a₈ = 25. Ache a razão e o primeiro termo.",
+     "nota": "Do 3º ao 8º termo são 5 saltos: 5r = 25 − 10 = 15 → **r = 3**.\n\na₁ = a₃ − 2r = 10 − 6 = **4**."
+    },
+    {
+     "f": "A PA (20, 17, 14, …) é decrescente.",
+     "nota": "r = 17 − 20 = −3. A razão negativa é normal: a PA diminui a cada termo."
+    }
+   ],
+   "naProva": "O erro número um é usar **n** em vez de **n − 1**. Antes de aplicar a fórmula, conte quantos “saltos” há entre os termos. Outra armadilha: a banca dá dois termos soltos (a₅ e a₁₂, por exemplo); não perca tempo achando a₁, use a diferença entre eles."
+  },
+  {
+   "h": "Soma dos termos da PA",
+   "curto": "Soma da PA",
+   "conceito": "A ideia vem de uma história famosa: somar 1 + 2 + … + 100. Juntando o primeiro com o último (1 + 100), o segundo com o penúltimo (2 + 99) e assim por diante, todo par dá **101**. São 50 pares, então a soma é 5.050.\n\nIsso vale para qualquer PA: os termos equidistantes dos extremos têm a mesma soma. Daí a fórmula ==Sₙ = (a₁ + aₙ) · n / 2==.\n\nOutro truque útil: quando o problema fala em **três termos** em PA, chame-os de x − r, x e x + r. Na soma, o r se cancela e você acha x na hora.",
+   "exemplos": [
+    {
+     "f": "Some os 20 primeiros termos de (5, 8, 11, …).",
+     "nota": "Já vimos que a₂₀ = 62.\n\nS₂₀ = (5 + 62) · 20 / 2 = 67 · 10 = **670**."
+    },
+    {
+     "f": "Três números em PA têm soma 15 e produto 80. Quais são?",
+     "nota": "(x − r) + x + (x + r) = 3x = 15 → x = 5.\n\n(5 − r) · 5 · (5 + r) = 80 → 25 − r² = 16 → r = ±3.\n\nOs números são **2, 5 e 8**."
+    },
+    {
+     "f": "Quanto vale 1 + 2 + 3 + … + 100?",
+     "nota": "S = (1 + 100) · 100 / 2 = **5.050**."
+    }
+   ],
+   "naProva": "Para usar a fórmula da soma você precisa do **último termo** e do **número de termos**. Muitas questões escondem o n: “quantos múltiplos de 7 há entre 100 e 300?”. Ache o primeiro e o último, depois use aₙ = a₁ + (n − 1)r para descobrir n."
+  },
+  {
+   "h": "Progressão geométrica (PG)",
+   "curto": "PG",
+   "conceito": "Numa PG, cada termo é o anterior **multiplicado** por um número fixo, a razão **q**. Para achar q, divida um termo pelo anterior: q = a₂ / a₁.\n\nO raciocínio é o mesmo da PA, trocando soma por multiplicação: do 1º ao n-ésimo termo você multiplica por q (n − 1) vezes. Então ==aₙ = a₁ · qⁿ⁻¹==.\n\nSe q > 1 (e a₁ positivo), a PG cresce; se 0 < q < 1, diminui; se q é negativo, os sinais se alternam.",
+   "exemplos": [
+    {
+     "f": "Na PG (3, 6, 12, …), qual é o 6º termo?",
+     "nota": "q = 6 / 3 = 2.\n\na₆ = 3 · 2⁵ = 3 · 32 = **96**."
+    },
+    {
+     "f": "Numa PG, a₂ = 6 e a₅ = 162. Ache q e a₁.",
+     "nota": "Do 2º ao 5º termo são 3 multiplicações: q³ = 162 / 6 = 27 → **q = 3**.\n\na₁ = 6 / 3 = **2**."
+    },
+    {
+     "f": "A PG (64, 32, 16, …) tem razão 1/2.",
+     "nota": "Cada termo é a metade do anterior: PG decrescente."
+    }
+   ],
+   "naProva": "Assim como na PA, o expoente é **n − 1**. Em problemas de “dobra a cada hora”, cuidado com o ponto de partida: se começa com 100 bactérias, depois de 5 horas há 100 · 2⁵ = 3.200, que é o **6º termo** da sequência."
+  },
+  {
+   "h": "Soma dos termos da PG",
+   "curto": "Soma da PG",
+   "conceito": "Para somar os n primeiros termos de uma PG, use ==Sₙ = a₁ · (qⁿ − 1) / (q − 1)==, com q ≠ 1. Não precisa decorar o porquê, mas vale saber que ela sai de multiplicar a soma por q e subtrair: quase todos os termos se cancelam.\n\nQuando a PG é **infinita** e a razão está entre −1 e 1, os termos ficam tão pequenos que a soma se aproxima de um valor fixo: **S = a₁ / (1 − q)**. Se a razão for 2, por exemplo, a soma infinita não existe: cresce sem parar.",
+   "exemplos": [
+    {
+     "f": "Some 2 + 4 + 8 + … até o 8º termo.",
+     "nota": "a₁ = 2, q = 2, n = 8.\n\nS₈ = 2 · (2⁸ − 1) / (2 − 1) = 2 · 255 = **510**."
+    },
+    {
+     "f": "Quanto vale 10 + 5 + 2,5 + 1,25 + …?",
+     "nota": "q = 1/2, que está entre −1 e 1.\n\nS = 10 / (1 − 1/2) = 10 / 0,5 = **20**."
+    },
+    {
+     "f": "Existe a soma infinita de 3 + 6 + 12 + …?",
+     "nota": "Não: q = 2, e os termos crescem sem limite.",
+     "ok": false
+    }
+   ],
+   "naProva": "A soma infinita costuma vir como equação: “20x + 10x + 5x + … = 5”. Identifique a₁ e q, aplique a₁ / (1 − q) e resolva para x. Antes, confira se a razão está mesmo entre −1 e 1."
+  },
+  {
+   "h": "Reconhecendo PA e PG nos problemas",
+   "curto": "Aplicações",
+   "conceito": "A banca raramente escreve “considere a PA”. Ela conta uma história, e você precisa reconhecer o padrão. Pergunte: o valor **aumenta sempre a mesma quantidade** (PA) ou **aumenta sempre a mesma porcentagem** (PG)?\n\n- “Aumenta 50 unidades por mês”, “cada fila tem 2 cadeiras a mais”: **PA**.\n- “Dobra a cada dia”, “cresce 10% ao ano”: **PG**, com q = 1 + taxa.\n\nPor isso os juros simples formam uma PA (o juro é sempre o mesmo valor) e os juros compostos, uma PG (o juro incide sobre o montante anterior).",
+   "exemplos": [
+    {
+     "f": "R$ 1.000 a juros simples de 2% ao mês: 1.020, 1.040, 1.060, …",
+     "nota": "Soma-se sempre R$ 20: **PA** de razão 20."
+    },
+    {
+     "f": "R$ 1.000 a juros compostos de 10% ao mês: 1.100, 1.210, 1.331, …",
+     "nota": "Multiplica-se sempre por 1,1: **PG** de razão 1,1."
+    },
+    {
+     "f": "Um auditório tem 15 cadeiras na 1ª fila e 3 a mais em cada fila seguinte. Quantas na 10ª fila?",
+     "nota": "PA com a₁ = 15 e r = 3.\n\na₁₀ = 15 + 9 · 3 = **42** cadeiras."
+    }
+   ],
+   "naProva": "Leia o verbo do enunciado: **somar** um valor fixo indica PA; **multiplicar** ou falar em **porcentagem sobre o anterior** indica PG. Atenção a quantos períodos se passaram: “após 3 anos” significa três multiplicações a partir do valor inicial."
+  }
+ ],
+ "esquema": [
+  [
+   "Item",
+   "PA",
+   "PG"
+  ],
+  [
+   "Padrão",
+   "Soma a razão r",
+   "Multiplica pela razão q"
+  ],
+  [
+   "Razão",
+   "r = a₂ − a₁",
+   "q = a₂ / a₁"
+  ],
+  [
+   "Termo geral",
+   "aₙ = a₁ + (n − 1)r",
+   "aₙ = a₁ · qⁿ⁻¹"
+  ],
+  [
+   "Entre dois termos",
+   "aₙ = aₘ + (n − m)r",
+   "aₙ = aₘ · qⁿ⁻ᵐ"
+  ],
+  [
+   "Soma finita",
+   "Sₙ = (a₁ + aₙ) · n / 2",
+   "Sₙ = a₁(qⁿ − 1)/(q − 1)"
+  ],
+  [
+   "Soma infinita",
+   "Não converge (se r ≠ 0)",
+   "S = a₁/(1 − q), se −1 < q < 1"
+  ],
+  [
+   "Três termos",
+   "x − r, x, x + r",
+   "x/q, x, x · q"
+  ],
+  [
+   "No dia a dia",
+   "Aumento fixo; juros simples",
+   "Aumento percentual; juros compostos"
+  ]
+ ],
+ "pegadinhas": [
+  "Usar **n** em vez de **n − 1** no termo geral, tanto na PA quanto na PG",
+  "Esquecer que o valor inicial já é o **1º termo**: “depois de 5 dobras” é o 6º termo",
+  "Aplicar a soma infinita a uma PG com razão **maior que 1**",
+  "Confundir crescimento de valor fixo (PA) com crescimento percentual (PG)",
+  "Esquecer de **somar 1** ao contar termos: de 15 a 42, há 28 números, não 27"
+ ],
+ "pontos": [
+  "PA: soma-se sempre a mesma razão",
+  "aₙ = a₁ + (n − 1) · r",
+  "Soma da PA: (a₁ + aₙ) · n / 2",
+  "PG: multiplica-se sempre pela mesma razão, aₙ = a₁ · qⁿ⁻¹",
+  "Soma finita da PG: a₁ · (qⁿ − 1) / (q − 1)",
+  "Soma infinita: a₁ / (1 − q), só se −1 < q < 1"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Qual é o 15º termo da PA (7, 12, 17, …)?",
+   "exp": "r = 12 − 7 = 5.\n\na₁₅ = 7 + 14 · 5 = 7 + 70 = **77**."
+  },
+  {
+   "t": "(Fácil) Qual é o 5º termo da PG (5, 15, 45, …)?",
+   "exp": "q = 15 / 5 = 3.\n\na₅ = 5 · 3⁴ = 5 · 81 = **405**."
+  },
+  {
+   "t": "(Médio) Quantos múltiplos de 7 existem entre 100 e 300?",
+   "exp": "O primeiro é 105 (7 · 15) e o último é 294 (7 · 42).\n\nÉ uma PA de razão 7: 294 = 105 + (n − 1) · 7 → n − 1 = 27 → **n = 28**.\n\n(Atalho: 42 − 15 + 1 = 28.)"
+  },
+  {
+   "t": "(Médio) Um servidor guardou R$ 50 no 1º mês e, a cada mês, R$ 10 a mais que no anterior. Quanto juntou em 12 meses?",
+   "exp": "PA com a₁ = 50 e r = 10.\n\na₁₂ = 50 + 11 · 10 = 160.\n\nS₁₂ = (50 + 160) · 12 / 2 = 210 · 6 = **R$ 1.260**."
+  },
+  {
+   "t": "(Banca) Numa PA de razão positiva, a₁ = 2, e os termos a₁, a₃ e a₁₁, nessa ordem, formam uma PG. Qual é a razão da PA?",
+   "exp": "a₃ = 2 + 2r e a₁₁ = 2 + 10r.\n\nNuma PG, o termo do meio ao quadrado é o produto dos vizinhos: (2 + 2r)² = 2 · (2 + 10r).\n\n4 + 8r + 4r² = 4 + 20r → 4r² = 12r → r = 3 (descartando r = 0).\n\nConferindo: 2, 8 e 32, PG de razão 4. **r = 3**."
+  },
+  {
+   "t": "(Banca) Resolva: 30x + 10x + (10/3)x + … = 9.",
+   "exp": "É uma PG infinita com a₁ = 30x e q = 10x / 30x = 1/3.\n\nSoma = 30x / (1 − 1/3) = 30x / (2/3) = 45x.\n\n45x = 9 → **x = 0,2**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "A sequência (4, 9, 14, 19, …) é:",
+   "alts": [
+    "PG de razão 5",
+    "PA de razão 5",
+    "PA de razão 4",
+    "Nem PA nem PG"
+   ],
+   "ans": "B",
+   "exp": "Soma-se sempre 5: PA de razão 5."
+  },
+  {
+   "q": "Na PA (2, 6, 10, …), o 10º termo é:",
+   "alts": [
+    "38",
+    "40",
+    "42",
+    "36"
+   ],
+   "ans": "A",
+   "exp": "a₁₀ = 2 + 9 · 4 = 38."
+  },
+  {
+   "q": "A soma dos 10 primeiros termos de (1, 3, 5, …) é:",
+   "alts": [
+    "90",
+    "100",
+    "110",
+    "95"
+   ],
+   "ans": "B",
+   "exp": "a₁₀ = 1 + 9 · 2 = 19; S = (1 + 19) · 10 / 2 = 100."
+  },
+  {
+   "q": "Na PG (2, 6, 18, …), o 5º termo é:",
+   "alts": [
+    "54",
+    "162",
+    "486",
+    "108"
+   ],
+   "ans": "B",
+   "exp": "a₅ = 2 · 3⁴ = 2 · 81 = 162."
+  },
+  {
+   "q": "A soma 1 + 2 + 4 + … + 64 (7 termos) vale:",
+   "alts": [
+    "127",
+    "128",
+    "126",
+    "64"
+   ],
+   "ans": "A",
+   "exp": "S₇ = 1 · (2⁷ − 1) / (2 − 1) = 127."
+  },
+  {
+   "q": "A soma infinita 8 + 4 + 2 + 1 + … vale:",
+   "alts": [
+    "15",
+    "16",
+    "Não existe",
+    "12"
+   ],
+   "ans": "B",
+   "exp": "q = 1/2; S = 8 / (1 − 1/2) = 16."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Em uma progressão aritmética, o 5º termo é 17 e o 12º termo é 38. O 20º termo dessa progressão é:",
+   "alts": [
+    "59",
+    "60",
+    "62",
+    "65",
+    "68"
+   ],
+   "ans": "C",
+   "exp": "Do 5º ao 12º termo são 7 saltos: 7r = 38 − 17 = 21 → r = 3.\n\na₂₀ = a₁₂ + 8r = 38 + 24 = 62."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma fábrica produziu 200 peças em janeiro e, a cada mês seguinte, produziu 15 peças a mais que no mês anterior. O total produzido de janeiro a dezembro foi de:",
+   "alts": [
+    "3.240",
+    "3.390",
+    "3.465",
+    "3.570",
+    "4.380"
+   ],
+   "ans": "B",
+   "exp": "PA com a₁ = 200, r = 15, n = 12.\n\na₁₂ = 200 + 11 · 15 = 365.\n\nS = (200 + 365) · 12 / 2 = 565 · 6 = 3.390."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma progressão geométrica crescente tem primeiro termo 4 e quarto termo 108. O sexto termo é:",
+   "alts": [
+    "324",
+    "486",
+    "729",
+    "972",
+    "1.458"
+   ],
+   "ans": "D",
+   "exp": "q³ = 108 / 4 = 27 → q = 3.\n\na₆ = 4 · 3⁵ = 4 · 243 = 972."
+  },
+  {
+   "tipo": "me",
+   "q": "Quantos termos tem a progressão aritmética (12, 19, 26, …, 236)?",
+   "alts": [
+    "31",
+    "32",
+    "33",
+    "34",
+    "35"
+   ],
+   "ans": "C",
+   "exp": "236 = 12 + (n − 1) · 7 → (n − 1) · 7 = 224 → n − 1 = 32 → n = 33."
+  },
+  {
+   "tipo": "ce",
+   "q": "A soma dos 10 primeiros termos da progressão aritmética (3, 7, 11, …) é igual a 210.",
+   "ans": "C",
+   "exp": "a₁₀ = 3 + 9 · 4 = 39. S₁₀ = (3 + 39) · 10 / 2 = 42 · 5 = 210."
+  },
+  {
+   "tipo": "me",
+   "q": "O valor da soma infinita 6 + 2 + 2/3 + 2/9 + … é:",
+   "alts": [
+    "8",
+    "9",
+    "10",
+    "12",
+    "18"
+   ],
+   "ans": "B",
+   "exp": "PG com a₁ = 6 e q = 1/3.\n\nS = 6 / (1 − 1/3) = 6 / (2/3) = 9."
+  },
+  {
+   "tipo": "me",
+   "q": "Um concurso municipal teve 1.500 inscritos em 2025. Se o número de inscritos crescer 20% ao ano, quantos inscritos haverá em 2028?",
+   "alts": [
+    "2.400",
+    "2.460",
+    "2.592",
+    "2.700",
+    "3.110"
+   ],
+   "ans": "C",
+   "exp": "Crescimento percentual: PG com q = 1,2. De 2025 a 2028 são 3 anos.\n\n1.500 · 1,2³ = 1.500 · 1,728 = 2.592."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na progressão geométrica (2, 6, 18, 54, …), o 7º termo é 4.374.",
+   "ans": "E",
+   "exp": "a₇ = 2 · 3⁶ = 2 · 729 = 1.458. O valor 4.374 corresponde a 2 · 3⁷, que seria o 8º termo: é o erro de usar n no expoente em vez de n − 1."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Qual é o 10º termo da sequência (4, 9, 14, 19, …)?",
+  "alts": [
+   "45",
+   "49",
+   "50",
+   "54",
+   "59"
+  ],
+  "ans": "B",
+  "exp": "É uma PA de razão 5: a₁₀ = 4 + 9 · 5 = 49."
+ },
+ "cartoes": [
+  {
+   "f": "Fórmula do termo geral da PA?",
+   "b": "aₙ = a₁ + (n − 1) · r"
+  },
+  {
+   "f": "Fórmula da soma da PA?",
+   "b": "Sₙ = (a₁ + aₙ) · n / 2"
+  },
+  {
+   "f": "Fórmula do termo geral da PG?",
+   "b": "aₙ = a₁ · qⁿ⁻¹"
+  },
+  {
+   "f": "Quando existe a soma infinita da PG?",
+   "b": "Quando −1 < q < 1; aí S = a₁ / (1 − q)."
+  },
+  {
+   "f": "Aumento de 10% ao ano forma PA ou PG?",
+   "b": "PG, de razão 1,1."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Gran Cursos – Questões de PA e PG em concursos públicos",
+   "url": "https://blog.grancursosonline.com.br/questoes-de-pa-e-pg-concursos-publicos/"
+  },
+  {
+   "titulo": "Estratégia Vestibulares – Progressões aritméticas e geométricas",
+   "url": "https://vestibulares.estrategia.com/portal/materias/matematica/progressoes/"
+  },
+  {
+   "titulo": "Toda Matéria – Exercícios sobre PA e PG",
+   "url": "https://www.todamateria.com.br/exercicios-sobre-pa-e-pg/"
+  },
+  {
+   "titulo": "InfoEscola – Progressões",
+   "url": "https://www.infoescola.com/matematica/progressoes/"
+  }
+ ]
+}

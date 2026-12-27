@@ -1,0 +1,421 @@
+{
+ "nome": "Regência verbal e nominal",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-regencia-verbal-e-nominal",
+ "atualizado": "2026-12-27",
+ "autor": "Claude",
+ "objetivos": [
+  "Saber quando o verbo ou o nome exige preposição",
+  "Dominar os verbos que mudam de sentido conforme a regência",
+  "Usar a preposição certa antes dos pronomes relativos"
+ ],
+ "abertura": "Regência é a relação de **dependência** entre uma palavra e o seu complemento. Quem “manda” é o verbo ou o nome; o complemento obedece, com ou sem preposição. Parece abstrato, mas é o que separa “assisti ao jogo” de “assisti o jogo”, e a banca adora cobrar exatamente esse tipo de diferença.\n\nNesta aula você vai ver como identificar se o termo pede preposição, os verbos campeões de prova (aqueles que mudam de sentido conforme a regência), a regência dos nomes e, por fim, o ponto que mais derruba candidato: a preposição antes do pronome relativo.",
+ "topicos": [
+  {
+   "h": "O que é regência e como testar",
+   "curto": "Conceito",
+   "conceito": "Algumas palavras não têm sentido completo sozinhas. Quem “confia”, confia **em** alguém; quem “gosta”, gosta **de** algo. A palavra que exige o complemento é a **regente**; o complemento é o termo **regido**. ==A preposição correta é a que a palavra regente exige==, e não a que soa melhor no ouvido.\n\nQuando a regente é um **verbo**, falamos em regência verbal: ele pode ser transitivo direto (sem preposição), indireto (com preposição), direto e indireto (os dois) ou intransitivo. Quando a regente é um **nome** (substantivo, adjetivo ou advérbio), falamos em regência nominal.\n\nUm teste prático: troque o complemento por um pronome. Se couber *o, a, os, as*, o verbo é direto; se couber *lhe* ou “a ele”, é indireto.",
+   "exemplos": [
+    {
+     "f": "Os servidores **obedecem às** normas internas.",
+     "nota": "“Obedecer” é transitivo indireto: quem obedece, obedece **a** algo.",
+     "ok": true
+    },
+    {
+     "f": "O chefe **cumprimentou-o** pela promoção.",
+     "nota": "“Cumprimentar” é direto: aceita o pronome *o*. “Cumprimentou-lhe” estaria errado.",
+     "ok": true
+    },
+    {
+     "f": "Ele tem **confiança no** novo sistema.",
+     "nota": "O nome “confiança” pede a preposição **em**. Aqui a regência é nominal."
+    }
+   ],
+   "naProva": "As bancas trocam o complemento por pronome para ver se você percebe a regência: “obedecê-**las**” no lugar de “obedecer **a elas**” é erro clássico. Na dúvida, volte ao verbo e pergunte: quem faz isso faz **o quê** ou faz **a/de/em quê**?"
+  },
+  {
+   "h": "Verbos que mudam de sentido",
+   "curto": "Verbos-chave",
+   "conceito": "Aqui mora a maior parte das questões. Alguns verbos têm **mais de um sentido**, e cada sentido tem a sua regência. Por isso não adianta decorar “assistir pede *a*”: depende do que o verbo quer dizer na frase.\n\n- **Assistir**: no sentido de *ver*, pede **a** (assistir ao filme); no de *ajudar, prestar assistência*, é direto (o médico assistiu o paciente).\n- **Aspirar**: *desejar* pede **a** (aspirar ao cargo); *inspirar, cheirar* é direto (aspirar o ar).\n- **Visar**: *almejar* pede **a** (visar ao lucro); *mirar* ou *dar visto* é direto (visar o alvo, visar o cheque).\n- **Proceder**: *dar início, executar* pede **a** (proceder à leitura); *ter fundamento* é intransitivo (a queixa procede).\n- **Implicar**: *acarretar* é direto (a falta implica punição); *antipatizar* pede **com** (implica com o colega).\n\nRepare na lógica: quando o verbo indica uma **busca por algo**, quase sempre aparece a preposição *a*.",
+   "exemplos": [
+    {
+     "f": "Todos os candidatos **aspiram ao** cargo de analista.",
+     "nota": "Aspirar = desejar → pede **a**.",
+     "ok": true
+    },
+    {
+     "f": "Milhões de pessoas assistiram o jogo da seleção.",
+     "nota": "Errado na norma-padrão: no sentido de ver, o certo é “assistiram **ao** jogo”.",
+     "ok": false
+    },
+    {
+     "f": "O comitê **procedeu à** análise dos recursos.",
+     "nota": "Proceder = dar início → pede **a**; como “análise” é feminina, ocorre crase.",
+     "ok": true
+    },
+    {
+     "f": "O atraso implicará em multa.",
+     "nota": "A gramática tradicional pede “implicará multa” (direto). “Implicar em” é muito usado e alguns gramáticos já o aceitam, mas na prova prefira a forma sem preposição.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca costuma pôr o verbo em um sentido e a regência de outro. Antes de julgar, **descubra o sentido** do verbo naquela frase. Cebraspe gosta de pedir para reescrever trechos e avaliar se a troca de preposição “mantém a correção gramatical e o sentido”."
+  },
+  {
+   "h": "Outros verbos que mais caem",
+   "curto": "Lista curta",
+   "conceito": "Há verbos que a fala do dia a dia usa de um jeito e a norma-padrão de outro. São esses que a banca escolhe.\n\n- **Preferir**: prefere-se uma coisa **a** outra. Nada de “do que” e nada de “mais”: ==prefiro estudar a sair==.\n- **Chegar** e **ir**: pedem **a** para indicar destino (cheguei ao órgão, fui à reunião). O “em” é coloquial.\n- **Namorar**: é direto (namora a vizinha).\n- **Pagar** e **perdoar**: coisa sem preposição, pessoa com **a** (paguei a conta ao fornecedor).\n- **Esquecer** e **lembrar**: sem pronome, são diretos (esqueci o prazo); com pronome, pedem **de** (esqueci-me do prazo).\n\nNo caso de *esquecer* e *lembrar*, as duas construções são corretas; o erro é misturar: “esqueci do prazo”, sem o pronome, é condenado pela norma-padrão.",
+   "exemplos": [
+    {
+     "f": "Prefiro mais trabalhar presencialmente do que em casa.",
+     "nota": "Dois erros: “mais” e “do que”. Correto: “Prefiro trabalhar presencialmente **a** trabalhar em casa”.",
+     "ok": false
+    },
+    {
+     "f": "Lembrei-me **da** reunião / Lembrei **a** reunião.",
+     "nota": "As duas formas estão certas: com pronome, usa-se *de*; sem pronome, não.",
+     "ok": true
+    },
+    {
+     "f": "O servidor chegou **ao** setor às 8h.",
+     "nota": "Chegar indica destino com **a**.",
+     "ok": true
+    }
+   ],
+   "naProva": "Vunesp e FCC cobram muito *preferir*, *chegar* e *esquecer* em questões de “assinale a frase correta”. Fique atento quando a alternativa usa a forma que você ouve todo dia: ela costuma ser a errada."
+  },
+  {
+   "h": "Regência nominal",
+   "curto": "Nomes",
+   "conceito": "Substantivos, adjetivos e advérbios também pedem preposição. Muitas vezes o nome herda a regência do verbo da mesma família: quem **obedece a** tem **obediência a**; quem **confia em** tem **confiança em**.\n\nAlguns nomes aceitam **mais de uma preposição**, e todas estão certas: *acostumado a* ou *com*; *admiração a* ou *por*; *capacidade de* ou *para*; *imune a* ou *de*. Outros são fixos: *alusão a*, *bacharel em*, *residente em*, *nocivo a*, *preferível a*.\n\nRepare em *preferível*: assim como o verbo, rejeita “do que”. É preferível ler **a** decorar.",
+   "exemplos": [
+    {
+     "f": "O texto faz **alusão ao** relatório anterior.",
+     "nota": "“Alusão” pede **a**.",
+     "ok": true
+    },
+    {
+     "f": "Ele é **residente na** Rua das Flores.",
+     "nota": "Residente, morador e situado pedem **em**: “residente à rua” é evitado pela norma-padrão.",
+     "ok": true
+    },
+    {
+     "f": "É preferível revisar do que refazer.",
+     "nota": "Errado: o certo é “preferível revisar **a** refazer”.",
+     "ok": false
+    }
+   ],
+   "naProva": "A regência nominal costuma aparecer misturada com crase e pronome relativo. Se a questão trouxer um nome seguido de complemento, pergunte: esse nome pede preposição? Se pedir, ela tem de aparecer, inclusive antes de *que*."
+  },
+  {
+   "h": "Preposição antes do relativo",
+   "curto": "Relativos",
+   "conceito": "Este é o ponto mais traiçoeiro. Quando o pronome relativo (*que, o qual, quem, cujo, onde*) é complemento de um verbo ou nome que pede preposição, ==a preposição vai para antes do relativo==. Ela não some só porque mudou de lugar.\n\nO truque é desfazer a frase. Em “o cargo **a que** aspiro”, pense: “aspiro **ao** cargo”. A preposição *a* do verbo aspirar sobe e fica antes do *que*.\n\nNa fala, quase ninguém faz isso (“o cargo que eu aspiro”), e é justamente por isso que a banca cobra.",
+   "exemplos": [
+    {
+     "f": "Este é o filme **a que** assisti ontem.",
+     "nota": "Assisti **ao** filme → a preposição vai antes do *que*.",
+     "ok": true
+    },
+    {
+     "f": "São normas que todos devem obedecer.",
+     "nota": "Errado: obedecer **a** normas → “normas **a que** todos devem obedecer”.",
+     "ok": false
+    },
+    {
+     "f": "O colega **de cuja** ajuda precisei foi promovido.",
+     "nota": "Precisei **da** ajuda dele → “de cuja ajuda”.",
+     "ok": true
+    },
+    {
+     "f": "A cidade **em que** moro / **onde** moro é tranquila.",
+     "nota": "Morar **em** → as duas formas são aceitas para lugar físico."
+    }
+   ],
+   "naProva": "FGV e Cebraspe adoram frases longas com “de que”, “a que”, “em que”. Sempre isole a oração do relativo, ponha o antecedente no lugar do pronome e veja qual preposição o verbo pede."
+  }
+ ],
+ "esquema": [
+  [
+   "Palavra",
+   "Regência",
+   "Exemplo"
+  ],
+  [
+   "Assistir (ver)",
+   "Pede **a**",
+   "Assisti ao debate"
+  ],
+  [
+   "Assistir (ajudar)",
+   "Direto",
+   "O médico assistiu o paciente"
+  ],
+  [
+   "Aspirar / visar (desejar)",
+   "Pede **a**",
+   "Aspira ao cargo; visa ao lucro"
+  ],
+  [
+   "Implicar (acarretar)",
+   "Direto",
+   "A falta implica punição"
+  ],
+  [
+   "Preferir / preferível",
+   "Uma coisa **a** outra",
+   "Prefiro ler a ver TV"
+  ],
+  [
+   "Chegar / ir",
+   "Pede **a** (destino)",
+   "Cheguei ao órgão"
+  ],
+  [
+   "Esquecer / lembrar",
+   "Direto sem pronome; **de** com pronome",
+   "Esqueci o prazo / Esqueci-me do prazo"
+  ],
+  [
+   "Pagar / perdoar",
+   "Coisa direta; pessoa com **a**",
+   "Paguei a dívida ao banco"
+  ],
+  [
+   "Relativo com verbo preposicionado",
+   "Preposição antes do relativo",
+   "O cargo a que aspiro"
+  ]
+ ],
+ "pegadinhas": [
+  "Usar **“do que”** com *preferir* ou *preferível*; o certo é sempre **a**",
+  "Esquecer a preposição antes do **relativo**: “o filme que assisti” está fora da norma-padrão",
+  "Julgar *assistir*, *aspirar* ou *visar* sem antes descobrir o **sentido** do verbo na frase",
+  "Escrever “esqueci **do** prazo” sem o pronome *me*",
+  "Trocar *lhe* por *o* (ou o contrário) em verbos como **obedecer** e **cumprimentar**"
+ ],
+ "pontos": [
+  "Quem define a preposição é a palavra regente",
+  "Assistir (ver), aspirar e visar (desejar) pedem “a”",
+  "Preferir uma coisa a outra, nunca “do que”",
+  "Esquecer e lembrar: com pronome, pedem “de”",
+  "Nomes também têm regência, às vezes com mais de uma preposição",
+  "A preposição exigida vai antes do pronome relativo"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "Quem determina a preposição que acompanha o complemento?",
+   "alts": [
+    "O sujeito da oração",
+    "A palavra regente (verbo ou nome)",
+    "O som mais agradável",
+    "O tempo verbal"
+   ],
+   "ans": "B",
+   "exp": "A preposição é exigida pela palavra regente: quem confia, confia em; quem gosta, gosta de."
+  },
+  {
+   "q": "Assinale a frase correta:",
+   "alts": [
+    "Assisti o jogo ontem.",
+    "Ela aspira o cargo de chefe.",
+    "Visamos ao bem-estar da equipe.",
+    "O gerente visou ao cheque antes do depósito."
+   ],
+   "ans": "C",
+   "exp": "Visar no sentido de almejar pede “a”. O certo seria “assisti ao jogo”, “aspira ao cargo” e “visou o cheque” (dar visto é direto)."
+  },
+  {
+   "q": "Qual frase segue a norma-padrão?",
+   "alts": [
+    "Prefiro café do que chá.",
+    "Prefiro mais café que chá.",
+    "Prefiro café a chá.",
+    "Prefiro café em vez de chá do que suco."
+   ],
+   "ans": "C",
+   "exp": "Preferir pede “a” e não aceita “mais” nem “do que”."
+  },
+  {
+   "q": "Qual frase está INCORRETA?",
+   "alts": [
+    "Esqueci o documento.",
+    "Esqueci-me do documento.",
+    "Esqueci do documento.",
+    "Lembrei-me da senha."
+   ],
+   "ans": "C",
+   "exp": "Sem o pronome, esquecer é direto: “esqueci o documento”. A preposição “de” só aparece com o pronome."
+  },
+  {
+   "q": "Qual nome aceita duas preposições, ambas corretas?",
+   "alts": [
+    "Alusão (a)",
+    "Bacharel (em)",
+    "Acostumado (a / com)",
+    "Nocivo (a)"
+   ],
+   "ans": "C",
+   "exp": "Pode-se estar acostumado a algo ou com algo. Os demais têm regência fixa."
+  },
+  {
+   "q": "Complete: “Este é o concurso ___ me refiro.”",
+   "alts": [
+    "que",
+    "a que",
+    "de que",
+    "em que"
+   ],
+   "ans": "B",
+   "exp": "Refiro-me **a** algo → a preposição “a” vai antes do relativo."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Em um ofício, o assessor escreveu: “Informamos que o servidor ___ se refere o processo já ___ reunião, e o parecer ___ todos dependiam foi publicado.” As lacunas são preenchidas corretamente, segundo a norma-padrão, por:",
+   "alts": [
+    "que / assistiu a / que",
+    "a que / assistiu à / de que",
+    "a quem / assistiu a / que",
+    "de que / assistiu na / pelo qual",
+    "a que / assistiu a / em que"
+   ],
+   "ans": "B",
+   "exp": "Referir-se **a** → “a que” (ou “a quem”, para pessoa); assistir (ver) **a** + a reunião → “assistiu à”; depender **de** → “de que”. Só a alternativa B acerta as três lacunas."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa em que a regência verbal está de acordo com a norma-padrão:",
+   "alts": [
+    "Os moradores preferem mais a praça reformada do que o estacionamento.",
+    "O novo regulamento implica em mudanças na escala.",
+    "Todos os candidatos aspiram a uma vaga no tribunal.",
+    "O gerente namorava com a ideia de abrir uma filial.",
+    "Cheguei no setor antes das oito horas."
+   ],
+   "ans": "C",
+   "exp": "Aspirar no sentido de desejar pede “a”. Corrigindo: preferem a praça ao estacionamento; implica mudanças; namorava a ideia; cheguei ao setor."
+  },
+  {
+   "tipo": "ce",
+   "q": "No trecho “O relatório de que a diretoria precisava foi entregue”, a supressão da preposição “de”, resultando em “O relatório que a diretoria precisava”, manteria a correção gramatical do texto.",
+   "ans": "E",
+   "exp": "Precisar **de** algo: a preposição tem de vir antes do relativo. Sem ela, a frase fica fora da norma-padrão."
+  },
+  {
+   "tipo": "me",
+   "q": "Considere as frases:\nI. O fiscal visou os documentos antes do envio.\nII. A equipe visa a melhores resultados.\nIII. O enfermeiro assistiu o paciente durante a noite.\nEstá(ão) correta(s):",
+   "alts": [
+    "apenas I",
+    "apenas II",
+    "apenas I e II",
+    "apenas II e III",
+    "I, II e III"
+   ],
+   "ans": "E",
+   "exp": "I: visar = dar visto, direto. II: visar = almejar, pede “a”. III: assistir = prestar assistência, direto. As três estão corretas."
+  },
+  {
+   "tipo": "me",
+   "q": "A alternativa em que a regência nominal está INCORRETA é:",
+   "alts": [
+    "Ele é bacharel em Direito.",
+    "A medida é nociva à saúde pública.",
+    "Fez alusão ao edital anterior.",
+    "Sempre teve admiração pelo professor.",
+    "É preferível prevenir do que remediar."
+   ],
+   "ans": "E",
+   "exp": "Preferível pede “a”: “é preferível prevenir a remediar”. As demais estão corretas."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase “Lembrei que o prazo terminava hoje”, a inserção do pronome e da preposição, resultando em “Lembrei-me de que o prazo terminava hoje”, preservaria a correção gramatical.",
+   "ans": "C",
+   "exp": "Lembrar admite as duas construções: sem pronome, direto; com pronome, com a preposição “de”."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um comunicado: “As regras ___ todos devem obedecer estão no manual, e a sala ___ ocorrerá a prova fica no 2º andar.” Preenchem corretamente as lacunas:",
+   "alts": [
+    "que / que",
+    "a que / em que",
+    "que / onde que",
+    "às quais / a qual",
+    "de que / aonde"
+   ],
+   "ans": "B",
+   "exp": "Obedecer **a** regras → “a que”; a prova ocorrerá **na** sala → “em que” (ou “onde”). “Aonde” só se usa com verbos de movimento."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a frase em que o pronome oblíquo foi usado de acordo com a regência do verbo:",
+   "alts": [
+    "As normas existem para que os servidores as obedeçam.",
+    "O diretor cumprimentou-lhe pela aprovação.",
+    "O diretor cumprimentou-o pela aprovação.",
+    "Os pais sempre lhe amaram muito.",
+    "Paguei-o o valor combinado."
+   ],
+   "ans": "C",
+   "exp": "Cumprimentar é transitivo direto: pede “o”. Corrigindo as demais: obedeçam a elas (obedecer é indireto); cumprimentou-o; sempre o amaram (amar é direto); paguei-lhe o valor (pessoa com “a”)."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Qual frase está de acordo com a norma-padrão?",
+  "alts": [
+   "Assisti o filme indicado.",
+   "Prefiro estudar do que trabalhar.",
+   "Este é o cargo a que aspiro.",
+   "Fui na reunião do setor.",
+   "Esqueci da senha."
+  ],
+  "ans": "C",
+  "exp": "Aspirar (desejar) pede “a”, que vai antes do relativo. As outras seriam: assisti ao filme; prefiro estudar a trabalhar; fui à reunião; esqueci a senha (ou esqueci-me da senha)."
+ },
+ "cartoes": [
+  {
+   "f": "Assistir no sentido de ver é direto ou indireto?",
+   "b": "Indireto: assistir **ao** filme."
+  },
+  {
+   "f": "Prefiro X do que Y está certo?",
+   "b": "Não. Prefere-se X **a** Y."
+  },
+  {
+   "f": "Implicar no sentido de acarretar pede preposição?",
+   "b": "Não: “a falta implica punição”."
+  },
+  {
+   "f": "Esqueci do prazo ou esqueci o prazo?",
+   "b": "Esqueci o prazo, ou esqueci-me do prazo."
+  },
+  {
+   "f": "O filme que assisti ou o filme a que assisti?",
+   "b": "O filme **a que** assisti: a preposição vai antes do relativo."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Nova Concursos – Regência verbal para concursos",
+   "url": "https://www.novaconcursos.com.br/portal/teoria/regencia-verbal/"
+  },
+  {
+   "titulo": "Gran Cursos – Na ponta da língua: regência verbal",
+   "url": "https://blog.grancursosonline.com.br/na-ponta-da-lingua-8o-episodio-regencia-verbal/amp/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Regência nominal e verbal para o INSS",
+   "url": "https://www.estrategiaconcursos.com.br/blog/regencia-nominal-e-verbal-para-o-inss/"
+  },
+  {
+   "titulo": "Nova Concursos – Regência nominal para concursos",
+   "url": "https://www.novaconcursos.com.br/portal/?p=278097"
+  }
+ ]
+}

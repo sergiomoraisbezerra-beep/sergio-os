@@ -1,0 +1,256 @@
+{
+ "nome": "Permutações",
+ "materia": "raciocinio-logico",
+ "nivel": "medio",
+ "id": "raciocinio-l-permutacoes",
+ "atualizado": "2026-12-27",
+ "autor": "Claude",
+ "objetivos": [
+  "Calcular permutações simples e com restrições",
+  "Descontar as repetições em anagramas",
+  "Resolver arrumações em círculo"
+ ],
+ "abertura": "Permutar é **trocar de lugar**. Toda vez que a questão pede de quantas formas podemos organizar **todos** os elementos de um grupo (pessoas numa fila, letras de uma palavra, livros numa estante), estamos falando de permutação. É um dos assuntos de análise combinatória mais cobrados, porque a banca consegue fazer muitas variações com a mesma ideia.\n\nNesta aula vamos ver a permutação simples, as restrições (posição fixa, elementos juntos ou separados), a permutação com elementos repetidos e a permutação circular. Em todas, a lógica de fundo é o princípio multiplicativo que você já conhece.",
+ "topicos": [
+  {
+   "h": "Permutação simples",
+   "curto": "Simples",
+   "conceito": "Imagine 5 pessoas para ocupar 5 lugares numa fila. Para o 1º lugar há 5 opções; para o 2º, sobram 4; depois 3, 2 e 1. Pelo princípio multiplicativo: 5 · 4 · 3 · 2 · 1 = 120.\n\nEsse produto tem nome: **fatorial**. Assim, ==a permutação de n elementos distintos é Pₙ = n!==. Lembre que 0! = 1 e que o fatorial cresce rápido: 6! = 720 e 8! = 40.320.\n\nPermutação é um arranjo em que você usa **todos** os elementos. A ordem importa, e ninguém fica de fora.",
+   "exemplos": [
+    {
+     "f": "De quantas formas 5 candidatos podem formar uma fila?",
+     "nota": "P₅ = 5! = 5 · 4 · 3 · 2 · 1 = **120**."
+    },
+    {
+     "f": "Quantos anagramas tem a palavra PROVA?",
+     "nota": "5 letras, todas diferentes: P₅ = **120**. Anagrama é qualquer reordenação das letras, tenha sentido ou não."
+    },
+    {
+     "f": "Quantos números de 4 algarismos distintos podem ser formados com 2, 4, 6 e 8, usando todos?",
+     "nota": "P₄ = 4! = **24**."
+    }
+   ],
+   "naProva": "Se o enunciado fala em escolher **só alguns** dos elementos (3 de 8, por exemplo), não é permutação simples: é arranjo ou combinação. Confira se todos serão usados antes de aplicar n!."
+  },
+  {
+   "h": "Permutação com restrições",
+   "curto": "Restrições",
+   "conceito": "Quase nenhuma questão pede só n!. A banca acrescenta uma condição, e o segredo é **resolver a restrição primeiro**.\n\n- **Posição fixa**: preencha antes o lugar restrito e permute o resto. Anagramas de PROVA que começam por P: o P fica fixo e permutam-se as 4 letras restantes: 4! = 24.\n- **Elementos juntos**: amarre-os num **bloco**, que conta como um elemento só, e depois multiplique pelas trocas dentro do bloco.\n- **Elementos separados**: é mais fácil pensar no contrário. ==Separados = total − juntos==.",
+   "exemplos": [
+    {
+     "f": "Anagramas de PROVA que começam e terminam por vogal.",
+     "nota": "As vogais são O e A. Os extremos podem ser O…A ou A…O: 2 formas.\n\nO meio (P, R, V) permuta: 3! = 6.\n\nTotal: 2 · 6 = **12**."
+    },
+    {
+     "f": "6 pessoas em fila; um casal quer ficar junto.",
+     "nota": "O casal vira um bloco: são 5 “elementos” → 5! = 120.\n\nDentro do bloco, o casal troca de lugar: 2! = 2.\n\nTotal: 120 · 2 = **240**."
+    },
+    {
+     "f": "As mesmas 6 pessoas, com o casal separado.",
+     "nota": "Total sem restrição: 6! = 720.\n\nSeparados = 720 − 240 = **480**."
+    }
+   ],
+   "naProva": "O erro mais comum no caso “juntos” é esquecer de multiplicar pelas **trocas internas** do bloco. Se o bloco tem 3 pessoas, são 3! = 6 arrumações dentro dele, não 1."
+  },
+  {
+   "h": "Permutação com repetição",
+   "curto": "Repetição",
+   "conceito": "Na palavra OVO, se você trocar os dois O de lugar, o anagrama não muda. Por isso, contar 3! = 6 estaria errado: cada anagrama real foi contado 2 vezes. A conta certa é 3! / 2! = 3 (OVO, OOV, VOO).\n\nGeneralizando: com n elementos em que um se repete a vezes, outro b vezes e assim por diante, ==Pₙ = n! / (a! · b! · …)==. Dividimos para **desfazer as contagens duplicadas**.\n\nEssa mesma fórmula resolve problemas de **caminhos em grade**: ir 3 quadras para a direita (D) e 2 para cima (C) é permutar a “palavra” DDDCC.",
+   "exemplos": [
+    {
+     "f": "Quantos anagramas tem BANANA?",
+     "nota": "6 letras: A aparece 3 vezes e N, 2 vezes.\n\n6! / (3! · 2!) = 720 / 12 = **60**."
+    },
+    {
+     "f": "Quantos anagramas tem ARARA?",
+     "nota": "5 letras: A três vezes, R duas.\n\n5! / (3! · 2!) = 120 / 12 = **10**."
+    },
+    {
+     "f": "Caminhos mínimos andando 3 quadras à direita e 2 para cima.",
+     "nota": "Permutar DDDCC: 5! / (3! · 2!) = **10** caminhos."
+    }
+   ],
+   "naProva": "Conte as letras com calma e anote quantas vezes cada uma se repete; a banca escolhe palavras com várias repetições (como CONCURSO ou PAPAGAIO) justamente para você esquecer uma. Letra acentuada, em geral, é tratada como igual à sem acento, mas confira o que o enunciado diz."
+  },
+  {
+   "h": "Permutação circular",
+   "curto": "Circular",
+   "conceito": "Numa mesa redonda, não existe “primeiro lugar”. Se todo mundo der um passo para a direita, a posição relativa de cada um (quem está ao lado de quem) não muda, e a arrumação é a mesma.\n\nPara resolver, fixamos uma pessoa como referência e permutamos as outras. Por isso, ==a permutação circular de n elementos é PCₙ = (n − 1)!==.\n\nAs restrições funcionam igual à fila: elementos juntos viram bloco, e depois se multiplica pelas trocas internas.",
+   "exemplos": [
+    {
+     "f": "De quantas formas 5 pessoas podem sentar em volta de uma mesa redonda?",
+     "nota": "PC₅ = (5 − 1)! = 4! = **24**."
+    },
+    {
+     "f": "6 pessoas numa roda, com um casal sempre lado a lado.",
+     "nota": "O casal vira bloco: 5 elementos em círculo → (5 − 1)! = 24.\n\nTrocas internas do casal: 2.\n\nTotal: 24 · 2 = **48**."
+    },
+    {
+     "f": "5 pessoas numa roda, com duas que não podem ficar juntas.",
+     "nota": "Total: 4! = 24. Juntas (bloco): (4 − 1)! · 2 = 12.\n\nSeparadas: 24 − 12 = **12**."
+    }
+   ],
+   "naProva": "Procure palavras como **mesa redonda**, **roda**, **ciranda** ou **em volta**. Se a questão disser que os lugares são numerados ou que há uma cabeceira, a simetria desaparece e volta a valer n!."
+  }
+ ],
+ "esquema": [
+  ["Situação", "Fórmula", "Exemplo"],
+  ["Todos distintos, em fila", "n!", "5 pessoas: 120"],
+  ["Posição fixa", "Fixe e permute o resto", "PROVA começando por P: 4! = 24"],
+  ["Elementos juntos", "(bloco)! · trocas internas", "Casal junto em 6: 5! · 2 = 240"],
+  ["Elementos separados", "Total − juntos", "720 − 240 = 480"],
+  ["Elementos repetidos", "n! / (a! · b! · …)", "BANANA: 60"],
+  ["Caminhos em grade", "Permutação com repetição", "DDDCC: 10"],
+  ["Em círculo", "(n − 1)!", "5 na mesa: 24"],
+  ["Lugares numerados", "n! (não é circular)", "5 cadeiras numeradas: 120"]
+ ],
+ "pegadinhas": [
+  "Esquecer de multiplicar pelas **trocas internas** do bloco",
+  "Não dividir pelos fatoriais das **letras repetidas**",
+  "Usar n! numa **mesa redonda** (o certo é (n − 1)!)",
+  "Aplicar permutação quando só **parte** dos elementos será usada",
+  "Calcular “separados” diretamente em vez de fazer **total − juntos**"
+ ],
+ "pontos": [
+  "Permutação simples: n!",
+  "Elementos juntos: forme um bloco e multiplique pelas trocas internas",
+  "Separados = total − juntos",
+  "Com repetição, divida pelos fatoriais das repetições",
+  "Em círculo: (n − 1)!"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Quantos anagramas tem a palavra LIVRO?",
+   "exp": "5 letras distintas: 5! = 5 · 4 · 3 · 2 · 1 = **120**."
+  },
+  {
+   "t": "(Fácil) De quantas formas 4 livros diferentes podem ser arrumados numa prateleira?",
+   "exp": "P₄ = 4! = **24**."
+  },
+  {
+   "t": "(Médio) Quantos anagramas tem a palavra CONCURSO?",
+   "exp": "8 letras: C aparece 2 vezes, O aparece 2 vezes; N, U, R, S uma vez cada.\n\n8! / (2! · 2!) = 40.320 / 4 = **10.080**."
+  },
+  {
+   "t": "(Médio) Sete pessoas vão formar uma fila. De quantas formas isso pode ser feito se Ana e Bia NÃO podem ficar lado a lado?",
+   "exp": "Total: 7! = 5.040.\n\nJuntas: bloco (Ana-Bia) + 5 pessoas = 6 elementos → 6! · 2 = 720 · 2 = 1.440.\n\nSeparadas: 5.040 − 1.440 = **3.600**."
+  },
+  {
+   "t": "(Banca) Quantos anagramas da palavra PROVA têm as vogais juntas?",
+   "exp": "Bloco das vogais (OA) + P, R, V = 4 elementos → 4! = 24.\n\nDentro do bloco: OA ou AO → 2.\n\nTotal: 24 · 2 = **48**."
+  },
+  {
+   "t": "(Banca) Oito pessoas vão se sentar em torno de uma mesa circular. De quantas formas, se dois irmãos devem ficar lado a lado?",
+   "exp": "Os irmãos formam um bloco: 7 elementos em círculo → (7 − 1)! = 720.\n\nTrocas internas: 2.\n\nTotal: 720 · 2 = **1.440**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "De quantas formas 4 pessoas podem formar uma fila?",
+   "alts": ["12", "16", "24", "4"],
+   "ans": "C",
+   "exp": "P₄ = 4! = 24."
+  },
+  {
+   "q": "Cinco amigos vão para uma fila e dois deles querem ficar juntos. Quantas filas são possíveis?",
+   "alts": ["24", "48", "120", "60"],
+   "ans": "B",
+   "exp": "Bloco + 3 pessoas = 4 elementos: 4! = 24; trocas internas: 2. Total: 48."
+  },
+  {
+   "q": "No mesmo grupo de 5 amigos, quantas filas deixam aqueles dois separados?",
+   "alts": ["48", "60", "72", "96"],
+   "ans": "C",
+   "exp": "Total 5! = 120; juntos = 48; separados = 120 − 48 = 72."
+  },
+  {
+   "q": "Quantos anagramas tem a palavra OVO?",
+   "alts": ["6", "3", "2", "1"],
+   "ans": "B",
+   "exp": "3! / 2! = 3 (OVO, OOV, VOO)."
+  },
+  {
+   "q": "De quantas formas 4 pessoas podem se sentar em volta de uma mesa redonda?",
+   "alts": ["24", "12", "6", "4"],
+   "ans": "C",
+   "exp": "(4 − 1)! = 3! = 6."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "O número de anagramas da palavra EDITAL é:",
+   "alts": ["120", "360", "600", "720", "5.040"],
+   "ans": "D",
+   "exp": "6 letras distintas: 6! = 720."
+  },
+  {
+   "tipo": "me",
+   "q": "Quantos anagramas da palavra EDITAL começam por vogal?",
+   "alts": ["120", "240", "360", "480", "720"],
+   "ans": "C",
+   "exp": "Há 3 vogais (E, I, A) para a 1ª posição. As 5 letras restantes permutam: 5! = 120.\n\nTotal: 3 · 120 = 360."
+  },
+  {
+   "tipo": "me",
+   "q": "Cinco servidores vão formar uma fila para uma foto, e o chefe do setor deve ocupar uma das extremidades. O número de filas possíveis é:",
+   "alts": ["24", "48", "96", "120", "240"],
+   "ans": "B",
+   "exp": "O chefe tem 2 opções (ponta esquerda ou direita). Os outros 4 permutam: 4! = 24.\n\nTotal: 2 · 24 = 48."
+  },
+  {
+   "tipo": "me",
+   "q": "Quantos anagramas da palavra CARRO NÃO têm as duas letras R juntas?",
+   "alts": ["24", "36", "48", "60", "120"],
+   "ans": "B",
+   "exp": "Total, com R repetido: 5! / 2! = 60.\n\nR juntos (bloco RR, que não troca internamente): 4! = 24.\n\nSeparados: 60 − 24 = 36."
+  },
+  {
+   "tipo": "ce",
+   "q": "A quantidade de anagramas distintos da palavra ARARA é igual a 10.",
+   "ans": "C",
+   "exp": "5 letras, com A repetido 3 vezes e R 2 vezes: 5! / (3! · 2!) = 120 / 12 = 10."
+  },
+  {
+   "tipo": "me",
+   "q": "Seis membros de uma comissão vão se sentar em torno de uma mesa redonda. Considerando iguais as disposições que diferem apenas por rotação, o número de disposições possíveis é:",
+   "alts": ["60", "120", "360", "720", "24"],
+   "ans": "B",
+   "exp": "Permutação circular: (6 − 1)! = 5! = 120."
+  },
+  {
+   "tipo": "me",
+   "q": "Um entregador sai do ponto A e precisa chegar ao ponto B andando sempre 4 quarteirões para leste e 3 para o norte, em qualquer ordem, sem voltar. Quantos trajetos diferentes ele pode fazer?",
+   "alts": ["12", "24", "35", "70", "210"],
+   "ans": "C",
+   "exp": "Cada trajeto é uma permutação de LLLLNNN: 7! / (4! · 3!) = 5.040 / (24 · 6) = 35."
+  },
+  {
+   "tipo": "ce",
+   "q": "Quatro pessoas podem se sentar em volta de uma mesa circular, sem lugares marcados, de 24 maneiras distintas.",
+   "ans": "E",
+   "exp": "Em círculo, usa-se (n − 1)!: (4 − 1)! = 6. O valor 24 seria a fila (4!)."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "De quantas maneiras 4 pessoas podem formar uma fila?",
+  "alts": ["4", "8", "12", "16", "24"],
+  "ans": "E",
+  "exp": "4! = 4 · 3 · 2 · 1 = 24."
+ },
+ "cartoes": [
+  {"f": "Fórmula da permutação simples?", "b": "Pₙ = n!"},
+  {"f": "Como tratar elementos que devem ficar juntos?", "b": "Forme um bloco, permute e multiplique pelas trocas internas."},
+  {"f": "Como contar elementos separados?", "b": "Total − juntos."},
+  {"f": "Anagramas de BANANA?", "b": "6! / (3! · 2!) = 60."},
+  {"f": "Fórmula da permutação circular?", "b": "(n − 1)!"}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Gran Cursos Questões – Permutação com repetição", "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-permutacao-com-repeticao-408837"},
+  {"titulo": "Gran Cursos Questões – Permutação circular", "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-permutacao-circular-408838"},
+  {"titulo": "Quero Bolsa – Permutação: simples, com repetição e circular", "url": "https://querobolsa.com.br/enem/matematica/permutacao"},
+  {"titulo": "Toda Matéria – Permutação: simples e com repetição", "url": "https://www.todamateria.com.br/permutacao/"}
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "nome": "Probabilidade básica",
+ "materia": "raciocinio-logico",
+ "nivel": "medio",
+ "id": "raciocinio-l-probabilidade-basica",
+ "atualizado": "2026-12-27",
+ "autor": "Claude",
+ "objetivos": [
+  "Calcular probabilidades como casos favoráveis sobre possíveis",
+  "Usar o complementar em problemas de “pelo menos um”",
+  "Aplicar as regras do “ou” e do “e”, com e sem reposição"
+ ],
+ "abertura": "Probabilidade mede **a chance** de algo acontecer, num número que vai de 0 (impossível) a 1 (certeza), ou de 0% a 100%. Nas provas de raciocínio lógico, ela aparece em sorteios, dados, moedas, urnas com bolas e situações do trabalho (“qual a chance de o processo sorteado ser do setor A?”). Quase sempre a conta é simples; o que derruba é a interpretação.\n\nNesta aula vamos montar a base: a fórmula clássica, o evento complementar (o atalho mais útil da matéria), a regra do “ou”, a regra do “e” e como usar a contagem quando os casos são muitos.",
+ "topicos": [
+  {
+   "h": "A fórmula clássica",
+   "curto": "Fórmula",
+   "conceito": "Primeiro você precisa do **espaço amostral**: todos os resultados possíveis de um experimento. Num dado, são 6; numa moeda, 2; num baralho comum, 52. O **evento** é o conjunto de resultados que interessam.\n\nSe todos os resultados têm a mesma chance, ==P(evento) = casos favoráveis / casos possíveis==. O resultado sempre fica entre 0 e 1. Se a sua conta deu mais que 1, alguma coisa foi contada errado.",
+   "exemplos": [
+    {
+     "f": "Qual a probabilidade de sair número par num dado?",
+     "nota": "Favoráveis: 2, 4 e 6 → 3. Possíveis: 6.\n\nP = 3/6 = **1/2** = 50%."
+    },
+    {
+     "f": "Qual a probabilidade de tirar uma carta de copas num baralho de 52 cartas?",
+     "nota": "Há 13 cartas de copas.\n\nP = 13/52 = **1/4** = 25%."
+    },
+    {
+     "f": "Lançam-se dois dados. Qual a probabilidade de a soma ser 7?",
+     "nota": "Possíveis: 6 · 6 = 36. Favoráveis: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) → 6.\n\nP = 6/36 = **1/6**."
+    }
+   ],
+   "naProva": "Com dois dados, (2,5) e (5,2) são resultados **diferentes**: o espaço tem 36 casos, não 21. Esquecer isso é o erro mais comum nessas questões."
+  },
+  {
+   "h": "Evento complementar e “pelo menos um”",
+   "curto": "Complementar",
+   "conceito": "Ou o evento acontece, ou não acontece. Por isso, P(A) + P(não A) = 1, e daí ==P(não A) = 1 − P(A)==.\n\nO uso mais poderoso disso está nas perguntas com **“pelo menos um”**. Calcular diretamente exige somar vários casos (exatamente um, exatamente dois…). O caminho curto é pensar no contrário: o oposto de “pelo menos um” é “nenhum”. Então, P(pelo menos um) = 1 − P(nenhum).",
+   "exemplos": [
+    {
+     "f": "Lançam-se 3 moedas. Qual a chance de sair pelo menos uma cara?",
+     "nota": "Nenhuma cara = três coroas: (1/2)³ = 1/8.\n\nP = 1 − 1/8 = **7/8**."
+    },
+    {
+     "f": "Um candidato tem 60%, 70% e 80% de chance de NÃO ser chamado em três concursos independentes. Qual a chance de ser chamado em pelo menos um?",
+     "nota": "Não ser chamado em nenhum: 0,6 · 0,7 · 0,8 = 0,336.\n\nP = 1 − 0,336 = **0,664** = 66,4%."
+    },
+    {
+     "f": "Se a chance de chover amanhã é 35%, qual a chance de não chover?",
+     "nota": "1 − 0,35 = **0,65** = 65%."
+    }
+   ],
+   "naProva": "Sempre que ler **“pelo menos um”**, **“ao menos um”** ou **“no mínimo um”**, pense no complementar. Às vezes a banca escreve só “ser chamado em um dos concursos” querendo dizer “pelo menos um”: leia o contexto."
+  },
+  {
+   "h": "A regra do “ou” (união)",
+   "curto": "Regra do ou",
+   "conceito": "Para calcular a chance de acontecer A **ou** B, somamos as probabilidades. Mas, se os eventos podem acontecer juntos, a parte comum foi contada duas vezes. Por isso, ==P(A ou B) = P(A) + P(B) − P(A e B)==.\n\nQuando A e B **não podem acontecer juntos** (eventos mutuamente exclusivos), a interseção é zero e basta somar. Num único dado, sair 1 e sair 6 ao mesmo tempo é impossível.",
+   "exemplos": [
+    {
+     "f": "Num dado, qual a chance de sair 1 ou 6?",
+     "nota": "Exclusivos: 1/6 + 1/6 = **2/6 = 1/3**."
+    },
+    {
+     "f": "Num baralho de 52 cartas, qual a chance de tirar um rei ou uma carta de copas?",
+     "nota": "Reis: 4. Copas: 13. O rei de copas está nos dois grupos: 1.\n\nP = 4/52 + 13/52 − 1/52 = 16/52 = **4/13**."
+    },
+    {
+     "f": "Numa turma, 60% estudam inglês, 40% espanhol e 20% as duas línguas. Qual a chance de um aluno estudar pelo menos uma delas?",
+     "nota": "0,60 + 0,40 − 0,20 = **0,80** = 80%."
+    }
+   ],
+   "naProva": "Se os eventos podem ocorrer juntos e você só soma, a conta pode até passar de 100%. Pergunte sempre: existe algum caso que está nos dois grupos? Se sim, desconte."
+  },
+  {
+   "h": "A regra do “e” (com e sem reposição)",
+   "curto": "Regra do e",
+   "conceito": "Para a chance de acontecer A **e** depois B, multiplicamos. Se os eventos são **independentes** (um não altera o outro), ==P(A e B) = P(A) · P(B)==. Duas moedas, dois dados, sorteios **com reposição**: tudo independente.\n\nQuando há retirada **sem reposição**, o primeiro resultado muda o que sobra. Aí você multiplica do mesmo jeito, mas o segundo fator já considera a caixa com um item a menos.",
+   "exemplos": [
+    {
+     "f": "Lançam-se duas moedas. Qual a chance de dar cara nas duas?",
+     "nota": "1/2 · 1/2 = **1/4**."
+    },
+    {
+     "f": "Uma urna tem 5 bolas vermelhas e 3 azuis. Tiram-se 2 sem reposição. Chance de as duas serem vermelhas?",
+     "nota": "1ª vermelha: 5/8. Sobram 4 vermelhas em 7 bolas: 4/7.\n\nP = 5/8 · 4/7 = 20/56 = **5/14**."
+    },
+    {
+     "f": "A mesma urna, agora com reposição.",
+     "nota": "As retiradas ficam independentes: 5/8 · 5/8 = **25/64**."
+    }
+   ],
+   "naProva": "Procure as palavras **com reposição** e **sem reposição**. Se o enunciado não disser, pense no contexto: sortear duas pessoas diferentes de um grupo é, naturalmente, sem reposição."
+  },
+  {
+   "h": "Probabilidade com contagem",
+   "curto": "Com contagem",
+   "conceito": "Quando o experimento envolve escolher vários itens de um grupo grande, contar os casos um a um é inviável. Use a análise combinatória para achar o número de casos favoráveis e o de casos possíveis.\n\nA regra é a mesma, só a forma de contar muda: ==P = (número de grupos favoráveis) / (número total de grupos)==. Se a ordem não importa (comissões, sorteio de duplas), use combinação nos dois.",
+   "exemplos": [
+    {
+     "f": "De um grupo de 4 homens e 6 mulheres, sorteiam-se 2 pessoas. Qual a chance de serem duas mulheres?",
+     "nota": "Possíveis: C(10, 2) = 45. Favoráveis: C(6, 2) = 15.\n\nP = 15/45 = **1/3**."
+    },
+    {
+     "f": "Conferindo pelo caminho do “e”:",
+     "nota": "6/10 · 5/9 = 30/90 = **1/3**. Os dois métodos dão o mesmo resultado."
+    }
+   ],
+   "naProva": "Banca de nível médio costuma usar grupos pequenos, em que dá para resolver tanto por combinação quanto pela regra do “e”. Escolha o caminho em que você se sente mais seguro e, se der tempo, confira pelo outro."
+  }
+ ],
+ "esquema": [
+  ["Situação", "Regra", "Exemplo"],
+  ["Definição", "Favoráveis / possíveis", "Par num dado: 3/6"],
+  ["Limites", "Entre 0 e 1", "Impossível = 0; certo = 1"],
+  ["Complementar", "1 − P(A)", "Não chover: 1 − 0,35"],
+  ["Pelo menos um", "1 − P(nenhum)", "3 moedas: 1 − 1/8"],
+  ["“Ou” exclusivos", "Soma", "1 ou 6 no dado: 2/6"],
+  ["“Ou” com interseção", "Soma − interseção", "Rei ou copas: 16/52"],
+  ["“E” independentes", "Multiplica", "Duas caras: 1/4"],
+  ["“E” sem reposição", "Multiplica com total diminuindo", "5/8 · 4/7"],
+  ["Grupos sorteados", "Combinação / combinação", "C(6,2)/C(10,2)"]
+ ],
+ "pegadinhas": [
+  "Contar (2,5) e (5,2) como o **mesmo** resultado em dois dados",
+  "Somar na regra do “ou” sem **descontar a interseção**",
+  "Calcular “pelo menos um” somando casos em vez de usar **1 − P(nenhum)**",
+  "Não reduzir o total na retirada **sem reposição**",
+  "Achar que eventos **mutuamente exclusivos** são independentes (é o contrário: se um ocorre, o outro não pode)"
+ ],
+ "pontos": [
+  "P = casos favoráveis / casos possíveis",
+  "P(não A) = 1 − P(A)",
+  "“Pelo menos um” = 1 − P(nenhum)",
+  "“Ou”: soma e desconta a interseção",
+  "“E” com eventos independentes: multiplica",
+  "Sem reposição, o total diminui a cada retirada"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Uma urna tem 4 bolas azuis e 6 brancas. Qual a probabilidade de sortear uma azul?",
+   "exp": "Favoráveis: 4. Possíveis: 10.\n\nP = 4/10 = **40%**."
+  },
+  {
+   "t": "(Fácil) Lançam-se dois dados. Qual a probabilidade de a soma ser 8?",
+   "exp": "Possíveis: 36.\n\nFavoráveis: (2,6), (3,5), (4,4), (5,3), (6,2) → 5.\n\nP = **5/36**."
+  },
+  {
+   "t": "(Médio) Um atirador acerta 70% dos tiros. Em 3 tiros independentes, qual a chance de acertar pelo menos um?",
+   "exp": "Errar um tiro: 0,3. Errar os três: 0,3³ = 0,027.\n\nP = 1 − 0,027 = **0,973** = 97,3%."
+  },
+  {
+   "t": "(Médio) Num grupo, 50% praticam corrida, 30% natação e 10% os dois esportes. Qual a probabilidade de uma pessoa sorteada não praticar nenhum dos dois?",
+   "exp": "Pelo menos um: 0,5 + 0,3 − 0,1 = 0,7.\n\nNenhum: 1 − 0,7 = **0,3** = 30%."
+  },
+  {
+   "t": "(Banca) Uma comissão de 3 pessoas será sorteada entre 5 homens e 4 mulheres. Qual a probabilidade de a comissão ter exatamente 2 mulheres?",
+   "exp": "Possíveis: C(9, 3) = 84.\n\nFavoráveis: escolher 2 das 4 mulheres e 1 dos 5 homens → C(4, 2) · C(5, 1) = 6 · 5 = 30.\n\nP = 30/84 = **5/14**."
+  },
+  {
+   "t": "(Banca) Em uma repartição, a chance de o servidor A faltar num dia é 10% e a de o servidor B faltar é 20%, de forma independente. Qual a probabilidade de exatamente um deles faltar?",
+   "exp": "Só A falta: 0,1 · 0,8 = 0,08.\n\nSó B falta: 0,9 · 0,2 = 0,18.\n\nOs dois casos são exclusivos, então somam: 0,08 + 0,18 = **0,26** = 26%."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Num dado comum, qual a probabilidade de sair o número 5?",
+   "alts": ["1/5", "1/6", "5/6", "1/2"],
+   "ans": "B",
+   "exp": "1 caso favorável em 6 possíveis."
+  },
+  {
+   "q": "Se P(A) = 0,25, então P(não A) vale:",
+   "alts": ["0,25", "0,50", "0,75", "1,25"],
+   "ans": "C",
+   "exp": "1 − 0,25 = 0,75."
+  },
+  {
+   "q": "Lançando 2 moedas, a chance de sair pelo menos uma coroa é:",
+   "alts": ["1/4", "1/2", "3/4", "1"],
+   "ans": "C",
+   "exp": "Nenhuma coroa = duas caras = 1/4. Pelo menos uma: 1 − 1/4 = 3/4."
+  },
+  {
+   "q": "Se P(A) = 0,5, P(B) = 0,4 e P(A e B) = 0,2, então P(A ou B) é:",
+   "alts": ["0,9", "0,7", "0,2", "0,6"],
+   "ans": "B",
+   "exp": "0,5 + 0,4 − 0,2 = 0,7."
+  },
+  {
+   "q": "Lançam-se dois dados. A chance de sair 6 nos dois é:",
+   "alts": ["1/6", "1/12", "1/36", "2/6"],
+   "ans": "C",
+   "exp": "Independentes: 1/6 · 1/6 = 1/36."
+  },
+  {
+   "q": "Uma caixa tem 3 bolas pretas e 2 brancas. Tiram-se 2 sem reposição. Chance de as duas serem pretas?",
+   "alts": ["9/25", "3/10", "6/25", "1/2"],
+   "ans": "B",
+   "exp": "3/5 · 2/4 = 6/20 = 3/10."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Para participar de um treinamento, será sorteado um entre 40 servidores, dos quais 15 trabalham no setor de protocolo. A probabilidade de o sorteado NÃO ser do protocolo é:",
+   "alts": ["37,5%", "40%", "60%", "62,5%", "75%"],
+   "ans": "D",
+   "exp": "Não são do protocolo: 40 − 15 = 25.\n\nP = 25/40 = 0,625 = 62,5%."
+  },
+  {
+   "tipo": "me",
+   "q": "Lançam-se dois dados não viciados. A probabilidade de as faces voltadas para cima mostrarem números iguais é:",
+   "alts": ["1/12", "1/6", "1/4", "1/3", "1/2"],
+   "ans": "B",
+   "exp": "Favoráveis: (1,1), (2,2), …, (6,6) → 6. Possíveis: 36.\n\nP = 6/36 = 1/6."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma caixa contém 10 lâmpadas, das quais 3 estão queimadas. Retirando-se 2 lâmpadas ao acaso, sem reposição, a probabilidade de ambas estarem boas é:",
+   "alts": ["49/100", "7/15", "2/3", "21/50", "1/3"],
+   "ans": "B",
+   "exp": "Boas: 7. 1ª boa: 7/10. 2ª boa: 6/9.\n\nP = 7/10 · 6/9 = 42/90 = 7/15."
+  },
+  {
+   "tipo": "me",
+   "q": "A previsão do tempo indica 30% de chance de chuva no sábado e 25% no domingo, de forma independente. A probabilidade de chover em pelo menos um dos dois dias é:",
+   "alts": ["5%", "47,5%", "52,5%", "55%", "7,5%"],
+   "ans": "B",
+   "exp": "Não chover em nenhum: 0,70 · 0,75 = 0,525.\n\nPelo menos um: 1 − 0,525 = 0,475 = 47,5%. Somar 30% + 25% = 55% seria o erro de não descontar a interseção."
+  },
+  {
+   "tipo": "me",
+   "q": "Retira-se uma carta de um baralho comum de 52 cartas. A probabilidade de ela ser uma dama ou uma carta de espadas é:",
+   "alts": ["1/4", "17/52", "4/13", "1/13", "1/52"],
+   "ans": "C",
+   "exp": "Damas: 4. Espadas: 13. Dama de espadas (nos dois grupos): 1.\n\nP = (4 + 13 − 1)/52 = 16/52 = 4/13."
+  },
+  {
+   "tipo": "me",
+   "q": "Dos 6 finalistas de um processo seletivo, 4 são homens e 2 são mulheres. Dois finalistas serão sorteados para uma entrevista. A probabilidade de pelo menos uma mulher ser sorteada é:",
+   "alts": ["1/5", "2/5", "8/15", "3/5", "2/3"],
+   "ans": "D",
+   "exp": "Nenhuma mulher = dois homens: C(4,2)/C(6,2) = 6/15.\n\nPelo menos uma: 1 − 6/15 = 9/15 = 3/5."
+  },
+  {
+   "tipo": "ce",
+   "q": "Ao se lançar uma moeda honesta três vezes, a probabilidade de se obterem exatamente duas caras é igual a 3/8.",
+   "ans": "C",
+   "exp": "Possíveis: 2³ = 8. Exatamente duas caras: KKC, KCK, CKK → 3. P = 3/8."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se A e B são eventos mutuamente exclusivos, com P(A) = 0,3 e P(B) = 0,5, então a probabilidade de ocorrerem A e B simultaneamente é 0,15.",
+   "ans": "E",
+   "exp": "Mutuamente exclusivos não podem ocorrer juntos: P(A e B) = 0. O produto 0,3 · 0,5 só valeria se fossem independentes."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Lança-se um dado comum. Qual a probabilidade de sair um número maior que 4?",
+  "alts": ["1/6", "1/3", "1/2", "2/3", "5/6"],
+  "ans": "B",
+  "exp": "Maiores que 4: 5 e 6 → 2 casos em 6. P = 2/6 = 1/3."
+ },
+ "cartoes": [
+  {"f": "Fórmula clássica da probabilidade?", "b": "Casos favoráveis / casos possíveis."},
+  {"f": "Como calcular “pelo menos um”?", "b": "1 − P(nenhum)."},
+  {"f": "P(A ou B) quando podem ocorrer juntos?", "b": "P(A) + P(B) − P(A e B)."},
+  {"f": "P(A e B) para eventos independentes?", "b": "P(A) · P(B)."},
+  {"f": "Quantos resultados há no lançamento de dois dados?", "b": "36 (6 · 6)."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Estratégia Concursos – Revisão FEPESE (Prof. Guilherme Neves), parte de probabilidade", "url": "https://dhg1h5j42swfq.cloudfront.net/2019/01/17162124/Revis%C3%A3o-FEPESE.pdf"},
+  {"titulo": "Gran Cursos Questões – Eventos independentes", "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-eventos-independentes-425196"},
+  {"titulo": "Qconcursos – Probabilidade em Raciocínio Lógico", "url": "https://www.qconcursos.com/questoes-de-concursos/disciplinas/matematica-raciocinio-logico/probabilidade"},
+  {"titulo": "Quero Bolsa – Probabilidade: fórmulas e exercícios", "url": "https://querobolsa.com.br/enem/matematica/probabilidade"},
+  {"titulo": "Cursa – Probabilidade para o concurso da Polícia Federal", "url": "https://cursa.app/pt/pagina/raciocinio-logico-para-o-concurso-da-policia-federal-probabilidade"}
+ ]
+}

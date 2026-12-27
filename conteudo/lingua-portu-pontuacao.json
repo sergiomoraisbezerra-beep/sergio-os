@@ -1,0 +1,270 @@
+{
+ "nome": "Pontuação",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-pontuacao",
+ "atualizado": "2026-12-27",
+ "autor": "Claude",
+ "objetivos": [
+  "Saber onde a vírgula é proibida, obrigatória ou facultativa",
+  "Usar ponto e vírgula, dois-pontos, travessão e parênteses",
+  "Julgar reescritas que mudam a pontuação de um trecho"
+ ],
+ "abertura": "Pontuação é um dos temas que mais aparecem nas provas de Português, e a vírgula é a estrela. Cebraspe e FCC, por exemplo, pedem com frequência que você julgue se tirar ou pôr uma vírgula “mantém a correção e o sentido” do texto. Quem pontua pela respiração erra; quem pontua pela **sintaxe** acerta.\n\nNesta aula vamos começar pelo que é proibido (a parte mais fácil de pontuar), passar pelos usos obrigatórios e facultativos da vírgula, mostrar quando ela muda o sentido da frase e fechar com os outros sinais que caem.",
+ "topicos": [
+  {
+   "h": "Onde a vírgula é proibida",
+   "curto": "Proibições",
+   "conceito": "Comece por aqui, porque é a regra mais firme. A vírgula não pode separar termos que estão **ligados diretamente** na estrutura da oração. ==Não se separa o sujeito do verbo, nem o verbo dos seus complementos==, esteja a frase na ordem direta ou invertida.\n\nTambém não se separam o nome do seu adjunto ou complemento (*a análise do processo*) nem o verbo de ligação do predicativo (*o candidato está confiante*).\n\nO raciocínio é simples: se dois termos formam um bloco de sentido, a vírgula quebraria esse bloco. Ela só aparece quando há algo **intercalado** entre eles; aí vão duas vírgulas, uma de cada lado.",
+   "exemplos": [
+    {
+     "f": "Os candidatos aprovados na primeira fase, farão a prova discursiva.",
+     "nota": "Errado: a vírgula separa o sujeito (longo) do verbo.",
+     "ok": false
+    },
+    {
+     "f": "Os candidatos, **segundo o edital**, farão a prova discursiva.",
+     "nota": "Certo: há uma expressão intercalada, isolada por duas vírgulas.",
+     "ok": true
+    },
+    {
+     "f": "A comissão enviou, o resultado aos candidatos.",
+     "nota": "Errado: a vírgula separa o verbo do objeto direto.",
+     "ok": false
+    }
+   ],
+   "naProva": "A armadilha mais comum é o **sujeito longo**. Quanto maior o sujeito, mais a gente sente vontade de “respirar” antes do verbo, e é isso que a banca explora. Ache o núcleo do sujeito e o verbo: entre eles, sem vírgula solitária."
+  },
+  {
+   "h": "Usos obrigatórios da vírgula",
+   "curto": "Obrigatória",
+   "conceito": "A vírgula é obrigatória para isolar termos que **interrompem** a estrutura ou que têm valor **explicativo**:\n\n- **Vocativo**: *Senhores, a sessão está aberta.*\n- **Aposto explicativo**: *Brasília, capital do país, recebeu o evento.*\n- **Expressões explicativas e de correção**: *isto é, ou seja, aliás, por exemplo*.\n- **Conjunções deslocadas** no meio da oração: *O prazo, porém, foi mantido.*\n- **Enumerações** sem conjunção: *papel, caneta, régua e lápis*.\n- **Nome de lugar em datas**: *Recife, 27 de dezembro de 2026.*\n- **Oração adjetiva explicativa**: *Os servidores, que estavam em greve, voltaram.*\n- **Verbo omitido** (elipse): *Eu fiquei com o relatório; ela, com a planilha.*\n\nO ponto comum: em todos esses casos, o termo isolado **acrescenta** uma informação ou chama alguém, sem fazer parte do esqueleto da oração.",
+   "exemplos": [
+    {
+     "f": "**Candidatos**, atenção ao horário de fechamento dos portões.",
+     "nota": "Vocativo: sempre isolado por vírgula.",
+     "ok": true
+    },
+    {
+     "f": "O relatório, **aliás**, precisa ser revisado.",
+     "nota": "Expressão explicativa intercalada: duas vírgulas.",
+     "ok": true
+    },
+    {
+     "f": "O diretor viajou para Manaus; a assessora, para Belém.",
+     "nota": "A vírgula marca o verbo omitido (viajou).",
+     "ok": true
+    }
+   ],
+   "naProva": "Quando a banca tira uma das duas vírgulas de um termo intercalado, a frase fica errada: ou se usam as duas, ou nenhuma (se a regra permitir). Desconfie de alternativa com **vírgula órfã**."
+  },
+  {
+   "h": "Vírgula facultativa e adjunto adverbial",
+   "curto": "Facultativa",
+   "conceito": "Nem toda vírgula é questão de certo ou errado. O caso típico é o **adjunto adverbial** (tempo, lugar, modo...). Na ordem natural, ele vem no fim da frase e dispensa vírgula. Quando ele é **deslocado** para o início ou o meio, a vírgula passa a ser recomendada.\n\nAqui as gramáticas e os manuais variam: muitos dizem que, se o adjunto deslocado for **curto** (uma a três palavras, segundo o manual do Senado), ==a vírgula é facultativa==; se for longo, use a vírgula. Assim, *Hoje todos compareceram* e *Hoje, todos compareceram* estão corretas.\n\nO mesmo vale para orações adverbiais: no início do período, a vírgula é a escolha mais segura; depois da principal, costuma ser facultativa.",
+   "exemplos": [
+    {
+     "f": "**Ontem**, a comissão divulgou o gabarito. / Ontem a comissão divulgou o gabarito.",
+     "nota": "Adjunto curto deslocado: as duas formas são aceitas.",
+     "ok": true
+    },
+    {
+     "f": "**Depois de três meses de análise dos recursos**, a comissão divulgou o resultado.",
+     "nota": "Adjunto longo no início: a vírgula é recomendada.",
+     "ok": true
+    },
+    {
+     "f": "**Quando o edital sair**, começaremos a revisão.",
+     "nota": "Oração adverbial anteposta: use a vírgula."
+    }
+   ],
+   "naProva": "Cebraspe costuma perguntar se a **retirada** da vírgula depois de um adjunto curto prejudica a correção. Em regra, não prejudica. Já em adjunto longo, a resposta tende a ser que a vírgula deve ser mantida."
+  },
+  {
+   "h": "Quando a vírgula muda o sentido",
+   "curto": "Sentido",
+   "conceito": "Há casos em que pôr ou tirar a vírgula não gera erro gramatical, mas **muda o significado**. O mais cobrado é a oração adjetiva.\n\n- **Restritiva** (sem vírgula): limita o grupo. *Os servidores que estavam em greve voltaram* → só os que estavam em greve.\n- **Explicativa** (com vírgulas): fala de todos. *Os servidores, que estavam em greve, voltaram* → todos estavam em greve.\n\n==Na adjetiva, a vírgula não é enfeite: ela decide se a informação é sobre todos ou sobre uma parte.== O mesmo acontece com o vocativo: *Pedro, saiu* (falo com Pedro) não é o mesmo que *Pedro saiu* (falo de Pedro).",
+   "exemplos": [
+    {
+     "f": "Os candidatos que faltaram serão eliminados.",
+     "nota": "Restritiva: só os que faltaram serão eliminados."
+    },
+    {
+     "f": "Os candidatos, que faltaram, serão eliminados.",
+     "nota": "Explicativa: diz que todos faltaram e todos serão eliminados. Sentido diferente."
+    },
+    {
+     "f": "Não, quero café. / Não quero café.",
+     "nota": "A vírgula transforma a recusa em pedido."
+    }
+   ],
+   "naProva": "Se a questão perguntar se a mudança “mantém o sentido”, olhe com cuidado para orações com **que**. Acrescentar ou retirar as vírgulas de uma adjetiva quase sempre altera o sentido, mesmo que a frase continue correta."
+  },
+  {
+   "h": "Os outros sinais",
+   "curto": "Outros sinais",
+   "conceito": "Além da vírgula, caem estes:\n\n- **Ponto e vírgula**: separa itens de uma enumeração longa (como incisos de lei) e orações que já têm vírgulas por dentro. É uma pausa maior que a vírgula e menor que o ponto.\n- **Dois-pontos**: anunciam uma explicação, uma enumeração, uma citação ou uma conclusão. *Só faltou uma coisa: tempo.*\n- **Travessão duplo** e **parênteses**: isolam uma intercalação, como as vírgulas fariam. A troca entre vírgulas, travessões e parênteses costuma ser aceita, com diferença de ênfase.\n- **Aspas**: marcam citação, ironia, estrangeirismo ou palavra usada em sentido especial.\n- **Reticências**: indicam interrupção, hesitação ou continuidade.",
+   "exemplos": [
+    {
+     "f": "O candidato levou o essencial: documento, caneta e comprovante.",
+     "nota": "Dois-pontos antes de enumeração.",
+     "ok": true
+    },
+    {
+     "f": "O auditor — **que chegou cedo** — revisou tudo.",
+     "nota": "Travessões no lugar das vírgulas: troca aceita, com mais destaque para a intercalação.",
+     "ok": true
+    },
+    {
+     "f": "Alguns estudam pela manhã; outros, à noite.",
+     "nota": "Ponto e vírgula separa as orações; a vírgula marca o verbo omitido.",
+     "ok": true
+    }
+   ],
+   "naProva": "Questões de reescrita trocam vírgula por travessão ou parênteses e perguntam se a correção se mantém; em geral, sim. Cuidado com a troca de vírgula por **ponto**: ela pode deixar uma oração subordinada solta, sem a principal."
+  }
+ ],
+ "esquema": [
+  ["Situação", "Vírgula?", "Exemplo"],
+  ["Sujeito + verbo", "Proibida", "Os aprovados farão a prova"],
+  ["Verbo + complemento", "Proibida", "Enviou o resultado aos candidatos"],
+  ["Vocativo", "Obrigatória", "Senhores, a sessão está aberta"],
+  ["Aposto explicativo", "Obrigatória (duas vírgulas)", "Brasília, a capital, sediou o evento"],
+  ["Conjunção deslocada", "Obrigatória (duas vírgulas)", "O prazo, porém, foi mantido"],
+  ["Adjunto adverbial curto deslocado", "Facultativa", "Hoje(,) todos vieram"],
+  ["Adjunto ou oração adverbial longa no início", "Recomendada", "Depois de meses de espera, saiu o edital"],
+  ["Adjetiva restritiva × explicativa", "Sem × com: muda o sentido", "Os que faltaram / , que faltaram,"],
+  ["Verbo omitido", "Obrigatória", "Eu fiquei com o texto; ela, com a planilha"]
+ ],
+ "pegadinhas": [
+  "Pôr vírgula entre um **sujeito longo** e o verbo",
+  "Usar só **uma** das duas vírgulas que isolam um termo intercalado",
+  "Achar que pôr vírgulas numa oração com **que** só muda a pausa; muda o sentido",
+  "Considerar errada a falta de vírgula após **adjunto adverbial curto**",
+  "Trocar vírgula por ponto e deixar uma **oração subordinada solta**"
+ ],
+ "pontos": [
+  "Vírgula segue a sintaxe, não a respiração",
+  "Nunca separe sujeito e verbo, nem verbo e complemento",
+  "Vocativo, aposto e termos intercalados são isolados por vírgulas",
+  "Adjunto adverbial curto deslocado: vírgula facultativa",
+  "Adjetiva com vírgulas é explicativa; sem vírgulas, restritiva",
+  "Travessão e parênteses podem substituir vírgulas de intercalação"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "O critério para usar a vírgula é:",
+   "alts": ["A pausa para respirar", "A estrutura sintática da frase", "O tamanho da frase", "O gosto de quem escreve"],
+   "ans": "B",
+   "exp": "A vírgula obedece à sintaxe: separa ou isola termos conforme a função deles."
+  },
+  {
+   "q": "Qual frase tem vírgula INCORRETA?",
+   "alts": ["Senhores, sentem-se.", "O prazo, porém, acabou.", "A equipe de fiscalização do município, multou a empresa.", "Ontem, choveu muito."],
+   "ans": "C",
+   "exp": "A vírgula separa o sujeito “A equipe de fiscalização do município” do verbo “multou”."
+  },
+  {
+   "q": "Em “Maria, traga o processo”, a vírgula isola:",
+   "alts": ["Um aposto", "Um vocativo", "Um adjunto adverbial", "O sujeito"],
+   "ans": "B",
+   "exp": "“Maria” é chamada, interpelada: é vocativo, sempre isolado por vírgula."
+  },
+  {
+   "q": "Sobre “Hoje todos compareceram”, é correto afirmar:",
+   "alts": ["Está errada sem vírgula", "A vírgula após “Hoje” é facultativa", "A vírgula é proibida", "Deve haver vírgula após “todos”"],
+   "ans": "B",
+   "exp": "Adjunto adverbial curto deslocado: a vírgula pode ou não aparecer."
+  },
+  {
+   "q": "“Os alunos, que estudaram, passaram.” Essa frase indica que:",
+   "alts": ["Só parte dos alunos estudou", "Todos os alunos estudaram e passaram", "Nenhum aluno estudou", "A frase está gramaticalmente errada"],
+   "ans": "B",
+   "exp": "Com vírgulas, a oração é explicativa: a informação vale para todos os alunos."
+  },
+  {
+   "q": "Em “O diretor — que chegou tarde — assinou o termo”, os travessões podem ser trocados por:",
+   "alts": ["Vírgulas", "Ponto e vírgula", "Dois-pontos", "Aspas"],
+   "ans": "A",
+   "exp": "Travessões duplos, vírgulas e parênteses podem isolar a mesma intercalação."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa corretamente pontuada, de acordo com a norma-padrão:",
+   "alts": ["Os servidores que participaram do curso de capacitação, receberão certificado.", "O secretário, anunciou ontem as novas regras.", "A prefeitura, por sua vez, publicou o edital em dezembro.", "A comissão entregou, o relatório final ao presidente.", "Informamos aos senhores que, o prazo foi prorrogado."],
+   "ans": "C",
+   "exp": "“Por sua vez” está intercalado entre duas vírgulas. Nas demais, a vírgula separa sujeito e verbo (A e B), verbo e objeto (D) ou a conjunção “que” do resto da oração sem haver intercalação (E)."
+  },
+  {
+   "tipo": "ce",
+   "q": "No período “Na semana passada, o tribunal julgou os recursos”, a retirada da vírgula após “passada” prejudicaria a correção gramatical do texto.",
+   "ans": "E",
+   "exp": "O adjunto adverbial deslocado é curto; a vírgula, nesse caso, é facultativa. Retirá-la não gera erro."
+  },
+  {
+   "tipo": "me",
+   "q": "Considere: “Os candidatos que apresentaram atestado foram dispensados do teste físico.” Se forem inseridas vírgulas depois de “candidatos” e de “atestado”, a frase:",
+   "alts": ["continua com o mesmo sentido", "passa a indicar que todos os candidatos apresentaram atestado", "fica gramaticalmente incorreta", "passa a indicar que nenhum candidato foi dispensado", "passa a ter um vocativo"],
+   "ans": "B",
+   "exp": "Com vírgulas, a oração adjetiva se torna explicativa: a informação passa a valer para todos os candidatos. A frase continua correta, mas o sentido muda."
+  },
+  {
+   "tipo": "me",
+   "q": "Em qual alternativa a vírgula indica a omissão de um verbo?",
+   "alts": ["Rio de Janeiro, 10 de março de 2026.", "João, venha cá.", "Uns preferem estudar cedo; outros, à noite.", "O analista, aliás, já sabia.", "Comprei papel, tinta e cola."],
+   "ans": "C",
+   "exp": "Em “outros, à noite”, a vírgula ocupa o lugar de “preferem estudar”, que foi omitido."
+  },
+  {
+   "tipo": "me",
+   "q": "No trecho “A meta era clara___ reduzir o tempo de atendimento pela metade”, o sinal mais adequado para a lacuna é:",
+   "alts": ["vírgula", "ponto e vírgula", "dois-pontos", "reticências", "ponto de exclamação"],
+   "ans": "C",
+   "exp": "O trecho seguinte explica qual era a meta: os dois-pontos anunciam a explicação."
+  },
+  {
+   "tipo": "ce",
+   "q": "No trecho “O relatório, elaborado pela auditoria, aponta falhas”, a substituição das vírgulas por travessões preservaria a correção gramatical.",
+   "ans": "C",
+   "exp": "Vírgulas, travessões e parênteses podem isolar o mesmo termo intercalado; muda apenas o grau de destaque."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a frase em que a vírgula é OBRIGATÓRIA:",
+   "alts": ["Ontem(,) o sistema caiu.", "Em 2026(,) o órgão abriu concurso.", "Ele estudou muito(,) porque queria passar.", "Brasília(,) capital federal(,) sediou o encontro.", "Aqui(,) tudo funciona bem."],
+   "ans": "D",
+   "exp": "“Capital federal” é aposto explicativo e deve ser isolado por vírgulas. Nas outras, os adjuntos curtos e a oração adverbial posposta admitem as duas formas."
+  },
+  {
+   "tipo": "me",
+   "q": "Em uma lei, os incisos de um artigo, longos e com vírgulas internas, devem ser separados preferencialmente por:",
+   "alts": ["vírgula", "ponto e vírgula", "travessão", "reticências", "aspas"],
+   "ans": "B",
+   "exp": "O ponto e vírgula separa itens longos de enumeração, especialmente quando já há vírgulas dentro deles."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Qual frase está pontuada corretamente?",
+  "alts": ["Os servidores do setor de compras, viajaram ontem.", "O gerente pediu, os documentos.", "Senhores, a reunião vai começar.", "A diretora disse que, vai sair.", "O prazo porém, foi mantido."],
+  "ans": "C",
+  "exp": "O vocativo “Senhores” é isolado por vírgula. Nas outras, a vírgula separa sujeito e verbo, verbo e objeto, ou falta uma das duas vírgulas da intercalação."
+ },
+ "cartoes": [
+  {"f": "Pode haver vírgula entre sujeito e verbo?", "b": "Não, a não ser que haja um termo intercalado (aí vão duas vírgulas)."},
+  {"f": "Vocativo leva vírgula?", "b": "Sempre: “Senhores, sentem-se”."},
+  {"f": "Vírgula após adjunto adverbial curto deslocado é obrigatória?", "b": "Não, é facultativa: “Hoje(,) todos vieram”."},
+  {"f": "O que muda ao pôr vírgulas numa oração com “que”?", "b": "O sentido: sem vírgula é restritiva (parte); com vírgula é explicativa (todos)."},
+  {"f": "Quando usar ponto e vírgula?", "b": "Em enumerações longas e entre orações que já têm vírgulas por dentro."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Gran Cursos – Pontuação: você sabe usar corretamente?", "url": "https://blog.grancursosonline.com.br/pontuacao/"},
+  {"titulo": "Direção Concursos – Quando usar vírgula", "url": "https://www.direcaoconcursos.com.br/artigos/quando-usar-virgula"},
+  {"titulo": "Qconcursos (Folha Dirigida) – Dicas de uso da vírgula", "url": "https://folha.qconcursos.com/n/dicas-uso-da-virgula"},
+  {"titulo": "Senado Federal – Manual de Comunicação: adjunto adverbial deslocado", "url": "https://www12.senado.leg.br/manualdecomunicacao/estilos/adjunto-adverbial-deslocado"}
+ ]
+}
