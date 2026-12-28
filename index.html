@@ -2,20 +2,20 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Sérgio OS</title>
+<title>Sergio OS</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <script>try{var _s=JSON.parse(localStorage.getItem("sergio_os_v16_loans_fixed")||"{}"),_t=_s.settings&&_s.settings.blackV1?_s.settings.theme:"dark";if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Sérgio OS">
+<meta name="apple-mobile-web-app-title" content="Sergio OS">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-/* Sérgio OS — iPhone, Liquid Glass.
+/* Sergio OS — iPhone, Liquid Glass.
    Layout: barra de título de vidro no topo, conteúdo em listas e cartões de vidro sobre um fundo de luz
    (azul-céu, índigo, esmeralda: as cores do "S" do app), barra de abas flutuante com uma "lente" que muda de cor por seção. */
 :root{
@@ -1908,7 +1908,7 @@ function normalizeState(raw) {
   if (st.health.waterGoalMl) st.health.waterGoalMl = clamp(Number(st.health.waterGoalMl) || 2500, 500, 8000);
   st.workoutGoal = { ...def.workoutGoal, ...(p.workoutGoal || {}) };
   st.gcal = { ...def.gcal, ...(p.gcal || {}) };
-  st.settings = { name: 'Sérgio', theme: 'dark', ...(p.settings || {}) };
+  st.settings = { name: 'Sergio', theme: 'dark', ...(p.settings || {}) };
   if (!st.settings.blackV1) { st.settings.blackV1 = true; st.settings.theme = 'dark'; } // tema preto (OLED) passa a ser o padrão
   st.finance = { ...def.finance, ...(p.finance || {}) };
   const f = st.finance;
@@ -1964,7 +1964,7 @@ function parseBackup(text) {
   let obj;
   try { obj = JSON.parse(text); } catch (e) { throw new Error('O texto colado não é um backup válido.'); }
   const raw = obj && obj.app === 'sergio-os' ? obj.state : obj; // aceita também o JSON cru do app antigo
-  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.transactions) || !raw.finance) throw new Error('Este arquivo não parece ser um backup do Sérgio OS.');
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.transactions) || !raw.finance) throw new Error('Este arquivo não parece ser um backup do Sergio OS.');
   return normalizeState(raw);
 }
 
@@ -2161,7 +2161,7 @@ function icsLocal(date, time, addMin = 0) {
 }
 function buildICS(st, o = {}) {
   const opt = { habit: true, work: true, study: true, bills: true, ...o };
-  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sergio OS//PT-BR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Sérgio OS'];
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sergio OS//PT-BR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Sergio OS'];
   const stamp = icsStamp();
   let count = 0;
   const event = (uidKey, summary, date, time, extra = []) => {
@@ -2847,10 +2847,10 @@ SCREENS.ajustes = {
       ${grp('Integrações', row({ lead: `<span class="row-ic" style="background:#4285f4">${ico('calendar')}</span>`, title: 'Google Agenda e Lembretes do iPhone', sub: gSyncActive() ? 'Google conectado' : Gx.status === 'expired' ? 'Google precisa reconectar' : 'Avisos no seu celular', act: 'integracoes', chev: true }))}
       ${(() => { const range = agendaGoogleRange(); if (agendaGoogleReader.connected && agendaGoogleReader.authorized && agendaGoogleReader.rangeKey !== `${range.start}/${range.end}` && agendaGooglePendingKey !== `${range.start}/${range.end}`) agendaGoogleLoadRange(range); return grp('Google Agenda · eventos pessoais', agendaGooglePanel(range)); })()}
       ${grp('Aparência', `<div class="row">${seg('theme', [['dark', 'Preto'], ['auto', 'Automático'], ['light', 'Claro']].map(([v, l]) => [v === 'auto' ? 'auto' : v, l]), S.settings.theme || 'dark')}</div>`, 'Preto de verdade, ideal para tela OLED do iPhone. No automático, segue o tema do aparelho.')}
-      ${!IS_ARTIFACT ? grp('Calendário', row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('calendar')}</span>`, title: 'Enviar ao Calendário do iPhone', sub: 'Hábitos, demandas, provas e contas com data', act: 'exportIcs', chev: true }), 'Cada vez que exportar, apague os eventos antigos do Sérgio OS no Calendário para não duplicar.') : ''}
+      ${!IS_ARTIFACT ? grp('Calendário', row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('calendar')}</span>`, title: 'Enviar ao Calendário do iPhone', sub: 'Hábitos, demandas, provas e contas com data', act: 'exportIcs', chev: true }), 'Cada vez que exportar, apague os eventos antigos do Sergio OS no Calendário para não duplicar.') : ''}
       ${grp('Seus dados', row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('share')}</span>`, title: 'Exportar backup', sub: 'Arquivo .json com tudo', act: 'exportBackup', chev: true }) + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('doc')}</span>`, title: 'Importar backup', sub: 'Do app antigo ou de outro aparelho', act: 'importBackup', chev: true }) + row({ title: '<span class="neg">Apagar tudo</span>', act: 'resetAll' }))}
       ${!standalone ? grp('Instalar como app', row({ lead: `<span class="row-ic" style="background:var(--accent-f)">${ico('plus')}</span>`, title: 'Tela de Início do iPhone', sub: 'No Safari: toque em Compartilhar, depois em “Adicionar à Tela de Início”.' })) : ''}
-      <p class="muted" style="text-align:center">Sérgio OS · versão ${APP_VERSION}</p>`
+      <p class="muted" style="text-align:center">Sergio OS · versão ${APP_VERSION}</p>`
     };
   }
 };
@@ -6760,7 +6760,7 @@ A.matOpen = el => push('trilhamat', { id: el.dataset.id });
 
 /* ============================ INTEGRAÇÃO: Google Agenda (aparece no Calendário do iPhone com alerta) ============================
    Usa o Google Identity Services só no navegador (sem servidor). Escopos mínimos:
-   - calendar.app.created: o app cria a agenda "Sérgio OS" e só mexe nela;
+   - calendar.app.created: o app cria a agenda "Sergio OS" e só mexe nela;
    - calendar.freebusy: lê apenas os horários ocupados (para a rotina inteligente). */
 const GOOGLE_CLIENT_ID = '475983625069-7bpogrpmtcetfjq0ocratiaegcejua54.apps.googleusercontent.com';
 const GOOGLE_ORIGIN_OK = /^https:\/\/sergiomoraisbezerra-beep\.github\.io$/.test(location.origin) || /^http:\/\/localhost(:\d+)?$/.test(location.origin);
@@ -6816,7 +6816,7 @@ const TZ = 'America/Sao_Paulo';
 const hashOf = o => { const s = JSON.stringify(o); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
 function gEvents() { // o que vai para a agenda
   const out = [], add = (key, summary, date, time, mins, color, remind, desc) => {
-    const ev = { summary, description: (desc ? desc + '\n\n' : '') + 'Criado pelo Sérgio OS', colorId: color, reminders: { useDefault: false, overrides: remind.map(m => ({ method: 'popup', minutes: m })) } };
+    const ev = { summary, description: (desc ? desc + '\n\n' : '') + 'Criado pelo Sergio OS', colorId: color, reminders: { useDefault: false, overrides: remind.map(m => ({ method: 'popup', minutes: m })) } };
     if (time) { const [y, mo, d] = date.split('-').map(Number), [hh, mm] = time.split(':').map(Number), a = new Date(y, mo - 1, d, hh, mm), b = new Date(a.getTime() + (mins || 60) * 60000), f = x => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}T${pad(x.getHours())}:${pad(x.getMinutes())}:00`; ev.start = { dateTime: f(a), timeZone: TZ }; ev.end = { dateTime: f(b), timeZone: TZ }; }
     else { ev.start = { date }; ev.end = { date: addDaysISO(1, date) }; }
     out.push([key, ev]);
@@ -6835,8 +6835,8 @@ function gEvents() { // o que vai para a agenda
 }
 async function gEnsureCal(interactive) {
   const g = gs();
-  if (g.calId) { try { await gApi(`/calendars/${encodeURIComponent(g.calId)}`); return g.calId; } catch (e) { if (e.status !== 404 && e.status !== 403 && e.status !== 410) throw e; g.calId = ''; g.map = {}; if (!interactive) { g.on = false; save(); throw new Error('A agenda Sérgio OS foi apagada no Google. Sincronização pausada.'); } } }
-  const c = await gApi('/calendars', { method: 'POST', body: JSON.stringify({ summary: 'Sérgio OS', description: 'Provas, entregas, contas, treinos e rotina — criados pelo app Sérgio OS.', timeZone: TZ }) });
+  if (g.calId) { try { await gApi(`/calendars/${encodeURIComponent(g.calId)}`); return g.calId; } catch (e) { if (e.status !== 404 && e.status !== 403 && e.status !== 410) throw e; g.calId = ''; g.map = {}; if (!interactive) { g.on = false; save(); throw new Error('A agenda Sergio OS foi apagada no Google. Sincronização pausada.'); } } }
+  const c = await gApi('/calendars', { method: 'POST', body: JSON.stringify({ summary: 'Sergio OS', description: 'Provas, entregas, contas, treinos e rotina — criados pelo app Sergio OS.', timeZone: TZ }) });
   g.calId = c.id; g.map = {}; save(); return c.id;
 }
 async function gSync(quiet, interactive) {
@@ -6869,7 +6869,7 @@ A.gConnect = async () => {
 };
 A.gSyncNow = () => { if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; } gSync(false, true); render(); };
 A.gKind = el => { const g = gs(); g.kinds[el.dataset.k] = !g.kinds[el.dataset.k]; save(); render(); if (g.on && GOOGLE_ORIGIN_OK) gSync(false); };
-A.gDisconnect = () => { const g = gs(), previousToken = Gx.token; g.on = false; g.wasConnected = false; try { if (previousToken && window.google && google.accounts.oauth2.revoke) google.accounts.oauth2.revoke(previousToken, () => {}); } catch (e) {} Gx.token = null; Gx.exp = 0; Gx.status = 'disconnected'; Gx.error = ''; save(); toast('Google desconectado. A agenda "Sérgio OS" continua na sua conta.'); render(); };
+A.gDisconnect = () => { const g = gs(), previousToken = Gx.token; g.on = false; g.wasConnected = false; try { if (previousToken && window.google && google.accounts.oauth2.revoke) google.accounts.oauth2.revoke(previousToken, () => {}); } catch (e) {} Gx.token = null; Gx.exp = 0; Gx.status = 'disconnected'; Gx.error = ''; save(); toast('Google desconectado. A agenda "Sergio OS" continua na sua conta.'); render(); };
 /* Google Calendar API nesta aba: leitura em memória; escrita só após consentimento explícito. */
 async function agendaGoogleRequestToken() {
   await loadGis();
@@ -6926,7 +6926,7 @@ function agendaGooglePanel(range) {
   const buttons = connected ? `${authorized ? '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleRefresh">Atualizar eventos</button>' : '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleConnect">Reconectar</button>'}<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleDisconnect">Desconectar acesso</button>` : '<button type="button" class="btn btn-glass btn-sm" data-act="agendaGoogleConnect">Conectar Google Agenda</button>';
   const errorText = agendaGoogleReader.error || agendaGoogleConnectError;
   const error = errorText ? `<small class="ag-google-error" role="alert">${esc(errorText)}</small>` : '';
-  return `<section class="ag-google-box" aria-label="Conexão de eventos da Google Agenda"><div class="ag-google-copy"><b>Google Agenda <span>· eventos pessoais na visualização da Agenda</span></b><small>${esc(label)}. Esta conexão é separada do login Google usado para sincronizar atividades do Sérgio OS. Permite ler eventos e editar os eventos Google exibidos na seção Agenda. A lista atualiza sozinha a cada minuto enquanto a Agenda está visível. Eventos não entram nos dados ou backups locais do Sérgio OS.</small>${error}</div><div class="ag-google-actions">${buttons}</div></section>`;
+  return `<section class="ag-google-box" aria-label="Conexão de eventos da Google Agenda"><div class="ag-google-copy"><b>Google Agenda <span>· eventos pessoais na visualização da Agenda</span></b><small>${esc(label)}. Esta conexão é separada do login Google usado para sincronizar atividades do Sergio OS. Permite ler eventos e editar os eventos Google exibidos na seção Agenda. A lista atualiza sozinha a cada minuto enquanto a Agenda está visível. Eventos não entram nos dados ou backups locais do Sergio OS.</small>${error}</div><div class="ag-google-actions">${buttons}</div></section>`;
 }
 let agendaGoogleConnectError = '';
 A.agendaGoogleConnect = async () => {
@@ -6960,7 +6960,7 @@ let gAutoT = 0;
 hooks.afterSave.push(() => { const g = gs(); if (!g.on || !GOOGLE_ORIGIN_OK || !Gx.token || Date.now() > Gx.exp - 60000) return; clearTimeout(gAutoT); gAutoT = setTimeout(() => gSync(true), 4000); });
 
 /* ============================ APPLE PAY → FINANÇAS ============================
-   A automação "Transação" do app Atalhos (iOS 17+) cria um evento "Gasto <valor> <loja>" na agenda Sérgio OS.
+   A automação "Transação" do app Atalhos (iOS 17+) cria um evento "Gasto <valor> <loja>" na agenda Sergio OS.
    Na sincronização o app transforma esses eventos em lançamentos e apaga o evento. Funciona sem servidor. */
 const PAY_CATS = [[/uber|99|99app|cabify|indriver|moto|t[aá]xi|onibus|ônibus|passagem|posto|combust|ipiranga|shell|petro/i, 'Transporte'],
   [/ifood|rappi|aiqfome|burger|mc ?donald|bk |pizza|lanch|restaur|bar |padaria|caf[eé]|sorvet|açaí|acai|subway|habib/i, 'Comida Fora / Delivery'],
@@ -6989,7 +6989,7 @@ async function gImportPayments(cal) {
 A.payPull = () => { if (!GOOGLE_ORIGIN_OK) { openSheet(gWhereSheet()); return; } if (!gs().on) { push('integracoes'); return; } gSync(false, true); };
 
 /* ============================ INTEGRAÇÃO: Lembretes do iPhone (iCloud) via app Atalhos ============================ */
-const SHORTCUT_NAME = 'Sérgio OS Lembrete';
+const SHORTCUT_NAME = 'Sergio OS Lembrete';
 function remindLink(title, date, time, notes) {
   const payload = [title, date ? `${date}${time ? ' ' + time : ' 09:00'}` : '', notes || ''].join('\n');
   return `shortcuts://run-shortcut?name=${encodeURIComponent(SHORTCUT_NAME)}&input=text&text=${encodeURIComponent(payload)}`;
@@ -7000,11 +7000,11 @@ SCREENS.integracoes = {
   label: 'Integrações',
   render() {
     const g = gs(), when = g.last ? new Date(g.last) : null, n = Object.keys(g.map || {}).length;
-    const google = card(`<div class="intg-h"><span class="intg-ic gcal">31</span><div><b>Sincronização do Sérgio OS no Google Agenda</b><span>${g.on ? (g.err ? `<i class="bad">Erro: ${esc(g.err)}</i>` : `Conectado · ${n} ${n === 1 ? 'evento' : 'eventos'}${when ? ` · ${pad(when.getHours())}:${pad(when.getMinutes())}` : ''}`) : Gx.status === 'expired' ? 'Sessão anterior indisponível · reconecte' : Gx.status === 'denied' ? 'Permissão negada · não sincronizado' : 'Não conectado'}</span></div></div>
-      <p class="intg-p">Esta é a conexão da conta Google usada para enviar atividades do Sérgio OS à agenda <b>Sérgio OS</b>, com lembrete. É separada da conexão de eventos pessoais, disponível diretamente em Ajustes.</p>
+    const google = card(`<div class="intg-h"><span class="intg-ic gcal">31</span><div><b>Sincronização do Sergio OS no Google Agenda</b><span>${g.on ? (g.err ? `<i class="bad">Erro: ${esc(g.err)}</i>` : `Conectado · ${n} ${n === 1 ? 'evento' : 'eventos'}${when ? ` · ${pad(when.getHours())}:${pad(when.getMinutes())}` : ''}`) : Gx.status === 'expired' ? 'Sessão anterior indisponível · reconecte' : Gx.status === 'denied' ? 'Permissão negada · não sincronizado' : 'Não conectado'}</span></div></div>
+      <p class="intg-p">Esta é a conexão da conta Google usada para enviar atividades do Sergio OS à agenda <b>Sergio OS</b>, com lembrete. É separada da conexão de eventos pessoais, disponível diretamente em Ajustes.</p>
       ${g.on ? `<div class="btns"><button type="button" class="btn btn-primary" data-act="gSyncNow">${Gx.busy ? 'Sincronizando…' : 'Sincronizar agora'}</button><button type="button" class="btn btn-glass" data-act="gDisconnect">Desconectar</button></div>` : `<button type="button" class="btn btn-primary btn-block" data-act="gConnect">${Gx.status === 'expired' ? 'Reconectar Google' : 'Conectar conta Google'}</button>`}
       <p class="intg-h2">O que vai para a agenda</p><div class="glass-flat list inset">${GKINDS.map(([k, l]) => `<button type="button" class="ptoggle intg-t" data-act="gKind" data-k="${k}" aria-pressed="${!!g.kinds[k]}"><span><b>${l}</b></span><i></i></button>`).join('')}</div>
-      <p class="intg-s">Desmarcar um tipo tira esses eventos da agenda na próxima sincronização. Se a agenda não aparecer no iPhone: Ajustes do iPhone → Calendário → Contas → Gmail → ative Calendários. No app Calendário, toque em Calendários e marque "Sérgio OS".</p>`);
+      <p class="intg-s">Desmarcar um tipo tira esses eventos da agenda na próxima sincronização. Se a agenda não aparecer no iPhone: Ajustes do iPhone → Calendário → Contas → Gmail → ative Calendários. No app Calendário, toque em Calendários e marque "Sergio OS".</p>`);
     const icloud = card(`<div class="intg-h"><span class="intg-ic rem">${ico('ckl')}</span><div><b>Lembretes do iPhone (iCloud)</b><span>Pelo app Atalhos</span></div></div>
       <p class="intg-p">Cada prova, entrega ou tarefa ganha o botão <b>Lembretes</b>. Ele cria o lembrete com data e alerta no app Lembretes, que sincroniza com o iPad e o Mac pelo iCloud.</p>
       <details class="intg-d"><summary>Configurar uma vez (2 minutos)</summary><ol>
@@ -7022,7 +7022,7 @@ SCREENS.integracoes = {
         <li>Escolha <b>Transação</b>, marque seus cartões, selecione <b>Executar Imediatamente</b> e toque em <b>Avançar</b> → <b>Nova Automação em Branco</b>.</li>
         <li>Adicione a ação <b>Adicionar Novo Evento</b>.</li>
         <li>No título escreva <b>Gasto</b>, um espaço, toque em <b>Quantia</b> (valor da compra), outro espaço, e toque em <b>Comerciante</b>. Fica: <i>Gasto Quantia Comerciante</i>.</li>
-        <li>Em <b>Calendário</b> escolha <b>Sérgio OS</b>. Início e fim: deixe a data atual.</li>
+        <li>Em <b>Calendário</b> escolha <b>Sergio OS</b>. Início e fim: deixe a data atual.</li>
         <li>Toque em <b>OK</b>. Pronto.</li></ol></details>
       <p class="intg-s">As compras entram em Finanças quando você toca em "Buscar compras do Apple Pay" (em Finanças ou aqui), ou quando o app sincroniza com o Google. Dá para mudar a categoria tocando no lançamento.</p>
       ${g.on ? `<button type="button" class="btn btn-tint btn-block" data-act="payPull">Buscar compras do Apple Pay</button>` : ''}`);
@@ -7141,7 +7141,7 @@ async function lockFace(auto) {
 }
 async function faceEnable() {
   try {
-    const c = await navigator.credentials.create({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), rp: { name: 'Sérgio OS' }, user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'sergio-os', displayName: S.settings.name || 'Sérgio' }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000 } });
+    const c = await navigator.credentials.create({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), rp: { name: 'Sergio OS' }, user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'sergio-os', displayName: S.settings.name || 'Sergio' }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000 } });
     devSet({ fid: b64(c.rawId) }); toast('Face ID ativado neste aparelho'); render();
   } catch (e) { toast('Face ID não foi ativado'); }
 }
@@ -7380,7 +7380,7 @@ hooks.afterRender.push(key => { if (key === 'ajustes' && Cloud.ok() && !Cloud.em
 
 Object.assign(ICONS, { card: ICONS.card || '<rect x="3" y="6" width="18" height="12.5" rx="2.5"/><path d="M3 10.5h18M7 15h3"/>', refresh: ICONS.refresh || '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/>' });
 /* ============================ OPEN FINANCE (Pluggy via Meu Pluggy) ============================
-   O site (público) nunca vê a chave da Pluggy: pede os dados a uma ponte no Google Apps Script da conta do Sérgio,
+   O site (público) nunca vê a chave da Pluggy: pede os dados a uma ponte no Google Apps Script da conta do Sergio,
    que só responde ao token do Firebase da conta Google dele. Importa só saídas (compras, Pix, boletos), sem repetir. */
 const BANK_URL = 'https://script.google.com/macros/s/AKfycbxlD4cy6stUqnclF-OpeHZzCLlDhbajplaOyRD1Ric93No4v5WQLaQssAdpu1ylRkkXIQ/exec';
 const BANK_CATS = [[/wellhub|gympass|academia|smart\s?fit|totalpass/i, 'Saúde & Treino'], [/cerveja|conveni|bar\b|choperia|adega/i, 'Comida Fora / Delivery'], [/tarifa|juros|iof|cheque especial|anuidade/i, 'Moradia & Contas'], [/transport|taxi|ride|fuel|gas station|parking|toll|uber|99/i, 'Transporte'], [/groceries|supermarket|mercad|atacad|assa[ií]|carrefour|padaria|bakery/i, 'Mercado & Casa'], [/food|restaurant|delivery|ifood|lanch|bar\b|caf[eé]/i, 'Comida Fora / Delivery']];
@@ -7445,7 +7445,7 @@ async function bankSync(quiet) {
       else if (self) { category = 'Transferências'; desc = out ? 'Pix para você mesmo' : 'Pix de você mesmo'; }
       else if (out) category = bankCat(t);
       else category = /sal[aá]rio|folha|proventos|pagto\s*sal/i.test(raw) ? 'Salário / Renda' : 'Pix recebido';
-      const ru = !fatura && ruleFor(raw, type); if (ru) { if (ru.cat) category = ru.cat; if (ru.desc) desc = ru.desc; } // o que o Sérgio já ensinou
+      const ru = !fatura && ruleFor(raw, type); if (ru) { if (ru.cat) category = ru.cat; if (ru.desc) desc = ru.desc; } // o que o Sergio já ensinou
       // compra no cartão: conta como gasto da categoria, mas o dinheiro só sai do caixa quando a fatura é paga
       S.transactions.unshift({ id: uid() + n, desc, amount, type, category, account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, via: 'bank', bankId: t.id, bankAcc: t.acc, bankRaw: raw.trim(), card: card || undefined });
       n++;
@@ -7699,7 +7699,7 @@ function agendaOpenForm(eventId, date = agendaDate()) {
   if (isGoogle) agendaGoogleEditSnapshots.set(String(e.id), { ...e });
   const val = (k, fallback='') => e ? e[k] : fallback;
   const recurrenceNote = isGoogle && e.recurringEventId ? '<p class="ag-note">Esta ocorrência pertence a uma série. Só esta ocorrência será alterada; a série e as outras ocorrências ficam intactas.</p>' : '';
-  const googleNote = isGoogle ? `<p class="ag-note">Salvar envia a edição ao Google, não aos dados locais. A autorização adicional será pedida agora, somente para editar eventos. Convidados, lembretes, recorrência, videoconferência e outros detalhes que não aparecem aqui serão preservados.</p>${recurrenceNote}<p class="ag-google-edit-status" aria-live="polite"></p>` : '<p class="ag-note">Eventos desta agenda ficam salvos no Sérgio OS e entram nos backups. Esta versão não envia lembretes automáticos nem sincroniza em duas vias com calendários externos; recorrência não está habilitada.</p>';
+  const googleNote = isGoogle ? `<p class="ag-note">Salvar envia a edição ao Google, não aos dados locais. A autorização adicional será pedida agora, somente para editar eventos. Convidados, lembretes, recorrência, videoconferência e outros detalhes que não aparecem aqui serão preservados.</p>${recurrenceNote}<p class="ag-google-edit-status" aria-live="polite"></p>` : '<p class="ag-note">Eventos desta agenda ficam salvos no Sergio OS e entram nos backups. Esta versão não envia lembretes automáticos nem sincroniza em duas vias com calendários externos; recorrência não está habilitada.</p>';
   const html = `<div class="sheet glass glass-strong ag-sheet" role="dialog" aria-modal="true" aria-label="${e ? 'Editar evento' : 'Novo evento'}"><div class="grab"></div><div class="sh-h"><button type="button" class="nbtn" data-act="closeSheet" aria-label="Fechar">${ico('x')}</button><h2>${e ? 'Editar evento' : 'Novo evento'}</h2><button type="submit" form="agendaEventForm" class="nbtn accent" aria-label="Salvar">${ico('check')}</button></div>
   <form id="agendaEventForm" data-form="${isGoogle ? 'agendaGoogleSave' : 'agendaSave'}" class="ag-form"><input type="hidden" name="id" value="${esc(val('id'))}">
   <label class="ag-field"><span>Título</span><input name="title" maxlength="120" required placeholder="Ex.: consulta, reunião…" value="${esc(val('title'))}"></label>

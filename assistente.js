@@ -1,4 +1,4 @@
-/* Sérgio OS · assistente de voz flutuante (estilo Siri)
+/* Sergio OS · assistente de voz flutuante (estilo Siri)
    Ouve uma frase, entende o pedido (compromisso, demanda, gasto, perguntas do dia, abrir abas),
    responde curto em voz e mostra um cartão pequeno para confirmar. Nada é salvo sem confirmação.
    Voz: escolhe a melhor voz feminina pt-BR disponível (neural no Edge; Luciana no iPhone). */
