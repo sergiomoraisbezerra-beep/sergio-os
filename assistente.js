@@ -74,7 +74,10 @@
 #sv-ov.speaking .sv-orb{animation-duration:.6s}
 @keyframes sv-breathe{50%{transform:scale(1.12);filter:hue-rotate(40deg)}}
 .sv-said{flex:1;font-size:15px;line-height:1.35;color:var(--label2,#aaa);min-height:20px}
-.sv-x{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:rgba(127,127,127,.18);color:inherit;font-size:16px;cursor:pointer}
+.sv-x{flex:none;align-self:flex-start;width:28px;height:28px;margin:-4px -6px 0 0;border-radius:50%;border:0;background:transparent;color:var(--label2,#999);display:grid;place-items:center;cursor:pointer;opacity:.75;transition:opacity .15s,background .15s}
+.sv-x:hover,.sv-x:focus-visible{opacity:1;background:rgba(127,127,127,.14)}
+.sv-send{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--accent,#8d8dff);color:#fff;font-size:16px;cursor:pointer}
+html.sv-open #voice-fab{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 .sv-reply{margin:12px 2px 0;font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
 .sv-card{margin-top:12px;border-radius:18px;padding:12px 14px;background:rgba(127,127,127,.14)}
 .sv-card .k{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--label2,#aaa)}
@@ -92,7 +95,7 @@
     document.head.appendChild(css);
     const ov = document.createElement('div'); ov.id = 'sv-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Assistente');
     ov.innerHTML = `<div class="sv-dim" data-sv="close"></div><div class="sv-glow"></div>
-      <div class="sv-box"><div class="sv-top"><div class="sv-orb" data-sv="mic" role="button" aria-label="Falar de novo"></div><div class="sv-said" id="sv-said"></div><button type="button" class="sv-x" data-sv="close" aria-label="Fechar">✕</button></div>
+      <div class="sv-box"><div class="sv-top"><div class="sv-orb" data-sv="mic" role="button" aria-label="Falar de novo"></div><div class="sv-said" id="sv-said"></div><button type="button" class="sv-x" data-sv="close" aria-label="Fechar"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button></div>
       <div class="sv-reply" id="sv-reply"></div><div id="sv-extra"></div></div>`;
     document.body.appendChild(ov);
     ov.addEventListener('click', onClick);
@@ -103,33 +106,52 @@
   const say = t => { const e = $id('sv-reply'); if (e) e.textContent = t; };
   const extra = h => { const e = $id('sv-extra'); if (e) e.innerHTML = h; };
   const esc2 = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const typeBox = () => `<form class="sv-type"><input type="text" placeholder="Ou escreva aqui" aria-label="Escrever pedido"><button type="submit" class="sv-x" aria-label="Enviar">↑</button></form>`;
+  const typeBox = () => `<form class="sv-type"><input type="text" placeholder="Ou escreva aqui" aria-label="Escrever pedido"><button type="submit" class="sv-send" aria-label="Enviar">↑</button></form>`;
 
   function open() {
-    ensureUI(); unlockAudio(); clearTimeout(st.tClose);
+    ensureUI(); if (IOS) unlockAudio(); clearTimeout(st.tClose);
     st.open = true; st.pending = null;
-    $id('sv-ov').classList.add('on'); document.body.classList.add('voice-hidden');
+    $id('sv-ov').classList.add('on'); document.documentElement.classList.add('sv-open');
     said(''); extra(''); say(pick(['Pode falar.', 'Tô ouvindo.', 'Oi! O que você precisa?']));
-    listen();
+    if (IOS) setTimeout(listen, 250); else listen();
   }
   function close() {
     st.open = false; stopListen(); try { speechSynthesis.cancel(); } catch (e) {}
-    const ov = $id('sv-ov'); if (ov) ov.classList.remove('on', 'listening', 'speaking'); document.body.classList.remove('voice-hidden');
+    const ov = $id('sv-ov'); if (ov) ov.classList.remove('on', 'listening', 'speaking'); document.documentElement.classList.remove('sv-open');
   }
 
   /* ---------- ouvir ---------- */
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function cantHear(msg) {
+    stopListen(); setOrb('');
+    say(msg || 'Não consegui ouvir por aqui. Escreva abaixo' + (IOS ? ' ou toque no microfone do teclado para ditar.' : '.'));
+    extra(typeBox()); setTimeout(() => { const i = document.querySelector('#sv-ov .sv-type input'); if (i && !IOS) i.focus(); }, 50);
+  }
   function listen() {
-    if (!Rec) { say('Este navegador não ouve voz. Escreva o pedido aqui embaixo.'); extra(typeBox()); return; }
+    if (!Rec) return cantHear('Este navegador não ouve voz. Escreva abaixo' + (IOS ? ' ou use o microfone do teclado.' : ' (no PC, use o Chrome ou o Edge).'));
     stopListen();
     const r = new Rec(); r.lang = 'pt-BR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
-    let final = '';
-    r.onresult = e => { let txt = ''; for (const res of e.results) { txt += res[0].transcript; if (res.isFinal) final = txt; } said(txt); };
-    r.onerror = e => { st.listening = false; setOrb(''); if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { say('Preciso da permissão do microfone. Ou escreva aqui embaixo.'); extra(typeBox()); } else if (e.error === 'no-speech') { say('Não ouvi nada. Toque na bolinha para falar de novo.'); extra(typeBox()); } };
-    r.onend = () => { st.listening = false; setOrb(''); if (final && st.open) handle(final); };
-    st.rec = r; st.listening = true; setOrb('listening');
-    try { r.start(); } catch (e) { st.listening = false; setOrb(''); }
+    let latest = '', done = false, heard = false;
+    const finish = () => { if (done) return; done = true; clearTimeout(st.tSil); clearTimeout(st.tMax); try { r.stop(); } catch (e) {} st.listening = false; setOrb(''); if (latest.trim() && st.open) handle(latest.trim()); };
+    r.onaudiostart = () => { heard = true; };
+    r.onresult = e => {
+      let txt = ''; for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
+      latest = txt; said(txt);
+      clearTimeout(st.tSil); st.tSil = setTimeout(finish, 1300); // 1,3 s de silêncio já vale como fim da frase
+      if (e.results[e.results.length - 1].isFinal) finish();
+    };
+    r.onerror = e => {
+      if (done) return; done = true; clearTimeout(st.tSil); clearTimeout(st.tMax); st.listening = false;
+      const m = { 'not-allowed': 'Preciso da permissão do microfone.', 'service-not-allowed': 'O navegador bloqueou o reconhecimento de voz.', 'no-speech': 'Não ouvi nada.', 'network': 'Sem conexão com o serviço de voz.', 'audio-capture': 'Não achei o microfone.' }[e.error];
+      if (e.error === 'aborted') { setOrb(''); return; }
+      cantHear((m ? m + ' ' : '') + 'Toque na bolinha para tentar de novo ou escreva abaixo.');
+    };
+    r.onend = () => { if (!done) finish(); };
+    st.rec = r; st.listening = true; setOrb('listening'); said('');
+    clearTimeout(st.tMax); st.tMax = setTimeout(() => { if (done) return; if (latest.trim()) finish(); else { done = true; cantHear(heard ? 'Não entendi o áudio. Toque na bolinha para tentar de novo ou escreva abaixo.' : undefined); } }, 9000); // nunca fica girando para sempre
+    try { r.start(); } catch (e) { done = true; cantHear(); }
   }
-  function stopListen() { try { st.rec && st.rec.abort(); } catch (e) {} st.rec = null; st.listening = false; }
+  function stopListen() { clearTimeout(st.tSil); clearTimeout(st.tMax); try { st.rec && st.rec.abort(); } catch (e) {} st.rec = null; st.listening = false; }
 
   /* ---------- entender ---------- */
   const NUM = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, quinze: 15, vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, cem: 100 };
@@ -283,7 +305,7 @@
     const a = e.target.closest('[data-sv]'); if (!a) return;
     const k = a.dataset.sv;
     if (k === 'close') close();
-    else if (k === 'mic') { unlockAudio(); say('Pode falar.'); listen(); }
+    else if (k === 'mic') { if (IOS) unlockAudio(); say('Pode falar.'); extra(''); if (IOS) setTimeout(listen, 250); else listen(); }
     else if (k === 'ok') confirmPending();
     else if (k === 'edit') editForm();
   }
