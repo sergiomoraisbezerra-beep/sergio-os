@@ -1,0 +1,435 @@
+{
+ "nome": "Áreas e perímetros",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-areas-e-perimetros",
+ "atualizado": "2026-12-28",
+ "autor": "Claude",
+ "objetivos": [
+  "Diferenciar perímetro (contorno) de área (superfície)",
+  "Aplicar as fórmulas das principais figuras planas",
+  "Converter unidades de área e resolver figuras compostas"
+ ],
+ "abertura": "Área e perímetro estão entre os assuntos de matemática mais cobrados em provas de nível médio: quantos metros de cerca para um terreno, quantos metros quadrados de piso para uma sala, quanto de grama sobra em volta de um canteiro. A conta costuma ser simples; o que derruba o candidato é confundir as duas medidas, errar a conversão de unidade ou usar o lado inclinado no lugar da altura.\n\nNesta aula vamos separar bem perímetro de área, revisar as fórmulas dos quadriláteros, dos triângulos e do círculo e treinar as duas armadilhas preferidas das bancas: unidades quadradas e figuras compostas.",
+ "topicos": [
+  {
+   "h": "Perímetro x área",
+   "curto": "Conceitos",
+   "conceito": "**Perímetro** é o comprimento do contorno: você soma os lados. É medida de comprimento, em m, cm ou km. **Área** é o tamanho da superfície, o quanto a figura “cobre”, e se mede em unidades quadradas: m², cm², km².\n\nPense num terreno: a cerca é perímetro; a grama é área. ==Perímetro soma lados (unidade linear); área mede a superfície (unidade ao quadrado).== Duas figuras podem ter o mesmo perímetro e áreas diferentes, e vice-versa.",
+   "exemplos": [
+    {
+     "f": "Retângulo de 8 m por 3 m.",
+     "nota": "Perímetro: 8 + 3 + 8 + 3 = **22 m**.\n\nÁrea: 8 · 3 = **24 m²**."
+    },
+    {
+     "f": "Quadrado de lado 9 cm.",
+     "nota": "Perímetro: 4 · 9 = **36 cm**.\n\nÁrea: 9² = **81 cm²**."
+    },
+    {
+     "f": "Um retângulo de 6 × 3 e um quadrado de lado 4,5 têm a mesma área?",
+     "nota": "Perímetros: 2 · (6 + 3) = 18 e 4 · 4,5 = 18. Iguais.\n\nÁreas: 6 · 3 = 18 e 4,5² = 20,25. **Áreas diferentes.**"
+    }
+   ],
+   "naProva": "Leia o que a questão quer. “Cercar”, “contornar”, “rodapé”, “moldura”, “dar voltas” pedem perímetro. “Pintar”, “revestir”, “gramar”, “piso” pedem área. Um caso frequente: a questão dá a área de um quadrado e pede o perímetro. Tire a raiz para achar o lado antes de multiplicar por 4."
+  },
+  {
+   "h": "Quadriláteros",
+   "curto": "Quadriláteros",
+   "conceito": "Quatro fórmulas resolvem quase tudo. **Retângulo** e **paralelogramo**: base × altura. **Quadrado**: lado² (ou diagonal²/2). **Losango**: D · d / 2, a metade do produto das diagonais. **Trapézio**: ==(B + b) · h / 2, ou seja, a média das bases vezes a altura==.\n\nO detalhe que mais derruba: a **altura** é sempre perpendicular à base. No paralelogramo e no trapézio, o lado inclinado **não** é a altura. Ele só entra no perímetro.",
+   "exemplos": [
+    {
+     "f": "Paralelogramo com base 10 cm, lado inclinado 6 cm e altura 5 cm.",
+     "nota": "A = 10 · 5 = **50 cm²**.\n\nO 6 serve para o perímetro (2 · 10 + 2 · 6 = 32 cm), não para a área."
+    },
+    {
+     "f": "Losango com diagonais de 24 m e 10 m.",
+     "nota": "A = 24 · 10 / 2 = **120 m²**."
+    },
+    {
+     "f": "Trapézio com bases 21 m e 15 m e altura 8 m.",
+     "nota": "A = (21 + 15) · 8 / 2 = 36 · 4 = **144 m²**."
+    }
+   ],
+   "naProva": "No trapézio retângulo, a banca às vezes pede o lado inclinado (para a cerca). Aí entra Pitágoras: com bases 21 e 15 e altura 8, a sobra das bases é 6, e o lado oblíquo é √(8² + 6²) = 10 m."
+  },
+  {
+   "h": "Triângulos",
+   "curto": "Triângulos",
+   "conceito": "Todo triângulo é metade de um paralelogramo, por isso ==A = base · altura / 2==. A altura é a distância do vértice até a reta da base, formando ângulo reto. No **triângulo retângulo**, os dois catetos já são base e altura.\n\nNo **equilátero** de lado l, a altura é l√3/2 e a área fica l²√3/4. Quando a questão dá só os três lados de um triângulo qualquer, existe a fórmula de **Heron**: A = √[p(p − a)(p − b)(p − c)], em que p é a metade do perímetro.",
+   "exemplos": [
+    {
+     "f": "Triângulo retângulo de catetos 6 cm e 8 cm.",
+     "nota": "A = 6 · 8 / 2 = **24 cm²**. A hipotenusa (10) não entra na área."
+    },
+    {
+     "f": "Triângulo equilátero de lado 4 cm.",
+     "nota": "A = 4² · √3 / 4 = 16√3 / 4 = **4√3 cm²** ≈ 6,9 cm²."
+    },
+    {
+     "f": "Triângulo de lados 5, 5 e 6 (Heron).",
+     "nota": "p = 16 / 2 = 8.\n\nA = √(8 · 3 · 3 · 2) = √144 = **12**."
+    }
+   ],
+   "naProva": "O erro mais comum é esquecer o “dividido por 2”. O segundo é usar a hipotenusa como altura. Antes de multiplicar, confira se a base e a altura formam ângulo reto."
+  },
+  {
+   "h": "Círculo e circunferência",
+   "curto": "Círculo",
+   "conceito": "A **circunferência** é a linha; o **círculo** é a região dentro dela. O comprimento da circunferência é **C = 2πr** (ou π · d), e a área do círculo é ==A = π · r²==. As bancas costumam dizer qual valor usar para π: 3 ou 3,14.\n\nCuidado com raio e diâmetro: o diâmetro é o dobro do raio. Se o enunciado dá o diâmetro, divida por 2 antes de elevar ao quadrado. A **coroa circular** (o anel entre dois círculos de mesmo centro) tem área π(R² − r²), e o **semicírculo** é metade do círculo.",
+   "exemplos": [
+    {
+     "f": "Porta-copos circular com 12 cm de diâmetro (π = 3,14). Qual a área?",
+     "nota": "r = 6 cm.\n\nA = 3,14 · 36 = **113,04 cm²**."
+    },
+    {
+     "f": "Pista circular de raio 18 m (π = 3). Quantos metros em 10 voltas?",
+     "nota": "Uma volta: 2 · 3 · 18 = 108 m.\n\n10 voltas: **1.080 m**."
+    },
+    {
+     "f": "Coroa circular entre raios de 5 m e 3 m (π = 3,14).",
+     "nota": "A = 3,14 · (25 − 9) = 3,14 · 16 = **50,24 m²**."
+    }
+   ],
+   "naProva": "“Volta”, “contorno” e “quanto a roda percorre” pedem o comprimento 2πr. “Superfície”, “área coberta” e “tampa” pedem πr². E lembre: se o raio dobra, a área quadruplica."
+  },
+  {
+   "h": "Unidades e figuras compostas",
+   "curto": "Unidades",
+   "conceito": "Nas unidades de comprimento, cada degrau (km, hm, dam, m, dm, cm, mm) vale 10. Nas de área, ==cada degrau vale 100, porque a unidade está ao quadrado==: 1 m² = 100 dm² = 10.000 cm². No campo aparece o **hectare**: 1 ha = 10.000 m², um quadrado de 100 m de lado.\n\nFiguras compostas se resolvem por partes: divida em figuras simples e some, ou calcule a figura maior e subtraia o recorte. E vale a regra da semelhança: se todas as medidas são multiplicadas por k, o perímetro fica multiplicado por k e a área, por **k²**.",
+   "exemplos": [
+    {
+     "f": "Converter 3,5 m² em cm².",
+     "nota": "1 m² = 10.000 cm².\n\n3,5 · 10.000 = **35.000 cm²**."
+    },
+    {
+     "f": "Jardim quadrado de 10 m com canteiro circular de raio 5 m dentro (π = 3,14). Área de grama fora do canteiro?",
+     "nota": "Quadrado: 100 m². Círculo: 3,14 · 25 = 78,5 m².\n\nGrama: 100 − 78,5 = **21,5 m²**."
+    },
+    {
+     "f": "Parede de 6 m × 3,5 m com uma janela de 2 m × 1,5 m. Área a pintar?",
+     "nota": "Parede: 21 m². Janela: 3 m².\n\nPintar: 21 − 3 = **18 m²**."
+    },
+    {
+     "f": "Quadrados de lado 4 cm e 8 cm.",
+     "nota": "O lado dobrou (k = 2). Perímetro: 16 → 32 (×2). Área: 16 → 64 (**×4**)."
+    }
+   ],
+   "naProva": "Converter m² em cm² multiplicando por 100 é o erro clássico: o certo é por 10.000. Outro erro frequente é achar que, ao dobrar as medidas de uma planta, a área dobra. Ela quadruplica."
+  }
+ ],
+ "esquema": [
+  [
+   "Figura",
+   "Área",
+   "Perímetro"
+  ],
+  [
+   "Quadrado (l)",
+   "l²",
+   "4l"
+  ],
+  [
+   "Retângulo (b, h)",
+   "b · h",
+   "2(b + h)"
+  ],
+  [
+   "Paralelogramo",
+   "b · h (altura perpendicular)",
+   "Soma dos lados"
+  ],
+  [
+   "Losango (D, d)",
+   "D · d / 2",
+   "4l"
+  ],
+  [
+   "Trapézio (B, b, h)",
+   "(B + b) · h / 2",
+   "Soma dos lados"
+  ],
+  [
+   "Triângulo",
+   "b · h / 2",
+   "Soma dos lados"
+  ],
+  [
+   "Triângulo equilátero (l)",
+   "l²√3 / 4",
+   "3l"
+  ],
+  [
+   "Círculo (r)",
+   "π r²",
+   "2π r"
+  ],
+  [
+   "Unidades",
+   "1 m² = 10.000 cm²; 1 ha = 10.000 m²",
+   "1 m = 100 cm"
+  ]
+ ],
+ "pegadinhas": [
+  "Usar o **lado inclinado** como altura no paralelogramo ou no trapézio",
+  "Esquecer o **÷ 2** no triângulo, no losango ou no trapézio",
+  "Usar o **diâmetro** no lugar do raio em πr²",
+  "Converter m² em cm² multiplicando por 100 (o certo é **10.000**)",
+  "Achar que dobrar as medidas dobra a área (ela **quadruplica**)"
+ ],
+ "pontos": [
+  "Perímetro soma lados; área mede a superfície em unidades quadradas",
+  "Retângulo e paralelogramo: base × altura; triângulo: metade disso",
+  "Losango: D · d / 2; trapézio: (B + b) · h / 2",
+  "Círculo: área πr²; comprimento 2πr",
+  "1 m² = 10.000 cm²; 1 hectare = 10.000 m²",
+  "Medidas multiplicadas por k: área multiplicada por k²"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Uma sala retangular mede 5 m por 4 m. Quantos metros de rodapé são necessários, sem descontar a porta?",
+   "exp": "O rodapé contorna a sala: é perímetro.\n\nP = 2 · (5 + 4) = **18 m**."
+  },
+  {
+   "t": "(Fácil) Um terreno quadrado tem 144 m² de área. Quantos metros de muro são necessários para cercá-lo?",
+   "exp": "Lado: √144 = 12 m.\n\nPerímetro: 4 · 12 = **48 m**."
+  },
+  {
+   "t": "(Médio) Um piso de 6 m por 4 m será coberto com placas quadradas de 40 cm de lado. Quantas placas são necessárias, sem perdas?",
+   "exp": "Área do piso: 24 m² = 240.000 cm².\n\nÁrea da placa: 40 · 40 = 1.600 cm².\n\n240.000 / 1.600 = **150 placas**.\n\nConferindo pelos lados: 600 / 40 = 15 e 400 / 40 = 10 → 15 · 10 = 150."
+  },
+  {
+   "t": "(Médio) Um evento ocupa uma praça retangular de 50 m por 30 m, com lotação de 3 pessoas por m². Quantas pessoas cabem?",
+   "exp": "Área: 50 · 30 = 1.500 m².\n\nPessoas: 1.500 · 3 = **4.500**."
+  },
+  {
+   "t": "(Banca) Uma sala tem formato de trapézio isósceles com bases de 12 m e 6 m e lados não paralelos de 5 m. Quanto custa revesti-la com carpete de R$ 80,00 o m²?",
+   "exp": "Sobra das bases: 12 − 6 = 6 m, ou 3 m de cada lado.\n\nAltura por Pitágoras: h² + 3² = 5² → h = 4 m.\n\nÁrea: (12 + 6) · 4 / 2 = 36 m².\n\nCusto: 36 · 80 = **R$ 2.880,00**."
+  },
+  {
+   "t": "(Banca) Uma praça retangular de 20 m por 15 m tem, no centro, um canteiro circular de raio 5 m. Usando π = 3,14, qual é a área da praça fora do canteiro?",
+   "exp": "Retângulo: 20 · 15 = 300 m².\n\nCanteiro: 3,14 · 25 = 78,5 m².\n\nFora: 300 − 78,5 = **221,5 m²**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Para saber quantos metros de cerca um terreno precisa, calcula-se:",
+   "alts": [
+    "A área",
+    "O perímetro",
+    "O volume",
+    "A diagonal"
+   ],
+   "ans": "B",
+   "exp": "Cerca contorna o terreno: é perímetro."
+  },
+  {
+   "q": "A área de um triângulo de base 10 cm e altura 7 cm é:",
+   "alts": [
+    "17 cm²",
+    "35 cm²",
+    "70 cm²",
+    "140 cm²"
+   ],
+   "ans": "B",
+   "exp": "10 · 7 / 2 = 35 cm²."
+  },
+  {
+   "q": "A área de um losango com diagonais de 8 m e 6 m é:",
+   "alts": [
+    "14 m²",
+    "24 m²",
+    "48 m²",
+    "28 m²"
+   ],
+   "ans": "B",
+   "exp": "8 · 6 / 2 = 24 m²."
+  },
+  {
+   "q": "A área de um círculo de raio 10 cm (π = 3,14) é:",
+   "alts": [
+    "31,4 cm²",
+    "62,8 cm²",
+    "314 cm²",
+    "628 cm²"
+   ],
+   "ans": "C",
+   "exp": "3,14 · 10² = 314 cm². O valor 62,8 é o comprimento da circunferência."
+  },
+  {
+   "q": "2 m² equivalem a:",
+   "alts": [
+    "200 cm²",
+    "2.000 cm²",
+    "20.000 cm²",
+    "200.000 cm²"
+   ],
+   "ans": "C",
+   "exp": "1 m² = 10.000 cm², então 2 m² = 20.000 cm²."
+  },
+  {
+   "q": "Se o lado de um quadrado triplica, sua área fica multiplicada por:",
+   "alts": [
+    "3",
+    "6",
+    "9",
+    "27"
+   ],
+   "ans": "C",
+   "exp": "A área é multiplicada por k² = 3² = 9."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um terreno retangular tem 30 m de frente e 900 m² de área. Para cercá-lo com três voltas de arame, são necessários:",
+   "alts": [
+    "120 m",
+    "240 m",
+    "300 m",
+    "360 m",
+    "900 m"
+   ],
+   "ans": "D",
+   "exp": "Fundo: 900 / 30 = 30 m. Perímetro: 4 · 30 = 120 m. Três voltas: 3 · 120 = 360 m."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma sala de 7 m por 5 m será revestida com porcelanato vendido em caixas de 2,5 m². Considerando 10% de perda, o número mínimo de caixas é:",
+   "alts": [
+    "14",
+    "15",
+    "16",
+    "17",
+    "18"
+   ],
+   "ans": "C",
+   "exp": "Área: 35 m². Com perda: 35 · 1,1 = 38,5 m². Caixas: 38,5 / 2,5 = 15,4, ou seja, 16 caixas (não se compra fração de caixa)."
+  },
+  {
+   "tipo": "me",
+   "q": "Um canteiro tem forma de trapézio, com bases de 10 m e 6 m e altura de 4 m. Sua área é:",
+   "alts": [
+    "24 m²",
+    "32 m²",
+    "40 m²",
+    "64 m²",
+    "240 m²"
+   ],
+   "ans": "B",
+   "exp": "(10 + 6) · 4 / 2 = 16 · 2 = 32 m². Quem esquece o ÷ 2 marca 64."
+  },
+  {
+   "tipo": "me",
+   "q": "A roda de uma bicicleta tem 70 cm de diâmetro. Considerando π = 3, quantas voltas completas ela dá para percorrer 420 m?",
+   "alts": [
+    "100",
+    "150",
+    "200",
+    "300",
+    "600"
+   ],
+   "ans": "C",
+   "exp": "Uma volta: π · d = 3 · 70 = 210 cm = 2,1 m. Voltas: 420 / 2,1 = 200."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma fazenda tem 2,5 km² de área. Em hectares, essa área corresponde a:",
+   "alts": [
+    "25 ha",
+    "250 ha",
+    "2.500 ha",
+    "25.000 ha",
+    "0,25 ha"
+   ],
+   "ans": "B",
+   "exp": "1 km² = 1.000.000 m² = 100 ha. Logo, 2,5 km² = 250 ha."
+  },
+  {
+   "tipo": "me",
+   "q": "Um tapete quadrado de 2 m de lado custa R$ 120,00. Mantido o mesmo preço por metro quadrado, um tapete quadrado de 4 m de lado custará:",
+   "alts": [
+    "R$ 240,00",
+    "R$ 360,00",
+    "R$ 480,00",
+    "R$ 600,00",
+    "R$ 960,00"
+   ],
+   "ans": "C",
+   "exp": "Áreas: 4 m² e 16 m². O lado dobrou, a área quadruplicou: 4 · 120 = R$ 480,00."
+  },
+  {
+   "tipo": "ce",
+   "q": "Um retângulo de 9 m por 4 m e um quadrado de 6 m de lado têm a mesma área, mas o retângulo tem perímetro maior.",
+   "ans": "C",
+   "exp": "Áreas: 36 m² e 36 m². Perímetros: 2 · (9 + 4) = 26 m e 4 · 6 = 24 m. O retângulo tem perímetro maior."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se o raio de um círculo for reduzido à metade, sua área também será reduzida à metade.",
+   "ans": "E",
+   "exp": "A área depende do quadrado do raio: (1/2)² = 1/4. A área fica reduzida a um quarto."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Uma sala retangular mede 6 m por 4 m. Quantos metros quadrados de piso são necessários para cobri-la?",
+  "alts": [
+   "10 m²",
+   "12 m²",
+   "20 m²",
+   "24 m²",
+   "48 m²"
+  ],
+  "ans": "D",
+  "exp": "Área do retângulo: 6 · 4 = 24 m². O valor 20 é o perímetro (em metros)."
+ },
+ "cartoes": [
+  {
+   "f": "Qual é a área do trapézio?",
+   "b": "(B + b) · h / 2."
+  },
+  {
+   "f": "Qual é a área do losango?",
+   "b": "D · d / 2 (produto das diagonais dividido por 2)."
+  },
+  {
+   "f": "Comprimento da circunferência?",
+   "b": "2πr (ou π · d)."
+  },
+  {
+   "f": "1 m² equivale a quantos cm²?",
+   "b": "10.000 cm²."
+  },
+  {
+   "f": "Quanto vale 1 hectare?",
+   "b": "10.000 m² (um quadrado de 100 m de lado)."
+  },
+  {
+   "f": "Se as medidas são multiplicadas por k, o que acontece com a área?",
+   "b": "Fica multiplicada por k²."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Vestibulares – Área de figuras planas: definição e figuras notáveis",
+   "url": "https://vestibulares.estrategia.com/portal/materias/matematica/area-de-figuras-planas-definicao-e-figuras-notaveis/"
+  },
+  {
+   "titulo": "Gran Cursos Questões – Geometria plana",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-geometria-plana-425202"
+  },
+  {
+   "titulo": "Concursos no Brasil – Noções de geometria plana: forma, perímetro, área, volume e Pitágoras",
+   "url": "https://concursosnobrasil.com/escola/nocoes-de-geometria-plana-forma-perimetro-area-volume-e-pitagoras/"
+  },
+  {
+   "titulo": "InfoEscola – Calculando áreas de figuras planas",
+   "url": "https://www.infoescola.com/matematica/calculando-areas-de-figuras-planas"
+  },
+  {
+   "titulo": "Toda Matéria – Área e perímetro",
+   "url": "https://www.todamateria.com.br/area-e-perimetro/"
+  }
+ ]
+}

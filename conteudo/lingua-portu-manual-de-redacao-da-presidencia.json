@@ -1,0 +1,420 @@
+{
+ "nome": "Manual de Redação da Presidência",
+ "materia": "lingua-portuguesa",
+ "nivel": "superior",
+ "id": "lingua-portu-manual-de-redacao-da-presidencia",
+ "atualizado": "2026-12-28",
+ "autor": "Claude",
+ "objetivos": [
+  "Reconhecer os atributos da redação oficial e o que cada um exige",
+  "Montar um ofício no padrão da 3ª edição, parte por parte",
+  "Usar corretamente fechos, vocativos e os demais expedientes oficiais"
+ ],
+ "abertura": "O **Manual de Redação da Presidência da República** é o livro de regras de quem escreve em nome do governo federal. Ele diz como deve ser a linguagem de um documento oficial e como esse documento é montado na página, do cabeçalho à assinatura. Em concurso, aparece dentro de Língua Portuguesa ou num tópico próprio de “Redação Oficial”, e a cobrança é bem literal: a banca pega um detalhe do Manual e troca uma palavra.\n\nA edição que vale é a **3ª, de 2018**, que mudou bastante coisa em relação à de 2002. Nesta aula você vai ver os atributos da redação oficial, a unificação dos expedientes no ofício, as partes do padrão ofício, os fechos e vocativos e, por fim, os outros expedientes que mais caem: exposição de motivos, mensagem e e-mail.",
+ "topicos": [
+  {
+   "h": "Os atributos da redação oficial",
+   "curto": "Atributos",
+   "conceito": "O Manual parte de uma ideia simples: o Estado fala com todos os cidadãos, então o texto oficial não pode depender do gosto de quem escreve. Por isso ele lista os atributos que todo documento deve ter: ==clareza e precisão, objetividade, concisão, coesão e coerência, impessoalidade, formalidade e padronização, e uso da norma padrão==. Eles nascem dos princípios do art. 37 da Constituição, sobretudo impessoalidade e publicidade.\n\n**Impessoalidade** é o que mais cai: quem fala é o órgão, não a pessoa; o destinatário é tratado sem preferências; e o assunto é de interesse público. **Concisão** não é escrever pouco: é dizer o máximo com o mínimo de palavras, cortando repetições e rodeios, sem cortar informação. E **formalidade** não é linguagem rebuscada: é seguir a norma padrão, ser polido e respeitar o padrão de diagramação.",
+   "exemplos": [
+    {
+     "f": "“Tenho a imensa satisfação de comunicar a Vossa Senhoria que o prazo foi prorrogado.”",
+     "nota": "Fere a impessoalidade e a concisão: a satisfação de quem escreve não interessa ao documento. Melhor: “Comunico que o prazo foi prorrogado.”",
+     "ok": false
+    },
+    {
+     "f": "“Informo que a reunião foi transferida para 10 de março.”",
+     "nota": "Direto, impessoal, sem fórmula de cortesia vazia. É o tipo de abertura que o Manual recomenda.",
+     "ok": true
+    },
+    {
+     "f": "“Ser conciso é escrever o menor texto possível.”",
+     "nota": "Errado. Concisão é economia de palavras sem perda de informação; um texto conciso pode ser longo se o assunto exigir.",
+     "ok": false
+    }
+   ],
+   "naProva": "As bancas gostam de trocar um atributo por outro ou de atribuir ao Manual ideias que ele rejeita, como “a formalidade exige vocabulário rebuscado”. Lembre: formal não é difícil. Outra armadilha é dizer que a impessoalidade proíbe a primeira pessoa. Não proíbe: o próprio Manual sugere começar com “Informo”, “Solicito”, “Comunico”. O que se evita é o tom pessoal, a opinião e o sentimento de quem escreve."
+  },
+  {
+   "h": "Tudo virou ofício",
+   "curto": "Ofício",
+   "conceito": "Até a 2ª edição havia três expedientes muito parecidos: o **aviso** (entre Ministros de Estado), o **ofício** (das demais autoridades) e o **memorando** (entre unidades do mesmo órgão). A 3ª edição acabou com essa divisão: ==hoje o nome é ofício nas três hipóteses==. Mudou o nome, não a necessidade: a comunicação interna continua existindo, só que se chama ofício.\n\nO Manual prevê ainda variações para quando o documento vai a vários destinatários ou é assinado por mais de um órgão: **ofício circular**, **ofício conjunto** e **ofício conjunto circular**. Todos seguem a mesma diagramação, o chamado **padrão ofício**.",
+   "exemplos": [
+    {
+     "f": "Um chefe de divisão quer comunicar algo a outra divisão do mesmo ministério e, pela 3ª edição, envia um memorando.",
+     "nota": "Errado: o memorando foi absorvido pelo ofício. Ele envia um ofício.",
+     "ok": false
+    },
+    {
+     "f": "“OFÍCIO CIRCULAR Nº 652/2018/MEC”",
+     "nota": "Variação prevista para o mesmo texto enviado a vários destinatários.",
+     "ok": true
+    },
+    {
+     "f": "Um ofício assinado ao mesmo tempo por dois ministérios.",
+     "nota": "É o ofício conjunto. Se for para vários destinatários, ofício conjunto circular."
+    }
+   ],
+   "naProva": "Ainda circulam muitas questões antigas feitas com base na 2ª edição, e às vezes a banca cobra justamente a mudança. Se o item disser que o memorando é o expediente atual de comunicação interna, ou que o aviso é exclusivo de ministros, desconfie: pela 3ª edição, isso ficou no passado. Confira sempre no edital qual edição é cobrada (quase sempre a de 2018)."
+  },
+  {
+   "h": "As partes do padrão ofício",
+   "curto": "Estrutura",
+   "conceito": "O ofício tem partes fixas, nesta ordem: **cabeçalho** (brasão e nome do órgão, centralizado, só na 1ª página); **identificação do expediente** (tipo em maiúsculas, número, ano com quatro dígitos e siglas, à esquerda); **local e data** (à direita, com ponto final); **endereçamento**; **assunto** (em negrito, sem verbo, com ponto final); **texto**; **fecho**; **identificação do signatário**; e **numeração das páginas**, obrigatória a partir da segunda.\n\nOs detalhes caem muito. Na data, o dia 1 vai em ordinal (“1º de março”), os demais sem zero à esquerda, o mês em minúscula e a cidade sem sigla de estado. O texto é justificado, com fonte ==Calibri ou Carlito, corpo 12==, citações em 11 e notas em 10; recuo de parágrafo de 2,5 cm; margem esquerda de 3 cm e direita de 1,5 cm. Os parágrafos só são numerados quando há três ou mais, e vocativo e fecho nunca recebem número.",
+   "exemplos": [
+    {
+     "f": "“OFÍCIO Nº 123/2018/SAJ/SG/PR”",
+     "nota": "Tipo por extenso e em maiúsculas, número, ano com quatro dígitos e siglas da menor para a maior unidade, separados por barra.",
+     "ok": true
+    },
+    {
+     "f": "“Brasília-DF, 02 de Fevereiro de 2018”",
+     "nota": "Erros: sigla do estado, zero à esquerda, mês com maiúscula e falta de ponto final. Certo: “Brasília, 2 de fevereiro de 2018.”",
+     "ok": false
+    },
+    {
+     "f": "“Assunto: Aquisição de computadores.”",
+     "nota": "A palavra “Assunto” e os dois-pontos em negrito, descrição curta, sem verbo, com ponto final.",
+     "ok": true
+    },
+    {
+     "f": "“A Sua Excelência o Senhor [nome], Ministro de Estado da Saúde”",
+     "nota": "Endereçamento de autoridade tratada por Vossa Excelência. Para quem recebe Vossa Senhoria, usa-se “Ao Senhor” ou “À Senhora”.",
+     "ok": true
+    }
+   ],
+   "naProva": "A troca de fonte é pegadinha clássica: a 2ª edição mandava Times New Roman; a 3ª manda Calibri ou Carlito. Também cai o texto de **encaminhamento de documentos**: ele já começa dizendo o que se encaminha (tipo, data, origem e assunto do documento) e por quê, e pode nem ter desenvolvimento. Fórmulas como “Tenho a honra de” e “Cumpre-me informar” devem ser evitadas na introdução."
+  },
+  {
+   "h": "Fechos, vocativos e assinatura",
+   "curto": "Fechos",
+   "conceito": "A 3ª edição manteve só **dois fechos**: ==“Respeitosamente,” para autoridade de hierarquia superior (inclusive o Presidente da República) e “Atenciosamente,” para a mesma hierarquia ou inferior==. A única exceção são as comunicações com autoridades estrangeiras, que seguem rito e tradição próprios. O fecho também não leva número.\n\nO vocativo vem sempre seguido de vírgula. “Excelentíssimo Senhor” fica reservado aos **chefes de Poder**: Presidente da República, Presidente do Congresso Nacional e Presidente do STF. As demais autoridades, mesmo as tratadas por Vossa Excelência, recebem “Senhor” + cargo: “Senhor Ministro,”, “Senhora Juíza,”. Na assinatura, vem o nome em maiúsculas (sem negrito e sem linha acima) e o cargo logo abaixo, tudo centralizado.",
+   "exemplos": [
+    {
+     "f": "Servidor de uma secretaria escreve ao Ministro de Estado e fecha com “Respeitosamente,”.",
+     "nota": "Correto: o destinatário é de hierarquia superior.",
+     "ok": true
+    },
+    {
+     "f": "Um diretor escreve a outro diretor do mesmo nível e fecha com “Respeitosamente,”.",
+     "nota": "Mesma hierarquia pede “Atenciosamente,”.",
+     "ok": false
+    },
+    {
+     "f": "Vocativo em ofício a um senador: “Excelentíssimo Senhor Senador,”",
+     "nota": "O senador recebe Vossa Excelência no texto, mas o vocativo é “Senhor Senador,”. “Excelentíssimo” é só para chefes de Poder.",
+     "ok": false
+    },
+    {
+     "f": "Vocativo em ofício ao Presidente do STF: “Excelentíssimo Senhor Presidente do Supremo Tribunal Federal,”",
+     "nota": "Correto: é chefe de Poder.",
+     "ok": true
+    }
+   ],
+   "naProva": "Fique atento a fechos antigos ou inventados (“Cordialmente”, “Sem mais para o momento”, “Respeitosamente subscrevo-me”): no padrão do Manual, nenhum serve. E cuidado com a dupla do vocativo: ser tratado por Vossa Excelência não dá direito a “Excelentíssimo”. O Manual também aboliu “Digníssimo (DD.)” e “Ilustríssimo (Ilmo.)” e pede que se evite “doutor” usado sem critério, porque “Senhor” já garante a formalidade."
+  },
+  {
+   "h": "Exposição de motivos, mensagem e e-mail",
+   "curto": "Outros",
+   "conceito": "A **exposição de motivos** é o expediente que um Ministro de Estado dirige ao Presidente (ou ao Vice) para propor uma medida, submeter um projeto de ato normativo ou simplesmente informar algo. Se o assunto envolve mais de um ministério, ela é **interministerial** e assinada por todos. Já a **mensagem** é a comunicação entre **chefes de Poder**, como a do Presidente ao Congresso Nacional para encaminhar um projeto de lei.\n\nO **correio eletrônico** pode ser documento oficial, mas, para valer como documento original, ==precisa de certificação digital que ateste a identidade do remetente, no padrão ICP-Brasil== (MP 2.200-2/2001). No e-mail, o assunto deve ser o mais específico possível, local e data são dispensáveis (o sistema registra) e o fecho padrão é “Atenciosamente”. “Att.”, “Abraços” e “Saudações” não servem.",
+   "exemplos": [
+    {
+     "f": "O Ministro da Saúde propõe ao Presidente a edição de um decreto.",
+     "nota": "Exposição de motivos, com vocativo “Excelentíssimo Senhor Presidente da República,” e fecho “Respeitosamente,”."
+    },
+    {
+     "f": "O Presidente da República encaminha um projeto de lei ao Congresso Nacional.",
+     "nota": "Mensagem, acompanhada de ofício ao Primeiro-Secretário da Casa."
+    },
+    {
+     "f": "E-mail oficial com assunto “Reunião” e fecho “Att.”.",
+     "nota": "Assunto vago e fecho informal. Melhor: “Agendamento de reunião sobre o orçamento de 2027” e “Atenciosamente,”.",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe gosta de cobrar o valor documental do e-mail: ele **pode** ser documento oficial, mas sem certificação digital não tem valor de original se houver questionamento. Também cai a confusão entre os expedientes: mensagem é entre chefes de Poder; exposição de motivos vai do ministro ao Presidente; o resto é ofício."
+  }
+ ],
+ "esquema": [
+  [
+   "Ponto",
+   "Regra da 3ª edição",
+   "Exemplo"
+  ],
+  [
+   "Expedientes",
+   "Aviso e memorando viraram ofício",
+   "Ofício entre setores do mesmo órgão"
+  ],
+  [
+   "Fonte",
+   "Calibri ou Carlito: 12 / 11 / 10",
+   "Texto 12, citação 11, nota 10"
+  ],
+  [
+   "Margens",
+   "Esquerda 3 cm; direita 1,5 cm; recuo 2,5 cm",
+   "Superior e inferior de 2 cm"
+  ],
+  [
+   "Data",
+   "Cidade sem UF; dia sem zero; mês minúsculo; ponto final",
+   "Brasília, 2 de fevereiro de 2018."
+  ],
+  [
+   "Endereçamento",
+   "A Sua Excelência o Senhor / Ao Senhor",
+   "A Sua Excelência a Senhora [nome]"
+  ],
+  [
+   "Fechos",
+   "Respeitosamente (superior); Atenciosamente (demais)",
+   "Ao Presidente: Respeitosamente,"
+  ],
+  [
+   "Vocativo",
+   "Excelentíssimo só para chefes de Poder",
+   "Senhor Ministro,"
+  ],
+  [
+   "Abolidos",
+   "Digníssimo e Ilustríssimo; evitar “doutor”",
+   "Senhor Diretor,"
+  ],
+  [
+   "E-mail",
+   "Original só com certificação ICP-Brasil",
+   "Fecho: Atenciosamente"
+  ]
+ ],
+ "pegadinhas": [
+  "Citar Times New Roman como fonte oficial: isso era a 2ª edição; a 3ª usa **Calibri ou Carlito**",
+  "Achar que o memorando ainda é um expediente próprio: hoje **tudo é ofício**",
+  "Usar “Excelentíssimo” no vocativo de qualquer autoridade tratada por Vossa Excelência",
+  "Confundir concisão com texto curto: concisão é **cortar o inútil**, não a informação",
+  "Numerar parágrafos quando há só dois, ou numerar vocativo e fecho"
+ ],
+ "pontos": [
+  "Atributos: clareza, precisão, objetividade, concisão, coesão, coerência, impessoalidade, formalidade, padronização e norma padrão",
+  "Na 3ª edição, aviso e memorando viraram ofício",
+  "Padrão ofício: Calibri ou Carlito 12, margem esquerda 3 cm, recuo 2,5 cm",
+  "Dois fechos: Respeitosamente (superior) e Atenciosamente (demais)",
+  "“Excelentíssimo Senhor” só para chefes de Poder",
+  "E-mail vale como original com certificação digital ICP-Brasil"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "Qual destas características NÃO é atributo da redação oficial segundo o Manual?",
+   "alts": [
+    "Impessoalidade",
+    "Concisão",
+    "Rebuscamento",
+    "Formalidade e padronização"
+   ],
+   "ans": "C",
+   "exp": "O Manual pede formalidade, não linguagem rebuscada. Formal é seguir a norma padrão e o padrão de diagramação."
+  },
+  {
+   "q": "Pela 3ª edição do Manual, a comunicação entre duas unidades do mesmo órgão é feita por:",
+   "alts": [
+    "Memorando",
+    "Aviso",
+    "Ofício",
+    "Mensagem"
+   ],
+   "ans": "C",
+   "exp": "Aviso e memorando foram unificados sob o nome ofício."
+  },
+  {
+   "q": "No padrão ofício da 3ª edição, a fonte do texto é:",
+   "alts": [
+    "Times New Roman 12",
+    "Arial 11",
+    "Calibri ou Carlito 12",
+    "Calibri 14"
+   ],
+   "ans": "C",
+   "exp": "Calibri ou Carlito, corpo 12 no texto, 11 nas citações e 10 nas notas."
+  },
+  {
+   "q": "Um servidor escreve ao Presidente da República. O fecho correto é:",
+   "alts": [
+    "Atenciosamente,",
+    "Respeitosamente,",
+    "Cordialmente,",
+    "Sem mais,"
+   ],
+   "ans": "B",
+   "exp": "Hierarquia superior, inclusive o Presidente: “Respeitosamente,”."
+  },
+  {
+   "q": "O vocativo adequado para um ofício a um Ministro de Estado é:",
+   "alts": [
+    "Excelentíssimo Senhor Ministro,",
+    "Senhor Ministro,",
+    "Ilustríssimo Senhor Ministro,",
+    "Digníssimo Ministro,"
+   ],
+   "ans": "B",
+   "exp": "“Excelentíssimo” é só para chefes de Poder; as demais autoridades recebem “Senhor” + cargo."
+  },
+  {
+   "q": "Para ter valor de documento original, o e-mail oficial precisa de:",
+   "alts": [
+    "Brasão no rodapé",
+    "Certificação digital ICP-Brasil",
+    "Fecho “Respeitosamente”",
+    "Cópia impressa arquivada"
+   ],
+   "ans": "B",
+   "exp": "A certificação digital atesta a identidade do remetente, conforme a MP 2.200-2/2001."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Ao redigir um ofício, um analista escreveu, na linha de local e data: “Brasília-DF, 01 de Março de 2026”. De acordo com o Manual de Redação da Presidência da República (3ª edição), a forma correta é:",
+   "alts": [
+    "Brasília-DF, 1º de março de 2026.",
+    "Brasília, 1º de março de 2026.",
+    "Brasília, 01 de março de 2026.",
+    "Brasília, 1 de Março de 2026.",
+    "Brasília/DF, 1º de março de 2026"
+   ],
+   "ans": "B",
+   "exp": "Cidade sem sigla do estado, dia 1 em ordinal, mês em minúscula e ponto final no fim da data."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa que associa corretamente o expediente ao seu uso, segundo a 3ª edição do Manual.",
+   "alts": [
+    "Mensagem: comunicação de Ministro de Estado com o Presidente da República.",
+    "Exposição de motivos: comunicação entre chefes de Poder.",
+    "Ofício: expediente de órgãos públicos entre si e com particulares, inclusive na comunicação interna.",
+    "Memorando: comunicação interna, distinta do ofício.",
+    "Aviso: expediente exclusivo dos Ministros de Estado."
+   ],
+   "ans": "C",
+   "exp": "A 3ª edição unificou aviso, ofício e memorando sob o nome ofício. Mensagem é entre chefes de Poder; exposição de motivos vai do ministro ao Presidente."
+  },
+  {
+   "tipo": "me",
+   "q": "Considere o trecho de um ofício: “Tenho a honra de informar a Vossa Senhoria que, como todos sabemos, o prazo foi prorrogado por mais trinta dias.” O atributo da redação oficial mais diretamente desrespeitado é:",
+   "alts": [
+    "Padronização",
+    "Impessoalidade",
+    "Coesão",
+    "Uso da norma padrão",
+    "Publicidade"
+   ],
+   "ans": "B",
+   "exp": "“Tenho a honra de” e “como todos sabemos” trazem o tom pessoal de quem escreve. A gramática está correta, então a norma padrão não foi ferida; publicidade é princípio constitucional, não atributo do texto."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre a diagramação no padrão ofício, assinale a alternativa correta.",
+   "alts": [
+    "O cabeçalho aparece em todas as páginas do documento.",
+    "A numeração das páginas é obrigatória a partir da segunda página.",
+    "Os parágrafos são sempre numerados, inclusive o fecho.",
+    "O assunto deve ser redigido como frase com verbo, sem ponto final.",
+    "A margem esquerda deve ter 1,5 cm."
+   ],
+   "ans": "B",
+   "exp": "O cabeçalho fica só na 1ª página; parágrafos só são numerados quando há três ou mais, sem numerar fecho; o assunto não tem verbo e termina com ponto; a margem esquerda é de 3 cm."
+  },
+  {
+   "tipo": "me",
+   "q": "A diretora de um departamento envia ofício a um Senador da República. Assinale a combinação adequada de endereçamento, vocativo e fecho.",
+   "alts": [
+    "Ao Senhor / Excelentíssimo Senhor Senador, / Atenciosamente,",
+    "A Sua Excelência o Senhor / Senhor Senador, / Respeitosamente,",
+    "A Sua Excelência o Senhor / Excelentíssimo Senhor Senador, / Respeitosamente,",
+    "Ilustríssimo Senhor / Senhor Senador, / Respeitosamente,",
+    "A Sua Senhoria o Senhor / Senhor Senador, / Cordialmente,"
+   ],
+   "ans": "B",
+   "exp": "Senador recebe Vossa Excelência (endereçamento “A Sua Excelência o Senhor”), mas o vocativo é “Senhor Senador,”. Sendo autoridade de hierarquia superior, o fecho é “Respeitosamente,”."
+  },
+  {
+   "tipo": "me",
+   "q": "Segundo o Manual, sobre o correio eletrônico como comunicação oficial, é correto afirmar:",
+   "alts": [
+    "Não pode ser considerado documento oficial em nenhuma hipótese.",
+    "Deve sempre indicar local e data no corpo do texto.",
+    "Tem como fecho padrão “Att.”, por ser meio ágil.",
+    "Para valer como documento original, necessita de certificação digital que ateste a identidade do remetente.",
+    "Deve trazer o brasão da República na assinatura."
+   ],
+   "ans": "D",
+   "exp": "O e-mail pode ser documento oficial; para valer como original, exige certificação digital ICP-Brasil. Local e data são dispensáveis, o fecho é “Atenciosamente” e não se usam imagens na assinatura."
+  },
+  {
+   "tipo": "ce",
+   "q": "Conforme o Manual de Redação da Presidência da República, o vocativo “Excelentíssimo Senhor” deve ser empregado para todas as autoridades a quem se dispensa o tratamento de Vossa Excelência.",
+   "ans": "E",
+   "exp": "“Excelentíssimo Senhor” é exclusivo dos chefes de Poder. As demais autoridades recebem “Senhor” + cargo, ainda que tratadas por Vossa Excelência no texto."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na 3ª edição do Manual, os expedientes antes denominados aviso e memorando passaram a ser chamados de ofício, todos seguindo o mesmo padrão de diagramação.",
+   "ans": "C",
+   "exp": "É exatamente a unificação promovida pela edição de 2018."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "No padrão da 3ª edição do Manual de Redação da Presidência, qual é o fecho de uma comunicação dirigida a autoridade de mesma hierarquia?",
+  "alts": [
+   "Respeitosamente,",
+   "Atenciosamente,",
+   "Cordialmente,",
+   "Saudações,",
+   "Sem mais, subscrevo-me,"
+  ],
+  "ans": "B",
+  "exp": "“Atenciosamente,” serve para mesma hierarquia ou inferior; “Respeitosamente,” é para hierarquia superior."
+ },
+ "cartoes": [
+  {
+   "f": "Quais são os dois fechos do Manual?",
+   "b": "Respeitosamente (hierarquia superior) e Atenciosamente (mesma ou inferior)."
+  },
+  {
+   "f": "Qual é a fonte do padrão ofício?",
+   "b": "Calibri ou Carlito: 12 no texto, 11 em citações, 10 em notas."
+  },
+  {
+   "f": "O que aconteceu com aviso e memorando?",
+   "b": "Viraram ofício na 3ª edição (2018)."
+  },
+  {
+   "f": "Quem recebe “Excelentíssimo Senhor” no vocativo?",
+   "b": "Só os chefes de Poder: Presidente da República, do Congresso Nacional e do STF."
+  },
+  {
+   "f": "Quando os parágrafos do ofício são numerados?",
+   "b": "Quando há três ou mais; vocativo e fecho nunca são numerados."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Manual de Redação da Presidência da República, 3ª edição (2018), cópia em PDF",
+   "url": "https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas%20Internas/Manual%20de%20Reda%C3%A7%C3%A3o%20da%20Presid%C3%AAncia%20da%20Rep%C3%BAblica%20-%203%C2%AA%20edi%C3%A7%C3%A3o,%20revista,%20atualizada%20e%20ampliada.pdf"
+  },
+  {
+   "titulo": "Gran Cursos – Resumão sobre o Manual de Redação da Presidência da República",
+   "url": "https://blog.grancursosonline.com.br/resumao-sobre-o-manual-de-redacao-da-presidencia-da-republica/"
+  },
+  {
+   "titulo": "JC Concursos – Fechos e diagramação das correspondências oficiais",
+   "url": "https://jcconcursos.com.br/noticia/concursos/fechos-diagramacao-correspondencias-oficiais-60189"
+  },
+  {
+   "titulo": "Estratégia Concursos – Pronomes de tratamento na redação oficial",
+   "url": "https://www.estrategiaconcursos.com.br/blog/pronomes-de-tratamento-redacao-oficial/"
+  }
+ ]
+}

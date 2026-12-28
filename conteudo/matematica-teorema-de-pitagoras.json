@@ -1,0 +1,418 @@
+{
+ "nome": "Teorema de Pitágoras",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-teorema-de-pitagoras",
+ "atualizado": "2026-12-28",
+ "autor": "Claude",
+ "objetivos": [
+  "Identificar hipotenusa e catetos e aplicar a² = b² + c²",
+  "Reconhecer ternas pitagóricas para resolver sem conta longa",
+  "Usar o teorema em diagonais, alturas e problemas de distância"
+ ],
+ "abertura": "O teorema de Pitágoras é a ferramenta mais usada da geometria de concurso. Ele aparece sozinho (a escada encostada no muro, o cabo que sustenta a antena) e escondido dentro de outros problemas: a diagonal de um retângulo, a altura de um triângulo equilátero, o lado inclinado de um trapézio, a distância entre o ponto de partida e o de chegada.\n\nNesta aula vamos entender o que o teorema diz e quando ele vale, guardar as ternas que poupam tempo, aplicá-lo nas figuras mais cobradas e usá-lo ao contrário, para descobrir se um triângulo é retângulo.",
+ "topicos": [
+  {
+   "h": "O enunciado e quando ele vale",
+   "curto": "Enunciado",
+   "conceito": "O teorema vale só para **triângulos retângulos**, os que têm um ângulo de 90°. O lado oposto ao ângulo reto é a **hipotenusa**, sempre o maior lado. Os outros dois, que formam o ângulo reto, são os **catetos**.\n\n==O quadrado da hipotenusa é igual à soma dos quadrados dos catetos: a² = b² + c².== Em termos de figura: o quadrado construído sobre a hipotenusa tem a mesma área que os quadrados dos dois catetos somados.",
+   "exemplos": [
+    {
+     "f": "Catetos 6 e 8. Quanto mede a hipotenusa?",
+     "nota": "a² = 36 + 64 = 100.\n\na = **10**."
+    },
+    {
+     "f": "Hipotenusa 13 e um cateto 5. Quanto mede o outro cateto?",
+     "nota": "13² = 5² + c² → 169 = 25 + c² → c² = 144.\n\nc = **12**."
+    },
+    {
+     "f": "Catetos 4 e 4. Quanto mede a hipotenusa?",
+     "nota": "a² = 16 + 16 = 32.\n\na = √32 = **4√2** ≈ 5,66."
+    }
+   ],
+   "naProva": "Quando o problema dá a hipotenusa e pede um cateto, a conta é de **subtração**: c² = a² − b². O erro mais comum é somar sempre. Antes de montar a equação, marque quem é a hipotenusa: o lado em frente ao ângulo reto."
+  },
+  {
+   "h": "Ternas pitagóricas",
+   "curto": "Ternas",
+   "conceito": "Algumas trincas de números inteiros satisfazem o teorema e aparecem o tempo todo em prova. As principais são ==3-4-5, 5-12-13, 8-15-17 e 7-24-25==. E todo **múltiplo** de uma terna também é terna: 6-8-10, 9-12-15, 30-40-50.\n\nReconhecer a terna economiza a conta. Se os catetos são 15 e 20, perceba que é 3-4-5 multiplicado por 5: a hipotenusa é 25, sem elevar nada ao quadrado.",
+   "exemplos": [
+    {
+     "f": "Catetos 9 e 12.",
+     "nota": "É 3-4-5 vezes 3: hipotenusa **15**."
+    },
+    {
+     "f": "Hipotenusa 26 e um cateto 10.",
+     "nota": "É 5-12-13 vezes 2: o outro cateto é **24**."
+    },
+    {
+     "f": "Catetos de 1,5 m e 2 m.",
+     "nota": "É 3-4-5 dividido por 2: hipotenusa **2,5 m**."
+    }
+   ],
+   "naProva": "As bancas põem entre as alternativas a soma dos catetos (o erro de quem soma sem elevar) e números “quase” de terna. Se reconhecer a terna, confira uma vez com a conta: 15² + 20² = 225 + 400 = 625 = 25². Leva segundos."
+  },
+  {
+   "h": "Diagonais e alturas",
+   "curto": "Diagonais",
+   "conceito": "Muitos problemas escondem um triângulo retângulo dentro de outra figura. A **diagonal do retângulo** de lados b e h divide-o em dois triângulos retângulos: d² = b² + h². No **quadrado** de lado l, isso vira ==d = l√2==.\n\nNo **triângulo equilátero** de lado l, a altura cai no meio da base e forma um triângulo retângulo de hipotenusa l e cateto l/2. Daí sai **h = l√3/2**. E o lado inclinado de um **trapézio** sai do triângulo formado pela altura e pela sobra entre as bases.",
+   "exemplos": [
+    {
+     "f": "Tela de 32 cm por 24 cm. Quanto mede a diagonal?",
+     "nota": "É 3-4-5 vezes 8: 24-32-40.\n\nd = **40 cm**."
+    },
+    {
+     "f": "Quadrado de lado 5 cm. Quanto mede a diagonal?",
+     "nota": "d = 5√2 ≈ **7,07 cm**."
+    },
+    {
+     "f": "Triângulo equilátero de lado 6 cm. Qual a altura?",
+     "nota": "h² + 3² = 6² → h² = 27.\n\nh = √27 = **3√3** ≈ 5,2 cm (o mesmo que 6√3/2)."
+    }
+   ],
+   "naProva": "Questões de “maior objeto que cabe na caixa”, “comprimento do cabo na diagonal” e “tamanho da tela” são Pitágoras disfarçado. Desenhe a figura e procure o ângulo reto."
+  },
+  {
+   "h": "Problemas do dia a dia",
+   "curto": "Aplicações",
+   "conceito": "Os enunciados clássicos são três. A **escada** encostada no muro: a escada é a hipotenusa, e o muro e o chão são os catetos. O **deslocamento**: quem anda x para leste e y para norte fica a √(x² + y²) do ponto de partida, em linha reta. E a **rampa** ou o **cabo**: altura e distância no chão são catetos, e o comprimento da rampa ou do cabo é a hipotenusa.\n\nA estratégia é sempre a mesma: ==desenhe, ache o ângulo reto, identifique a hipotenusa e só então monte a equação==.",
+   "exemplos": [
+    {
+     "f": "Escada de 5 m encostada num muro, com o pé a 3 m da parede. A que altura ela toca o muro?",
+     "nota": "5² = 3² + h² → h² = 16.\n\nh = **4 m**."
+    },
+    {
+     "f": "Uma pessoa anda 30 m para leste, 10 m para norte, 10 m para oeste e 5 m para norte. A que distância está do ponto de partida?",
+     "nota": "Saldo leste: 30 − 10 = 20 m. Saldo norte: 10 + 5 = 15 m.\n\nd² = 400 + 225 = 625 → d = **25 m**."
+    },
+    {
+     "f": "Antena de 12 m de altura presa por um cabo ancorado no chão a 5 m da base.",
+     "nota": "Terna 5-12-13: o cabo mede **13 m**."
+    }
+   ],
+   "naProva": "No deslocamento com vários trechos, primeiro **some os saldos** em cada direção (leste–oeste e norte–sul) e só depois aplique Pitágoras, uma única vez. Aplicar o teorema trecho a trecho e somar os resultados dá errado."
+  },
+  {
+   "h": "A recíproca: o triângulo é retângulo?",
+   "curto": "Recíproca",
+   "conceito": "O teorema também funciona ao contrário. ==Se o quadrado do maior lado é igual à soma dos quadrados dos outros dois, o triângulo é retângulo.== Se for **menor**, o triângulo é acutângulo (todos os ângulos menores que 90°); se for **maior**, é obtusângulo (tem um ângulo maior que 90°).\n\nIsso cai em questões do tipo “verifique se o triângulo é retângulo” e tem uso prático: na obra, marca-se 3, 4 e 5 com uma trena para conferir se um canto está no esquadro.",
+   "exemplos": [
+    {
+     "f": "Lados 7, 24 e 25.",
+     "nota": "25² = 625 e 7² + 24² = 49 + 576 = 625.\n\n**Retângulo.**"
+    },
+    {
+     "f": "Lados 5, 6 e 8.",
+     "nota": "8² = 64 e 25 + 36 = 61. Como 64 > 61, é **obtusângulo**."
+    },
+    {
+     "f": "Lados 6, 7 e 9.",
+     "nota": "9² = 81 e 36 + 49 = 85. Como 81 < 85, é **acutângulo**."
+    }
+   ],
+   "naProva": "Compare sempre o **maior** lado com os outros dois. Se você testar um lado menor, a conta sai sem sentido e você conclui o tipo errado de triângulo."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "Relação",
+   "Exemplo"
+  ],
+  [
+   "Hipotenusa",
+   "a² = b² + c²",
+   "6 e 8 → 10"
+  ],
+  [
+   "Cateto",
+   "c² = a² − b²",
+   "13 e 5 → 12"
+  ],
+  [
+   "Ternas",
+   "3-4-5, 5-12-13, 8-15-17, 7-24-25",
+   "15-20-25 (×5)"
+  ],
+  [
+   "Diagonal do retângulo",
+   "d² = b² + h²",
+   "24 × 32 → 40"
+  ],
+  [
+   "Diagonal do quadrado",
+   "l√2",
+   "l = 5 → 5√2"
+  ],
+  [
+   "Altura do equilátero",
+   "l√3 / 2",
+   "l = 6 → 3√3"
+  ],
+  [
+   "Deslocamento",
+   "√(saldo² + saldo²)",
+   "20 e 15 → 25"
+  ],
+  [
+   "Recíproca",
+   "maior² = soma dos outros²?",
+   "7, 24, 25 → retângulo"
+  ]
+ ],
+ "pegadinhas": [
+  "Aplicar o teorema em triângulo que **não é retângulo**",
+  "Somar quadrados quando o pedido é um **cateto** (é subtração)",
+  "Somar os catetos sem elevar ao quadrado (6 + 8 = 14, mas a hipotenusa é 10)",
+  "Em deslocamentos, aplicar Pitágoras trecho a trecho em vez de usar os **saldos**",
+  "Na recíproca, testar um lado que **não é o maior**"
+ ],
+ "pontos": [
+  "Só vale em triângulo retângulo; a hipotenusa é o maior lado",
+  "a² = b² + c²; para achar cateto, c² = a² − b²",
+  "Ternas: 3-4-5, 5-12-13, 8-15-17, 7-24-25 e múltiplos",
+  "Diagonal do quadrado: l√2; altura do equilátero: l√3/2",
+  "Deslocamentos: some os saldos e aplique uma vez",
+  "Recíproca: maior² = soma dos outros² → triângulo retângulo"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Os catetos de um triângulo retângulo medem 9 cm e 40 cm. Quanto mede a hipotenusa?",
+   "exp": "a² = 81 + 1.600 = 1.681.\n\na = **41 cm** (9-40-41 também é uma terna)."
+  },
+  {
+   "t": "(Fácil) Um retângulo tem 12 m de comprimento e 5 m de largura. Quanto mede sua diagonal?",
+   "exp": "Terna 5-12-13.\n\nDiagonal: **13 m**."
+  },
+  {
+   "t": "(Médio) A diagonal de um quadrado mede 10√2 cm. Qual é a área desse quadrado?",
+   "exp": "d = l√2 → l = 10 cm.\n\nÁrea: 10² = **100 cm²**.\n\nAtalho: A = d²/2 = 200/2 = 100."
+  },
+  {
+   "t": "(Médio) Uma rampa vence 1,2 m de altura ocupando 1,6 m no chão. Qual o comprimento da rampa?",
+   "exp": "É 3-4-5 vezes 0,4: 1,2-1,6-2,0.\n\nComprimento: **2 m**.\n\nConferindo: 1,44 + 2,56 = 4 e √4 = 2."
+  },
+  {
+   "t": "(Banca) Um terreno tem forma de trapézio retângulo com bases de 21 m e 15 m e altura de 8 m. Quantos metros de cerca são necessários para os dois lados não paralelos?",
+   "exp": "Um dos lados não paralelos é a própria altura: 8 m.\n\nO outro é a hipotenusa de um triângulo de catetos 8 (altura) e 21 − 15 = 6.\n\nLado oblíquo: √(64 + 36) = 10 m.\n\nTotal: 8 + 10 = **18 m**."
+  },
+  {
+   "t": "(Banca) Uma escada de 10 m está encostada num muro, com o pé a 6 m da parede. O pé da escada é afastado mais 2 m. Quanto o topo desce?",
+   "exp": "Antes: h² = 100 − 36 = 64 → h = 8 m.\n\nDepois, com o pé a 8 m: h² = 100 − 64 = 36 → h = 6 m.\n\nO topo desce **2 m**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Num triângulo retângulo, a hipotenusa é:",
+   "alts": [
+    "O menor lado",
+    "O lado oposto ao ângulo reto",
+    "Qualquer um dos lados",
+    "A altura do triângulo"
+   ],
+   "ans": "B",
+   "exp": "A hipotenusa fica em frente ao ângulo de 90° e é sempre o maior lado."
+  },
+  {
+   "q": "A hipotenusa mede 10 e um cateto mede 6. O outro cateto mede:",
+   "alts": [
+    "4",
+    "8",
+    "12",
+    "16"
+   ],
+   "ans": "B",
+   "exp": "c² = 100 − 36 = 64, então c = 8."
+  },
+  {
+   "q": "Qual trinca é pitagórica?",
+   "alts": [
+    "4, 5, 6",
+    "5, 12, 13",
+    "6, 7, 9",
+    "2, 3, 4"
+   ],
+   "ans": "B",
+   "exp": "25 + 144 = 169 = 13²."
+  },
+  {
+   "q": "A diagonal de um quadrado de lado 3 cm mede:",
+   "alts": [
+    "3 cm",
+    "6 cm",
+    "3√2 cm",
+    "3√3 cm"
+   ],
+   "ans": "C",
+   "exp": "d = l√2 = 3√2 cm."
+  },
+  {
+   "q": "Uma pessoa anda 8 m para norte e 6 m para leste. A que distância está do ponto de partida?",
+   "alts": [
+    "10 m",
+    "14 m",
+    "2 m",
+    "48 m"
+   ],
+   "ans": "A",
+   "exp": "√(64 + 36) = √100 = 10 m."
+  },
+  {
+   "q": "Um triângulo de lados 8, 15 e 17 é:",
+   "alts": [
+    "Acutângulo",
+    "Obtusângulo",
+    "Retângulo",
+    "Impossível de existir"
+   ],
+   "ans": "C",
+   "exp": "17² = 289 = 64 + 225."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Para fixar uma antena de 16 m de altura, um técnico prende um cabo no topo e o ancora no chão a 12 m da base. Desprezando as amarrações, o comprimento do cabo é:",
+   "alts": [
+    "18 m",
+    "20 m",
+    "24 m",
+    "28 m",
+    "32 m"
+   ],
+   "ans": "B",
+   "exp": "Terna 3-4-5 vezes 4: 12-16-20. Conferindo: 144 + 256 = 400 = 20²."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma escada de 6,5 m está apoiada num muro, com o pé a 2,5 m da parede. A altura em que a escada toca o muro é:",
+   "alts": [
+    "4 m",
+    "5 m",
+    "5,5 m",
+    "6 m",
+    "9 m"
+   ],
+   "ans": "D",
+   "exp": "h² = 6,5² − 2,5² = 42,25 − 6,25 = 36, então h = 6 m (terna 5-12-13 dividida por 2)."
+  },
+  {
+   "tipo": "me",
+   "q": "Um entregador sai da base e anda 11 km para o sul, 15 km para o leste, 3 km para o norte e 9 km para o oeste. A distância, em linha reta, entre ele e a base é de:",
+   "alts": [
+    "8 km",
+    "10 km",
+    "12 km",
+    "14 km",
+    "38 km"
+   ],
+   "ans": "B",
+   "exp": "Saldo sul: 11 − 3 = 8 km. Saldo leste: 15 − 9 = 6 km. Distância: √(64 + 36) = 10 km."
+  },
+  {
+   "tipo": "me",
+   "q": "A altura de um triângulo equilátero de lado 8 cm mede:",
+   "alts": [
+    "4 cm",
+    "4√2 cm",
+    "4√3 cm",
+    "8√3 cm",
+    "6 cm"
+   ],
+   "ans": "C",
+   "exp": "h = l√3/2 = 8√3/2 = 4√3 cm. Pela conta: h² = 64 − 16 = 48, e √48 = 4√3."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma tela retangular tem diagonal de 50 polegadas e largura de 40 polegadas. Sua altura e sua área medem, respectivamente:",
+   "alts": [
+    "10 pol e 400 pol²",
+    "30 pol e 600 pol²",
+    "35 pol e 1.400 pol²",
+    "30 pol e 1.200 pol²",
+    "45 pol e 1.800 pol²"
+   ],
+   "ans": "D",
+   "exp": "Altura: √(2.500 − 1.600) = √900 = 30 pol. Área: 40 · 30 = 1.200 pol². A alternativa com 600 divide por 2 por engano."
+  },
+  {
+   "tipo": "me",
+   "q": "Considere os triângulos de lados: I) 9, 12 e 15; II) 6, 8 e 11; III) 12, 16 e 20; IV) 5, 7 e 8. São retângulos apenas:",
+   "alts": [
+    "I e II",
+    "I e III",
+    "II e IV",
+    "III e IV",
+    "I, II e III"
+   ],
+   "ans": "B",
+   "exp": "I e III são múltiplos de 3-4-5. II: 121 ≠ 36 + 64 = 100. IV: 64 ≠ 25 + 49 = 74."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em um triângulo retângulo cujos catetos medem 1 m e 2 m, a hipotenusa mede 3 m.",
+   "ans": "E",
+   "exp": "a² = 1 + 4 = 5, então a = √5 ≈ 2,24 m. Somar os catetos é o erro clássico."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se a diagonal de um quadrado mede 6√2 cm, então o perímetro desse quadrado é igual a 24 cm.",
+   "ans": "C",
+   "exp": "d = l√2 → l = 6 cm. Perímetro: 4 · 6 = 24 cm."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Os catetos de um triângulo retângulo medem 3 cm e 4 cm. A hipotenusa mede:",
+  "alts": [
+   "5 cm",
+   "6 cm",
+   "7 cm",
+   "12 cm",
+   "25 cm"
+  ],
+  "ans": "A",
+  "exp": "a² = 9 + 16 = 25, então a = 5 cm."
+ },
+ "cartoes": [
+  {
+   "f": "O que diz o teorema de Pitágoras?",
+   "b": "Em triângulo retângulo, hipotenusa² = cateto² + cateto²."
+  },
+  {
+   "f": "Quais são as principais ternas pitagóricas?",
+   "b": "3-4-5, 5-12-13, 8-15-17, 7-24-25 e seus múltiplos."
+  },
+  {
+   "f": "Diagonal do quadrado de lado l?",
+   "b": "l√2."
+  },
+  {
+   "f": "Altura do triângulo equilátero de lado l?",
+   "b": "l√3/2."
+  },
+  {
+   "f": "Como saber, pelos lados, se um triângulo é retângulo?",
+   "b": "Se o quadrado do maior lado for igual à soma dos quadrados dos outros dois."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Vestibulares – Teorema de Pitágoras: o que é, fórmula e aplicações",
+   "url": "https://vestibulares.estrategia.com/portal/materias/matematica/teorema-de-pitagoras/"
+  },
+  {
+   "titulo": "Quero Bolsa – Teorema de Pitágoras",
+   "url": "https://querobolsa.com.br/enem/matematica/teorema-de-pitagoras"
+  },
+  {
+   "titulo": "Concursos no Brasil – Noções de geometria plana: forma, perímetro, área, volume e Pitágoras",
+   "url": "https://concursosnobrasil.com/escola/nocoes-de-geometria-plana-forma-perimetro-area-volume-e-pitagoras/"
+  },
+  {
+   "titulo": "Gran Cursos Questões – Geometria plana",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-geometria-plana-425202"
+  }
+ ]
+}

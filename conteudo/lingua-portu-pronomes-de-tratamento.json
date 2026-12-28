@@ -1,0 +1,426 @@
+{
+ "nome": "Pronomes de tratamento",
+ "materia": "lingua-portuguesa",
+ "nivel": "medio",
+ "id": "lingua-portu-pronomes-de-tratamento",
+ "atualizado": "2026-12-28",
+ "autor": "Claude",
+ "objetivos": [
+  "Fazer a concordância na 3ª pessoa e com o sexo da pessoa",
+  "Distinguir Vossa de Sua e escolher o tratamento de cada autoridade",
+  "Reconhecer as formas abolidas e o alcance do Decreto 9.758/2019"
+ ],
+ "abertura": "Pronome de tratamento é a forma respeitosa de se dirigir a alguém: *Vossa Excelência*, *Vossa Senhoria*, *Vossa Majestade*. Parece um detalhe, mas nas provas aparece em dois lugares: nas questões de concordância (o famoso “Vossa Excelência está *cansado*”) e nas de redação oficial, cobrando quem recebe qual tratamento e como montar vocativo e endereçamento.\n\nNesta aula vamos ver por que esses pronomes pedem verbo na 3ª pessoa, como o adjetivo concorda, a diferença entre *Vossa* e *Sua*, a tabela de quem recebe cada tratamento e, por fim, as formas abolidas pelo Manual de Redação e pelo Decreto 9.758/2019.",
+ "topicos": [
+  {
+   "h": "Concordância: sempre na 3ª pessoa",
+   "curto": "Concordância",
+   "conceito": "Embora a gente fale **com** a pessoa (2ª pessoa do discurso), o pronome de tratamento leva tudo para a **3ª pessoa gramatical**: verbo, possessivo e pronome oblíquo. A razão é histórica: *Vossa Excelência* significa, ao pé da letra, “a vossa excelência”. Você se dirige a uma qualidade da pessoa, e “a excelência” é uma 3ª pessoa. Funciona igual a *você*, que nasceu de *Vossa Mercê*.\n\nNa prática: ==verbo na 3ª pessoa e possessivo “seu/sua”, nunca “vosso/vossa”==. Um teste rápido é trocar o pronome por *você*: se ficar “você sabe… seu”, está certo.",
+   "exemplos": [
+    {
+     "f": "Vossa Excelência **receberá** o relatório em **seu** gabinete.",
+     "nota": "Verbo e possessivo na 3ª pessoa.",
+     "ok": true
+    },
+    {
+     "f": "Vossa Excelência **recebereis** o relatório em **vosso** gabinete.",
+     "nota": "Verbo e possessivo na 2ª pessoa do plural: errado.",
+     "ok": false
+    },
+    {
+     "f": "Vossa Senhoria **designará** **seu** substituto.",
+     "nota": "É o modelo usado pelo próprio Manual de Redação.",
+     "ok": true
+    },
+    {
+     "f": "Informo a Vossa Excelência que **lhe** encaminharei a resposta.",
+     "nota": "Oblíquo de 3ª pessoa (lhe, o, a), e não “vos”.",
+     "ok": true
+    }
+   ],
+   "naProva": "A banca costuma misturar formas na mesma frase: verbo certo e possessivo errado (“Vossa Excelência sabe que vossa decisão…”). Passe o olho por **todas** as palavras que retomam o pronome: o verbo, *seu/sua*, *lhe*, *o/a*. Uma só na 2ª pessoa já torna a frase incorreta."
+  },
+  {
+   "h": "O adjetivo concorda com a pessoa",
+   "curto": "Gênero",
+   "conceito": "O pronome *Vossa Excelência* tem forma feminina, mas o **adjetivo** que se refere à pessoa concorda com o **sexo real** dela. ==Homem: “Vossa Excelência está cansado”; mulher: “Vossa Excelência está cansada”.== É uma concordância pelo sentido, e o Manual de Redação a adota expressamente.\n\nO mesmo vale para *Vossa Senhoria*, *Vossa Majestade* e os demais. O cargo também se flexiona quando a ocupante é mulher: *Senhora Ministra*, *Senhora Juíza*, *Embaixadora*.",
+   "exemplos": [
+    {
+     "f": "(Ao ministro) Vossa Excelência ficou **satisfeito** com a proposta?",
+     "nota": "Masculino, porque a pessoa é homem.",
+     "ok": true
+    },
+    {
+     "f": "(Ao ministro) Vossa Excelência ficou **satisfeita** com a proposta?",
+     "nota": "A forma feminina do pronome não arrasta o adjetivo.",
+     "ok": false
+    },
+    {
+     "f": "(À rainha) Vossa Majestade parece **preocupada**.",
+     "nota": "Mulher: feminino.",
+     "ok": true
+    }
+   ],
+   "naProva": "A armadilha está no contexto: o enunciado diz lá em cima que o destinatário é “a Desembargadora Maria” ou “o Senador João”, e só depois vem a frase a julgar. Volte ao contexto antes de decidir o gênero do adjetivo."
+  },
+  {
+   "h": "Vossa ou Sua?",
+   "curto": "Vossa x Sua",
+   "conceito": "A regra é de conversa: ==*Vossa* quando falamos **com** a pessoa; *Sua* quando falamos **sobre** ela==. No ofício enviado ao governador, no corpo do texto, você escreve “Vossa Excelência”. Numa notícia ou num documento para outra pessoa que menciona o governador, você escreve “Sua Excelência”.\n\nO endereçamento é um caso à parte: escreve-se “**A Sua Excelência o Senhor**”, mesmo sendo o próprio destinatário. Ali a linha apenas indica a quem o documento se destina, e o Manual consagra essa forma. Para quem recebe Vossa Senhoria, o endereçamento é “Ao Senhor” ou “À Senhora”; não existe “A Sua Senhoria o Senhor”.",
+   "exemplos": [
+    {
+     "f": "(No ofício ao governador) Solicito a Vossa Excelência que autorize a obra.",
+     "nota": "Fala-se com ele: Vossa.",
+     "ok": true
+    },
+    {
+     "f": "(Na nota à imprensa) Sua Excelência o Governador inaugurou a obra ontem.",
+     "nota": "Fala-se sobre ele: Sua.",
+     "ok": true
+    },
+    {
+     "f": "(No ofício ao governador) Solicito a Sua Excelência que autorize a obra.",
+     "nota": "Dirigindo-se ao próprio destinatário, o certo é Vossa.",
+     "ok": false
+    }
+   ],
+   "naProva": "As questões de “Vossa x Sua” vêm em diálogos ou trechos de ofício. Pergunte: a pessoa é o interlocutor (com quem falo) ou o assunto (de quem falo)? E não “corrija” o endereçamento “A Sua Excelência o Senhor”: ele está certo."
+  },
+  {
+   "h": "Quem recebe cada tratamento",
+   "curto": "Tabela",
+   "conceito": "Pelo Manual de Redação, recebem **Vossa Excelência** o Presidente e o Vice-Presidente da República, Ministros de Estado, secretários-executivos, embaixadores, oficiais-generais das Forças Armadas, senadores, deputados federais e ministros do TCU e dos tribunais superiores. A lista é só exemplificativa: por normas próprias e pela tradição, o tratamento também é usado para governadores, prefeitos, magistrados e membros do Ministério Público. A abreviatura é **V. Exa.**, mas o tratamento do Presidente da República nunca se abrevia.\n\n**Vossa Senhoria** (V. Sa.) é o tratamento cerimonioso das demais autoridades e dos particulares; no Manual, aparece, por exemplo, para militares que não são oficiais-generais. Fora do serviço público, a tradição consagrou: ==**Vossa Magnificência** para reitores, **Vossa Santidade** para o Papa, **Vossa Eminência** para cardeais e **Vossa Majestade** para reis e rainhas==.",
+   "exemplos": [
+    {
+     "f": "Ofício ao reitor de uma universidade: “Vossa Magnificência”.",
+     "nota": "Tratamento tradicional dos reitores.",
+     "ok": true
+    },
+    {
+     "f": "Ofício ao Presidente da República: “V. Exa. deliberará sobre o tema”.",
+     "nota": "Para o Presidente da República, o pronome é escrito por extenso.",
+     "ok": false
+    },
+    {
+     "f": "Ofício a um senador: corpo com “Vossa Excelência” e vocativo “Senhor Senador,”.",
+     "nota": "Excelência no texto, mas vocativo simples: “Excelentíssimo” fica para os chefes de Poder.",
+     "ok": true
+    }
+   ],
+   "naProva": "Bancas como Consulplan, IDECAN e Vunesp montam alternativas que misturam o pronome do corpo, o vocativo e o endereçamento. Corrija uma peça por vez: endereçamento (A Sua Excelência o Senhor / Ao Senhor), vocativo (Excelentíssimo só para chefes de Poder; nos demais, Senhor + cargo) e corpo (Vossa Excelência ou Vossa Senhoria)."
+  },
+  {
+   "h": "Formas abolidas e o Decreto 9.758/2019",
+   "curto": "Decreto",
+   "conceito": "O Manual de 2018 aboliu, nas comunicações oficiais, **Digníssimo (DD.)** e **Ilustríssimo (Ilmo.)**, e pede que se evite **doutor** usado sem critério: “Senhor” já confere a formalidade necessária.\n\nEm 2019, o **Decreto 9.758** foi além, mas só na **administração pública federal**: ==na comunicação com agentes públicos federais, o único pronome de tratamento é “senhor” (flexionado em “senhora” e no plural)==, qualquer que seja o cargo ou a ocasião. Ficaram vedados, mesmo abreviados, *Vossa Excelência*, *Excelentíssimo*, *Vossa Senhoria*, *Vossa Magnificência*, *doutor*, *ilustre*, *ilustríssimo*, *digno*, *digníssimo* e *respeitável*. O decreto não se aplica à comunicação com autoridades estrangeiras nem com Judiciário, Legislativo, tribunais de contas, Ministério Público, Defensoria e outros entes federativos quando estes exigirem tratamento especial por norma própria.",
+   "exemplos": [
+    {
+     "f": "“Ilmo. Sr. Diretor,”",
+     "nota": "“Ilustríssimo” foi abolido pelo Manual.",
+     "ok": false
+    },
+    {
+     "f": "Entre dois servidores de um ministério, pelo Decreto 9.758/2019: “Senhor Secretário,”.",
+     "nota": "No Executivo federal, o único tratamento é senhor.",
+     "ok": true
+    },
+    {
+     "f": "Ofício de um ministério a um desembargador cujo tribunal exige, por norma própria, o tratamento de Excelência: “Vossa Excelência”.",
+     "nota": "O decreto ressalva os outros Poderes quando eles exigem tratamento especial.",
+     "ok": true
+    }
+   ],
+   "naProva": "Leia o edital: muitas provas cobram só o Manual, e o decreto pode nem estar no programa. Quando ele aparece, o erro típico é achar que vale para todo o país; ele é norma do **Executivo federal**. Outro ponto que cai: o decreto proíbe negar um ato ou repreender o interlocutor por ele ter errado a forma de tratamento."
+  }
+ ],
+ "esquema": [
+  [
+   "Destinatário",
+   "Tratamento",
+   "Vocativo / observação"
+  ],
+  [
+   "Presidente da República",
+   "Vossa Excelência (sem abreviar)",
+   "Excelentíssimo Senhor Presidente da República,"
+  ],
+  [
+   "Ministro, senador, deputado",
+   "Vossa Excelência (V. Exa.)",
+   "Senhor Ministro, / Senhor Senador,"
+  ],
+  [
+   "Demais autoridades e particulares",
+   "Vossa Senhoria (V. Sa.)",
+   "Senhor + cargo ou nome"
+  ],
+  [
+   "Reitor de universidade",
+   "Vossa Magnificência",
+   "Tradição acadêmica"
+  ],
+  [
+   "Papa / cardeal",
+   "Vossa Santidade / Vossa Eminência",
+   "Tratamento eclesiástico"
+  ],
+  [
+   "Falar sobre a pessoa",
+   "Sua Excelência / Sua Senhoria",
+   "Sua Excelência o Ministro chegou."
+  ],
+  [
+   "Concordância",
+   "3ª pessoa; adjetivo pelo sexo",
+   "V. Exa. está cansada (mulher)"
+  ],
+  [
+   "Executivo federal (Dec. 9.758/2019)",
+   "Só “senhor/senhora”",
+   "Senhor Secretário,"
+  ]
+ ],
+ "pegadinhas": [
+  "Usar **vosso/vossa** como possessivo: o certo é **seu/sua**",
+  "Concordar o adjetivo com a forma feminina do pronome, e não com o **sexo da pessoa**",
+  "“Corrigir” o endereçamento **A Sua Excelência o Senhor**, que está certo",
+  "Pôr “Excelentíssimo” no vocativo de ministro ou senador",
+  "Achar que o Decreto 9.758/2019 vale para **todos os Poderes e entes**"
+ ],
+ "pontos": [
+  "Pronome de tratamento pede verbo e possessivo na 3ª pessoa",
+  "O adjetivo concorda com o sexo da pessoa",
+  "Vossa: falo com a pessoa; Sua: falo sobre ela",
+  "Vossa Excelência para altas autoridades; Vossa Senhoria para as demais",
+  "Digníssimo e Ilustríssimo foram abolidos; evite “doutor”",
+  "Decreto 9.758/2019: só “senhor” no Executivo federal"
+ ],
+ "exemplos": [
+  {
+   "t": "Reescreva corretamente: “Vossa Excelência deveis encaminhar vosso parecer.”",
+   "exp": "Verbo e possessivo vão para a 3ª pessoa: “Vossa Excelência **deve** encaminhar **seu** parecer.”"
+  },
+  {
+   "t": "Monte endereçamento, vocativo e fecho de um ofício de um servidor a uma Ministra de Estado.",
+   "exp": "Endereçamento: “A Sua Excelência a Senhora [nome], Ministra de Estado de…”.\n\nVocativo: “Senhora Ministra,”.\n\nFecho: “Respeitosamente,” (hierarquia superior)."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Assinale a frase correta.",
+   "alts": [
+    "Vossa Excelência deveis assinar vosso termo.",
+    "Vossa Excelência deve assinar seu termo.",
+    "Vossa Excelência deve assinar vosso termo.",
+    "Vossa Excelência deveis assinar seu termo."
+   ],
+   "ans": "B",
+   "exp": "Verbo e possessivo na 3ª pessoa."
+  },
+  {
+   "q": "Dirigindo-se a uma ministra: “Vossa Excelência está ___.”",
+   "alts": [
+    "cansado",
+    "cansados",
+    "cansada",
+    "cansadas"
+   ],
+   "ans": "C",
+   "exp": "O adjetivo concorda com o sexo da pessoa: mulher, feminino."
+  },
+  {
+   "q": "Um jornalista noticia a visita do governador: “___ chegou às 10h.”",
+   "alts": [
+    "Vossa Excelência",
+    "Sua Excelência",
+    "Vossa Senhoria",
+    "Excelentíssimo"
+   ],
+   "ans": "B",
+   "exp": "Fala-se sobre a pessoa: Sua."
+  },
+  {
+   "q": "O tratamento adequado para um senador é:",
+   "alts": [
+    "Vossa Senhoria",
+    "Vossa Magnificência",
+    "Vossa Excelência",
+    "Vossa Eminência"
+   ],
+   "ans": "C",
+   "exp": "Senadores estão na lista de Vossa Excelência do Manual."
+  },
+  {
+   "q": "Segundo o Manual de Redação, foi abolido nas comunicações oficiais:",
+   "alts": [
+    "Senhor",
+    "Ilustríssimo",
+    "Vossa Excelência",
+    "Atenciosamente"
+   ],
+   "ans": "B",
+   "exp": "Foram abolidos Digníssimo e Ilustríssimo."
+  },
+  {
+   "q": "O Decreto 9.758/2019 aplica-se:",
+   "alts": [
+    "A todos os Poderes da União, dos Estados e dos Municípios",
+    "Somente ao Poder Judiciário",
+    "À comunicação com agentes públicos da administração pública federal",
+    "Apenas a cartas particulares"
+   ],
+   "ans": "C",
+   "exp": "É norma do Executivo federal, com ressalvas para outros Poderes e autoridades estrangeiras."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Em ofício dirigido a uma Deputada Federal, assinale o trecho redigido corretamente.",
+   "alts": [
+    "Solicitamos a Vossa Excelência que encaminhe vosso parecer até sexta-feira.",
+    "Solicitamos a Vossa Excelência que encaminheis seu parecer até sexta-feira.",
+    "Certos de que Vossa Excelência estará atenta ao prazo, solicitamos que encaminhe seu parecer.",
+    "Certos de que Vossa Excelência estará atento ao prazo, solicitamos que encaminhe seu parecer.",
+    "Certos de que Sua Excelência estará atenta ao prazo, solicitamos que encaminheis vosso parecer."
+   ],
+   "ans": "C",
+   "exp": "Verbo e possessivo na 3ª pessoa e adjetivo no feminino, porque a destinatária é mulher. Como se fala com ela, usa-se Vossa."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a correspondência correta entre autoridade e pronome de tratamento.",
+   "alts": [
+    "Reitor de universidade – Vossa Eminência",
+    "Cardeal – Vossa Magnificência",
+    "Papa – Vossa Santidade",
+    "Rei – Vossa Excelência",
+    "Senador – Vossa Senhoria"
+   ],
+   "ans": "C",
+   "exp": "Reitor: Vossa Magnificência; cardeal: Vossa Eminência; rei: Vossa Majestade; senador: Vossa Excelência."
+  },
+  {
+   "tipo": "me",
+   "q": "Em ofício ao Ministro de Estado da Educação, a sequência adequada de endereçamento e vocativo, segundo o Manual de Redação da Presidência, é:",
+   "alts": [
+    "Ao Ilustríssimo Senhor / Excelentíssimo Senhor Ministro,",
+    "A Sua Excelência o Senhor / Senhor Ministro,",
+    "A Vossa Excelência o Senhor / Excelentíssimo Senhor Ministro,",
+    "A Sua Senhoria o Senhor / Senhor Ministro,",
+    "Ao Digníssimo Senhor / Prezado Ministro,"
+   ],
+   "ans": "B",
+   "exp": "Ministro recebe Vossa Excelência (endereçamento “A Sua Excelência o Senhor”), mas o vocativo é “Senhor Ministro,”; Ilustríssimo e Digníssimo foram abolidos."
+  },
+  {
+   "tipo": "me",
+   "q": "Complete corretamente: “Informamos a Vossa Senhoria que ___ pedido foi deferido e que ___ comunicaremos a data da posse.”",
+   "alts": [
+    "vosso / vos",
+    "seu / lhe",
+    "vosso / lhe",
+    "seu / vos",
+    "teu / te"
+   ],
+   "ans": "B",
+   "exp": "Pronome de tratamento pede possessivo e oblíquo de 3ª pessoa: seu, lhe."
+  },
+  {
+   "tipo": "me",
+   "q": "De acordo com o Decreto nº 9.758/2019, na comunicação com agentes públicos da administração federal, é correto afirmar:",
+   "alts": [
+    "Deve-se usar Vossa Excelência para Ministros de Estado.",
+    "O único pronome de tratamento é “senhor”, flexionado em gênero e número.",
+    "O termo “doutor” é permitido para quem tem título de doutorado.",
+    "As regras se aplicam também à comunicação com autoridades estrangeiras.",
+    "Erro na forma de tratamento pode justificar a recusa do ato administrativo."
+   ],
+   "ans": "B",
+   "exp": "O decreto adota só “senhor”, veda “doutor” e Vossa Excelência, exclui autoridades estrangeiras e proíbe negar o ato por erro de tratamento."
+  },
+  {
+   "tipo": "me",
+   "q": "Qual frase respeita a distinção entre Vossa e Sua?",
+   "alts": [
+    "(Ao prefeito, em ofício) Sua Excelência poderia nos receber amanhã?",
+    "(Ao prefeito, em ofício) Vossa Excelência poderia nos receber amanhã?",
+    "(Em notícia sobre o prefeito) Vossa Excelência inaugurou a escola.",
+    "(Ao prefeito, em ofício) Vossa Excelência poderíeis nos receber amanhã?",
+    "(Em notícia sobre o prefeito) Vossa Senhoria inaugurou a escola."
+   ],
+   "ans": "B",
+   "exp": "Falando com o prefeito: Vossa, com verbo na 3ª pessoa. Falando sobre ele: Sua Excelência."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na frase “Vossa Excelência, Senhor Ministro, está convidado para a cerimônia”, o adjetivo no masculino está correto, pois concorda com o sexo da pessoa a quem o pronome se refere.",
+   "ans": "C",
+   "exp": "O adjetivo concorda com o sexo real do destinatário, não com a forma feminina do pronome."
+  },
+  {
+   "tipo": "ce",
+   "q": "Segundo o Manual de Redação da Presidência da República, o vocativo “Excelentíssimo Senhor” é adequado em ofício dirigido a um Deputado Federal.",
+   "ans": "E",
+   "exp": "“Excelentíssimo Senhor” é só para chefes de Poder. O deputado recebe “Senhor Deputado,”."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Assinale a frase correta.",
+  "alts": [
+   "Vossa Senhoria trouxestes vossos documentos?",
+   "Vossa Senhoria trouxe seus documentos?",
+   "Vossa Senhoria trouxe vossos documentos?",
+   "Vossa Senhoria trouxestes seus documentos?",
+   "Vossa Senhoria trouxeram seus documentos?"
+  ],
+  "ans": "B",
+  "exp": "Pronome de tratamento: verbo na 3ª pessoa do singular e possessivo seu/sua."
+ },
+ "cartoes": [
+  {
+   "f": "Vossa Excelência pede verbo em que pessoa?",
+   "b": "Na 3ª pessoa, como “você”: V. Exa. sabe… seu."
+  },
+  {
+   "f": "Vossa ou Sua?",
+   "b": "Vossa: falo com a pessoa. Sua: falo sobre ela."
+  },
+  {
+   "f": "Qual é o tratamento de reitor?",
+   "b": "Vossa Magnificência."
+  },
+  {
+   "f": "Com o que concorda o adjetivo em “V. Exa. está ___”?",
+   "b": "Com o sexo da pessoa: cansado (homem) ou cansada (mulher)."
+  },
+  {
+   "f": "O que determina o Decreto 9.758/2019?",
+   "b": "No Executivo federal, o único tratamento é “senhor/senhora”."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Pronomes de tratamento na redação oficial",
+   "url": "https://www.estrategiaconcursos.com.br/blog/pronomes-de-tratamento-redacao-oficial/"
+  },
+  {
+   "titulo": "Migalhas (Gramatigalhas) – “Vós” de cerimônia",
+   "url": "https://www.migalhas.com.br/coluna/gramatigalhas/77825/vos-de-cerimonia"
+  },
+  {
+   "titulo": "Manual de Redação da Presidência da República, 3ª edição (2018), cópia em PDF",
+   "url": "https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas%20Internas/Manual%20de%20Reda%C3%A7%C3%A3o%20da%20Presid%C3%AAncia%20da%20Rep%C3%BAblica%20-%203%C2%AA%20edi%C3%A7%C3%A3o,%20revista,%20atualizada%20e%20ampliada.pdf"
+  },
+  {
+   "titulo": "Planalto – Decreto nº 9.758, de 11 de abril de 2019",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/d9758.htm"
+  },
+  {
+   "titulo": "Gran Cursos – As formas de tratamento segundo o Decreto 9.758/2019",
+   "url": "https://blog.grancursosonline.com.br/novidade-na-redacao-oficial-decreto-9758/"
+  }
+ ]
+}

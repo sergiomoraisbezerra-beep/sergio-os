@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "aulas": [
   "lingua-portu-concordancia-verbal",
   "matematica-f-juros-simples",
@@ -53,6 +53,11 @@
   "matematica-progressoes-aritmetica-e-geometrica",
   "raciocinio-l-permutacoes",
   "lingua-portu-pontuacao",
-  "raciocinio-l-probabilidade-basica"
+  "raciocinio-l-probabilidade-basica",
+  "lingua-portu-manual-de-redacao-da-presidencia",
+  "matematica-areas-e-perimetros",
+  "raciocinio-l-probabilidade-condicional",
+  "lingua-portu-pronomes-de-tratamento",
+  "matematica-teorema-de-pitagoras"
  ]
 }

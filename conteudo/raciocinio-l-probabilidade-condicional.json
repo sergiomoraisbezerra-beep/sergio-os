@@ -1,0 +1,401 @@
+{
+ "nome": "Probabilidade condicional",
+ "materia": "raciocinio-logico",
+ "nivel": "superior",
+ "id": "raciocinio-l-probabilidade-condicional",
+ "atualizado": "2026-12-28",
+ "autor": "Claude",
+ "objetivos": [
+  "Calcular P(A|B) reduzindo o espaço amostral ou pela fórmula",
+  "Usar tabelas de dupla entrada e árvores de probabilidade",
+  "Resolver problemas de “probabilidade invertida” com o teorema de Bayes"
+ ],
+ "abertura": "Probabilidade condicional responde a perguntas do tipo: “sabendo que **já aconteceu** B, qual a chance de A?”. A informação nova muda o jogo: se você sabe que o dado deu par, a chance de ter saído 2 deixa de ser 1/6 e passa a ser 1/3. Nas provas, o tema aparece em tabelas de pesquisa, exames médicos, fiscalização (“dado que a empresa foi autuada…”) e controle de qualidade. Cebraspe e FGV gostam muito do assunto, e a FCC o cobra bastante em provas fiscais.\n\nNesta aula você vai aprender a ler a pergunta condicional, usar a fórmula e o atalho de reduzir o espaço, aplicar a regra do produto em retiradas sucessivas, testar se dois eventos são independentes e resolver os problemas de Bayes com uma árvore.",
+ "topicos": [
+  {
+   "h": "O que muda quando já sabemos algo",
+   "curto": "Conceito",
+   "conceito": "A notação **P(A|B)** se lê “probabilidade de A **dado** B”. B é o que já sabemos que aconteceu; A é o que queremos. A ideia central é esta: ==a informação “dado B” encolhe o espaço amostral, e os casos possíveis passam a ser só os casos de B==.\n\nPor isso a conta mais intuitiva é: entre os casos de B, quantos também são A? Em fórmula, P(A|B) = P(A e B) / P(B), com P(B) > 0. As duas formas dão o mesmo resultado; use a que for mais rápida.",
+   "exemplos": [
+    {
+     "f": "Lança-se um dado e sabe-se que saiu número par. Qual a probabilidade de ter saído 2?",
+     "nota": "Novo espaço: {2, 4, 6}, ou seja, 3 casos. Favorável: 1.\n\nP = **1/3**."
+    },
+    {
+     "f": "Dois dados são lançados e os dois deram ímpar. Qual a probabilidade de a soma ser 8?",
+     "nota": "Pares de ímpares: 3 · 3 = 9. Soma 8 só com ímpares: (3,5) e (5,3).\n\nP = **2/9**."
+    },
+    {
+     "f": "O primeiro exemplo, agora pela fórmula.",
+     "nota": "P(2 e par) = 1/6. P(par) = 3/6.\n\nP = (1/6) ÷ (3/6) = **1/3**. Mesmo resultado."
+    }
+   ],
+   "naProva": "As palavras-chave são **“dado que”**, **“sabendo que”**, **“se”** e **“entre os que”**. O que vem depois delas é o B, o novo total. Muita gente erra por dividir pelo total geral quando a pergunta já restringiu o grupo."
+  },
+  {
+   "h": "Tabela de dupla entrada",
+   "curto": "Tabela",
+   "conceito": "Muitos problemas trazem uma tabela que cruza duas características (sexo × aprovação, setor × turno). Com ela, a condicional fica fácil: ==a condição diz qual linha ou coluna vira o denominador==.\n\nO cuidado é não inverter. P(aprovado | mulher) usa o total de mulheres no denominador; P(mulher | aprovado) usa o total de aprovados. São números diferentes, e a banca costuma colocar os dois nas alternativas.",
+   "exemplos": [
+    {
+     "f": "Numa seleção com 200 candidatos, há 120 homens (48 aprovados) e 80 mulheres (40 aprovadas). Qual a probabilidade de um candidato ser aprovado, dado que é mulher?",
+     "nota": "Denominador: mulheres = 80. Favoráveis: 40.\n\nP = 40/80 = **1/2**."
+    },
+    {
+     "f": "Mesma tabela: probabilidade de ser mulher, dado que foi aprovado.",
+     "nota": "Aprovados: 48 + 40 = 88. Mulheres aprovadas: 40.\n\nP = 40/88 = **5/11**. Inverter a condição muda o resultado."
+    },
+    {
+     "f": "Mesma tabela: probabilidade de ser homem e aprovado.",
+     "nota": "Aqui não há condição, então o total é 200.\n\nP = 48/200 = **6/25** = 24%."
+    }
+   ],
+   "naProva": "Quando houver tabela, escreva os totais de cada linha e de cada coluna antes de tudo. Depois, sublinhe a condição no enunciado. A diferença entre **“e”** (interseção, dividida pelo total geral) e **“dado que”** (dividida pelo total do grupo) é exatamente o que a banca quer testar."
+  },
+  {
+   "h": "Regra do produto e independência",
+   "curto": "Produto",
+   "conceito": "Isolando a fórmula, chegamos a ==P(A e B) = P(B) · P(A|B)==. É a regra das retiradas sucessivas: a chance da segunda retirada já leva em conta o que aconteceu na primeira.\n\nDois eventos são **independentes** quando saber de um não muda a chance do outro, isto é, P(A|B) = P(A). Nesse caso, e só nele, P(A e B) = P(A) · P(B). Moedas, dados e retiradas **com reposição** são independentes; retiradas **sem reposição**, não.",
+   "exemplos": [
+    {
+     "f": "Urna com 5 bolas vermelhas e 3 azuis. Retiram-se duas, sem reposição. Qual a probabilidade de a 1ª ser azul e a 2ª vermelha?",
+     "nota": "P(1ª azul) = 3/8. Dado que saiu azul, restam 5 vermelhas em 7 bolas: 5/7.\n\nP = 3/8 · 5/7 = **15/56**."
+    },
+    {
+     "f": "Mesma urna, com reposição: P(2ª vermelha | 1ª azul).",
+     "nota": "A bola volta e a urna fica igual: P = **5/8**, que é a própria P(vermelha). Os eventos são independentes."
+    },
+    {
+     "f": "P(A) = 0,4, P(B) = 0,5 e P(A e B) = 0,2. A e B são independentes?",
+     "nota": "P(A) · P(B) = 0,4 · 0,5 = 0,2 = P(A e B).\n\n**Sim**, são independentes."
+    }
+   ],
+   "naProva": "O Cebraspe gosta de itens que confundem **independentes** com **mutuamente exclusivos**. Se A e B não podem ocorrer juntos e ambos têm probabilidade positiva, eles são **dependentes**: saber que A ocorreu zera a chance de B."
+  },
+  {
+   "h": "Probabilidade total e árvore",
+   "curto": "Árvore",
+   "conceito": "Às vezes o evento que interessa pode acontecer por caminhos diferentes. Uma peça defeituosa, por exemplo, pode vir da máquina A ou da máquina B. A **probabilidade total** soma todos esses caminhos: P(D) = P(A) · P(D|A) + P(B) · P(D|B).\n\nA ferramenta ideal é a **árvore**: primeiro os galhos da origem (as máquinas), depois os do resultado (defeito ou não). ==Multiplica-se ao longo de um caminho e somam-se os caminhos que levam ao mesmo resultado.==",
+   "exemplos": [
+    {
+     "f": "A máquina A produz 60% das peças, com 2% de defeito; a máquina B produz 40%, com 5% de defeito. Qual a probabilidade de uma peça ser defeituosa?",
+     "nota": "Caminho A: 0,6 · 0,02 = 0,012. Caminho B: 0,4 · 0,05 = 0,020.\n\nP(D) = 0,012 + 0,020 = **0,032** = 3,2%."
+    },
+    {
+     "f": "A urna 1 tem 2 bolas brancas e 3 pretas; a urna 2 tem 4 brancas e 1 preta. Escolhe-se uma urna ao acaso e tira-se uma bola. Qual a P(branca)?",
+     "nota": "Urna 1: 1/2 · 2/5 = 1/5. Urna 2: 1/2 · 4/5 = 2/5.\n\nP = 1/5 + 2/5 = **3/5**."
+    }
+   ],
+   "naProva": "Nas provas, os percentuais vêm espalhados no texto. Antes de calcular, desenhe a árvore e confira se os galhos que saem de cada ponto somam 100%. Isso evita usar 2% onde deveria ser 98%."
+  },
+  {
+   "h": "Teorema de Bayes: a pergunta invertida",
+   "curto": "Bayes",
+   "conceito": "O problema clássico de Bayes dá as chances “para a frente” (dado que a peça veio da máquina A, qual a chance de defeito?) e pergunta “para trás”: ==dado que a peça é defeituosa, qual a chance de ter vindo de A?==\n\nNão precisa decorar fórmula nova. É a condicional de sempre: P(A|D) = P(A e D) / P(D). O numerador é o caminho da árvore que passa por A e chega em D; o denominador é a probabilidade total de D, a soma de todos os caminhos que chegam em D.",
+   "exemplos": [
+    {
+     "f": "Com as máquinas do tópico anterior: sabendo que a peça é defeituosa, qual a chance de ter vindo da máquina B?",
+     "nota": "Caminho B e defeito: 0,020. Total de defeito: 0,032.\n\nP = 0,020 / 0,032 = **0,625** = 62,5%. Mesmo produzindo menos, B responde pela maior parte dos defeitos."
+    },
+    {
+     "f": "Uma doença atinge 10% da população. Um teste dá positivo em 90% dos doentes e em 20% dos sadios. Uma pessoa testou positivo. Qual a chance de estar doente?",
+     "nota": "Doente e positivo: 0,1 · 0,9 = 0,09. Sadio e positivo: 0,9 · 0,2 = 0,18. Total de positivos: 0,27.\n\nP = 0,09 / 0,27 = **1/3** ≈ 33%."
+    }
+   ],
+   "naProva": "O segundo exemplo surpreende: o teste acerta 90% dos doentes, mas um positivo indica doença em só 1/3 dos casos, porque há muito mais sadios do que doentes. A banca coloca 90% entre as alternativas para pegar quem confunde P(positivo | doente) com P(doente | positivo)."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "Como calcular",
+   "Exemplo"
+  ],
+  [
+   "Condicional",
+   "P(A e B) / P(B)",
+   "P(2 | par) = 1/3"
+  ],
+  [
+   "Atalho",
+   "Reduzir o espaço a B",
+   "Par: {2, 4, 6}"
+  ],
+  [
+   "Tabela",
+   "A condição define o denominador",
+   "Aprovadas / mulheres = 40/80"
+  ],
+  [
+   "Regra do produto",
+   "P(B) · P(A|B)",
+   "3/8 · 5/7"
+  ],
+  [
+   "Independência",
+   "P(A|B) = P(A)",
+   "Retirada com reposição"
+  ],
+  [
+   "Probabilidade total",
+   "Soma dos caminhos da árvore",
+   "0,012 + 0,020"
+  ],
+  [
+   "Bayes",
+   "Caminho desejado / total",
+   "0,020 / 0,032"
+  ]
+ ],
+ "pegadinhas": [
+  "Inverter a condição: **P(A|B) ≠ P(B|A)**",
+  "Dividir pelo total geral quando a pergunta diz **“dado que”**",
+  "Confundir **independentes** com **mutuamente exclusivos**",
+  "Esquecer o complemento nos galhos da árvore (usar 2% em vez de 98%)",
+  "Multiplicar P(A) · P(B) sem saber se os eventos são independentes"
+ ],
+ "pontos": [
+  "P(A|B) = P(A e B) / P(B)",
+  "“Dado que B” reduz o espaço amostral a B",
+  "Em tabelas, a condição escolhe o denominador",
+  "P(A e B) = P(B) · P(A|B)",
+  "Independentes: P(A|B) = P(A)",
+  "Bayes: caminho desejado dividido pela probabilidade total"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Numa turma de 40 alunos, 25 estudam inglês e, entre eles, 10 também estudam espanhol. Sorteado um aluno que estuda inglês, qual a probabilidade de ele estudar espanhol?",
+   "exp": "O grupo agora é só o de inglês: 25 alunos.\n\nFavoráveis: 10.\n\nP = 10/25 = **2/5** = 40%."
+  },
+  {
+   "t": "(Fácil) Uma carta é retirada de um baralho de 52 cartas e sabe-se que é uma figura (valete, dama ou rei). Qual a probabilidade de ser um rei?",
+   "exp": "Figuras: 3 por naipe · 4 naipes = 12.\n\nReis: 4.\n\nP = 4/12 = **1/3**."
+  },
+  {
+   "t": "(Médio) Sabe-se que P(A) = 0,5, P(B) = 0,4 e P(A ou B) = 0,7. Calcule P(A|B).",
+   "exp": "P(A e B) = 0,5 + 0,4 − 0,7 = 0,2.\n\nP(A|B) = 0,2 / 0,4 = **0,5**.\n\nComo P(A|B) = P(A), A e B são independentes."
+  },
+  {
+   "t": "(Médio) Uma caixa tem 4 processos urgentes e 6 comuns. Dois são retirados, sem reposição. Qual a probabilidade de os dois serem urgentes?",
+   "exp": "1º urgente: 4/10.\n\nDado isso, 2º urgente: 3/9.\n\nP = 4/10 · 3/9 = 12/90 = **2/15**."
+  },
+  {
+   "t": "(Banca) Em um órgão, 30% dos processos vêm do setor X e 70% do setor Y. Apresentam erro 10% dos processos de X e 5% dos de Y. Sorteado um processo com erro, qual a probabilidade de ele ser do setor X?",
+   "exp": "X e erro: 0,3 · 0,10 = 0,030.\n\nY e erro: 0,7 · 0,05 = 0,035.\n\nTotal com erro: 0,065.\n\nP(X | erro) = 0,030 / 0,065 = 30/65 = **6/13** ≈ 46%."
+  },
+  {
+   "t": "(Banca) Um modelo de previsão acerta 80% dos dias de chuva e 70% dos dias secos. Chove em 40% dos dias. Dado que o modelo anunciou chuva, qual a probabilidade de chover?",
+   "exp": "Chuva e previsão de chuva: 0,4 · 0,8 = 0,32.\n\nDia seco e previsão de chuva (erro): 0,6 · 0,3 = 0,18.\n\nTotal de previsões de chuva: 0,50.\n\nP = 0,32 / 0,50 = **0,64** = 64%."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Um dado foi lançado e o resultado é maior que 3. Qual a probabilidade de ser 6?",
+   "alts": [
+    "1/6",
+    "1/3",
+    "1/2",
+    "2/3"
+   ],
+   "ans": "B",
+   "exp": "Maiores que 3: {4, 5, 6}. Um favorável em três: 1/3."
+  },
+  {
+   "q": "Uma família tem dois filhos e sabe-se que pelo menos um é menina. Qual a probabilidade de as duas crianças serem meninas?",
+   "alts": [
+    "1/4",
+    "1/3",
+    "1/2",
+    "2/3"
+   ],
+   "ans": "B",
+   "exp": "Espaço reduzido: {MM, MH, HM}. Só MM é favorável: 1/3."
+  },
+  {
+   "q": "Entre 50 servidores, 20 são do turno da manhã e, desses, 5 usam bicicleta. Sorteado um servidor da manhã, qual a probabilidade de ele usar bicicleta?",
+   "alts": [
+    "1/10",
+    "1/5",
+    "1/4",
+    "2/5"
+   ],
+   "ans": "C",
+   "exp": "O denominador é o grupo da manhã: 5/20 = 1/4."
+  },
+  {
+   "q": "Se P(B) = 0,5 e P(A|B) = 0,4, então P(A e B) vale:",
+   "alts": [
+    "0,1",
+    "0,2",
+    "0,45",
+    "0,9"
+   ],
+   "ans": "B",
+   "exp": "Regra do produto: 0,5 · 0,4 = 0,2."
+  },
+  {
+   "q": "Se A e B são independentes e P(A) = 0,3, então P(A|B) é:",
+   "alts": [
+    "0",
+    "0,3",
+    "0,7",
+    "Impossível saber"
+   ],
+   "ans": "B",
+   "exp": "Independentes: saber de B não muda a chance de A."
+  },
+  {
+   "q": "A máquina A faz 50% das peças, com 4% de defeito; a B faz 50%, com 6% de defeito. Dado que uma peça é defeituosa, qual a probabilidade de ter vindo de A?",
+   "alts": [
+    "0,04",
+    "0,2",
+    "0,4",
+    "0,5"
+   ],
+   "ans": "C",
+   "exp": "A e defeito: 0,02. B e defeito: 0,03. Total: 0,05. P = 0,02 / 0,05 = 0,4."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Uma pesquisa com 300 servidores de um tribunal mostrou que 180 trabalham presencialmente e 120 em teletrabalho. Dos presenciais, 45 fizeram curso de capacitação no ano; dos que estão em teletrabalho, 60. Escolhido ao acaso um servidor que fez o curso, a probabilidade de ele estar em teletrabalho é:",
+   "alts": [
+    "1/5",
+    "1/2",
+    "4/7",
+    "3/5",
+    "2/3"
+   ],
+   "ans": "C",
+   "exp": "Fizeram o curso: 45 + 60 = 105 (novo total). Em teletrabalho entre eles: 60. P = 60/105 = 4/7. A alternativa 1/2 é a pergunta invertida (60/120)."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma urna contém 6 fichas numeradas de 1 a 6. Retiram-se duas fichas, sem reposição. Dado que a primeira é par, a probabilidade de a segunda também ser par é:",
+   "alts": [
+    "1/5",
+    "1/3",
+    "2/5",
+    "1/2",
+    "3/5"
+   ],
+   "ans": "C",
+   "exp": "Depois de sair um par, restam 5 fichas, das quais 2 são pares: 2/5."
+  },
+  {
+   "tipo": "me",
+   "q": "Em uma fiscalização, 20% das empresas têm alguma irregularidade. O procedimento de auditoria aponta problema em 90% das empresas irregulares e, por engano, em 10% das regulares. Se a auditoria apontou problema em uma empresa, a probabilidade de ela ser de fato irregular é:",
+   "alts": [
+    "18%",
+    "26%",
+    "50%",
+    "9/13",
+    "90%"
+   ],
+   "ans": "D",
+   "exp": "Irregular e apontada: 0,2 · 0,9 = 0,18. Regular e apontada: 0,8 · 0,1 = 0,08. Total apontado: 0,26. P = 0,18 / 0,26 = 9/13 ≈ 69%."
+  },
+  {
+   "tipo": "me",
+   "q": "Sejam A e B eventos com P(A) = 0,6, P(B) = 0,5 e P(A ∩ B) = 0,3. É correto afirmar que:",
+   "alts": [
+    "A e B são mutuamente exclusivos.",
+    "P(A|B) = 0,5.",
+    "A e B são independentes.",
+    "P(B|A) = 0,6.",
+    "P(A ∪ B) = 1,1."
+   ],
+   "ans": "C",
+   "exp": "P(A) · P(B) = 0,3 = P(A ∩ B): independentes. P(A|B) = 0,6, P(B|A) = 0,5 e P(A ∪ B) = 0,8. Como a interseção não é zero, não são exclusivos."
+  },
+  {
+   "tipo": "me",
+   "q": "Lançam-se duas moedas honestas. Sabendo que ao menos uma deu cara, a probabilidade de as duas terem dado cara é:",
+   "alts": [
+    "1/4",
+    "1/3",
+    "1/2",
+    "2/3",
+    "3/4"
+   ],
+   "ans": "B",
+   "exp": "Espaço reduzido: {CC, CK, KC}. Um caso favorável em três: 1/3."
+  },
+  {
+   "tipo": "me",
+   "q": "Um candidato estuda de duas formas: em 70% dos dias usa videoaulas e, em 30%, resolve questões. Nos dias de videoaula, a chance de cumprir a meta é de 60%; nos de questões, de 90%. A probabilidade de ele cumprir a meta em um dia qualquer é:",
+   "alts": [
+    "60%",
+    "66%",
+    "69%",
+    "75%",
+    "90%"
+   ],
+   "ans": "C",
+   "exp": "Probabilidade total: 0,7 · 0,6 + 0,3 · 0,9 = 0,42 + 0,27 = 0,69."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se A e B são eventos independentes, com P(A) = 0,2 e P(B) = 0,5, então P(A|B) = 0,1.",
+   "ans": "E",
+   "exp": "Sendo independentes, P(A|B) = P(A) = 0,2. O valor 0,1 é P(A ∩ B)."
+  },
+  {
+   "tipo": "ce",
+   "q": "Considere que, em um concurso, 40% dos inscritos sejam mulheres e que tenham sido aprovados 25% das mulheres e 20% dos homens. Nesse caso, entre os aprovados, a proporção de mulheres é superior a 45%.",
+   "ans": "C",
+   "exp": "Mulheres aprovadas: 0,4 · 0,25 = 0,10. Homens aprovados: 0,6 · 0,2 = 0,12. Total: 0,22. Proporção de mulheres: 0,10 / 0,22 ≈ 45,5%, superior a 45%."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Um dado foi lançado e sabe-se que o resultado foi ímpar. Qual a probabilidade de ter saído 5?",
+  "alts": [
+   "1/6",
+   "1/5",
+   "1/3",
+   "1/2",
+   "2/3"
+  ],
+  "ans": "C",
+  "exp": "Ímpares: {1, 3, 5}. Um caso favorável em três: 1/3."
+ },
+ "cartoes": [
+  {
+   "f": "Qual é a fórmula de P(A|B)?",
+   "b": "P(A e B) / P(B), com P(B) > 0."
+  },
+  {
+   "f": "O que “dado que B” faz com o espaço amostral?",
+   "b": "Reduz: só os casos de B passam a contar como possíveis."
+  },
+  {
+   "f": "Quando A e B são independentes?",
+   "b": "Quando P(A|B) = P(A), ou seja, P(A e B) = P(A) · P(B)."
+  },
+  {
+   "f": "Como resolver um problema de Bayes?",
+   "b": "Pela árvore: caminho desejado ÷ soma de todos os caminhos que levam ao resultado observado."
+  },
+  {
+   "f": "P(A|B) é igual a P(B|A)?",
+   "b": "Em geral, não: os denominadores são diferentes."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Militares – Entenda a probabilidade condicional com exemplos práticos",
+   "url": "https://militares.estrategia.com/portal/materias-e-dicas/matematica/entenda-a-probabilidade-condicional-com-exemplos-praticos/"
+  },
+  {
+   "titulo": "Gran Cursos Questões – Probabilidade condicional (Estatística)",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/estatistica-probabilidade-condicional-7141"
+  },
+  {
+   "titulo": "Qconcursos – Probabilidade condicional, teorema de Bayes e independência",
+   "url": "https://www.qconcursos.com/questoes-de-concursos/disciplinas/estatistica-estatistica/probabilidade-condicional-teorema-de-bayes-e-independencia/questoes"
+  }
+ ]
+}
