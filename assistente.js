@@ -127,11 +127,12 @@ html.sv-open #voice-fab{opacity:0!important;visibility:hidden!important;pointer-
     say(msg || 'Não consegui ouvir por aqui. Escreva abaixo' + (IOS ? ' ou toque no microfone do teclado para ditar.' : '.'));
     extra(typeBox()); setTimeout(() => { const i = document.querySelector('#sv-ov .sv-type input'); if (i && !IOS) i.focus(); }, 50);
   }
-  function listen() {
+  function listen(retry) {
     if (!Rec) return cantHear('Este navegador não ouve voz. Escreva abaixo' + (IOS ? ' ou use o microfone do teclado.' : ' (no PC, use o Chrome ou o Edge).'));
     stopListen();
     const r = new Rec(); r.lang = 'pt-BR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
-    let latest = '', done = false, heard = false;
+    let latest = '', done = false, heard = false, started = false;
+    r.onstart = () => { started = true; };
     const finish = () => { if (done) return; done = true; clearTimeout(st.tSil); clearTimeout(st.tMax); try { r.stop(); } catch (e) {} st.listening = false; setOrb(''); if (latest.trim() && st.open) handle(latest.trim()); };
     r.onaudiostart = () => { heard = true; };
     r.onresult = e => {
@@ -146,7 +147,13 @@ html.sv-open #voice-fab{opacity:0!important;visibility:hidden!important;pointer-
       if (e.error === 'aborted') { setOrb(''); return; }
       cantHear((m ? m + ' ' : '') + 'Toque na bolinha para tentar de novo ou escreva abaixo.');
     };
-    r.onend = () => { if (!done) finish(); };
+    r.onend = () => {
+      if (done) return;
+      if (latest.trim()) return finish();
+      done = true; clearTimeout(st.tSil); clearTimeout(st.tMax); st.listening = false; setOrb('');
+      if (!started && !retry && st.open) return setTimeout(() => listen(true), 350); // alguns Chrome encerram a 1ª tentativa sem ouvir
+      cantHear(started ? 'Não ouvi nada. Toque na bolinha para falar de novo ou escreva abaixo.' : 'O microfone não abriu neste navegador. Toque na bolinha para tentar de novo ou escreva abaixo.');
+    };
     st.rec = r; st.listening = true; setOrb('listening'); said('');
     clearTimeout(st.tMax); st.tMax = setTimeout(() => { if (done) return; if (latest.trim()) finish(); else { done = true; cantHear(heard ? 'Não entendi o áudio. Toque na bolinha para tentar de novo ou escreva abaixo.' : undefined); } }, 9000); // nunca fica girando para sempre
     try { r.start(); } catch (e) { done = true; cantHear(); }
