@@ -1,0 +1,18 @@
+# Publica o app também no Firebase Hosting (sergio-os-516615.web.app) a cada atualização no GitHub,
+# para abrir em redes que bloqueiam o github.io. Gratuito (plano Spark).
+name: Publicar no Firebase Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: sergio-os-516615
