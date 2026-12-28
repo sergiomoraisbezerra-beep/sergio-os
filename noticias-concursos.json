@@ -1,6 +1,90 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-28",
  "items": [
+  {
+   "id": "bacen-2026",
+   "titulo": "Banco Central: edital publicado com 150 vagas de auditor e técnico",
+   "resumo": "A FGV recebe inscrições de 4/1 a 4/2/2027 para 100 vagas de Auditor e 50 de Técnico. As provas objetiva e discursiva serão em 11 de abril, em todas as capitais e no DF.",
+   "orgao": "Banco Central do Brasil",
+   "banca": "FGV",
+   "uf": "DF",
+   "esfera": "federal",
+   "area": [
+    "bancária",
+    "financeira",
+    "controle"
+   ],
+   "status": "edital publicado",
+   "publicado": "2026-12-28",
+   "datas": {
+    "edital": "2026-12-28",
+    "inscIni": "2027-01-04",
+    "inscFim": "2027-02-04",
+    "prova": "2027-04-11"
+   },
+   "vagas": 150,
+   "salario": "R$ 8.300 a R$ 20.000",
+   "escolaridade": "Médio/Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concurso-bacen-edital-publicado-2026/",
+   "tags": [
+    "federal",
+    "financeira"
+   ]
+  },
+  {
+   "id": "sefaz-al-auditor-2026",
+   "titulo": "Sefaz-AL: prova de Auditor Fiscal aplicada em 20 de dezembro",
+   "resumo": "Após a objetiva de 20/12, aplicada pelo Cebraspe, o prazo de recursos vai até 30/12. A discursiva será em 10 de janeiro, só para os 500 mais bem colocados.",
+   "orgao": "Secretaria da Fazenda de Alagoas",
+   "banca": "Cebraspe",
+   "uf": "AL",
+   "esfera": "estadual",
+   "area": [
+    "fiscal"
+   ],
+   "status": "prova realizada",
+   "publicado": "2026-12-23",
+   "datas": {
+    "inscIni": "2026-09-17",
+    "inscFim": "2026-10-21",
+    "prova": "2026-12-20"
+   },
+   "vagas": 40,
+   "salario": "R$ 25.270,68",
+   "escolaridade": "Superior",
+   "fonte": "Prof. Bruno Bezerra",
+   "url": "https://profbrunobezerra.com.br/concursos-fiscais/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "iss-cascavel-auditor-2026",
+   "titulo": "Cascavel (PR): concurso para Auditor Fiscal com inscrições em janeiro",
+   "resumo": "A Fafipa organiza seleção para cadastro de reserva de Auditor Fiscal de Tributos. As inscrições vão de 1º a 31/1/2027 e a prova objetiva será em 28 de fevereiro.",
+   "orgao": "Prefeitura de Cascavel",
+   "banca": "Fafipa",
+   "uf": "PR",
+   "esfera": "municipal",
+   "area": [
+    "fiscal"
+   ],
+   "status": "edital publicado",
+   "publicado": "2026-12-22",
+   "datas": {
+    "inscIni": "2027-01-01",
+    "inscFim": "2027-01-31",
+    "prova": "2027-02-28"
+   },
+   "salario": "R$ 4.764,56 + auxílio-alimentação",
+   "escolaridade": "Superior",
+   "fonte": "Prof. Bruno Bezerra",
+   "url": "https://profbrunobezerra.com.br/concursos-fiscais/",
+   "tags": [
+    "financeira"
+   ]
+  },
   {
    "id": "receita-federal-2026",
    "titulo": "Receita Federal: edital publicado e inscrições abertas até 4 de fevereiro",
@@ -32,6 +116,60 @@
    ]
   },
   {
+   "id": "sefaz-sp-apofp-2026",
+   "titulo": "Sefaz-SP: prova de analista de orçamento e finanças aplicada em 20/12",
+   "resumo": "As provas para 60 vagas de APOFP foram aplicadas pela FCC em 20/12. O gabarito das objetivas sai em 4 de janeiro e o envio de títulos vai de 6 a 8/1.",
+   "orgao": "Secretaria da Fazenda e Planejamento de São Paulo",
+   "banca": "FCC",
+   "uf": "SP",
+   "esfera": "estadual",
+   "area": [
+    "financeira",
+    "fiscal"
+   ],
+   "status": "prova realizada",
+   "publicado": "2026-12-21",
+   "datas": {
+    "inscIni": "2026-10-05",
+    "prova": "2026-12-20"
+   },
+   "vagas": 60,
+   "salario": "até R$ 11.359,50",
+   "escolaridade": "Superior",
+   "fonte": "Prof. Bruno Bezerra",
+   "url": "https://profbrunobezerra.com.br/concursos-fiscais/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "iss-campina-grande-auditor-2026",
+   "titulo": "Campina Grande (PB): inscrições reabertas para Auditor Fiscal",
+   "resumo": "Após decisão judicial, o Idecan reabriu as inscrições para 4 vagas de Auditor Fiscal até 20/1/2027. A prova objetiva foi remarcada para 20 de fevereiro.",
+   "orgao": "Prefeitura de Campina Grande",
+   "banca": "Idecan",
+   "uf": "PB",
+   "esfera": "municipal",
+   "area": [
+    "fiscal"
+   ],
+   "status": "inscrições abertas",
+   "publicado": "2026-12-21",
+   "datas": {
+    "inscIni": "2026-12-22",
+    "inscFim": "2027-01-20",
+    "prova": "2027-02-20"
+   },
+   "vagas": 4,
+   "salario": "R$ 8.816,66 + produtividade",
+   "escolaridade": "Superior",
+   "fonte": "Prof. Bruno Bezerra",
+   "url": "https://profbrunobezerra.com.br/concursos-fiscais/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
    "id": "pc-to-2026",
    "titulo": "PC-TO: edital publicado com 452 vagas e salários de até R$ 21,9 mil",
    "resumo": "O Cebraspe abriu concurso para Oficial Investigador, Perito e Delegado, com inscrições de 11/1 a 1/2/2027. As provas serão em 18 e 25 de abril, em Palmas, Araguaína e Gurupi.",
@@ -57,6 +195,61 @@
    "url": "https://ncnews.com.br/2026/12/18/concurso-pc-to-2026-oferece-452-vagas-salarios-ate-r-21-9/",
    "tags": [
     "TO"
+   ]
+  },
+  {
+   "id": "stc-ma-auditor-unificado",
+   "titulo": "Maranhão: TCE suspende concurso unificado que inclui auditor da STC",
+   "resumo": "Os editais de novembro do concurso unificado, que inclui 20 vagas de auditor da STC, seguem suspensos pelo TCE-MA. Uma liminar de 18/12 liberou apenas a publicação dos editais ainda não lançados.",
+   "orgao": "Secretaria de Transparência e Controle do Maranhão",
+   "banca": "FCC",
+   "uf": "MA",
+   "esfera": "estadual",
+   "area": [
+    "controle",
+    "contábil"
+   ],
+   "status": "edital publicado",
+   "publicado": "2026-12-18",
+   "datas": {
+    "edital": "2026-11-17"
+   },
+   "vagas": 20,
+   "salario": "R$ 14.950,78",
+   "escolaridade": "Superior",
+   "fonte": "Prof. Bruno Bezerra",
+   "url": "https://profbrunobezerra.com.br/concursos-fiscais/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "iss-sorocaba-auditor-2026",
+   "titulo": "Sorocaba (SP): edital da FCC para Auditor Fiscal e Controlador Interno",
+   "resumo": "O edital saiu em 18/12 com uma vaga de Auditor Fiscal de Tributos e uma de Controlador Interno. As inscrições vão de 6/1 a 12/2/2027 e a prova será em 4 de abril.",
+   "orgao": "Prefeitura de Sorocaba",
+   "banca": "FCC",
+   "uf": "SP",
+   "esfera": "municipal",
+   "area": [
+    "fiscal",
+    "controle"
+   ],
+   "status": "edital publicado",
+   "publicado": "2026-12-18",
+   "datas": {
+    "edital": "2026-12-18",
+    "inscIni": "2027-01-06",
+    "inscFim": "2027-02-12",
+    "prova": "2027-04-04"
+   },
+   "vagas": 2,
+   "salario": "R$ 8.144,93 + vale-alimentação",
+   "escolaridade": "Superior",
+   "fonte": "Prof. Bruno Bezerra",
+   "url": "https://profbrunobezerra.com.br/concursos-fiscais/",
+   "tags": [
+    "financeira"
    ]
   },
   {
@@ -213,32 +406,6 @@
    "escolaridade": "Superior",
    "fonte": "Nova Concursos",
    "url": "https://www.novaconcursos.com.br/portal/noticias/concursos-2026/",
-   "tags": [
-    "financeira"
-   ]
-  },
-  {
-   "id": "stc-ma-auditor-unificado",
-   "titulo": "Maranhão: TCE suspende concurso unificado que inclui auditor da STC",
-   "resumo": "O TCE-MA suspendeu em 11/12 os dois editais do concurso unificado, que inclui 20 vagas de auditor da Secretaria de Transparência e Controle. O governo diz que vai recorrer.",
-   "orgao": "Secretaria de Transparência e Controle do Maranhão",
-   "banca": "FCC",
-   "uf": "MA",
-   "esfera": "estadual",
-   "area": [
-    "controle",
-    "contábil"
-   ],
-   "status": "edital publicado",
-   "publicado": "2026-12-12",
-   "datas": {
-    "edital": "2026-11-17"
-   },
-   "vagas": 20,
-   "salario": "R$ 14.950,78",
-   "escolaridade": "Superior",
-   "fonte": "Folha Dirigida (Qconcursos)",
-   "url": "https://folha.qconcursos.com/n/concurso-unificado-ma-suspensao-edital-tce-2026",
    "tags": [
     "financeira"
    ]
@@ -431,28 +598,52 @@
    ]
   },
   {
-   "id": "bacen-2026",
-   "titulo": "Banco Central: FGV contratada para 150 vagas de auditor e técnico",
-   "resumo": "A FGV foi contratada em novembro e o BC prevê o edital até 30 de dezembro. A lei sancionada manteve o cargo de técnico em nível médio; procurador segue em seleção à parte.",
-   "orgao": "Banco Central do Brasil",
-   "banca": "FGV",
-   "uf": "DF",
-   "esfera": "federal",
+   "id": "iss-osasco-fiscal-2026",
+   "titulo": "Osasco (SP): 8 vagas de Fiscal Tributário com inscrições até 18/1",
+   "resumo": "A Vunesp recebe inscrições para Fiscal Tributário de 1ª Classe até 18 de janeiro. A prova objetiva, em fase única, será em 7 de março.",
+   "orgao": "Prefeitura de Osasco",
+   "banca": "Vunesp",
+   "uf": "SP",
+   "esfera": "municipal",
    "area": [
-    "bancária",
-    "financeira",
-    "controle"
+    "fiscal"
+   ],
+   "status": "inscrições abertas",
+   "publicado": "2026-12-09",
+   "datas": {
+    "edital": "2026-11-23",
+    "inscIni": "2026-12-09",
+    "inscFim": "2027-01-18",
+    "prova": "2027-03-07"
+   },
+   "vagas": 8,
+   "salario": "R$ 8.856,70 + produtividade",
+   "escolaridade": "Superior",
+   "fonte": "Prof. Bruno Bezerra",
+   "url": "https://profbrunobezerra.com.br/concursos-fiscais/",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
+   "id": "sefaz-df-auditor",
+   "titulo": "Sefaz-DF: Cebraspe definido e minuta do edital em revisão",
+   "resumo": "O Cebraspe já está contratado para 265 vagas de Auditor Fiscal, mas o edital não tem data. Em 8/12 a CLDF aprovou projeto que amplia de 90 para 180 dias o prazo mínimo entre edital e prova.",
+   "orgao": "Secretaria de Economia do Distrito Federal",
+   "banca": "Cebraspe",
+   "uf": "DF",
+   "esfera": "estadual",
+   "area": [
+    "fiscal"
    ],
    "status": "banca definida",
-   "publicado": "2026-12-07",
+   "publicado": "2026-12-08",
    "datas": {},
-   "vagas": 150,
-   "salario": "R$ 8.300 a R$ 18.033,52",
+   "salario": "até R$ 37 mil",
    "escolaridade": "Superior",
-   "fonte": "Folha Dirigida (Qconcursos)",
-   "url": "https://folha.qconcursos.com/n/concurso-bacen-2026-banca-contratada",
+   "fonte": "Prof. Bruno Bezerra",
+   "url": "https://profbrunobezerra.com.br/concursos-fiscais/",
    "tags": [
-    "federal",
     "financeira"
    ]
   },
@@ -475,6 +666,32 @@
    "url": "https://jcconcursos.com.br/noticia/concursos/concurso-nacional-unificado-definicao-sobre-proximo-exame-deve-ocorrer-no-inicio-do-ano-diz-dweck-146937",
    "tags": [
     "federal"
+   ]
+  },
+  {
+   "id": "iss-manaus-auditor-2026",
+   "titulo": "ISS Manaus: discursiva de auditor fiscal em 24 de janeiro",
+   "resumo": "A FCC divulgou o resultado preliminar das objetivas em 2/12, com 273 habilitados. O resultado definitivo sai em 6/1 e a discursiva será em 24 de janeiro.",
+   "orgao": "Prefeitura de Manaus",
+   "banca": "FCC",
+   "uf": "AM",
+   "esfera": "municipal",
+   "area": [
+    "fiscal"
+   ],
+   "status": "prova realizada",
+   "publicado": "2026-12-02",
+   "datas": {
+    "inscFim": "2026-08-27",
+    "prova": "2026-11-01"
+   },
+   "vagas": 20,
+   "salario": "R$ 27.270,61",
+   "escolaridade": "Superior",
+   "fonte": "Prof. Bruno Bezerra",
+   "url": "https://profbrunobezerra.com.br/concursos-fiscais/",
+   "tags": [
+    "financeira"
    ]
   },
   {
@@ -640,6 +857,28 @@
    ]
   },
   {
+   "id": "pgm-palmas-procurador",
+   "titulo": "PGM Palmas: FCC contratada para concurso de Procurador",
+   "resumo": "A Procuradoria-Geral de Palmas contratou a FCC para seleção de Procurador do Município nível I. Vagas ainda não foram divulgadas e a prova é esperada no 1º semestre de 2027.",
+   "orgao": "Procuradoria-Geral do Município de Palmas",
+   "banca": "FCC",
+   "uf": "TO",
+   "esfera": "municipal",
+   "area": [
+    "jurídica"
+   ],
+   "status": "banca definida",
+   "publicado": "2026-11-18",
+   "datas": {},
+   "salario": "R$ 27.178,70 (subsídio inicial em lei)",
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concursos-tocantins-to-previstos-2027/",
+   "tags": [
+    "TO"
+   ]
+  },
+  {
    "id": "camara-paraiso-do-tocantins-2026",
    "titulo": "Câmara de Paraíso do Tocantins: inscrições encerradas, prova em 17 de janeiro",
    "resumo": "O prazo para se inscrever nas 14 vagas terminou em 18/12. A prova objetiva está marcada para 17 de janeiro de 2027.",
@@ -692,78 +931,6 @@
    ]
   },
   {
-   "id": "sefaz-sp-apofp-2026",
-   "titulo": "Sefaz-SP: prova de analista de orçamento e finanças aplicada em 20/12",
-   "resumo": "A FCC aplicou em 20 de dezembro a prova para 60 vagas de Analista de Planejamento, Orçamento e Finanças Públicas. Os próximos passos são gabarito e resultado.",
-   "orgao": "Secretaria da Fazenda e Planejamento de São Paulo",
-   "banca": "FCC",
-   "uf": "SP",
-   "esfera": "estadual",
-   "area": [
-    "financeira",
-    "fiscal"
-   ],
-   "status": "prova realizada",
-   "publicado": "2026-11-04",
-   "datas": {
-    "inscIni": "2026-10-05",
-    "prova": "2026-12-20"
-   },
-   "vagas": 60,
-   "salario": "até R$ 11.359,50",
-   "escolaridade": "Superior",
-   "fonte": "Gran Cursos Online",
-   "url": "https://blog.grancursosonline.com.br/concursos-fiscais/",
-   "tags": [
-    "financeira"
-   ]
-  },
-  {
-   "id": "sefaz-df-auditor",
-   "titulo": "Sefaz-DF: Cebraspe definido e minuta do edital em revisão",
-   "resumo": "O concurso de Auditor Fiscal da Receita do DF já tem banca e a minuta do edital está em ajustes finais. Ainda não há data de publicação.",
-   "orgao": "Secretaria de Economia do Distrito Federal",
-   "banca": "Cebraspe",
-   "uf": "DF",
-   "esfera": "estadual",
-   "area": [
-    "fiscal"
-   ],
-   "status": "banca definida",
-   "publicado": "2026-11-04",
-   "datas": {},
-   "salario": "até R$ 37 mil",
-   "escolaridade": "Superior",
-   "fonte": "Gran Cursos Online",
-   "url": "https://blog.grancursosonline.com.br/concursos-fiscais/",
-   "tags": [
-    "financeira"
-   ]
-  },
-  {
-   "id": "iss-goiania-auditor",
-   "titulo": "ISS Goiânia: concurso de auditor com banca em definição",
-   "resumo": "A prefeitura prepara concurso com 43 vagas imediatas e 100 de reserva para auditor de tributos. A banca ainda está sendo escolhida.",
-   "orgao": "Prefeitura de Goiânia",
-   "banca": "",
-   "uf": "GO",
-   "esfera": "municipal",
-   "area": [
-    "fiscal"
-   ],
-   "status": "previsto",
-   "publicado": "2026-11-04",
-   "datas": {},
-   "vagas": 43,
-   "salario": "até R$ 28.980,00",
-   "escolaridade": "Superior",
-   "fonte": "Gran Cursos Online",
-   "url": "https://blog.grancursosonline.com.br/concursos-fiscais/",
-   "tags": [
-    "financeira"
-   ]
-  },
-  {
    "id": "santa-luzia-mg-2026",
    "titulo": "Santa Luzia (MG): 454 vagas, incluindo auditor e controlador interno",
    "resumo": "As inscrições começam em 17/12 e vão até 15 de janeiro, com prova em março. Há cargos de todos os níveis.",
@@ -784,34 +951,6 @@
    },
    "vagas": 454,
    "salario": "até R$ 8.461,51",
-   "escolaridade": "Superior",
-   "fonte": "Gran Cursos Online",
-   "url": "https://blog.grancursosonline.com.br/concursos-controle/",
-   "tags": [
-    "financeira"
-   ]
-  },
-  {
-   "id": "birigui-sp-2026",
-   "titulo": "Birigui (SP): concurso com vaga de controlador interno, prova em fevereiro",
-   "resumo": "O edital tem 171 vagas de vários níveis, entre elas controlador interno. As inscrições terminaram em 10 de dezembro.",
-   "orgao": "Prefeitura de Birigui",
-   "banca": "Instituto Access",
-   "uf": "SP",
-   "esfera": "municipal",
-   "area": [
-    "controle",
-    "administrativa"
-   ],
-   "status": "inscrições encerradas",
-   "publicado": "2026-11-03",
-   "datas": {
-    "inscIni": "2026-10-22",
-    "inscFim": "2026-12-10",
-    "prova": "2027-02-14"
-   },
-   "vagas": 171,
-   "salario": "até R$ 13.881,85",
    "escolaridade": "Superior",
    "fonte": "Gran Cursos Online",
    "url": "https://blog.grancursosonline.com.br/concursos-controle/",
@@ -849,109 +988,24 @@
    ]
   },
   {
-   "id": "sefaz-al-auditor-2026",
-   "titulo": "Sefaz-AL: prova de Auditor Fiscal aplicada em 20 de dezembro",
-   "resumo": "As provas do concurso para 40 vagas de Auditor Fiscal foram marcadas para 20/12. A próxima etapa é a divulgação de gabaritos e resultados pelo Cebraspe.",
-   "orgao": "Secretaria da Fazenda de Alagoas",
-   "banca": "Cebraspe",
-   "uf": "AL",
-   "esfera": "estadual",
+   "id": "caixa-tecnico-bancario-2027",
+   "titulo": "Caixa: novo edital de técnico bancário previsto para 2027",
+   "resumo": "A Caixa tem contrato com a Cesgranrio válido até janeiro de 2028 e prevê nova seleção de nível médio em 2027. O número de vagas ainda não foi definido.",
+   "orgao": "Caixa Econômica Federal",
+   "banca": "Cesgranrio",
+   "uf": "",
+   "esfera": "federal",
    "area": [
-    "fiscal"
+    "bancária"
    ],
-   "status": "prova realizada",
-   "publicado": "2026-10-27",
-   "datas": {
-    "inscIni": "2026-09-17",
-    "inscFim": "2026-10-21",
-    "prova": "2026-12-20"
-   },
-   "vagas": 40,
-   "salario": "R$ 25.270,68",
-   "escolaridade": "Superior",
-   "fonte": "Guruja",
-   "url": "https://guruja.com.br/concursos-fiscais-e-controle-2026-inscricoes-abertas-e-provas-proximas-guruja/",
+   "status": "previsto",
+   "publicado": "2026-10-29",
+   "datas": {},
+   "escolaridade": "Médio",
+   "fonte": "JC Concursos",
+   "url": "https://jcconcursos.com.br/noticia/concursos/concurso-caixa-economica-federal-edital-de-tecnico-bancario-previsto-para-2027-146302",
    "tags": [
-    "financeira"
-   ]
-  },
-  {
-   "id": "sefaz-sc-auditor-2026",
-   "titulo": "Sefaz-SC: prova de auditor de finanças públicas já aplicada",
-   "resumo": "A prova para 50 vagas de Auditor Estadual de Finanças Públicas ocorreu em 22 de novembro. Próximas etapas seguem o edital.",
-   "orgao": "Secretaria da Fazenda de Santa Catarina",
-   "banca": "FCC",
-   "uf": "SC",
-   "esfera": "estadual",
-   "area": [
-    "fiscal",
-    "financeira"
-   ],
-   "status": "prova realizada",
-   "publicado": "2026-10-27",
-   "datas": {
-    "inscFim": "2026-10-05",
-    "prova": "2026-11-22"
-   },
-   "vagas": 50,
-   "salario": "R$ 25.337,61",
-   "escolaridade": "Superior",
-   "fonte": "Guruja",
-   "url": "https://guruja.com.br/concursos-fiscais-e-controle-2026-inscricoes-abertas-e-provas-proximas-guruja/",
-   "tags": [
-    "financeira"
-   ]
-  },
-  {
-   "id": "iss-manaus-auditor-2026",
-   "titulo": "ISS Manaus: discursiva de auditor fiscal em 24 de janeiro",
-   "resumo": "A prova objetiva para 20 vagas de Auditor Fiscal de Tributos Municipais foi em 1º de novembro. A etapa discursiva está marcada para janeiro.",
-   "orgao": "Prefeitura de Manaus",
-   "banca": "FCC",
-   "uf": "AM",
-   "esfera": "municipal",
-   "area": [
-    "fiscal"
-   ],
-   "status": "prova realizada",
-   "publicado": "2026-10-27",
-   "datas": {
-    "inscFim": "2026-08-27",
-    "prova": "2026-11-01"
-   },
-   "vagas": 20,
-   "salario": "R$ 27.270,61",
-   "escolaridade": "Superior",
-   "fonte": "Guruja",
-   "url": "https://guruja.com.br/concursos-fiscais-e-controle-2026-inscricoes-abertas-e-provas-proximas-guruja/",
-   "tags": [
-    "financeira"
-   ]
-  },
-  {
-   "id": "iss-curitiba-auditor-2026",
-   "titulo": "ISS Curitiba: prova de auditor fiscal aplicada em 6/12",
-   "resumo": "O concurso oferece 10 vagas de Auditor Fiscal de Tributos Municipais. A prova ocorreu no início de dezembro.",
-   "orgao": "Prefeitura de Curitiba",
-   "banca": "Fafipa",
-   "uf": "PR",
-   "esfera": "municipal",
-   "area": [
-    "fiscal"
-   ],
-   "status": "prova realizada",
-   "publicado": "2026-10-27",
-   "datas": {
-    "inscIni": "2026-10-07",
-    "inscFim": "2026-11-05",
-    "prova": "2026-12-06"
-   },
-   "vagas": 10,
-   "salario": "R$ 18.352,33",
-   "escolaridade": "Superior",
-   "fonte": "Guruja",
-   "url": "https://guruja.com.br/concursos-fiscais-e-controle-2026-inscricoes-abertas-e-provas-proximas-guruja/",
-   "tags": [
+    "federal",
     "financeira"
    ]
   }
