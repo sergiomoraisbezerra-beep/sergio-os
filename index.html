@@ -1440,8 +1440,10 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const _brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-const brl = v => _brl.format(Number(v) || 0);
-const brlSigned = v => (Number(v) >= 0 ? '+' : '−') + _brl.format(Math.abs(Number(v) || 0));
+const moneyHidden = () => { try { return !!(S && S.settings && S.settings.hideMoney); } catch (e) { return false; } };
+const MASK = 'R$ ••••';
+const brl = v => moneyHidden() ? MASK : _brl.format(Number(v) || 0);
+const brlSigned = v => moneyHidden() ? MASK : (Number(v) >= 0 ? '+' : '−') + _brl.format(Math.abs(Number(v) || 0));
 const nfmt = (v, d = 1) => (Number(v) || 0).toLocaleString('pt-BR', { maximumFractionDigits: d });
 const r2 = v => Math.round((Number(v) + Number.EPSILON) * 100) / 100;
 const num = (v, fallback = 0) => {
@@ -2233,6 +2235,8 @@ const ICONS = {
   briefcase: '<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a1.8 1.8 0 0 1 1.8-1.8h2.4A1.8 1.8 0 0 1 15 6v1.5"/><path d="M3.5 13h17"/>',
   cap: '<path d="M2.8 9.5 12 5l9.2 4.5L12 14z"/><path d="M6.5 11.8v4.4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.4"/><path d="M21.2 9.5v5"/>',
   pencil: '<path d="M4.5 19.5l.9-4 10.2-10.2a1.9 1.9 0 0 1 2.7 0l.6.6a1.9 1.9 0 0 1 0 2.7L8.7 18.8z"/><path d="M13.8 7.2l3 3"/>',
+  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 5.6A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16.4 16.4 0 0 1-3.2 3.9M6.6 6.7C3.9 8.4 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.3-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   sliders: '<path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   chev: '<path d="M9 5l7 7-7 7"/>',
@@ -2603,7 +2607,9 @@ const whenVals = (form) => { const e = form.elements; return { date: e.date.valu
 /* ============================ Hoje, Ajustes e folhas de itens ============================ */
 const MOODS = ['🔥 Focado', '⚡ Pilhado', '😊 Bem', '😴 Cansado'];
 const gearBtnBase = `<button type="button" class="nbtn glass" data-act="push" data-to="ajustes" aria-label="Ajustes">${ico('sliders')}</button>`;
-Object.defineProperty(globalThis, 'gearBtn', { get: () => (S.settings.lock ? `<div class="navbtns"><button type="button" class="nbtn glass" data-act="lockNow" aria-label="Bloquear">${ico('lock')}</button>${gearBtnBase}</div>` : gearBtnBase) });
+const eyeBtn = () => `<button type="button" class="nbtn glass" data-act="toggleMoney" aria-pressed="${moneyHidden()}" aria-label="${moneyHidden() ? 'Mostrar valores' : 'Ocultar valores'}">${ico(moneyHidden() ? 'eyeOff' : 'eye')}</button>`;
+A.toggleMoney = () => { S.settings.hideMoney = !S.settings.hideMoney; save(); render(); };
+Object.defineProperty(globalThis, 'gearBtn', { get: () => `<div class="navbtns">${S.settings.lock ? `<button type="button" class="nbtn glass" data-act="lockNow" aria-label="Bloquear">${ico('lock')}</button>` : ''}${eyeBtn()}${gearBtnBase}</div>` });
 const plusBtn = (act, label, data) => `<button type="button" class="nbtn glass accent" data-act="${act}"${dattr(data)} aria-label="${esc(label)}">${ico('plus')}</button>`;
 
 /* ---------- ações de saúde (usadas em Hoje e Pessoal) ---------- */
@@ -3894,7 +3900,7 @@ function billsCardHTML() {
 }
 
 /* ============================ gráficos de Finanças (SVG próprio, tocáveis) ============================ */
-const shortBrl = v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + (a >= 1000 ? `R$ ${nfmt(a / 1000, 1)} mil` : `R$ ${Math.round(a)}`); };
+const shortBrl = v => { if (moneyHidden()) return MASK; const a = Math.abs(v); return (v < 0 ? '−' : '') + (a >= 1000 ? `R$ ${nfmt(a / 1000, 1)} mil` : `R$ ${Math.round(a)}`); };
 const monthDays = ym => new Date(Number(ym.slice(0, 4)), Number(ym.slice(5)), 0).getDate();
 const isSpend = t => t.type === 'expense' && !NON_FLOW.includes(t.category);
 const isIncome = t => t.type === 'income' && !NON_FLOW.includes(t.category);
