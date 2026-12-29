@@ -7340,7 +7340,11 @@ const Sync = (() => {
   async function start(d, b, firstChoice) {
     db = d; base = b; lastRemote = ''; set('connecting');
     const dk = Number(store.get(DK)) || 0; if (dk) { dirty = true; localAt = dk; }  // mudanças feitas sem conexão
-    if (firstChoice) { const m = await readMeta(); if (m && m.dev !== DEVICE) { const pick = await firstChoice(m); if (pick === 'local') { dirty = true; localAt = Date.now(); await push(); } } }
+    if (firstChoice) {  // primeiro login neste aparelho: sempre vale o que está no servidor
+      dirty = false; localAt = 0; store.set(DK, '');
+      const m = await readMeta();
+      if (m) { busy = true; try { await pull(m); toast('Seus dados foram carregados da conta'); } finally { busy = false; } }
+    }
     await check();
     if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
     try { unsub = doc('meta').onSnapshot(s => { if (s && s.metadata && s.metadata.hasPendingWrites) return; onMeta(s && s.exists ? val(s) : null).catch(() => {}); }, () => { unsub = null; }); } catch (e) { unsub = null; }
@@ -7407,7 +7411,7 @@ const Cloud = (() => {
   async function startSync() {
     const seen = store.get(CLOUD_SEEN) === user.uid, hasLocal = (S.rev || 0) > 3;
     store.set(CLOUD_ON, '1');
-    await Sync.start(wrap(), `users/${user.uid}/s`, !seen && hasLocal ? choose : null);
+    await Sync.start(wrap(), `users/${user.uid}/s`, !seen);
     store.set(CLOUD_SEEN, user.uid);
   }
   async function boot() {
