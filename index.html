@@ -2089,7 +2089,7 @@ function transportPlan(tp) {
 /* ---------- caixa, extrato e envelopes ---------- */
 const INCOME_CATS = ['Salário / Renda', 'Benefícios (VA/VR)', '13º Salário', 'Pix recebido'];
 /* movimentos que mexem no caixa mas não são gasto nem renda do mês: pagar a fatura (as compras já contam) e transferir entre contas suas */
-const NON_FLOW = ['Fatura do cartão', 'Transferências'];
+const NON_FLOW = ['Fatura do cartão', 'Transferências', 'Reserva / Cofrinho'];
 const isSpendCat = n => !INCOME_CATS.includes(n) && !NON_FLOW.includes(n);
 function ledgerSummary(st, month = todayISO().slice(0, 7)) {
   const tx = st.transactions;
@@ -2372,7 +2372,7 @@ function openSheet(html, { onClose } = {}) {
   root.innerHTML = `<div class="sov" data-act="closeSheet"></div>${html}`;
   document.body.classList.add('voice-hidden');
   sheetEl = root.querySelector('.sheet'); sheetEl.__onClose = onClose;
-  requestAnimationFrame(() => { $('.sov', root).classList.add('show'); sheetEl.classList.add('show'); });
+  { const ov = $('.sov', root), sh0 = sheetEl; requestAnimationFrame(() => { ov && ov.classList.add('show'); sh0 && sh0.classList.add('show'); }); }
   let y0 = null, dy = 0;
   const hd = $('.grab', sheetEl), sh = $('.sh-h', sheetEl);
   [hd, sh].forEach(el => el && el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; y0 = e.clientY; dy = 0; el.setPointerCapture(e.pointerId); sheetEl.style.transition = 'none'; }));
@@ -3770,6 +3770,8 @@ const billCat = b => /marmita|casa|mercado/i.test(b.name) ? 'Mercado & Casa' : /
 const txById = id => S.transactions.find(t => t.id === id);
 const words = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(w => w.length > 2);
 const nameHit = (a, b) => { const A = words(a); return words(b).some(w => A.includes(w)); };
+const WEAK = ['pix', 'dezembro', 'janeiro', 'parcela', 'trabalho', 'combo', 'casa', 'conta', 'contas', 'pagamento', 'transferencia', 'para', 'com', 'onibus', 'moto'];
+const strongHit = (a, b) => { const A = words(a); return words(b).filter(w => !WEAK.includes(w)).some(w => A.includes(w)); };
 /* mantém b.paid = paga no mês atual (o resto do app e a agenda usam esse campo) */
 function billSyncFlags() {
   const m = monthKey();
@@ -3789,6 +3791,11 @@ function linkAll() {
     const cand = free.filter(t => t.type === 'expense' && !t.billId && sameAmt(t.amount, b.amount) && nearDay(t.dateISO, b.dueDay, 10));
     const t = cand.find(x => nameHit(x.desc, b.name)) || cand[0]; if (!t) return;
     b.paidIn[m] = t.id; b.paid = true; t.billId = b.id; if (!t.fromBill && (t.category === 'Outros' || !t.category)) t.category = billCat(b);
+  });
+  // pago com valor diferente (ex.: aluguel com condomínio): nome forte igual, ±10 dias
+  f.decemberBills.filter(b => billActive(b) && !b.paidIn[m]).forEach(b => {
+    const t = free.find(x => x.type === 'expense' && !x.billId && !x.friendId && strongHit(x.desc, b.name) && nearDay(x.dateISO, b.dueDay, 10)); if (!t) return;
+    b.paidIn[m] = t.id; b.paid = true; t.billId = b.id;
   });
   // parcelas do amigo (dezembro): valor da parcela, ±5 dias
   if (m.endsWith('-12')) (f.friendInstallments || []).filter(x => !x.txId || !txById(x.txId)).forEach(x => {
@@ -3819,9 +3826,24 @@ A.billPaid = el => {
     if (t && t.fromBill) S.transactions = S.transactions.filter(x => x !== t); else if (t) delete t.billId;
     delete b.paidIn[m]; b.paid = false; commit(); toast(`${b.name}: marcada como não paga`); return;
   }
+  const cand = S.transactions.filter(t => t.type === 'expense' && (t.dateISO || '').startsWith(m) && !t.billId && !t.friendId && !t.card && !NON_FLOW.includes(t.category) && nearDay(t.dateISO, b.dueDay, 15))
+    .map(t => ({ t, sc: (strongHit(t.desc, b.name) ? 0 : 2) + Math.min(1.5, Math.abs(t.amount - b.amount) / Math.max(1, b.amount)) + Math.abs(dayOf(t.dateISO) - b.dueDay) / 30 })).sort((x, y) => x.sc - y.sc).slice(0, 8);
+  if (!el.dataset.manual && cand.length) {
+    openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Qual foi o pagamento"><div class="grab"></div><div class="sh-h"><span></span><h2>${esc(b.name)}</h2><button type="button" class="linkish" data-act="closeSheet">Fechar</button></div>
+      <p class="phint">Qual destes foi o pagamento? Assim não conta duas vezes e vale o valor que você pagou de verdade.</p>
+      <div class="list inset">${cand.map(({ t }) => row({ title: esc(t.desc), sub: `${shortDate(t.dateISO)} · ${esc(t.category)}${t.via === 'bank' ? ' · banco' : ''}`, trail: `<span class="num">${brl(t.amount)}</span>`, act: 'billLink', data: { b: b.id, t: t.id } })).join('')}</div>
+      <button type="button" class="btn btn-glass btn-block" style="margin-top:12px" data-act="billPaid" data-id="${b.id}" data-manual="1">Não está aqui · lançar ${brl(b.amount)} à mão</button></div>`);
+    return;
+  }
+  closeSheet();
   const d = todayISO(), t = { id: uid(), desc: b.name, amount: Number(b.amount) || 0, type: 'expense', category: billCat(b), account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, pay: 'pix', billId: b.id, fromBill: true };
   S.transactions.unshift(t); b.paidIn[m] = t.id; b.paid = true; commit();
   toast(`${b.name} paga · lançada em Finanças`, () => { S.transactions = S.transactions.filter(x => x !== t); delete b.paidIn[m]; b.paid = false; commit(); });
+};
+A.billLink = el => {
+  const b = S.finance.decemberBills.find(x => x.id === Number(el.dataset.b)), t = txById(Number(el.dataset.t)); if (!b || !t) return;
+  const m = monthKey(); b.paidIn = b.paidIn || {}; b.paidIn[m] = t.id; b.paid = true; t.billId = b.id; closeSheet(); commit();
+  toast(`${b.name} paga com ${brl(t.amount)}`, () => { delete b.paidIn[m]; b.paid = false; delete t.billId; commit(); });
 };
 A.billsToLedger = () => { linkAll(); commit(); toast('Contas conferidas com os lançamentos'); };
 /* resumo das contas do mês para a tela de Finanças */
@@ -7469,8 +7491,11 @@ const ME = /s[eé]rgio\s+(morais\s+)?bezerra|morais\s+bezerra\s+s[eé]rgio/i;
 const isMe = txt => ME.test(String(txt || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[eé]/g, 'e'));
 function bankCatsEnsure() {
   const c = S.finance.categories, add = (name, icon) => { if (!c.some(x => x.name === name)) c.push({ name, icon, budget: 0 }); };
-  add('Pix recebido', '📥'); add('Transferências', '🔁'); add('Fatura do cartão', '💳');
+  add('Pix recebido', '📥'); add('Transferências', '🔁'); add('Fatura do cartão', '💳'); add('Reserva / Cofrinho', '🐷');
 }
+const RESERVA = /cofrinho|caixinha|aporte|resgate\s*(rdb|cdb)?|\brdb\b|\bcdb\b|guardar\s*dinheiro|porquinho/i;
+/* dinheiro guardado ou resgatado da reserva não é gasto nem renda */
+setTimeout(() => { try { let n = 0; bankCatsEnsure(); S.transactions.forEach(t => { if (t.via === 'bank' && t.category !== 'Reserva / Cofrinho' && RESERVA.test(`${t.bankRaw || ''} ${t.desc || ''}`)) { t.category = 'Reserva / Cofrinho'; n++; } }); if (n) { save(); render(); } } catch (e) {} }, 2600);
 const bankOk = () => !IS_ARTIFACT && !!BANK_URL;
 let bankBusy = false;
 async function bankSync(quiet) {
@@ -7500,6 +7525,7 @@ async function bankSync(quiet) {
       if (twin) { twin.bankId = t.id; continue; }                                   // já lançado à mão ou pelo Apple Pay
       let desc = bankName(t.desc || t.merchant), category;
       if (fatura) { category = 'Fatura do cartão'; desc = 'Pagamento da fatura do cartão'; }
+      else if (RESERVA.test(raw)) category = 'Reserva / Cofrinho';
       else if (self) { category = 'Transferências'; desc = out ? 'Pix para você mesmo' : 'Pix de você mesmo'; }
       else if (out) category = bankCat(t);
       else category = /sal[aá]rio|folha|proventos|pagto\s*sal/i.test(raw) ? 'Salário / Renda' : 'Pix recebido';
