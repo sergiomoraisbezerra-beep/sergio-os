@@ -7285,6 +7285,7 @@ const Sync = (() => {
       txt += c.t;
     }
     const st = normalizeState(JSON.parse(txt));
+    try { const cur = JSON.stringify(S); if ((S.rev || 0) > (st.rev || 0) || cur.length > txt.length * 1.2) store.set('sergio_os_antes_da_nuvem', cur); } catch (e) {}
     S = st; lastRemote = m.stamp; dirty = false; store.set(DK, ''); writeNow(); render(); lockAfterSync();
   }
   async function push() {
@@ -7292,6 +7293,8 @@ const Sync = (() => {
     if (busy) { clearTimeout(pushT); pushT = setTimeout(push, 600); return; }
     busy = true; clearTimeout(pushT);
     try {
+      const rm = await readMeta().catch(() => null);
+      if (rm && rm.dev !== DEVICE && (rm.rev || 0) > (S.rev || 0) + 50) { busy = false; lastRemote = ''; dirty = false; store.set(DK, ''); toast('A nuvem tem uma versão mais completa: usando ela'); await onMeta(rm); return; }
       const txt = JSON.stringify(S), n = Math.max(1, Math.ceil(txt.length / CH)), ts = Date.now(), stamp = `${DEVICE}:${ts}`, at = localAt || ts;
       for (let i = 0; i < n; i++) await doc('c' + i).set({ t: txt.slice(i * CH, (i + 1) * CH), s: stamp });
       lastRemote = stamp;
@@ -7307,6 +7310,7 @@ const Sync = (() => {
     if (m.stamp === lastRemote) { if (state !== 'ok') set('ok', hhmm()); return; }
     if (m.dev === DEVICE) { lastRemote = m.stamp; return; }
     if (busy) { pending = m; return; }
+    if ((S.rev || 0) > (m.rev || 0) + 50) { store.set('sergio_os_antes_da_nuvem', JSON.stringify(S)); await push(); toast('Este aparelho tinha a versão completa: nuvem restaurada'); return; }
     if (dirty && localAt > (m.ts || 0)) { await push(); return; }  // o que está aqui é mais novo
     if (editing()) { pending = m; return; }                          // espera terminar de digitar
     pending = null; busy = true;
@@ -7396,7 +7400,7 @@ const Cloud = (() => {
       <div class="sh-h"><span></span><h2>Qual versão usar?</h2><span></span></div>
       <p class="phint" style="font-size:15px">Sua conta já tem dados de outro aparelho${quando}. Este aparelho também tem dados.</p>
       <button type="button" class="btn btn-primary btn-block" data-act="cloudPick" data-v="cloud">Usar os da nuvem (recomendado)</button>
-      <button type="button" class="btn btn-glass btn-block" data-act="cloudPick" data-v="local" style="margin-top:10px">Substituir a nuvem pelos deste aparelho</button>
+      ${(m.rev || 0) > (S.rev || 0) + 50 ? '<p class="phint">A nuvem tem a versão completa; este aparelho está quase vazio.</p>' : `<button type="button" class="btn btn-glass btn-block" data-act="cloudPick" data-v="local" style="margin-top:10px">Substituir a nuvem pelos deste aparelho</button>`}
       <p class="phint">Os outros aparelhos recebem a versão escolhida.</p></div>`);
     Cloud._pick = v => { Cloud._pick = null; closeSheet(true); res(v); };
   });
