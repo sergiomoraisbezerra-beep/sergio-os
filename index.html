@@ -6763,7 +6763,7 @@ A.matOpen = el => push('trilhamat', { id: el.dataset.id });
    - calendar.app.created: o app cria a agenda "Sergio OS" e só mexe nela;
    - calendar.freebusy: lê apenas os horários ocupados (para a rotina inteligente). */
 const GOOGLE_CLIENT_ID = '475983625069-7bpogrpmtcetfjq0ocratiaegcejua54.apps.googleusercontent.com';
-const GOOGLE_ORIGIN_OK = /^https:\/\/sergiomoraisbezerra-beep\.github\.io$/.test(location.origin) || /^http:\/\/localhost(:\d+)?$/.test(location.origin);
+const GOOGLE_ORIGIN_OK = /^https:\/\/(sergiomoraisbezerra-beep\.github\.io|sergio-os-516615\.(web\.app|firebaseapp\.com))$/.test(location.origin) || /^http:\/\/localhost(:\d+)?$/.test(location.origin);
 const GSCOPES = 'https://www.googleapis.com/auth/calendar.app.created https://www.googleapis.com/auth/calendar.freebusy';
 const GCAL = 'https://www.googleapis.com/calendar/v3';
 const Gx = { token: null, exp: 0, client: null, busy: false, status: 'disconnected', error: '' };
