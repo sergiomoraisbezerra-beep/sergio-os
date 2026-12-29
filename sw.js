@@ -1,5 +1,5 @@
-const V = 'sergio-os-v29';
-const FILES = ['./', './index.html', './app-update.js', './google-calendar-read.js', './google-calendar-edit.js', './agenda-voice.js', './assistente.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
+const V = 'sergio-os-v30';
+const FILES = ['./', './index.html', './app-update.js', './google-calendar-read.js', './google-calendar-edit.js', './agenda-voice.js', './assistente.js', './emoji.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('sergio-os-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 /* Rede corporativa: proxies e firewalls podem travar, bloquear (403) ou devolver uma página de aviso no lugar do app.
