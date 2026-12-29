@@ -1393,6 +1393,21 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 .voice-info{padding:12px;border-radius:16px;background:var(--fill);color:var(--label2);font-size:13px;line-height:1.45}.voice-transcript{min-height:92px;resize:vertical}.voice-actions{display:flex;flex-wrap:wrap;gap:8px}.voice-questions{margin:0;padding:10px 14px 10px 30px;border-radius:14px;background:color-mix(in srgb,var(--accent) 12%,var(--fill));color:var(--label);font-size:14px;line-height:1.5}.voice-preview-title{font-size:14px;color:var(--label2);margin:4px 2px}.voice-alert{font-size:13px;line-height:1.4;color:var(--red);min-height:18px}.voice-all-day{display:flex;gap:10px;align-items:center;min-height:40px;font-size:14px}.voice-all-day input{width:22px;height:22px;accent-color:var(--accent)}
 
 #voice-fab{position:fixed;z-index:39;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 84px);width:52px;height:52px;min-width:52px;min-height:52px;padding:0;border:1px solid color-mix(in srgb,var(--edge-top) 72%,var(--accent) 28%);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--label);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 11%,var(--glass-strong)),var(--glass-strong));-webkit-backdrop-filter:blur(18px) saturate(155%);backdrop-filter:blur(18px) saturate(155%);box-shadow:0 7px 20px rgba(0,0,0,.18),inset 0 1px 0 var(--edge-top),inset 0 0 0 1px var(--edge-c);font-size:0;touch-action:manipulation;transition:opacity .18s,transform .18s}#voice-fab .voice-fab-ic{width:20px;height:20px;display:grid;place-items:center;flex:none;color:var(--accent)}#voice-fab .voice-fab-ic svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#voice-fab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#voice-fab:active{transform:scale(.96)}body.voice-hidden #voice-fab{opacity:0;visibility:hidden;pointer-events:none}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#voice-fab{background:var(--solid)}}@media(prefers-reduced-transparency:reduce){#voice-fab{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}@media(min-width:820px){#voice-fab{right:28px;bottom:28px}}
+
+/* celular: tudo um pouco menor (pedido do Sergio) */
+@media (max-width:500px){
+body{font-size:15px}
+.lt h1{font-size:28px}.lt p,.lt .sub{font-size:13px}
+.card{border-radius:22px;padding:14px;gap:11px}.cards{gap:12px}
+.row{padding:8px 13px;min-height:46px;gap:10px}.row-t{font-size:15px}.row-s{font-size:12px}.row-trail{font-size:14px}.row .emoji{font-size:20px;width:26px}
+.card-h h3{font-size:17px}.card-h .link{font-size:14px}
+.big{font-size:32px}.kpi .k{font-size:12px}.kpi .v{font-size:16px!important}
+.btn{min-height:40px;padding:0 15px;font-size:15px;border-radius:20px}.btn-sm{min-height:32px;padding:0 12px;font-size:13px}
+.seg button{min-height:32px;font-size:13px}.chip{min-height:34px;padding:0 12px;font-size:13.5px}
+.grp-h{font-size:12px}.grp-h .more{font-size:13px}.grp-f{font-size:12px}
+.dr-ring,.dr-ring svg{width:104px!important;height:104px!important}.dr-c b{font-size:23px}.dr-t b{font-size:14px}.dr-t span{font-size:12px}.dayring{gap:12px}.dr-list{gap:8px}
+.cashsync{font-size:12px}
+}
 </style>
 </head>
 <body>
