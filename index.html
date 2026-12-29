@@ -1449,7 +1449,7 @@ function dayLabel(iso) {
 function longDate(d = new Date()) { return `${WEEKDAYS[d.getDay()]}, ${d.getDate()} de ${MONTHS[d.getMonth()]}`; }
 
 let _uid = 0;
-const uid = () => Date.now() * 10 + (_uid++ % 10);
+const uid = () => (_uid = Math.max(Date.now() * 1000, _uid + 1)); // sempre crescente: nunca repete, nem dentro de um laço
 
 function nowStamp() { return new Date().toISOString(); }
 
@@ -4209,7 +4209,7 @@ async function buildRoutine(date, useGoogle) {
     for (const list of tries) for (const f of list) { const s0 = Math.max(f[0], list === tries[0] ? prefFrom : f[0]); if (f[1] - s0 >= mins) { const i = free.indexOf(f), blk = [s0, s0 + mins]; free.splice(i, 1, ...[[f[0], s0], [s0 + mins + 10, f[1]]].filter(x => x[1] - x[0] >= 15)); return blk; } }
     return null;
   };
-  const out = [], push_ = (blk, title, icon, why, kind) => { if (blk) out.push({ id: uid() + out.length, date, time: hm(blk[0]), mins: blk[1] - blk[0], title, icon, why, kind }); };
+  const out = [], push_ = (blk, title, icon, why, kind) => { if (blk) out.push({ id: uid(), date, time: hm(blk[0]), mins: blk[1] - blk[0], title, icon, why, kind }); };
   push_(take(15, toMin(R.sleep) - 45, toMin(R.sleep)), 'Revisar o dia e planejar amanhã', '📝', 'fecha o dia', 'revisao');
   const trained = (S.workoutDates || []).includes(date) || agendaItems(S).some(i => i.date === date && /treino|academia|muscula/i.test(i.title)), weekT = periodStats(date).treinos;
   if (R.treino && !trained && weekT < 5) { const plan = (S.workoutPlans || []).find(p => p.id === S.activeWorkoutPlanId) || (S.workoutPlans || [])[0]; push_(take(60, toMin('17:45'), toMin('21:00')), plan ? plan.name.split('•')[0].trim() : 'Treino', '💪', `${weekT} treino${weekT === 1 ? '' : 's'} na semana até agora`, 'treino'); }
@@ -6979,7 +6979,7 @@ async function gImportPayments(cal) {
   for (const ev of (r.items || [])) {
     if (known.has(ev.id)) continue; const p = parsePay(ev.summary) || parsePay('Gasto ' + (ev.description || '')); if (!p) continue;
     const when = ev.start && (ev.start.dateTime || ev.start.date) ? new Date(ev.start.dateTime || ev.start.date + 'T12:00:00') : new Date(), iso = `${when.getFullYear()}-${pad(when.getMonth() + 1)}-${pad(when.getDate())}`;
-    S.transactions.unshift({ id: uid() + n, desc: p.store, amount: p.amount, type: 'expense', category: guessCat(p.store), account: 'checking', dateISO: iso, date: shortDate(iso), paid: true, recurring: false, via: 'applepay' });
+    S.transactions.unshift({ id: uid(), desc: p.store, amount: p.amount, type: 'expense', category: guessCat(p.store), account: 'checking', dateISO: iso, date: shortDate(iso), paid: true, recurring: false, via: 'applepay' });
     try { await gApi(`/calendars/${encodeURIComponent(cal)}/events/${ev.id}`, { method: 'DELETE' }); } catch (e) {}
     n++;
   }
@@ -7447,7 +7447,7 @@ async function bankSync(quiet) {
       else category = /sal[aá]rio|folha|proventos|pagto\s*sal/i.test(raw) ? 'Salário / Renda' : 'Pix recebido';
       const ru = !fatura && ruleFor(raw, type); if (ru) { if (ru.cat) category = ru.cat; if (ru.desc) desc = ru.desc; } // o que o Sergio já ensinou
       // compra no cartão: conta como gasto da categoria, mas o dinheiro só sai do caixa quando a fatura é paga
-      S.transactions.unshift({ id: uid() + n, desc, amount, type, category, account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, via: 'bank', bankId: t.id, bankAcc: t.acc, bankRaw: raw.trim(), card: card || undefined });
+      S.transactions.unshift({ id: uid(), desc, amount, type, category, account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, via: 'bank', bankId: t.id, bankAcc: t.acc, bankRaw: raw.trim(), card: card || undefined });
       n++;
     }
     S.transactions.forEach(x => { if (x.via === 'bank' && (x.desc.includes('|') || x.desc === x.desc.toUpperCase() || /\b(ltda|s\.a\.?|tecnologia|agencia)\b/i.test(x.desc) || /^Tra-\d{5,}/i.test(x.desc))) x.desc = bankName(x.desc); if (x.via === 'bank' && x.category === 'Outros') x.category = bankCat({ desc: x.desc }); });
@@ -7592,12 +7592,18 @@ function bankDedupe() {
     const o = T[k], better = score(t) > score(o) || (score(t) === score(o) && t.id < o.id);
     drop.add(better ? k : i); if (better) keep.set(t.bankId, i);
   });
-  if (!drop.size) return 0;
+  if (!drop.size) return fixDupIds();
   S.finance.dedupBackup = { at: Date.now(), tx: [...drop].map(i => T[i]).slice(0, 400) }; // cópia do que saiu, por segurança
   S.transactions = T.filter((t, i) => !drop.has(i));
-  return drop.size;
+  return drop.size + fixDupIds();
 }
-setTimeout(() => { try { const n = bankDedupe(); if (n) { if (typeof bankReconcile === 'function') bankReconcile(); save(); render(); toast(`${n} lançamentos repetidos do banco foram removidos`); } } catch (e) {} }, 2500);
+/* dois lançamentos diferentes com o mesmo código: tocar em um abria o outro. O primeiro fica, os outros ganham código novo */
+function fixDupIds() {
+  let n = 0;
+  [S.transactions, S.workTasks].forEach(L => { const seen = new Set(); (L || []).forEach(x => { if (x && seen.has(x.id)) { x.id = uid(); n++; } if (x) seen.add(x.id); }); });
+  return n;
+}
+setTimeout(() => { try { const n = bankDedupe(); if (n) { if (typeof bankReconcile === 'function') bankReconcile(); save(); render(); } } catch (e) {} }, 2500);
 
 /* ============================ AGENDA COMPLETA ============================ */
 const AGENDA_CATEGORIES = ['Pessoal', 'Trabalho', 'Estudos', 'Saúde', 'Lazer', 'Outro'];
