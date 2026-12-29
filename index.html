@@ -1435,6 +1435,7 @@ body{font-size:14px}
 @media (min-width:900px){.agx-d{min-height:52px}.agx-d>span{width:36px;height:36px}}
 .dot.on.mix{background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.5),transparent 55%),var(--dg)}
 .mask-h{display:flex;align-items:center;gap:10px}.mask-h>div{flex:1;min-width:0;display:flex;flex-direction:column}.mask-h b{font-size:15px}.mask-h span{font-size:12px;color:var(--label2)}.mask-ball{width:30px;height:30px;border-radius:50%;flex:none;background:var(--fill)}.mask-h .linkish{color:var(--label2)}
+.mpick{display:flex;flex-direction:column;gap:8px}.mpick-g>span{display:block;font-size:11px;font-weight:600;color:var(--label2);margin:0 2px 4px}.mpick .chip{min-height:32px;padding:0 11px;font-size:13px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mc) 45%,transparent)}
 </style>
 </head>
 <body>
@@ -2627,7 +2628,9 @@ document.addEventListener('change', e => { const w = e.target.closest && e.targe
 const whenVals = (form) => { const e = form.elements; return { date: e.date.value, time: e.time.value, rep: e.rep.value, repUntil: e.rep.value ? e.repUntil.value : '' }; };
 
 /* ============================ Hoje, Ajustes e folhas de itens ============================ */
-const MOODS = ['🔥 Focado', '⚡ Pilhado', '😊 Bem', '😴 Cansado'];
+/* 12 estados em 4 grupos (energia × agradável), no modelo do Mood Meter (Yale Center for Emotional Intelligence) */
+const MOOD_GROUPS = [['Com energia e bem', ['🔥 Focado', '🤩 Animado', '💪 Motivado']], ['Com energia e mal', ['⚡ Pilhado', '😰 Ansioso', '😤 Irritado']], ['Sem energia e mal', ['😴 Cansado', '😔 Triste', '😩 Desanimado']], ['Sem energia e bem', ['😊 Bem', '😌 Calmo', '🙏 Grato']]];
+const MOODS = MOOD_GROUPS.flatMap(g => g[1]);
 const gearBtnBase = `<button type="button" class="nbtn glass" data-act="push" data-to="ajustes" aria-label="Ajustes">${ico('sliders')}</button>`;
 const eyeBtn = () => `<button type="button" class="nbtn glass" data-act="toggleMoney" aria-pressed="${moneyHidden()}" aria-label="${moneyHidden() ? 'Mostrar valores' : 'Ocultar valores'}">${ico(moneyHidden() ? 'eyeOff' : 'eye')}</button>`;
 A.toggleMoney = () => { S.settings.hideMoney = !S.settings.hideMoney; save(); render(); };
@@ -2685,7 +2688,7 @@ A.waterGoal = () => openForm({
   fields: [{ name: 'goal', label: 'Meta diária (ml)', type: 'number', step: '250', min: 500, max: 8000, required: true, value: S.health.waterGoalMl || 2500 }],
   onSubmit: v => { if (v.goal > 8000) return 'Use no máximo 8000 ml.'; S.health.waterGoalMl = Math.round(v.goal); }
 });
-const MOOD_COLOR = { '🔥 Focado': '#6366f1', '⚡ Pilhado': '#f59e0b', '😊 Bem': '#10b981', '😴 Cansado': '#94a3b8' };
+const MOOD_COLOR = { '🔥 Focado': '#6366f1', '🤩 Animado': '#facc15', '💪 Motivado': '#fb923c', '⚡ Pilhado': '#f59e0b', '😰 Ansioso': '#f43f5e', '😤 Irritado': '#dc2626', '😴 Cansado': '#94a3b8', '😔 Triste': '#3b82f6', '😩 Desanimado': '#64748b', '😊 Bem': '#10b981', '😌 Calmo': '#2dd4bf', '🙏 Grato': '#84cc16' };
 /* bolinhas do mês: uma por dia; colorida quando o treino foi feito (ou conforme o humor do dia) */
 function monthDots(kind, weekOnly) {
   const now = new Date(), y = now.getFullYear(), m = now.getMonth(), dim = new Date(y, m + 1, 0).getDate(), t = todayISO(), set = new Set(S.workoutDates);
@@ -3041,7 +3044,7 @@ function saudeBody() {
 
   const wellness = card(`
     <div class="card-h"><h3>Bem-estar</h3></div>
-    <div class="chips" role="group" aria-label="Humor">${MOODS.map(mm => `<button type="button" class="chip" data-act="mood" data-m="${esc(mm)}" aria-pressed="${W.mood === mm}">${esc(mm)}</button>`).join('')}</div>
+    ${moodPickerHTML('moodCheck')}
     <div class="list inset">
       <div class="frow"><span class="fl">Sono</span><span style="flex:1"></span><div class="stepper"><button type="button" data-act="sleep" data-d="-0.5" aria-label="Menos meia hora">−</button><output>${nfmt(W.sleepHours, 1)} h</output><button type="button" data-act="sleep" data-d="0.5" aria-label="Mais meia hora">+</button></div></div>
       <label class="frow"><span class="fl">Energia</span><input type="range" min="0" max="100" step="5" value="${W.energy}" data-live="energy" aria-label="Energia"><output id="enOut" style="width:46px;text-align:right;font-variant-numeric:tabular-nums">${W.energy}%</output></label>
@@ -4113,7 +4116,7 @@ A.moodNext = () => { if (ui.moodOff < 0) { ui.moodOff += 1; render(); } };
 A.moodDay = el => {
   const iso = el.dataset.iso;
   openSheet(`<div class="sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="Humor do dia"><div class="grab"></div><div class="sh-h"><span></span><h2>${longDate(new Date(iso + 'T12:00:00'))}</h2><button type="button" class="btn btn-primary btn-sm" data-act="closeSheet">Fechar</button></div>
-    <div class="chips" style="flex-wrap:wrap">${MOODS.map(m => `<button type="button" class="chip" data-act="moodSet" data-iso="${iso}" data-m="${esc(m)}" aria-pressed="${S.moodLog[iso] === m}">${esc(m)}</button>`).join('')}</div>
+    ${moodPickerHTML('moodSet', iso)}
     ${S.moodLog[iso] ? `<button type="button" class="btn btn-glass btn-block" data-act="moodSet" data-iso="${iso}" data-m="">Remover humor deste dia</button>` : ''}</div>`);
 };
 A.moodSet = el => { const iso = el.dataset.iso, m = el.dataset.m; if (m) { moodPush(iso, m, iso === todayISO() ? Date.now() : new Date(iso + 'T12:00').getTime()); } else { delete S.moodLog[iso]; delete S.moodDay[iso]; if (iso === todayISO()) S.wellness.mood = ''; } closeSheet(); commit(); };
@@ -4122,12 +4125,15 @@ const moodPeriod = (h = new Date().getHours()) => h < 12 ? 'manhã' : h < 18 ? '
 const moodsOn = iso => (S.moodDay && S.moodDay[iso] && S.moodDay[iso].length) ? S.moodDay[iso] : (S.moodLog[iso] ? [{ t: 0, m: S.moodLog[iso] }] : []);
 function moodPush(iso, m, t) { S.moodDay = S.moodDay || {}; const L = (S.moodDay[iso] = S.moodDay[iso] || []); L.push({ t, m, p: moodPeriod(new Date(t).getHours()) }); L.sort((a, b) => a.t - b.t); S.moodLog[iso] = L[L.length - 1].m; if (iso === todayISO()) S.wellness.mood = S.moodLog[iso]; }
 function moodBg(iso) { const c = moodsOn(iso).map(x => MOOD_COLOR[x.m]).filter(Boolean); if (!c.length) return ''; return c.length === 1 ? c[0] : `linear-gradient(160deg,${c.map((x, i) => `${x} ${Math.round(i / (c.length - 1) * 100)}%`).join(',')})`; }
+function moodPickerHTML(act, iso) {
+  return `<div class="mpick">${MOOD_GROUPS.map(([g, L]) => `<div class="mpick-g"><span>${g}</span><div class="chips">${L.map(m => `<button type="button" class="chip" data-act="${act}"${iso ? ` data-iso="${iso}"` : ''} data-m="${esc(m)}" style="--mc:${MOOD_COLOR[m]}">${esc(m)}</button>`).join('')}</div></div>`).join('')}</div>`;
+}
 function moodAskHTML() {
   const t = todayISO(), per = moodPeriod(), L = moodsOn(t);
   if (L.some(x => x.p === per) || (S.wellness.moodSkip === `${t}:${per}`)) return '';
   const bg = moodBg(t);
   return card(`<div class="mask-h"><span class="mask-ball"${bg ? ` style="background:${bg}"` : ''}></span><div><b>Como você está nesta ${per}?</b><span>${L.length ? `Hoje: ${L.map(x => esc(x.m.split(' ')[0])).join(' → ')}` : 'Cada resposta pinta a bolinha do dia'}</span></div><button type="button" class="linkish" data-act="moodSkip" aria-label="Agora não">${ico('x')}</button></div>
-    <div class="chips" role="group" aria-label="Como você está">${MOODS.map(m => `<button type="button" class="chip" data-act="moodCheck" data-m="${esc(m)}">${esc(m)}</button>`).join('')}</div>`);
+    ${moodPickerHTML('moodCheck')}`);
 }
 A.moodCheck = el => { moodPush(todayISO(), el.dataset.m, Date.now()); commit(); toast(`${el.dataset.m} registrado nesta ${moodPeriod()}`); };
 A.moodSkip = () => { S.wellness.moodSkip = `${todayISO()}:${moodPeriod()}`; commit(); };
@@ -4147,10 +4153,10 @@ SCREENS.bemestar = {
       days += `<button type="button" class="dot ${mo ? 'on' : ''}${mx ? ' mix' : ''} ${iso === t ? 'today' : ''} ${iso > t ? 'future' : ''}" ${mo ? `style="--dc:${MOOD_COLOR[mo]}${mx ? `;--dg:${moodBg(iso)}` : ''}"` : ''} data-act="moodDay" data-iso="${iso}" aria-label="Dia ${d}${mo ? ': ' + esc(mo) : ''}">${d}</button>`; }
     const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
     const mood = card(`<div class="card-h"><h3>Humor</h3>${top ? `<span class="pill on">mais comum: ${esc(top[0])}</span>` : ''}</div>
-      <div class="chips" role="group" aria-label="Como você está agora">${MOODS.map(mm => `<button type="button" class="chip" data-act="moodCheck" data-m="${esc(mm)}">${esc(mm)}</button>`).join('')}</div><p class="muted" style="margin:0">Agora: registre como está; cada resposta do dia se mistura na bolinha.</p>
+      ${moodPickerHTML('moodCheck')}<p class="muted" style="margin:0">Agora: registre como está; cada resposta do dia se mistura na bolinha.</p>
       <div class="cal-h"><button type="button" class="nbtn" data-act="moodPrev" aria-label="Mês anterior">${ico('back')}</button><strong>${MONTHS[m]} ${y}</strong><button type="button" class="nbtn" data-act="moodNext" aria-label="Próximo mês"${ui.moodOff >= 0 ? ' disabled style="opacity:.3"' : ''}>${ico('chev')}</button></div>
       <div class="dots7">${WD1.map(w => `<span class="w">${w}</span>`).join('')}${days}</div>
-      <div class="legend">${MOODS.map(x => `<span class="lg"><i style="background:${MOOD_COLOR[x]}"></i>${esc(x.split(' ').slice(1).join(' '))}${counts[x] ? ` · ${counts[x]}` : ''}</span>`).join('')}</div><p class="muted">Toque num dia para definir ou mudar o humor dele.</p>`);
+      <div class="legend">${MOODS.filter(x => counts[x]).map(x => `<span class="lg"><i style="background:${MOOD_COLOR[x]}"></i>${esc(x.split(' ').slice(1).join(' '))}${counts[x] ? ` · ${counts[x]}` : ''}</span>`).join('')}</div><p class="muted">Toque num dia para definir ou mudar o humor dele.</p>`);
     const nights = Array.from({ length: 14 }, (_, i) => isoAdd(t, i - 13)).map(iso => ({ label: String(Number(iso.slice(8))), v: S.sleepLog[iso] || 0, today: iso === t }));
     const logged = nights.filter(n => n.v), avg = logged.length ? logged.reduce((a, n) => a + n.v, 0) / logged.length : 0;
     const sleep = card(`<div class="card-h"><h3>Sono</h3><span class="pill">${logged.length ? `média ${nfmt(avg, 1)} h` : 'sem registros'}</span></div>
@@ -4297,7 +4303,7 @@ const isoBack = (n, from = todayISO()) => addDaysISO(-n, from);
 const daysRange = (endISO, n) => Array.from({ length: n }, (_, i) => isoBack(n - 1 - i, endISO));
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 const cl01 = v => Math.max(0, Math.min(1, v));
-const MOOD_PTS = { '🔥 Focado': 1, '😊 Bem': .85, '⚡ Pilhado': .6, '😴 Cansado': .35 };
+const MOOD_PTS = { '🔥 Focado': 1, '🤩 Animado': 1, '💪 Motivado': 1, '😊 Bem': .85, '😌 Calmo': .85, '🙏 Grato': .9, '⚡ Pilhado': .6, '😰 Ansioso': .4, '😤 Irritado': .35, '😴 Cansado': .35, '😔 Triste': .25, '😩 Desanimado': .25 };
 
 /* ---------- números de um período (7 dias terminando em endISO) ---------- */
 function periodStats(endISO) {
