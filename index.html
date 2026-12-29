@@ -3340,7 +3340,7 @@ function finBody() {
   const rows = row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('target')}</span>`, title: 'Plano Dez → Jan', sub: `Dezembro fecha em ${brlSigned(res.endingDec)}`, trail: `<span class="num ${res.janEnding < 0 ? 'neg' : 'pos'}">${brlSigned(res.janEnding)}</span>`, act: 'push', data: { to: 'plano' }, chev: true })
     + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('bank')}</span>`, title: 'Empréstimos e parcelas', sub: `Saldo devedor ${brl(clt.totalBalance)}`, trail: `<span class="num">${brl(clt.simulatedTotal)}/mês</span>`, act: 'push', data: { to: 'emprestimos' }, chev: true })
     + row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('cart')}</span>`, title: 'Casa e marmitas', sub: `Mercado ${brl(mk)} de ${brl(mkCap)}`, act: 'push', data: { to: 'casa' }, chev: true });
-  return `${monthNavHTML()}${typeof accChipsHTML === 'function' ? accChipsHTML() : ''}<div class="cards">${hero}</div>${typeof billsCardHTML === 'function' ? billsCardHTML() : ''}${typeof compHTML === 'function' ? compHTML() : ''}${typeof dailyChartHTML === 'function' ? dailyChartHTML(finMonth()) : ''}${typeof monthsChartHTML === 'function' ? monthsChartHTML() : ''}${tetos}${typeof bankCardHTML === 'function' ? bankCardHTML() : ''}<div class="cards">${quick}</div>${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em Lançar para começar.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}${grp('Planejamento', rows)}`;
+  return `${monthNavHTML()}${typeof accChipsHTML === 'function' ? accChipsHTML() : ''}<div class="cards">${hero}</div>${typeof caixaCardHTML === 'function' ? caixaCardHTML() : ''}${typeof billsCardHTML === 'function' ? billsCardHTML() : ''}${typeof compHTML === 'function' ? compHTML() : ''}${typeof dailyChartHTML === 'function' ? dailyChartHTML(finMonth()) : ''}${typeof monthsChartHTML === 'function' ? monthsChartHTML() : ''}${tetos}${typeof bankCardHTML === 'function' ? bankCardHTML() : ''}<div class="cards">${quick}</div>${grp('Últimos lançamentos', recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em Lançar para começar.'), '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}${grp('Planejamento', rows)}`;
 }
 function tetoRow(c) {
   const sp = spentIn(S, c.name, finMonth()), cap = envelopeCap(S, c.name), over = cap > 0 && sp > cap, pct = cap ? (sp / cap) * 100 : 0;
@@ -7452,7 +7452,7 @@ async function bankSync(quiet) {
     }
     S.transactions.forEach(x => { if (x.via === 'bank' && (x.desc.includes('|') || x.desc === x.desc.toUpperCase() || /\b(ltda|s\.a\.?|tecnologia|agencia)\b/i.test(x.desc) || /^Tra-\d{5,}/i.test(x.desc))) x.desc = bankName(x.desc); if (x.via === 'bank' && x.category === 'Outros') x.category = bankCat({ desc: x.desc }); });
     const cut = addDaysISO(-120, todayISO()); for (const k in b.seen) if (b.seen[k] < cut) delete b.seen[k];
-    b.accounts = j.accounts; b.last = Date.now(); b.err = ''; b.hist = true; bankBackfillAcc(); bankPairTransfers();
+    b.accounts = j.accounts; b.last = Date.now(); b.err = ''; b.hist = true; bankBackfillAcc(); bankPairTransfers(); if (typeof caixaLink === 'function') caixaLink();
     if (typeof linkAll === 'function') linkAll();
     bankReconcile(); save(); render();
     if (n || !quiet) toast(n ? `${n} ${n === 1 ? 'gasto do banco lançado' : 'gastos do banco lançados'} em Finanças` : 'Banco em dia, nada novo');
@@ -7603,6 +7603,42 @@ function fixDupIds() {
   [S.transactions, S.workTasks].forEach(L => { const seen = new Set(); (L || []).forEach(x => { if (x && seen.has(x.id)) { x.id = uid(); n++; } if (x) seen.add(x.id); }); });
   return n;
 }
+/* Caixa (conta salário, fora do app): "Pix de você mesmo" sem par veio de lá = salário/bonificação do trabalho.
+   Quando o dinheiro sai da Caixa sem saldo previsto, a renda do trabalho pendente mais antiga é dada como recebida.
+   O que sobrar sem renda prevista fica em S.finance.caixaSem para o Sergio lançar como bonificação. */
+const JOB_CAT = /sal[aá]rio|13|benef|plr|f[eé]rias|bonifica|b[oô]nus|diss[ií]dio/i;
+function caixaLink() {
+  const f = S.finance; if (!f.caixaFrom) f.caixaFrom = '2026-12-01';
+  const job = t => t.type === 'income' && t.via !== 'bank' && JOB_CAT.test(t.category || '');
+  const self = t => t.via === 'bank' && t.category === 'Transferências' && !t.pairId && /voc[eê] mesmo/i.test(t.desc || '');
+  const L = S.transactions.filter(t => (t.dateISO || '') >= f.caixaFrom && (job(t) || self(t)))
+    .sort((a, b) => (a.dateISO || '').localeCompare(b.dateISO || '') || (job(b) - job(a)));
+  let bal = 0, sem = 0, semAt = '', n = 0;
+  for (const t of L) {
+    const v = Number(t.amount) || 0;
+    if (job(t)) { if (t.paid) bal += v; continue; }
+    if (t.type === 'expense') { bal += v; continue; }                    // voltou para a Caixa
+    while (v - bal > 0.009) {
+      const lim = addDaysISO(3, t.dateISO);
+      const p = L.find(x => job(x) && !x.paid && (x.dateISO || '') <= lim); if (!p) break;
+      p.paid = true; p.caixaTx = t.id; bal += Number(p.amount) || 0; n++;
+    }
+    bal -= v; if (bal < -0.009) { if (!semAt) semAt = t.dateISO; sem -= bal; bal = 0; }
+  }
+  f.caixaSem = r2(sem); f.caixaSemAt = semAt; f.caixaBal = r2(bal);
+  return n;
+}
+function caixaCardHTML() {
+  const f = S.finance, v = Number(f.caixaSem) || 0; if (v < 1) return '';
+  return grp('Dinheiro da Caixa', row({ lead: `<span class="row-ic" style="background:var(--green)">${ico('bank')}</span>`, title: `${brl(v)} vieram da Caixa sem renda prevista`, sub: 'Pix de você mesmo desde ' + shortDate(f.caixaFrom) + '. Se foi salário ou bonificação do trabalho, lance como renda.' }), '', `<button type="button" class="more" data-act="caixaBonus">Lançar ${brl(v)} como bonificação</button>`);
+}
+A.caixaBonus = () => {
+  const f = S.finance, v = Number(f.caixaSem) || 0; if (v < 1) return; const d = f.caixaSemAt || todayISO();
+  const t = { id: uid(), desc: 'Bonificação do trabalho (Caixa)', amount: v, type: 'income', category: 'Salário / Renda', account: 'checking', dateISO: d, date: shortDate(d), paid: true, recurring: false, fromCaixa: true };
+  S.transactions.unshift(t); caixaLink(); if (typeof bankReconcile === 'function') bankReconcile(); commit();
+  toast(`${brl(v)} lançados como renda do trabalho`, () => { S.transactions = S.transactions.filter(x => x !== t); caixaLink(); if (typeof bankReconcile === 'function') bankReconcile(); commit(); });
+};
+setTimeout(() => { try { const n = caixaLink(); if (typeof bankReconcile === 'function') bankReconcile(); save(); if (n) render(); } catch (e) {} }, 2700);
 setTimeout(() => { try { const n = bankDedupe(); if (n) { if (typeof bankReconcile === 'function') bankReconcile(); save(); render(); } } catch (e) {} }, 2500);
 
 /* ============================ AGENDA COMPLETA ============================ */
