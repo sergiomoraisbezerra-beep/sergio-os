@@ -7491,7 +7491,7 @@ async function bankSync(quiet) {
       if (t.accType !== 'CREDIT' && t.date < monthStart && !b.hist) continue;          // conta: só do mês atual em diante
       b.seen[t.id] = t.date;
       const amount = Math.round(Math.abs(t.amount) * 100) / 100, d = t.date; if (!(amount > 0)) continue;
-      const card = t.accType === 'CREDIT', out = t.type === 'DEBIT', raw = `${t.desc || ''} ${t.merchant || ''}`;
+      const card = t.accType === 'CREDIT', raw = `${t.desc || ''} ${t.merchant || ''}`, out = t.type === 'DEBIT' && !(!card && /^\s*pix\s+recebido\b/i.test(raw)); // o PicPay às vezes manda Pix recebido como débito
       if (card && !out) continue;                                                   // pagamento/estorno dentro do cartão: a fatura já entra pela conta
       const self = isMe(raw), fatura = !card && out && /fatura|pgto\s*cart|pagamento\s*(de\s*)?cart|cart[aã]o\s*de\s*cr[eé]dito/i.test(raw);
       const type = out ? 'expense' : 'income';
