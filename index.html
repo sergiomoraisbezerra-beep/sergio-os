@@ -1419,6 +1419,17 @@ body{font-size:14px}
 .wt-d{position:relative;overflow:hidden;aspect-ratio:1;max-width:42px;width:100%;margin:0 auto;border-radius:50%;background:var(--fill);color:var(--label);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.wt-d i{position:absolute;left:0;right:0;bottom:0;height:var(--p);background:linear-gradient(180deg,rgba(56,189,248,.75),rgba(14,116,224,.9));transition:height .4s}.wt-d b{position:relative;font-size:12.5px}.wt-d small{position:relative;font-size:8.5px;font-weight:700;margin-top:1px;opacity:.9}.wt-d.full{box-shadow:0 0 0 2px var(--sky-f) inset}.wt-d.today{outline:2px solid var(--sky-f);outline-offset:2px}.wt-d:disabled{opacity:.35}
 .wt-d.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--label)}.wt-det{border-top:1px solid var(--sep);padding-top:10px;display:flex;flex-direction:column;gap:8px}.wt-det-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.wt-det-h span{font-size:13px;color:var(--label2)}.wt-det-l{display:flex;flex-wrap:wrap;gap:6px}.wt-det-l>span{font-size:12px;background:var(--fill);border-radius:10px;padding:4px 8px;color:var(--label2)}.wt-det-l b{color:var(--label);font-weight:600}.wt-det-f{display:flex;justify-content:space-between;align-items:center;font-size:12.5px}.wt-det-f .more{color:var(--accent);font-weight:600;font-size:13px}
 .ag-month-det{margin-top:12px}
+.agx-h{display:flex;align-items:center;justify-content:space-between;gap:8px}.agx-t{display:flex;align-items:baseline;gap:6px}.agx-t b{font-size:22px;font-weight:800;letter-spacing:-.02em}.agx-t span{color:var(--label2);font-size:15px}.agx-c{display:flex;align-items:center;gap:4px}
+.agx-ib{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--label)}.agx-ib[aria-pressed="true"]{background:var(--fill);color:var(--accent)}.agx-ib .ic{width:19px;height:19px}.agx-today{height:30px;padding:0 12px;border-radius:15px;background:var(--fill);color:var(--accent);font-weight:700;font-size:13px}
+.agx-cal{border-radius:22px;background:var(--glass);padding:8px 8px 2px;box-shadow:inset 0 1px 0 var(--edge-top);touch-action:pan-x}.agx-wd,.agx-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.agx-wd span{font-size:11px;font-weight:600;color:var(--label2);padding:2px 0 4px}
+.agx-d{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 0;min-height:44px}.agx-d>span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600}.agx-d.out>span{color:var(--label3,var(--label2));opacity:.45}.agx-d.today>span{color:var(--accent)}.agx-d.sel>span{background:var(--label);color:var(--bg)}.agx-d.today.sel>span{background:var(--accent);color:#fff}
+.agx-d>i{display:flex;gap:3px;height:5px}.agx-d em{width:5px;height:5px;border-radius:50%;display:block}
+.agx-fold{display:flex;justify-content:center;width:100%;padding:6px 0 4px}.agx-fold i{width:34px;height:4px;border-radius:2px;background:var(--label2);opacity:.45}
+.agx-day{border-radius:22px;background:var(--glass);padding:12px 12px 6px;box-shadow:inset 0 1px 0 var(--edge-top);display:flex;flex-direction:column;gap:6px}.agx-day-h{display:flex;justify-content:space-between;align-items:center;padding:0 4px}.agx-day-h b{font-size:16px;text-transform:capitalize}.agx-day-h b::first-letter{text-transform:uppercase}
+.agx-alls{display:flex;flex-wrap:wrap;gap:6px}.agx-all{font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:9px;background:color-mix(in srgb,var(--c) 22%,transparent);border-left:3px solid var(--c);color:var(--label)}.agx-all.done{opacity:.55;text-decoration:line-through}
+.agx-sum{font-size:12px;color:var(--label2);padding:0 4px}.agx-tl{position:relative;margin:4px 0 6px}.agx-hr{position:absolute;left:0;right:0;height:46px;display:block;text-align:left;border-top:1px solid var(--sep)}.agx-hr span{position:absolute;left:2px;top:-7px;font-size:10.5px;color:var(--label2);background:transparent;padding-right:4px}.agx-hr:active{background:var(--fill)}
+.agx-blk{position:absolute;border-radius:9px;padding:3px 7px;background:color-mix(in srgb,var(--c) 26%,var(--bg) 20%);border-left:3px solid var(--c);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;z-index:2}.agx-blk b{font-size:12.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agx-blk small{font-size:11px;color:var(--label2)}.agx-blk.done{opacity:.55}
+.agx-now{position:absolute;left:46px;right:0;height:2px;background:var(--red,#ef4444);z-index:3}.agx-now::before{content:'';position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:inherit}
 </style>
 </head>
 <body>
@@ -7854,7 +7865,7 @@ function agendaEventCard(e, compact = false) {
 function agendaTaskCard(it) {
   const kindLabel = ({habit:'Hábito',work:'Trabalho',study:'Estudos'})[it.kind] || 'Tarefa';
   const time = it.time ? `${it.time} · ` : '';
-  const detail = [it.tag, kindLabel, it.done ? 'Concluído' : ''].filter(Boolean).join(' · ');
+  const detail = [...new Set([it.tag, kindLabel, it.done ? 'Concluído' : ''].filter(Boolean))].join(' · ');
   return `<div class="ag-task ${it.done ? 'done' : ''}" data-searchable="${esc([it.title,it.tag,kindLabel].join(' ').toLocaleLowerCase('pt-BR'))}"><span class="ag-task-mark">${it.done ? '✓' : '›'}</span><span><b>${esc(it.title)}</b><small>${esc(time + detail)}</small></span></div>`;
 }
 function agendaItemSet(date, q = '') {
@@ -7941,13 +7952,14 @@ function agendaOpenForm(eventId, date = agendaDate()) {
   <label class="ag-field"><span>Título</span><input name="title" maxlength="120" required placeholder="Ex.: consulta, reunião…" value="${esc(val('title'))}"></label>
   <div class="ag-form-grid"><label class="ag-field"><span>Começa</span><input name="startDate" type="date" required value="${esc(val('startDate',date))}"></label><label class="ag-field"><span>Termina</span><input name="endDate" type="date" required value="${esc(formEndDate)}"></label></div>
   <label class="ag-all-day"><input type="checkbox" name="allDay"${val('allDay',false) ? ' checked' : ''}><span>Dia inteiro</span></label>
-  <div class="ag-form-grid ag-times"><label class="ag-field"><span>Horário inicial</span><input name="startTime" type="time" value="${esc(val('startTime','09:00'))}"></label><label class="ag-field"><span>Horário final</span><input name="endTime" type="time" value="${esc(val('endTime','10:00'))}"></label></div>
+  <div class="ag-form-grid ag-times"><label class="ag-field"><span>Horário inicial</span><input name="startTime" type="time" value="${esc(val('startTime',ui.agNewStart||'09:00'))}"></label><label class="ag-field"><span>Horário final</span><input name="endTime" type="time" value="${esc(val('endTime',ui.agNewEnd||'10:00'))}"></label></div>
   <label class="ag-field"><span>Local</span><input name="location" maxlength="160" placeholder="Opcional" value="${esc(val('location'))}"></label>
   ${isGoogle ? '' : `<label class="ag-field"><span>Categoria</span><select name="category">${AGENDA_CATEGORIES.map(c=>`<option${val('category','Pessoal')===c?' selected':''}>${c}</option>`).join('')}</select></label>
   <fieldset class="ag-color"><legend>Cor do evento</legend><div>${AGENDA_COLORS.map(c=>`<label aria-label="${c}"><input type="radio" name="color" value="${c}"${val('color',AGENDA_COLORS[0])===c?' checked':''}><i style="--event-color:${c}"></i></label>`).join('')}</div></fieldset>`}
   <label class="ag-field"><span>Descrição</span><textarea name="description" rows="3" maxlength="2000" placeholder="Detalhes opcionais">${esc(val('description'))}</textarea></label>
   ${googleNote}
   <button type="submit" class="btn btn-primary btn-block">${e ? 'Salvar alterações' : 'Criar evento'}</button>${e && !isGoogle ? `<button type="button" class="btn btn-glass btn-block danger" data-act="agendaDelete" data-id="${esc(e.id)}">Excluir evento</button>` : ''}</form></div>`;
+  ui.agNewStart = ui.agNewEnd = null;
   openSheet(html);
 }
 function agendaMonthGrid(date, q) {
@@ -7959,7 +7971,7 @@ function agendaMonthGrid(date, q) {
   }).join('');
   return `<div class="ag-month"><div class="ag-weekdays">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<span>${x}</span>`).join('')}</div><div class="ag-month-grid">${cells}</div></div>`;
 }
-function agendaRender() {
+function agendaRenderOld() {
   const date=agendaDate(), mode=ui.agendaMode||'month', q=(ui.agendaSearch||'').trim().toLocaleLowerCase('pt-BR'), d=parseISO(date);
   const googleRange = agendaGoogleRange(date, mode);
   if (agendaGoogleReader.connected && agendaGoogleReader.authorized && agendaGoogleReader.rangeKey !== `${googleRange.start}/${googleRange.end}` && agendaGooglePendingKey !== `${googleRange.start}/${googleRange.end}`) agendaGoogleLoadRange(googleRange);
@@ -7976,6 +7988,74 @@ function agendaRender() {
   }
   return {title:'Agenda',navTitle:'Agenda',sub:'Seus eventos e atividades em um só lugar.',right:`<button type="button" class="nbtn accent" data-act="agendaNew" aria-label="Novo evento">${ico('plus')}</button>`,body:`<section class="ag-toolbar"><div class="ag-nav-controls"><button type="button" class="ag-icon-btn" data-act="agendaPrev" aria-label="Período anterior">${ico('back')}</button><button type="button" class="btn btn-glass ag-today" data-act="agendaToday">Hoje</button><button type="button" class="ag-icon-btn" data-act="agendaNext" aria-label="Próximo período">${ico('chev')}</button><h2>${esc(title)}</h2></div><div class="ag-modes" role="group" aria-label="Visualização">${[['month','Mês'],['week','Semana'],['day','Dia'],['list','Lista']].map(([v,l])=>`<button type="button" data-act="agendaMode" data-mode="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')}</div><form class="ag-search" data-form="agendaSearch"><input type="search" name="q" value="${esc(ui.agendaSearch||'')}" placeholder="Buscar evento, local ou tarefa" aria-label="Buscar na agenda"><button type="submit" class="ag-icon-btn" aria-label="Buscar">${ico('search')}</button>${q?`<button type="button" class="ag-icon-btn" data-act="agendaClearSearch" aria-label="Limpar busca">${ico('x')}</button>`:''}</form></section>${content}<div class="ag-legend"><span><i class="ag-dot"></i>Evento editável</span><span>Google · edição sincronizada</span><span>Atividades existentes aparecem sem cópia; conclua-as na seção de origem. Conexão de eventos pessoais: Ajustes → Google Agenda.</span></div>`};
 }
+/* Agenda compacta: mês com bolinhas, lista do dia logo abaixo; puxar o calendário vira semana; Lista num botão */
+const AGX_KIND = { work: 'var(--indigo-f)', habit: 'var(--emerald-f)', study: 'var(--amber-f)' };
+function agxCalendar(date, q, week) {
+  const sel = date, t = todayISO(), d0 = parseISO(date), month = d0.getMonth();
+  const first = new Date(d0); if (week) first.setDate(d0.getDate() - (d0.getDay() + 6) % 7); else { first.setDate(1); first.setDate(1 - (first.getDay() + 6) % 7); }
+  const n = week ? 7 : (() => { const last = new Date(d0.getFullYear(), month + 1, 0), lead = (new Date(d0.getFullYear(), month, 1).getDay() + 6) % 7; return Math.ceil((lead + last.getDate()) / 7) * 7; })();
+  let cells = '';
+  for (let i = 0; i < n; i++) {
+    const d = new Date(first); d.setDate(first.getDate() + i); const iso = isoOf(d), out = !week && d.getMonth() !== month;
+    const { events, tasks } = agendaItemSet(iso, q);
+    const dots = [...events.map(e => e.color), ...tasks.map(x => AGX_KIND[x.kind] || 'var(--label2)')].slice(0, 3);
+    cells += `<button type="button" class="agx-d${out ? ' out' : ''}${iso === sel ? ' sel' : ''}${iso === t ? ' today' : ''}" data-act="agendaPickDate" data-date="${iso}" aria-label="${agendaDateLabel(iso)}${events.length + tasks.length ? `, ${events.length + tasks.length} itens` : ''}"><span>${d.getDate()}</span><i>${dots.map(c => `<em style="background:${esc(c)}"></em>`).join('')}</i></button>`;
+  }
+  return `<div class="agx-cal" data-agx-swipe><div class="agx-wd"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div><div class="agx-grid">${cells}</div><button type="button" class="agx-fold" data-act="agxFold" aria-label="${week ? 'Mostrar o mês' : 'Mostrar só a semana'}"><i></i></button></div>`;
+}
+function agendaRender() {
+  const date = agendaDate(), q = (ui.agendaSearch || '').trim().toLocaleLowerCase('pt-BR'), d = parseISO(date);
+  const mode = ['month', 'week', 'list'].includes(ui.agendaMode) ? ui.agendaMode : 'month';
+  const googleRange = agendaGoogleRange(date, mode === 'list' ? 'month' : mode);
+  if (agendaGoogleReader.connected && agendaGoogleReader.authorized && agendaGoogleReader.rangeKey !== `${googleRange.start}/${googleRange.end}` && agendaGooglePendingKey !== `${googleRange.start}/${googleRange.end}`) agendaGoogleLoadRange(googleRange);
+  const mName = MONTHS[d.getMonth()][0].toUpperCase() + MONTHS[d.getMonth()].slice(1);
+  const head = `<div class="agx-h"><div class="agx-t"><b>${mName}</b><span>${d.getFullYear()}</span></div><div class="agx-c">
+    <button type="button" class="agx-ib" data-act="agxSearch" aria-label="Buscar" aria-pressed="${!!(ui.agxSearch || q)}">${ico('search')}</button>
+    <button type="button" class="agx-ib" data-act="agendaMode" data-mode="${mode === 'list' ? 'month' : 'list'}" aria-label="${mode === 'list' ? 'Ver calendário' : 'Ver lista do mês'}" aria-pressed="${mode === 'list'}">${ico(mode === 'list' ? 'calendar' : 'list')}</button>
+    <button type="button" class="agx-today" data-act="agendaToday">Hoje</button>
+    <button type="button" class="agx-ib" data-act="agendaPrev" aria-label="Anterior">${ico('back')}</button><button type="button" class="agx-ib" data-act="agendaNext" aria-label="Próximo">${ico('chev')}</button></div></div>`;
+  const search = (ui.agxSearch || q) ? `<form class="ag-search" data-form="agendaSearch"><input type="search" name="q" value="${esc(ui.agendaSearch || '')}" placeholder="Buscar evento, local ou tarefa" aria-label="Buscar na agenda"><button type="submit" class="ag-icon-btn" aria-label="Buscar">${ico('search')}</button>${q ? `<button type="button" class="ag-icon-btn" data-act="agendaClearSearch" aria-label="Limpar busca">${ico('x')}</button>` : ''}</form>` : '';
+  let content = '';
+  if (mode === 'list') {
+    const start = `${date.slice(0, 7)}-01`, days = []; let cursor = start; for (let i = 0; i < 31 && cursor.slice(0, 7) === start.slice(0, 7); i++) { days.push(cursor); cursor = addDaysISO(1, cursor); }
+    const grouped = days.map(x => ({ date: x, ...agendaItemSet(x, q) })).filter(x => x.events.length || x.tasks.length);
+    content = grouped.length ? `<div class="ag-list">${grouped.map(x => `<section class="ag-day-block"><button type="button" class="ag-day-head" data-act="agendaPickDate" data-date="${x.date}" data-mode="month"><b>${agendaDateLabel(x.date)}</b>${x.date === todayISO() ? '<i>Hoje</i>' : ''}</button><div class="ag-items">${x.events.map(e => agendaEventCard(e)).join('')}${x.tasks.map(agendaTaskCard).join('')}</div></section>`).join('')}</div>` : `<div class="ag-empty">Nada neste mês.</div>`;
+  } else {
+    const lbl = date === todayISO() ? 'Hoje' : date === addDaysISO(1, todayISO()) ? 'Amanhã' : '';
+    const wd = d.toLocaleDateString('pt-BR', { weekday: 'long' }).replace('-feira', '');
+    content = agxCalendar(date, q, mode === 'week') + `<section class="agx-day"><div class="agx-day-h"><b>${lbl ? `${lbl} · ` : ''}${wd}, ${d.getDate()}</b><button type="button" class="linkish" data-act="agendaNew">+ Evento</button></div>${agxTimeline(date, q)}</section>`;
+  }
+  return { title: 'Agenda', navTitle: 'Agenda', sub: '', right: `<button type="button" class="nbtn accent" data-act="agendaNew" aria-label="Novo evento">${ico('plus')}</button>`, body: `${head}${search}${content}` };
+}
+/* linha do tempo do dia: blocos do tamanho da duração; toque num horário vazio para agendar */
+function agxTimeline(date, q) {
+  const { events, tasks } = agendaItemSet(date, q), toM = x => { const [h, m] = String(x || '0:0').split(':').map(Number); return h * 60 + (m || 0); };
+  const allDay = [], items = [];
+  events.forEach(e => {
+    if (e.allDay) { allDay.push(`<button type="button" class="agx-all" style="--c:${esc(e.color)}" data-act="agendaEdit" data-id="${esc(e.id)}">${esc(e.title)}</button>`); return; }
+    const a = e.startDate < date ? 0 : toM(e.startTime), b = e.endDate > date ? 1440 : Math.max(a + 15, toM(e.endTime || e.startTime) || a + 60);
+    items.push({ a, b, title: e.title, sub: e.endDate > date || e.startDate < date ? agendaEventTime(e) : `${e.startTime}–${e.endTime}`, c: e.color, attr: `data-act="agendaEdit" data-id="${esc(e.id)}"` });
+  });
+  tasks.forEach(x => { if (!x.time) { allDay.push(`<span class="agx-all task${x.done ? ' done' : ''}" style="--c:${AGX_KIND[x.kind] || 'var(--label2)'}">${x.done ? '✓ ' : ''}${esc(x.title)}</span>`); return; } const a = toM(x.time); items.push({ a, b: a + 30, title: (x.done ? '✓ ' : '') + x.title, sub: `${x.time} · ${({ habit: 'Hábito', work: 'Trabalho', study: 'Estudos' })[x.kind] || 'Tarefa'}`, c: AGX_KIND[x.kind] || 'var(--label2)', attr: '', done: x.done }); });
+  items.sort((p, q2) => p.a - q2.a || q2.b - p.b);
+  const cols = []; items.forEach(it => { let k = cols.findIndex(end => end <= it.a); if (k < 0) { k = cols.length; cols.push(0); } cols[k] = it.b; it.k = k; });
+  items.forEach(it => { it.n = Math.max(1, ...items.filter(o => o.a < it.b && o.b > it.a).map(o => o.k + 1)); });
+  const h0 = Math.min(7, ...items.map(i => Math.floor(i.a / 60))), h1 = Math.max(23, ...items.map(i => Math.ceil(i.b / 60))), H = 46;
+  const busy = items.reduce((s2, i) => s2 + (i.b - i.a), 0), now = new Date(), nowM = now.getHours() * 60 + now.getMinutes();
+  let rows = '';
+  for (let h = h0; h < h1; h++) rows += `<button type="button" class="agx-hr" data-act="agxNewAt" data-h="${h}" style="top:${(h - h0) * H}px" aria-label="Agendar às ${pad(h)}:00"><span>${pad(h)}:00</span></button>`;
+  const blocks = items.map(it => `<div class="agx-blk${it.done ? ' done' : ''}" ${it.attr} role="${it.attr ? 'button' : 'note'}" tabindex="${it.attr ? 0 : -1}" style="--c:${esc(it.c)};top:${(it.a / 60 - h0) * H}px;height:${Math.max(20, (it.b - it.a) / 60 * H - 2)}px;left:calc(52px + (100% - 56px) * ${it.k / it.n});width:calc((100% - 56px) / ${it.n} - 3px)"><b>${esc(it.title)}</b>${(it.b - it.a) >= 40 ? `<small>${esc(it.sub)}</small>` : ''}</div>`).join('');
+  const nowLine = date === todayISO() && nowM >= h0 * 60 && nowM <= h1 * 60 ? `<div class="agx-now" style="top:${(nowM / 60 - h0) * H}px"></div>` : '';
+  return `${allDay.length ? `<div class="agx-alls">${allDay.join('')}</div>` : ''}<div class="agx-sum">${items.length ? `${nfmt(busy / 60, 1)} h ocupadas · ${nfmt(Math.max(0, (h1 - h0) * 60 - busy) / 60, 1)} h livres` : 'Dia livre'} · toque num horário para agendar</div><div class="agx-tl" style="height:${(h1 - h0) * H}px">${rows}${blocks}${nowLine}</div>`;
+}
+A.agxNewAt = el => { const h = Number(el.dataset.h); ui.agNewStart = `${pad(h)}:00`; ui.agNewEnd = `${pad(Math.min(23, h + 1))}:${h >= 23 ? '59' : '00'}`; agendaOpenForm(null, agendaDate()); };
+A.agxSearch = () => { ui.agxSearch = !ui.agxSearch; render(); if (ui.agxSearch) setTimeout(() => { const i = $('.ag-search input'); i && i.focus(); }, 50); };
+A.agxFold = () => { ui.agendaMode = (ui.agendaMode === 'week') ? 'month' : 'week'; render(); };
+document.addEventListener('pointerdown', e => {
+  const cal = e.target.closest && e.target.closest('[data-agx-swipe]'); if (!cal) return;
+  const y0 = e.clientY, up = ev => { document.removeEventListener('pointerup', up); const dy = ev.clientY - y0; if (Math.abs(dy) < 40) return; const m = ui.agendaMode === 'week' ? 'week' : 'month'; if (dy < 0 && m === 'month') { ui.agendaMode = 'week'; render(); } else if (dy > 0 && m === 'week') { ui.agendaMode = 'month'; render(); } };
+  document.addEventListener('pointerup', up);
+});
 SCREENS.agenda={label:'Agenda',render:agendaRender};
 let voiceAgendaRecognition = null, voiceAgendaTimer = null, voiceAgendaBusy = false, voiceAgendaSaved = false;
 let voiceAgendaPreviewTranscript = null, voiceAgendaAutoFields = {}, voiceSession = null, voiceAgendaResumeField = null;
@@ -8197,8 +8277,8 @@ A.voiceAgendaCancel=()=>voiceAgendaCancel();
 A.agendaNew=el=>agendaOpenForm(null,el && el.dataset.today ? todayISO() : agendaDate());
 A.agendaEdit=el=>agendaOpenForm(el.dataset.id);
 A.agendaMode=el=>{ui.agendaMode=el.dataset.mode;render();};
-A.agendaPickDate=el=>{agendaSetDate(el.dataset.date);if((ui.agendaMode||'month')!=='month')ui.agendaMode='day';render(ui.agendaMode==='month'?{}:{top:true});};
-A.agendaToday=()=>{agendaSetDate(todayISO());ui.agendaMode='day';render({top:true});};
+A.agendaPickDate=el=>{agendaSetDate(el.dataset.date);if(el.dataset.mode)ui.agendaMode=el.dataset.mode;else if(!['month','week'].includes(ui.agendaMode||'month'))ui.agendaMode='month';render();};
+A.agendaToday=()=>{agendaSetDate(todayISO());if(!['month','week','list'].includes(ui.agendaMode))ui.agendaMode='month';render({top:true});};
 A.agendaPrev=()=>{const d=parseISO(agendaDate()),m=ui.agendaMode||'month';if(m==='month'||m==='list'){d.setDate(15);d.setMonth(d.getMonth()-1);}else d.setDate(d.getDate()+(m==='day'?-1:-7));agendaSetDate(isoOf(d));render({top:true});};
 A.agendaNext=()=>{const d=parseISO(agendaDate()),m=ui.agendaMode||'month';if(m==='month'||m==='list'){d.setDate(15);d.setMonth(d.getMonth()+1);}else d.setDate(d.getDate()+(m==='day'?1:7));agendaSetDate(isoOf(d));render({top:true});};
 A.agendaClearSearch=()=>{ui.agendaSearch='';render();};
