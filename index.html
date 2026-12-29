@@ -1436,6 +1436,12 @@ body{font-size:14px}
 .dot.on.mix{background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.5),transparent 55%),var(--dg)}
 .mask-h{display:flex;align-items:center;gap:10px}.mask-h>div{flex:1;min-width:0;display:flex;flex-direction:column}.mask-h b{font-size:15px}.mask-h span{font-size:12px;color:var(--label2)}.mask-ball{width:30px;height:30px;border-radius:50%;flex:none;background:var(--fill)}.mask-h .linkish{color:var(--label2)}
 .mpick{display:flex;flex-direction:column;gap:8px}.mpick-g>span{display:block;font-size:11px;font-weight:600;color:var(--label2);margin:0 2px 4px}.mpick .chip{min-height:32px;padding:0 11px;font-size:13px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mc) 45%,transparent)}
+.mwheel-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}.mwheel{position:relative;width:min(250px,72vw);aspect-ratio:1;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.mw-ring{position:absolute;inset:0;border-radius:50%;background:var(--g);-webkit-mask:radial-gradient(circle,transparent 27%,#000 28%);mask:radial-gradient(circle,transparent 27%,#000 28%);opacity:.85}
+.mwheel>span{position:absolute;transform:translate(-50%,-50%);font-size:22px;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.mw-c{position:absolute;inset:29%;border-radius:50%;background:var(--card,var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}.mw-c b{font-size:26px;line-height:1.1}.mw-c small{font-size:11.5px;color:var(--label2)}
+.mw-sel{position:absolute;left:50%;top:0;width:4px;height:50%;margin-left:-2px;transform-origin:50% 100%;opacity:0;pointer-events:none;transition:transform .08s}.mw-sel::before{content:'';position:absolute;top:-2px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 3px #fff}
+.mw-q{display:flex;justify-content:space-between;width:min(250px,72vw);font-size:10.5px;color:var(--label2)}
 </style>
 </head>
 <body>
@@ -4125,9 +4131,32 @@ const moodPeriod = (h = new Date().getHours()) => h < 12 ? 'manhã' : h < 18 ? '
 const moodsOn = iso => (S.moodDay && S.moodDay[iso] && S.moodDay[iso].length) ? S.moodDay[iso] : (S.moodLog[iso] ? [{ t: 0, m: S.moodLog[iso] }] : []);
 function moodPush(iso, m, t) { S.moodDay = S.moodDay || {}; const L = (S.moodDay[iso] = S.moodDay[iso] || []); L.push({ t, m, p: moodPeriod(new Date(t).getHours()) }); L.sort((a, b) => a.t - b.t); S.moodLog[iso] = L[L.length - 1].m; if (iso === todayISO()) S.wellness.mood = S.moodLog[iso]; }
 function moodBg(iso) { const c = moodsOn(iso).map(x => MOOD_COLOR[x.m]).filter(Boolean); if (!c.length) return ''; return c.length === 1 ? c[0] : `linear-gradient(160deg,${c.map((x, i) => `${x} ${Math.round(i / (c.length - 1) * 100)}%`).join(',')})`; }
+/* roda de emoções: aperte e arraste para escolher; soltar registra (também funciona com toque) */
+const MOOD_WHEEL = ['🤩 Animado', '💪 Motivado', '🔥 Focado', '😊 Bem', '😌 Calmo', '🙏 Grato', '😴 Cansado', '😩 Desanimado', '😔 Triste', '⚡ Pilhado', '😰 Ansioso', '😤 Irritado'];
 function moodPickerHTML(act, iso) {
-  return `<div class="mpick">${MOOD_GROUPS.map(([g, L]) => `<div class="mpick-g"><span>${g}</span><div class="chips">${L.map(m => `<button type="button" class="chip" data-act="${act}"${iso ? ` data-iso="${iso}"` : ''} data-m="${esc(m)}" style="--mc:${MOOD_COLOR[m]}">${esc(m)}</button>`).join('')}</div></div>`).join('')}</div>`;
+  const n = MOOD_WHEEL.length, step = 360 / n;
+  const grad = MOOD_WHEEL.map((m, i) => `${MOOD_COLOR[m]} ${i * step}deg ${(i + 1) * step}deg`).join(',');
+  const em = MOOD_WHEEL.map((m, i) => { const a = (i + .5) * step * Math.PI / 180; return `<span style="left:${50 + 39 * Math.sin(a)}%;top:${50 - 39 * Math.cos(a)}%">${m.split(' ')[0]}</span>`; }).join('');
+  return `<div class="mwheel-wrap"><div class="mwheel" data-wheel="${act}"${iso ? ` data-iso="${iso}"` : ''} role="slider" aria-label="Escolha a emoção: aperte e arraste" tabindex="0" style="--g:conic-gradient(${grad})"><div class="mw-ring"></div>${em}<div class="mw-c"><b>Arraste</b><small>até a emoção</small></div><i class="mw-sel"></i></div></div>`;
 }
+function wheelPick(el, e) {
+  const r = el.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
+  if (Math.hypot(x, y) < r.width * .16) return null;
+  let deg = Math.atan2(x, -y) * 180 / Math.PI; if (deg < 0) deg += 360;
+  const i = Math.floor(deg / (360 / MOOD_WHEEL.length)) % MOOD_WHEEL.length, m = MOOD_WHEEL[i];
+  const c = el.querySelector('.mw-c'); c.innerHTML = `<b style="color:${MOOD_COLOR[m]}">${m.split(' ')[0]}</b><small>${m.split(' ').slice(1).join(' ')}</small>`;
+  const sel = el.querySelector('.mw-sel'); sel.style.opacity = 1; sel.style.transform = `rotate(${(i + .5) * 360 / MOOD_WHEEL.length}deg)`; sel.style.setProperty('--sc', MOOD_COLOR[m]);
+  if (el.__last !== i && navigator.vibrate) { try { navigator.vibrate(8); } catch (er) {} }
+  el.__last = i; return m;
+}
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest && e.target.closest('.mwheel'); if (!el) return;
+  e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (er) {}
+  let m = wheelPick(el, e);
+  const mv = ev => { m = wheelPick(el, ev) || m; };
+  const up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); if (!m) return; const fn = A[el.dataset.wheel]; if (fn) fn({ dataset: { m, iso: el.dataset.iso || '' } }); };
+  el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+});
 function moodAskHTML() {
   const t = todayISO(), per = moodPeriod(), L = moodsOn(t);
   if (L.some(x => x.p === per) || (S.wellness.moodSkip === `${t}:${per}`)) return '';
