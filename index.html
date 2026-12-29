@@ -240,6 +240,9 @@ input[type=range]{padding:0;background:transparent;accent-color:var(--accent-f);
 .ring .v{stroke:var(--c,var(--accent-f));stroke-linecap:round;transition:stroke-dashoffset .5s}
 .ring-c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.05}
 .today3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.dayring{display:flex;align-items:center;gap:18px}.dr-ring{position:relative;width:128px;height:128px;flex:none}.dr-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.dr-c b{font-size:28px;line-height:1}.dr-c span{font-size:12px;color:var(--label2);margin-top:2px}
+.dr-list{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}.dr-row{display:flex;align-items:center;gap:10px}.dr-row>i{width:10px;height:10px;border-radius:50%;flex:none}.dr-t{flex:1;min-width:0;display:flex;flex-direction:column;cursor:pointer}.dr-t b{font-size:15px}.dr-t span{font-size:12.5px;color:var(--label2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:380px){.dr-ring{width:108px;height:108px}.dr-ring svg{width:108px;height:108px}.dayring{gap:12px}}
 .today3>div{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .today3 .l{font-weight:700;font-size:15px}.today3 .s{font-size:12px;color:var(--label2);margin-top:-4px}
 
@@ -2600,6 +2603,7 @@ function toggleWorkout(iso) {
   commit();
 }
 A.trainToday = () => toggleWorkout(todayISO());
+A.dayStudy = () => go("faculdade");
 A.trainDay = el => toggleWorkout(el.dataset.iso);
 A.mood = el => {
   const m = el.dataset.m, t = todayISO();
@@ -2737,19 +2741,22 @@ SCREENS.hoje = {
     const res = rescueSummary(S), led = ledgerSummary(S);
 
     const notesAccess = grp('Notas', row({ lead: `<span class="row-ic" style="background:var(--violet-f)">${ico('pencil')}</span>`, title: 'Abrir Notas', sub: 'Seus cadernos, listas e desenhos', act: 'push', data: { to: 'notas' } }));
+    const wkGoal = Number((S.workoutGoal || {}).week) || 4, wk = S.workoutDates.filter(d => d >= weekStart() && d <= t).length;
+    const stGoal = (typeof ensureStudy === 'function' ? ensureStudy().dayGoal : 120) || 120, stMin = typeof dayMin === 'function' ? dayMin(t) : 0;
+    const aula = typeof learn === 'function' && (learn().done || {})[t] > 0;
+    const parts = [
+      { k: 'Água', c: 'var(--sky-f)', p: Math.min(1, water / goal), v: `${nfmt(water / 1000, 1)} de ${nfmt(goal / 1000, 1)} L`, b: btn(`+${(S.waterQuick || [250])[0]} ml`, 'water', { ml: (S.waterQuick || [250])[0] }, 'btn-tint btn-sm'), open: 'agua' },
+      { k: 'Treino', c: 'var(--emerald-f)', p: trained ? 1 : Math.min(1, wk / wkGoal) * .99, v: `${wk}/${wkGoal} na semana${trained ? " ✓" : ""}`, b: btn(trained ? `${ico('check')} Feito` : 'Treinei', 'trainToday', {}, trained ? 'btn-primary btn-sm' : 'btn-tint btn-sm'), open: 'treinos' },
+      { k: 'Estudo', c: 'var(--violet-f)', p: aula ? 1 : Math.min(1, stMin / stGoal), v: aula ? 'aula do dia feita ✓' : `${stMin} de ${stGoal} min`, b: btn(aula ? `${ico('check')} Feito` : 'Estudar', 'dayStudy', {}, aula ? 'btn-primary btn-sm' : 'btn-tint btn-sm'), open: '' }
+    ];
+    const tot = Math.round(parts.reduce((a, x) => a + x.p, 0) / parts.length * 100);
+    const R = 52, C = 2 * Math.PI * R, gap = 10, seg = C / 3 - gap;
+    const arcs = parts.map((x, i) => { const rot = -90 + i * 120 + (gap / C) * 180; return `<circle cx="64" cy="64" r="${R}" fill="none" stroke="var(--fill-strong)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${seg.toFixed(1)} ${C.toFixed(1)}" transform="rotate(${rot.toFixed(1)} 64 64)"/>${x.p > 0 ? `<circle cx="64" cy="64" r="${R}" fill="none" stroke="${x.c}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${Math.max(.1, seg * x.p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(${rot.toFixed(1)} 64 64)"/>` : ''}`; }).join('');
     const hero = card(`
-      <div class="today3">
-        <div data-open="agua">${ring(water / goal, { color: 'var(--sky-f)', center: `<span><b class="num" style="font-size:19px;display:block">${nfmt(water / 1000, 2)}</b><span style="font-size:12px;color:var(--label2)">litros</span></span>` })}
-          <span class="l">Água</span><button type="button" class="s linkish" data-act="waterGoal" aria-label="Editar meta de água">meta ${nfmt(goal / 1000, 2)} L ✎</button>
-          ${btn(`+${(S.waterQuick || [250])[0]} ml`, 'water', { ml: (S.waterQuick || [250])[0] }, 'btn-tint btn-sm')}</div>
-        <div data-open="treinos">${ring(cyc / 45, { color: 'var(--emerald-f)', center: `<span><b class="num" style="font-size:19px;display:block">${cyc}</b><span style="font-size:12px;color:var(--label2)">de 45</span></span>` })}
-          <span class="l">Treino</span><span class="s">${streak ? `${streak} ${streak === 1 ? 'dia seguido' : 'dias seguidos'}` : 'ciclo de 45'}</span>
-          ${btn(trained ? `${ico('check')} Feito` : 'Treinei', 'trainToday', {}, trained ? 'btn-primary btn-sm' : 'btn-tint btn-sm')}</div>
-        <div>${ring(pr.length ? prDone / pr.length : 0, { color: 'var(--violet-f)', center: `<span><b class="num" style="font-size:19px;display:block">${prDone}/${pr.length}</b><span style="font-size:12px;color:var(--label2)">metas</span></span>` })}
-          <span class="l">Foco</span><span class="s">do dia</span>
-          ${btn('Adicionar', 'addPriority', {}, 'btn-tint btn-sm')}</div>
-      </div>
-      <div class="chips" role="group" aria-label="Como você está">${MOODS.map(m => `<button type="button" class="chip" data-act="mood" data-m="${esc(m)}" aria-pressed="${S.wellness.mood === m}">${esc(m)}</button>`).join('')}</div>`);
+      <div class="dayring">
+        <div class="dr-ring" role="img" aria-label="Dia ${tot}% concluído: ${parts.map(x => `${x.k} ${x.v}`).join(', ')}"><svg viewBox="0 0 128 128" width="128" height="128">${arcs}</svg><div class="dr-c"><b class="num">${tot}%</b><span>do dia</span></div></div>
+        <div class="dr-list">${parts.map(x => `<div class="dr-row"><i style="background:${x.c}"></i><div class="dr-t"${x.open ? ` data-open="${x.open}"` : ''}><b>${x.k}</b><span>${x.v}</span></div>${x.b}</div>`).join('')}</div>
+      </div>`);
 
     const agenda = todayCommitmentsSection(all.filter(i => i.date === t));
 
