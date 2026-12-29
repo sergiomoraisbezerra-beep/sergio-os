@@ -1415,6 +1415,7 @@ body{font-size:14px}
 .screen{zoom:var(--ui-scale,1)}
 /* iPhone (iOS 26): o fundo e o app vão até o fim da tela, inclusive atrás da barra do Safari/indicador */
 @supports (height:100lvh){html,body{height:100lvh}#app,#bg{bottom:auto;height:100lvh;min-height:100%}}
+.wc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}.wc>span{font-size:11px;color:var(--label2);font-weight:600}.wc-d{aspect-ratio:1;max-width:40px;width:100%;margin:0 auto;border-radius:50%;background:var(--fill);font-size:13px;font-weight:600;color:var(--label);display:grid;place-items:center}.wc-d.on{background:var(--emerald-f);color:#fff}.wc-d.today{box-shadow:0 0 0 2px var(--emerald-f) inset}.wc-d.on.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--emerald-f)}.wc-d:disabled{opacity:.35}.wc-nav{display:flex;gap:6px}
 </style>
 </head>
 <body>
@@ -2633,6 +2634,24 @@ function toggleWorkout(iso) {
   commit();
 }
 A.trainToday = () => toggleWorkout(todayISO());
+/* calendário de bolinhas: toque num dia para marcar ou desmarcar o treino */
+function wcalCard() {
+  const t = todayISO(), ym = ui.wcalM || t.slice(0, 7), [y, m] = ym.split('-').map(Number);
+  const first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate(), lead = (first.getDay() + 6) % 7;
+  const done = new Set(S.workoutDates), n = S.workoutDates.filter(d => d.startsWith(ym)).length;
+  let cells = '';
+  for (let i = 0; i < lead; i++) cells += '<span></span>';
+  for (let d = 1; d <= days; d++) {
+    const iso = `${ym}-${pad(d)}`, on = done.has(iso), fut = iso > t;
+    cells += `<button type="button" class="wc-d${on ? ' on' : ''}${iso === t ? ' today' : ''}" data-act="wcalDay" data-d="${iso}"${fut ? ' disabled' : ''} aria-pressed="${on}" aria-label="${d}${on ? ', treinou' : ''}">${d}</button>`;
+  }
+  const prev = (m === 1 ? `${y - 1}-12` : `${y}-${pad(m - 1)}`), next = (m === 12 ? `${y + 1}-01` : `${y}-${pad(m + 1)}`);
+  return card(`<div class="card-h"><h3>${monthTitle(ym)}</h3><span class="wc-nav"><button type="button" class="tbn" data-act="wcalM" data-m="${prev}" aria-label="Mês anterior">‹</button><button type="button" class="tbn" data-act="wcalM" data-m="${next}" aria-label="Próximo mês"${next > t.slice(0, 7) ? ' disabled' : ''}>›</button></span></div>
+    <div class="wc"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span>${cells}</div>
+    <p class="phint" style="margin:0">${n} ${n === 1 ? 'treino' : 'treinos'} neste mês · toque num dia para marcar ou desmarcar</p>`);
+}
+A.wcalDay = el => toggleWorkout(el.dataset.d);
+A.wcalM = el => { ui.wcalM = el.dataset.m; render(); };
 A.dayStudy = () => go("faculdade");
 A.trainDay = el => toggleWorkout(el.dataset.iso);
 A.mood = el => {
@@ -3112,6 +3131,7 @@ SCREENS.treinos = {
         ${card(`<div class="card-h"><h3>Ciclo atual</h3><span class="pill on">${cyc} de 45</span></div>${bar((cyc / 45) * 100, 'var(--emerald-f)')}
           <div class="stats3"><div><b class="num">${total}</b><span>sessões</span></div><div><b class="num">${workoutStreak(S)}</b><span>dias seguidos</span></div><div><b class="num">${Math.max(0, 45 - cyc)}</b><span>faltam</span></div></div>
           ${btn(`${ico('play')} ${sessNow() ? 'Continuar treino' : 'Iniciar treino'}`, 'startWorkout', {}, 'btn-primary btn-block')}${btn(trained ? `${ico('check')} Treino de hoje registrado` : 'Marcar treino de hoje sem iniciar', 'trainToday', {}, 'btn-glass btn-block')}`, '', 'historico')}
+        ${wcalCard()}
         ${card(`<div class="card-h"><h3>Descanso entre séries</h3></div>${timerWidget('rest', 'descanso', [[45, '45s'], [60, '60s'], [90, '90s']], 'var(--sky-f)', 132)}`)}
       </div>
       <section class="grp"><h2 class="grp-h"><span>Fichas</span><button type="button" class="more" data-act="newPlan">+ Nova ficha</button></h2>
