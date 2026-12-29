@@ -1416,6 +1416,7 @@ body{font-size:14px}
 /* iPhone (iOS 26): o fundo e o app vão até o fim da tela, inclusive atrás da barra do Safari/indicador */
 @supports (height:100lvh){html,body{height:100lvh}#app,#bg{bottom:auto;height:100lvh;min-height:100%}}
 .wc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}.wc>span{font-size:11px;color:var(--label2);font-weight:600}.wc-d{aspect-ratio:1;max-width:40px;width:100%;margin:0 auto;border-radius:50%;background:var(--fill);font-size:13px;font-weight:600;color:var(--label);display:grid;place-items:center}.wc-d.on{background:var(--emerald-f);color:#fff}.wc-d.today{box-shadow:0 0 0 2px var(--emerald-f) inset}.wc-d.on.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--emerald-f)}.wc-d:disabled{opacity:.35}.wc-nav{display:flex;gap:6px}
+.wt-d{position:relative;overflow:hidden;aspect-ratio:1;max-width:42px;width:100%;margin:0 auto;border-radius:50%;background:var(--fill);color:var(--label);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.wt-d i{position:absolute;left:0;right:0;bottom:0;height:var(--p);background:linear-gradient(180deg,rgba(56,189,248,.75),rgba(14,116,224,.9));transition:height .4s}.wt-d b{position:relative;font-size:12.5px}.wt-d small{position:relative;font-size:8.5px;font-weight:700;margin-top:1px;opacity:.9}.wt-d.full{box-shadow:0 0 0 2px var(--sky-f) inset}.wt-d.today{outline:2px solid var(--sky-f);outline-offset:2px}.wt-d:disabled{opacity:.35}
 </style>
 </head>
 <body>
@@ -2511,6 +2512,7 @@ A.seg = el => {
   else if (name === 'bankmode') ui.seg.bankmode = val;
   else if (name === 'nbmode') ui.nbMode = val;
   else if (name === 'theme') { S.settings.theme = val; save(); }
+  else if (name === 'waterHoje') { const v = Number(val); S.waterQuick = [v, ...S.waterQuick.filter(q => q !== v)].slice(0, 8); commit(); toast(`Botão do Hoje: +${v} ml`); }
   else if (name === 'scale') { S.settings.scale = Number(val) || 1; applyTheme(); save(); }
   else if (name === 'fstatus') ui.seg.fstatus = val;
   else if (name === 'mtab') ui.seg.mtab = val;
@@ -3991,6 +3993,28 @@ A.waterEntry = el => {
     onSubmit: v => { x.ml = Math.round(v.ml); waterSync(); },
     onDelete: () => withUndo('Registro removido', () => { S.waterLog = S.waterLog.filter(e => e.id !== x.id); waterSync(); }) });
 };
+/* calendário da água: cada dia é um copo que enche conforme a meta */
+function waterCalCard(goal) {
+  const t = todayISO(), ym = ui.wtrM || t.slice(0, 7), [y, m] = ym.split('-').map(Number);
+  const days = new Date(y, m, 0).getDate(), lead = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+  let cells = '', hit = 0, sum = 0, cnt = 0;
+  for (let i = 0; i < lead; i++) cells += '<span></span>';
+  for (let d = 1; d <= days; d++) {
+    const iso = `${ym}-${pad(d)}`, v = waterOn(iso), pc = Math.min(100, Math.round(v / goal * 100)), fut = iso > t;
+    if (!fut) { cnt++; sum += v; if (v >= goal) hit++; }
+    cells += `<button type="button" class="wt-d${v >= goal ? ' full' : ''}${iso === t ? ' today' : ''}" data-act="wtrDay" data-d="${iso}"${fut ? ' disabled' : ''} aria-label="${d}: ${nfmt(v / 1000, 2)} L, ${pc}% da meta" style="--p:${fut ? 0 : pc}%"><i></i><b>${d}</b>${!fut && v ? `<small>${pc}%</small>` : ''}</button>`;
+  }
+  const prev = m === 1 ? `${y - 1}-12` : `${y}-${pad(m - 1)}`, next = m === 12 ? `${y + 1}-01` : `${y}-${pad(m + 1)}`;
+  return card(`<div class="card-h"><h3>${monthTitle(ym)}</h3><span class="wc-nav"><button type="button" class="tbn" data-act="wtrM" data-m="${prev}" aria-label="Mês anterior">‹</button><button type="button" class="tbn" data-act="wtrM" data-m="${next}" aria-label="Próximo mês"${next > t.slice(0, 7) ? ' disabled' : ''}>›</button></span></div>
+    <div class="wc"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span>${cells}</div>
+    <p class="phint" style="margin:0">Meta batida em ${hit} de ${cnt} dias · média ${nfmt(cnt ? sum / cnt / 1000 : 0, 2)} L · toque num dia para corrigir</p>`);
+}
+A.wtrM = el => { ui.wtrM = el.dataset.m; render(); };
+A.wtrDay = el => {
+  const iso = el.dataset.d, v = waterOn(iso);
+  openForm({ title: `Água em ${shortDate(iso)}`, submit: 'Salvar', fields: [{ name: 'ml', label: 'Total do dia (ml)', type: 'number', min: 0, max: 10000, step: '50', required: true, value: v }],
+    onSubmit: f => { const ml = Math.round(num(f.ml, NaN)); if (!(ml >= 0) || ml > 10000) return 'Digite um valor entre 0 e 10000 ml.'; S.waterLog = S.waterLog.filter(x => x.iso !== iso); if (ml) S.waterLog.push({ id: uid(), iso, t: Date.now(), ml }); waterSync(); commit(); toast(`${shortDate(iso)}: ${nfmt(ml / 1000, 2)} L`); } });
+};
 SCREENS.agua = {
   label: 'Hidratação',
   render() {
@@ -4005,7 +4029,8 @@ SCREENS.agua = {
     const week = card(`<div class="card-h"><h3>Últimos 7 dias</h3><span class="pill">média ${nfmt(avg / 1000, 2)} L</span></div>${barChart(days, goal, 'var(--sky-f)', v => nfmt(v / 1000, 1))}<p class="muted">Meta batida em ${hit} dos últimos 30 dias. A linha tracejada marca a meta.</p>`);
     const entries = S.waterLog.filter(x => x.iso === t).slice().reverse();
     const list = grp('Hoje', entries.length ? entries.map(x => row({ lead: `<span class="row-ic" style="background:var(--sky-f)">${ico('drop')}</span>`, title: `+${x.ml} ml`, sub: hhmm(x.t), act: 'waterEntry', data: { id: x.id }, chev: true })).join('') : empty('Nada registrado hoje', 'Use os botões acima.'), '', entries.length ? `<button type="button" class="more" data-act="waterReset">Zerar o dia</button>` : '');
-    return { title: 'Hidratação', navTitle: 'Hidratação', sub: `${nfmt(cur / 1000, 2)} de ${nfmt(goal / 1000, 2)} litros hoje`, right: '', body: `${top}${quick}${week}${list}` };
+    const hojeBtn = grp('Botão do Hoje', `<div class="row">${seg('waterHoje', [150, 200, 250, 300, 350, 500].map(v => [String(v), v + ' ml']), String(S.waterQuick[0]))}</div>`, 'Quanto o botão de água da tela Hoje soma a cada toque.');
+    return { title: 'Hidratação', navTitle: 'Hidratação', sub: `${nfmt(cur / 1000, 2)} de ${nfmt(goal / 1000, 2)} litros hoje`, right: '', body: `${top}${quick}${hojeBtn}${waterCalCard(goal)}${week}${list}` };
   }
 };
 
