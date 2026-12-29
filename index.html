@@ -1442,6 +1442,9 @@ body{font-size:14px}
 .mw-c{position:absolute;inset:29%;border-radius:50%;background:var(--card,var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}.mw-c b{font-size:26px;line-height:1.1}.mw-c small{font-size:11.5px;color:var(--label2)}
 .mw-sel{position:absolute;left:50%;top:0;width:4px;height:50%;margin-left:-2px;transform-origin:50% 100%;opacity:0;pointer-events:none;transition:transform .08s}.mw-sel::before{content:'';position:absolute;top:-2px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 3px #fff}
 .mw-q{display:flex;justify-content:space-between;width:min(250px,72vw);font-size:10.5px;color:var(--label2)}
+.mood-trig{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:4px 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.mood-trig>span:last-child{display:flex;flex-direction:column}.mood-trig b{font-size:14px}.mood-trig small{font-size:12px;color:var(--label2)}
+.mood-ball{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--fill);color:var(--label2);box-shadow:inset 0 0 0 1px var(--sep)}.mood-ball .ic{width:20px;height:20px}
+.mw-ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .15s;touch-action:none}.mw-ov.show{opacity:1}.mw-ov .mwheel{transform:scale(.85);transition:transform .15s}.mw-ov.show .mwheel{transform:scale(1)}
 </style>
 </head>
 <body>
@@ -4133,11 +4136,16 @@ function moodPush(iso, m, t) { S.moodDay = S.moodDay || {}; const L = (S.moodDay
 function moodBg(iso) { const c = moodsOn(iso).map(x => MOOD_COLOR[x.m]).filter(Boolean); if (!c.length) return ''; return c.length === 1 ? c[0] : `linear-gradient(160deg,${c.map((x, i) => `${x} ${Math.round(i / (c.length - 1) * 100)}%`).join(',')})`; }
 /* roda de emoções: aperte e arraste para escolher; soltar registra (também funciona com toque) */
 const MOOD_WHEEL = ['🤩 Animado', '💪 Motivado', '🔥 Focado', '😊 Bem', '😌 Calmo', '🙏 Grato', '😴 Cansado', '😩 Desanimado', '😔 Triste', '⚡ Pilhado', '😰 Ansioso', '😤 Irritado'];
-function moodPickerHTML(act, iso) {
+function wheelHTML() {
   const n = MOOD_WHEEL.length, step = 360 / n;
   const grad = MOOD_WHEEL.map((m, i) => `${MOOD_COLOR[m]} ${i * step}deg ${(i + 1) * step}deg`).join(',');
   const em = MOOD_WHEEL.map((m, i) => { const a = (i + .5) * step * Math.PI / 180; return `<span style="left:${50 + 39 * Math.sin(a)}%;top:${50 - 39 * Math.cos(a)}%">${m.split(' ')[0]}</span>`; }).join('');
-  return `<div class="mwheel-wrap"><div class="mwheel" data-wheel="${act}"${iso ? ` data-iso="${iso}"` : ''} role="slider" aria-label="Escolha a emoção: aperte e arraste" tabindex="0" style="--g:conic-gradient(${grad})"><div class="mw-ring"></div>${em}<div class="mw-c"><b>Arraste</b><small>até a emoção</small></div><i class="mw-sel"></i></div></div>`;
+  return `<div class="mwheel" style="--g:conic-gradient(${grad})"><div class="mw-ring"></div>${em}<div class="mw-c"><b>Arraste</b><small>até a emoção</small></div><i class="mw-sel"></i></div>`;
+}
+/* botão que, ao apertar, abre a roda; arraste e solte para escolher */
+function moodPickerHTML(act, iso) {
+  const bg = moodBg(iso || todayISO());
+  return `<button type="button" class="mood-trig" data-wheel-open="${act}"${iso ? ` data-iso="${iso}"` : ''} aria-label="Escolher emoção: segure e arraste"><span class="mood-ball"${bg ? ` style="background:${bg}"` : ''}>${ico('plus')}</span><span><b>Segure e arraste</b><small>a roda abre e você escolhe a emoção</small></span></button>`;
 }
 function wheelPick(el, e) {
   const r = el.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
@@ -4149,19 +4157,34 @@ function wheelPick(el, e) {
   if (el.__last !== i && navigator.vibrate) { try { navigator.vibrate(8); } catch (er) {} }
   el.__last = i; return m;
 }
+let wheelOv = null;
+function wheelClose() { if (wheelOv) { wheelOv.remove(); wheelOv = null; } }
 document.addEventListener('pointerdown', e => {
-  const el = e.target.closest && e.target.closest('.mwheel'); if (!el) return;
-  e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (er) {}
-  let m = wheelPick(el, e);
-  const mv = ev => { m = wheelPick(el, ev) || m; };
-  const up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); if (!m) return; const fn = A[el.dataset.wheel]; if (fn) fn({ dataset: { m, iso: el.dataset.iso || '' } }); };
-  el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-});
+  const trig = e.target.closest && e.target.closest('[data-wheel-open]');
+  if (!trig || wheelOv) return;
+  e.preventDefault();
+  const act = trig.dataset.wheelOpen, iso = trig.dataset.iso || '';
+  wheelOv = document.createElement('div'); wheelOv.className = 'mw-ov'; wheelOv.innerHTML = wheelHTML(); document.body.appendChild(wheelOv);
+  const el = wheelOv.querySelector('.mwheel'), W = Math.min(280, innerWidth * .78);
+  const cx = Math.min(innerWidth - W / 2 - 10, Math.max(W / 2 + 10, e.clientX)), cy = Math.min(innerHeight - W / 2 - 20, Math.max(W / 2 + 20, e.clientY));
+  Object.assign(el.style, { position: 'fixed', width: W + 'px', left: (cx - W / 2) + 'px', top: (cy - W / 2) + 'px' });
+  requestAnimationFrame(() => wheelOv && wheelOv.classList.add('show'));
+  let m = null, moved = false;
+  const done = mm => { wheelClose(); if (mm && A[act]) A[act]({ dataset: { m: mm, iso } }); };
+  const mv = ev => { moved = true; m = wheelPick(el, ev) || m; };
+  const up = ev => {
+    document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+    if (m) return done(m);
+    // soltou sem escolher: a roda fica aberta para um toque
+    wheelOv.addEventListener('pointerup', ev2 => { const mm = ev2.target.closest('.mwheel') ? wheelPick(el, ev2) : null; done(mm); });
+  };
+  document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+}, { passive: false });
 function moodAskHTML() {
   const t = todayISO(), per = moodPeriod(), L = moodsOn(t);
   if (L.some(x => x.p === per) || (S.wellness.moodSkip === `${t}:${per}`)) return '';
   const bg = moodBg(t);
-  return card(`<div class="mask-h"><span class="mask-ball"${bg ? ` style="background:${bg}"` : ''}></span><div><b>Como você está nesta ${per}?</b><span>${L.length ? `Hoje: ${L.map(x => esc(x.m.split(' ')[0])).join(' → ')}` : 'Cada resposta pinta a bolinha do dia'}</span></div><button type="button" class="linkish" data-act="moodSkip" aria-label="Agora não">${ico('x')}</button></div>
+  return card(`<div class="mask-h"><div><b>Como você está nesta ${per}?</b><span>${L.length ? `Hoje: ${L.map(x => esc(x.m.split(' ')[0])).join(' → ')}` : 'Cada resposta pinta a bolinha do dia'}</span></div><button type="button" class="linkish" data-act="moodSkip" aria-label="Agora não">${ico('x')}</button></div>
     ${moodPickerHTML('moodCheck')}`);
 }
 A.moodCheck = el => { moodPush(todayISO(), el.dataset.m, Date.now()); commit(); toast(`${el.dataset.m} registrado nesta ${moodPeriod()}`); };
