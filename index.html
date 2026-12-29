@@ -1418,6 +1418,7 @@ body{font-size:14px}
 .wc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}.wc>span{font-size:11px;color:var(--label2);font-weight:600}.wc-d{aspect-ratio:1;max-width:40px;width:100%;margin:0 auto;border-radius:50%;background:var(--fill);font-size:13px;font-weight:600;color:var(--label);display:grid;place-items:center}.wc-d.on{background:var(--emerald-f);color:#fff}.wc-d.today{box-shadow:0 0 0 2px var(--emerald-f) inset}.wc-d.on.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--emerald-f)}.wc-d:disabled{opacity:.35}.wc-nav{display:flex;gap:6px}
 .wt-d{position:relative;overflow:hidden;aspect-ratio:1;max-width:42px;width:100%;margin:0 auto;border-radius:50%;background:var(--fill);color:var(--label);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.wt-d i{position:absolute;left:0;right:0;bottom:0;height:var(--p);background:linear-gradient(180deg,rgba(56,189,248,.75),rgba(14,116,224,.9));transition:height .4s}.wt-d b{position:relative;font-size:12.5px}.wt-d small{position:relative;font-size:8.5px;font-weight:700;margin-top:1px;opacity:.9}.wt-d.full{box-shadow:0 0 0 2px var(--sky-f) inset}.wt-d.today{outline:2px solid var(--sky-f);outline-offset:2px}.wt-d:disabled{opacity:.35}
 .wt-d.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--label)}.wt-det{border-top:1px solid var(--sep);padding-top:10px;display:flex;flex-direction:column;gap:8px}.wt-det-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.wt-det-h span{font-size:13px;color:var(--label2)}.wt-det-l{display:flex;flex-wrap:wrap;gap:6px}.wt-det-l>span{font-size:12px;background:var(--fill);border-radius:10px;padding:4px 8px;color:var(--label2)}.wt-det-l b{color:var(--label);font-weight:600}.wt-det-f{display:flex;justify-content:space-between;align-items:center;font-size:12.5px}.wt-det-f .more{color:var(--accent);font-weight:600;font-size:13px}
+.ag-month-det{margin-top:12px}
 </style>
 </head>
 <body>
@@ -7963,7 +7964,7 @@ function agendaRender() {
   const googleRange = agendaGoogleRange(date, mode);
   if (agendaGoogleReader.connected && agendaGoogleReader.authorized && agendaGoogleReader.rangeKey !== `${googleRange.start}/${googleRange.end}` && agendaGooglePendingKey !== `${googleRange.start}/${googleRange.end}`) agendaGoogleLoadRange(googleRange);
   let title = `${MONTHS[d.getMonth()][0].toUpperCase()+MONTHS[d.getMonth()].slice(1)} ${d.getFullYear()}`, content='';
-  if (mode==='month') { content=agendaMonthGrid(date,q); }
+  if (mode==='month') { const dd=parseISO(date); content=agendaMonthGrid(date,q)+`<section class="ag-day-block ag-day-focus ag-month-det"><div class="ag-day-head static"><b>${date===todayISO()?'Hoje':WD3[dd.getDay()]}</b><span>${dd.getDate()}</span><button type="button" class="linkish" data-act="agendaNew" style="margin-left:auto">+ Evento</button></div>${agendaDayContent(date,q)}</section>`; }
   else if (mode==='week') {
     const start=new Date(d); start.setDate(d.getDate()-(d.getDay()+6)%7); const days=Array.from({length:7},(_,i)=>{const x=new Date(start);x.setDate(start.getDate()+i);return isoOf(x);});
     title=`${shortDate(days[0])} – ${shortDate(days[6])}`; content=`<div class="ag-week">${days.map(x=>`<section class="ag-day-block"><button type="button" class="ag-day-head" data-act="agendaPickDate" data-date="${x}"><b>${WD3[parseISO(x).getDay()]}</b><span>${parseISO(x).getDate()}</span>${x===todayISO()?'<i>Hoje</i>':''}</button>${agendaDayContent(x,q)}</section>`).join('')}</div>`;
@@ -8196,7 +8197,7 @@ A.voiceAgendaCancel=()=>voiceAgendaCancel();
 A.agendaNew=el=>agendaOpenForm(null,el && el.dataset.today ? todayISO() : agendaDate());
 A.agendaEdit=el=>agendaOpenForm(el.dataset.id);
 A.agendaMode=el=>{ui.agendaMode=el.dataset.mode;render();};
-A.agendaPickDate=el=>{agendaSetDate(el.dataset.date);ui.agendaMode='day';render({top:true});};
+A.agendaPickDate=el=>{agendaSetDate(el.dataset.date);if((ui.agendaMode||'month')!=='month')ui.agendaMode='day';render(ui.agendaMode==='month'?{}:{top:true});};
 A.agendaToday=()=>{agendaSetDate(todayISO());ui.agendaMode='day';render({top:true});};
 A.agendaPrev=()=>{const d=parseISO(agendaDate()),m=ui.agendaMode||'month';if(m==='month'||m==='list'){d.setDate(15);d.setMonth(d.getMonth()-1);}else d.setDate(d.getDate()+(m==='day'?-1:-7));agendaSetDate(isoOf(d));render({top:true});};
 A.agendaNext=()=>{const d=parseISO(agendaDate()),m=ui.agendaMode||'month';if(m==='month'||m==='list'){d.setDate(15);d.setMonth(d.getMonth()+1);}else d.setDate(d.getDate()+(m==='day'?1:7));agendaSetDate(isoOf(d));render({top:true});};
