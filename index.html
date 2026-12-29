@@ -1430,6 +1430,9 @@ body{font-size:14px}
 .agx-sum{font-size:12px;color:var(--label2);padding:0 4px}.agx-tl{position:relative;margin:4px 0 6px}.agx-hr{position:absolute;left:0;right:0;height:46px;display:block;text-align:left;border-top:1px solid var(--sep)}.agx-hr span{position:absolute;left:2px;top:-7px;font-size:10.5px;color:var(--label2);background:transparent;padding-right:4px}.agx-hr:active{background:var(--fill)}
 .agx-blk{position:absolute;border-radius:9px;padding:3px 7px;background:color-mix(in srgb,var(--c) 26%,var(--bg) 20%);border-left:3px solid var(--c);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;z-index:2}.agx-blk b{font-size:12.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agx-blk small{font-size:11px;color:var(--label2)}.agx-blk.done{opacity:.55}
 .agx-now{position:absolute;left:46px;right:0;height:2px;background:var(--red,#ef4444);z-index:3}.agx-now::before{content:'';position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:inherit}
+@media (min-width:900px){.screen{max-width:1180px}.tcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.tcols.ag{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.tcol{display:flex;flex-direction:column;gap:18px;min-width:0}.tsticky{position:sticky;top:8px}}
+@media (min-width:600px) and (max-width:899px){.screen{max-width:720px}body{font-size:16px}.dr-ring,.dr-ring svg{width:120px!important;height:120px!important}.dr-c b{font-size:26px}}
+@media (min-width:900px){.agx-d{min-height:52px}.agx-d>span{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -2837,7 +2840,7 @@ SCREENS.hoje = {
       <div class="kpis k3"><button type="button" class="kpi tap" data-act="openFin"><span class="k">Gastou hoje</span><span class="v num">${brl(gastoHoje)}</span></button><button type="button" class="kpi tap" data-act="openFin"><span class="k">No mês</span><span class="v num">${shortBrl(gastoMes)}</span></button><button type="button" class="kpi tap" data-act="push" data-to="plano"><span class="k">Contas</span><span class="v num ${bs && bs.late.length ? 'neg' : ''}">${bs ? `${bs.paid}/${bs.total}` : '—'}</span></button></div>
       ${soon.length ? `<div class="list inset">${soon.slice(0, 3).map(b => row({ lead: check(false, 'billPaid', { id: b.id }, 'var(--green)'), title: esc(b.name), sub: Number(b.dueDay) < now.getDate() ? `<span class="neg">Venceu dia ${pad(Number(b.dueDay))}</span>` : Number(b.dueDay) === now.getDate() ? '<b>Vence hoje</b>' : `Vence dia ${pad(Number(b.dueDay))}`, trail: `<span class="num">${brl(b.amount)}</span>` })).join('')}</div>` : ''}
     </div>`;
-    return { title: `${greet}${name ? ', ' + esc(name) : ''}`, navTitle: 'Hoje', sub, right: gearBtn, body: `${hero}${agenda}${dinheiro}${workoutCard()}${focus}${vidaCard()}${monthCard()}${notesAccess}` };
+    return { title: `${greet}${name ? ', ' + esc(name) : ''}`, navTitle: 'Hoje', sub, right: gearBtn, body: isWide() ? `<div class="tcols"><div class="tcol">${hero}${agenda}${focus}${notesAccess}</div><div class="tcol">${dinheiro}${workoutCard()}${vidaCard()}${monthCard()}</div></div>` : `${hero}${agenda}${dinheiro}${workoutCard()}${focus}${vidaCard()}${monthCard()}${notesAccess}` };
   }
 };
 A.openFin = () => { ui.seg.pessoal = 'financas'; go('pessoal', { force: true }); };
@@ -3450,7 +3453,9 @@ function finBody() {
   const tx = S.transactions.filter(t => typeof txInAcc !== 'function' || txInAcc(t)).slice().sort((a, b) => (b.dateISO || '').localeCompare(a.dateISO || '') || b.id - a.id).slice(0, 12);
   const trf = tx.filter(t => NON_FLOW.includes(t.category)), recent = tx.filter(t => !NON_FLOW.includes(t.category)).slice(0, 5);
   const recentHTML = (recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em Lançar para começar.')) + (trf.length ? row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('repeat')}</span>`, title: `${trf.length} ${trf.length === 1 ? 'transferência ou fatura' : 'transferências e faturas'}`, sub: 'Entre suas contas · não contam como gasto', act: 'push', data: { to: 'extrato' }, chev: true }) : '');
-  return `${monthNavHTML()}${typeof accChipsHTML === 'function' ? accChipsHTML() : ''}<div class="cards one">${hero}</div>${typeof caixaCardHTML === 'function' ? caixaCardHTML() : ''}${cardsUseHTML()}${isNow && typeof billsCardHTML === 'function' ? billsCardHTML() : ''}${spendDonutHTML()}${grp('Últimos lançamentos', recentHTML, '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}<div class="cards one"><button type="button" class="btn btn-glass btn-block" data-act="push" data-to="finmais">${ico('chart')} Relatório, gráficos e planejamento</button></div>`;
+  const L1 = `<div class="cards one">${hero}</div>${typeof caixaCardHTML === 'function' ? caixaCardHTML() : ''}${cardsUseHTML()}${isNow && typeof billsCardHTML === 'function' ? billsCardHTML() : ''}`;
+  const L2 = `${spendDonutHTML()}${grp('Últimos lançamentos', recentHTML, '', `<button type="button" class="more" data-act="push" data-to="extrato">Ver tudo</button>`)}<div class="cards one"><button type="button" class="btn btn-glass btn-block" data-act="push" data-to="finmais">${ico('chart')} Relatório, gráficos e planejamento</button></div>`;
+  return `${monthNavHTML()}${typeof accChipsHTML === 'function' ? accChipsHTML() : ''}${isWide() ? `<div class="tcols"><div class="tcol">${L1}</div><div class="tcol">${L2}</div></div>` : L1 + L2}`;
 }
 SCREENS.finmais = { label: 'Relatório', render() { return { title: 'Relatório', navTitle: 'Relatório', body: `${monthNavHTML()}${finMaisBody()}` }; } };
 function finMaisBody() {
@@ -7989,6 +7994,9 @@ function agendaRenderOld() {
   return {title:'Agenda',navTitle:'Agenda',sub:'Seus eventos e atividades em um só lugar.',right:`<button type="button" class="nbtn accent" data-act="agendaNew" aria-label="Novo evento">${ico('plus')}</button>`,body:`<section class="ag-toolbar"><div class="ag-nav-controls"><button type="button" class="ag-icon-btn" data-act="agendaPrev" aria-label="Período anterior">${ico('back')}</button><button type="button" class="btn btn-glass ag-today" data-act="agendaToday">Hoje</button><button type="button" class="ag-icon-btn" data-act="agendaNext" aria-label="Próximo período">${ico('chev')}</button><h2>${esc(title)}</h2></div><div class="ag-modes" role="group" aria-label="Visualização">${[['month','Mês'],['week','Semana'],['day','Dia'],['list','Lista']].map(([v,l])=>`<button type="button" data-act="agendaMode" data-mode="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')}</div><form class="ag-search" data-form="agendaSearch"><input type="search" name="q" value="${esc(ui.agendaSearch||'')}" placeholder="Buscar evento, local ou tarefa" aria-label="Buscar na agenda"><button type="submit" class="ag-icon-btn" aria-label="Buscar">${ico('search')}</button>${q?`<button type="button" class="ag-icon-btn" data-act="agendaClearSearch" aria-label="Limpar busca">${ico('x')}</button>`:''}</form></section>${content}<div class="ag-legend"><span><i class="ag-dot"></i>Evento editável</span><span>Google · edição sincronizada</span><span>Atividades existentes aparecem sem cópia; conclua-as na seção de origem. Conexão de eventos pessoais: Ajustes → Google Agenda.</span></div>`};
 }
 /* Agenda compacta: mês com bolinhas, lista do dia logo abaixo; puxar o calendário vira semana; Lista num botão */
+/* tablet deitado / PC: duas colunas */
+const isWide = () => window.matchMedia && matchMedia('(min-width:900px)').matches;
+{ let w0 = isWide(); window.addEventListener('resize', () => { const w = isWide(); if (w !== w0) { w0 = w; try { render(); } catch (e) {} } }); }
 const AGX_KIND = { work: 'var(--indigo-f)', habit: 'var(--emerald-f)', study: 'var(--amber-f)' };
 function agxCalendar(date, q, week) {
   const sel = date, t = todayISO(), d0 = parseISO(date), month = d0.getMonth();
@@ -8023,7 +8031,7 @@ function agendaRender() {
   } else {
     const lbl = date === todayISO() ? 'Hoje' : date === addDaysISO(1, todayISO()) ? 'Amanhã' : '';
     const wd = d.toLocaleDateString('pt-BR', { weekday: 'long' }).replace('-feira', '');
-    content = agxCalendar(date, q, mode === 'week') + `<section class="agx-day"><div class="agx-day-h"><b>${lbl ? `${lbl} · ` : ''}${wd}, ${d.getDate()}</b><button type="button" class="linkish" data-act="agendaNew">+ Evento</button></div>${agxTimeline(date, q)}</section>`;
+    content = (isWide() ? '<div class="tcols ag"><div class="tcol tsticky">' : '') + agxCalendar(date, q, mode === 'week') + (isWide() ? '</div><div class="tcol">' : '') + `<section class="agx-day"><div class="agx-day-h"><b>${lbl ? `${lbl} · ` : ''}${wd}, ${d.getDate()}</b><button type="button" class="linkish" data-act="agendaNew">+ Evento</button></div>${agxTimeline(date, q)}</section>` + (isWide() ? '</div></div>' : '');
   }
   return { title: 'Agenda', navTitle: 'Agenda', sub: '', right: `<button type="button" class="nbtn accent" data-act="agendaNew" aria-label="Novo evento">${ico('plus')}</button>`, body: `${head}${search}${content}` };
 }
