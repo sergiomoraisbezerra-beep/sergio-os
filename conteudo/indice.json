@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "aulas": [
   "lingua-portu-concordancia-verbal",
   "matematica-f-juros-simples",
@@ -58,6 +58,11 @@
   "matematica-areas-e-perimetros",
   "raciocinio-l-probabilidade-condicional",
   "lingua-portu-pronomes-de-tratamento",
-  "matematica-teorema-de-pitagoras"
+  "matematica-teorema-de-pitagoras",
+  "matematica-volumes",
+  "matematica-f-juros-compostos",
+  "direito-cons-principios-fundamentais",
+  "matematica-f-taxas-equivalentes-e-proporcionais",
+  "direito-admi-principios-da-administracao-publica"
  ]
 }

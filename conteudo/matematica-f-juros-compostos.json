@@ -1,0 +1,260 @@
+{
+ "nome": "Juros compostos",
+ "materia": "matematica-financeira",
+ "nivel": "medio",
+ "id": "matematica-f-juros-compostos",
+ "atualizado": "2026-12-29",
+ "autor": "Claude",
+ "objetivos": [
+  "Calcular montante e juros no regime composto",
+  "Encontrar capital, taxa ou prazo a partir dos outros dados",
+  "Saber quando juros simples rendem mais e quando compostos rendem mais"
+ ],
+ "abertura": "Juros compostos são o regime do mundo real: poupança, financiamento, cartão de crédito e cheque especial funcionam assim. Por isso é o assunto mais cobrado de Matemática Financeira em concursos de banco, tribunais e órgãos de controle. A banca adora porque dá para cobrar a mesma ideia de vários jeitos: montante, juros, capital, taxa ou prazo.\n\nNesta aula vamos entender o “juros sobre juros”, aplicar a fórmula sem medo de potência, aprender a voltar no tempo (achar o capital) e descobrir a taxa ou o prazo. No fim, você vai ver a comparação com os juros simples, que é pegadinha clássica.",
+ "topicos": [
+  {
+   "h": "A ideia: juros sobre juros",
+   "curto": "A ideia",
+   "conceito": "Nos juros simples, o juro de cada período é sempre calculado sobre o capital inicial. Nos compostos, o juro de um período **entra no saldo** e passa a render no período seguinte. É o famoso ==juros sobre juros==.\n\nNa prática, a cada período o saldo é multiplicado por (1 + i). Por isso o dinheiro cresce como uma **progressão geométrica**, e não em linha reta. No começo a diferença para os juros simples é pequena; com o tempo, ela vira uma bola de neve.",
+   "exemplos": [
+    {
+     "f": "R$ 1.000 a 10% ao ano, por 3 anos.",
+     "nota": "Ano 1: 1.000 + 100 = 1.100. Ano 2: 1.100 + 110 = 1.210. Ano 3: 1.210 + 121 = 1.331."
+    },
+    {
+     "f": "O mesmo capital em juros simples.",
+     "nota": "1.100, 1.200, 1.300. A diferença de R$ 31 no 3º ano é exatamente o “juro do juro”."
+    }
+   ],
+   "naProva": "Às vezes a banca não fala em “juros compostos”. Ela descreve: “os juros de cada mês são **incorporados ao saldo**” ou “capitalização mensal”. Esse é o sinal de que o regime é composto."
+  },
+  {
+   "h": "A fórmula do montante",
+   "curto": "Fórmula",
+   "conceito": "Se a cada período o saldo é multiplicado por (1 + i), depois de n períodos ele foi multiplicado n vezes. Daí a fórmula: ==M = C · (1 + i)ⁿ==. Os juros são a diferença: J = M − C.\n\nDuas regras de ouro. Primeira: a taxa entra em **forma decimal** (2% vira 0,02). Segunda: **taxa e prazo na mesma unidade**. Se a taxa é mensal, o prazo vai em meses. Se não estiverem, você precisa converter a taxa por equivalência, e não dividir por 12.",
+   "exemplos": [
+    {
+     "f": "R$ 2.000 a 2% ao mês, por 3 meses.",
+     "nota": "1,02³ = 1,061208. M = 2.000 · 1,061208 = R$ 2.122,42 (arredondado). Juros: R$ 122,42."
+    },
+    {
+     "f": "R$ 5.000 a 5% ao mês, por 2 meses.",
+     "nota": "1,05² = 1,1025. M = 5.000 · 1,1025 = R$ 5.512,50."
+    },
+    {
+     "f": "R$ 5.000 a 5% ao mês, por 2 meses: M = 5.000 · (1 + 0,05 · 2) = 5.500.",
+     "nota": "Errado para compostos: essa é a fórmula dos juros simples.",
+     "ok": false
+    }
+   ],
+   "naProva": "Cesgranrio, FCC e FGV costumam dar o **valor da potência** pronto (por exemplo, “considere 1,05⁶ = 1,34”) ou uma tabela de fatores. Procure esse dado no enunciado antes de fazer conta na mão. Se ele não vier, as contas costumam ser pequenas (expoente 2 ou 3)."
+  },
+  {
+   "h": "Voltando no tempo: o capital (valor atual)",
+   "curto": "Capital",
+   "conceito": "Se avançar no tempo é **multiplicar** por (1 + i)ⁿ, voltar no tempo é **dividir**. Para saber quanto preciso aplicar hoje para ter M no futuro: ==C = M / (1 + i)ⁿ==.\n\nEsse valor é chamado de **valor atual** ou **valor presente**. Ele aparece em questões de “quanto devo depositar hoje”, de quitação antecipada de dívida e de comparação entre propostas de pagamento em datas diferentes.",
+   "exemplos": [
+    {
+     "f": "Quanto aplicar hoje, a 5% ao mês, para ter R$ 11.025 em 2 meses?",
+     "nota": "C = 11.025 / 1,1025 = R$ 10.000."
+    },
+    {
+     "f": "Um título de R$ 13.310 vence em 3 meses; a taxa é 10% ao mês. Qual o valor hoje?",
+     "nota": "1,1³ = 1,331. C = 13.310 / 1,331 = R$ 10.000."
+    }
+   ],
+   "naProva": "Quando a banca diz que um valor “sofreu três aumentos sucessivos” e pergunta o valor original, você deve **dividir** pelo fator, nunca subtrair a porcentagem total. Subtrair 15% de um valor que subiu 5% três vezes dá resposta errada."
+  },
+  {
+   "h": "Descobrindo a taxa ou o prazo",
+   "curto": "Taxa e prazo",
+   "conceito": "Se a incógnita é a **taxa**, isole o fator: (1 + i)ⁿ = M / C, e depois tire a raiz. Com n = 2, é raiz quadrada; com n = 3, raiz cúbica. As bancas escolhem números que dão raízes exatas, como 1,21 (= 1,1²) ou 1,44 (= 1,2²).\n\nSe a incógnita é o **prazo**, o n está no expoente, e a ferramenta é o ==logaritmo==: n = log(M/C) / log(1 + i). Não se assuste: a banca sempre fornece os logaritmos necessários.",
+   "exemplos": [
+    {
+     "f": "R$ 1.000 viraram R$ 1.210 em 2 anos. Qual a taxa anual?",
+     "nota": "(1 + i)² = 1,21 → 1 + i = 1,1 → i = 10% ao ano."
+    },
+    {
+     "f": "Em quanto tempo um capital dobra a 10% ao mês? Dados: log 2 = 0,30 e log 1,1 = 0,04.",
+     "nota": "1,1ⁿ = 2 → n = 0,30 / 0,04 = 7,5 meses (com os valores aproximados fornecidos)."
+    }
+   ],
+   "naProva": "Em prova sem calculadora, **testar as alternativas** costuma ser mais rápido do que resolver a equação. Se as opções são 8%, 10% e 12%, eleve cada fator ao expoente pedido e veja qual bate."
+  },
+  {
+   "h": "Simples × compostos: quem rende mais?",
+   "curto": "Comparação",
+   "conceito": "Depende do prazo, medido na unidade da taxa. Em **exatamente 1 período**, os dois regimes dão o mesmo montante. **Acima de 1 período**, compostos rendem mais. E ==abaixo de 1 período, os juros simples rendem mais==.\n\nPor que isso acontece? Com prazo menor que 1, elevar (1 + i) a uma fração dá um número menor do que somar a fração da taxa. É por isso que o cheque especial, cobrado por poucos dias, costuma ser calculado em juros simples: para o banco, rende mais.",
+   "exemplos": [
+    {
+     "f": "R$ 10.000 a 10% ao mês, por meio mês.",
+     "nota": "Simples: R$ 500 de juros. Compostos: 10.000 · (√1,1 − 1) ≈ R$ 488,09. Simples rende mais."
+    },
+    {
+     "f": "R$ 10.000 a 10% ao mês, por 2 meses.",
+     "nota": "Simples: R$ 2.000. Compostos: R$ 2.100. Compostos rendem mais."
+    }
+   ],
+   "naProva": "O Cebraspe gosta de afirmar que “os juros compostos são **sempre** maiores que os simples”. Está errado: vale só para prazo maior que 1 período. Outra variação é a **convenção mista**: compostos nos períodos inteiros e simples na fração restante."
+  }
+ ],
+ "esquema": [
+  ["O quê", "Como", "Exemplo"],
+  ["Montante", "M = C · (1 + i)ⁿ", "1.000 · 1,1² = 1.210"],
+  ["Juros", "J = M − C", "1.210 − 1.000 = 210"],
+  ["Capital (valor atual)", "C = M / (1 + i)ⁿ", "11.025 / 1,1025 = 10.000"],
+  ["Taxa", "(1 + i)ⁿ = M / C, depois a raiz", "1,21 → i = 10%"],
+  ["Prazo", "n = log(M/C) / log(1 + i)", "0,30 / 0,04 = 7,5"],
+  ["Prazo = 1 período", "Simples = compostos", "10% em 1 mês: 1.000 nos dois"],
+  ["Prazo > 1 período", "Compostos rendem mais", "2 meses: 2.100 contra 2.000"],
+  ["Prazo < 1 período", "Simples rendem mais", "Meio mês: 500 contra 488"]
+ ],
+ "pegadinhas": [
+  "Usar a fórmula de **juros simples** (C · i · n) quando o enunciado fala em capitalização",
+  "Deixar taxa e prazo em **unidades diferentes** (taxa ao ano com prazo em meses)",
+  "Achar que compostos rendem **sempre** mais: abaixo de 1 período, simples rendem mais",
+  "Para achar o valor original, **subtrair** a porcentagem em vez de **dividir** pelo fator",
+  "Responder o **montante** quando a questão pede só os **juros** (ou o contrário)"
+ ],
+ "pontos": [
+  "Nos compostos, o juro de cada período entra no saldo e passa a render",
+  "M = C · (1 + i)ⁿ e J = M − C",
+  "Para trazer a valor presente, divida por (1 + i)ⁿ",
+  "Taxa desconhecida: raiz; prazo desconhecido: logaritmo",
+  "Prazo menor que 1 período: juros simples rendem mais"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) R$ 4.000 aplicados a 3% ao mês, por 2 meses, em juros compostos. Qual o montante e quanto rendeu?",
+   "exp": "1,03² = 1,0609.\n\nM = 4.000 · 1,0609 = **R$ 4.243,60**.\n\nJ = 4.243,60 − 4.000 = **R$ 243,60**."
+  },
+  {
+   "t": "(Fácil) R$ 800 a 10% ao ano, por 3 anos. Qual o montante?",
+   "exp": "1,1³ = 1,331.\n\nM = 800 · 1,331 = **R$ 1.064,80**."
+  },
+  {
+   "t": "(Médio) Que capital, aplicado a 20% ao ano em juros compostos, gera R$ 7.200 em 2 anos?",
+   "exp": "1,2² = 1,44.\n\nC = 7.200 / 1,44 = **R$ 5.000**."
+  },
+  {
+   "t": "(Médio) Um capital de R$ 6.250 virou R$ 9.000 em 2 meses. Qual a taxa mensal?",
+   "exp": "(1 + i)² = 9.000 / 6.250 = 1,44.\n\n1 + i = √1,44 = 1,2.\n\ni = **20% ao mês**."
+  },
+  {
+   "t": "(Nível banca) Uma dívida de R$ 10.000 é corrigida a 4% ao mês, em juros compostos, e paga após 3 meses. Considere 1,04³ = 1,124864. Quanto se paga de juros a mais do que em juros simples?",
+   "exp": "Compostos: 10.000 · 1,124864 = 11.248,64 → juros de 1.248,64.\n\nSimples: 10.000 · 0,04 · 3 = 1.200.\n\nDiferença: 1.248,64 − 1.200 = **R$ 48,64**."
+  },
+  {
+   "t": "(Nível banca) Em quanto tempo um capital triplica a 20% ao ano, em juros compostos? Dados: log 3 = 0,48 e log 1,2 = 0,08.",
+   "exp": "1,2ⁿ = 3.\n\nn · log 1,2 = log 3 → n = 0,48 / 0,08.\n\nn = **6 anos** (conferindo: 1,2⁶ ≈ 2,99)."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "O que diferencia os juros compostos dos simples?",
+   "alts": ["A taxa é sempre maior", "O juro de cada período passa a render juros", "O prazo é sempre em anos", "Não há capital inicial"],
+   "ans": "B",
+   "exp": "Nos compostos, os juros são incorporados ao saldo e rendem nos períodos seguintes."
+  },
+  {
+   "q": "R$ 1.000 a 10% ao mês, em juros compostos, por 2 meses, geram montante de:",
+   "alts": ["R$ 1.200", "R$ 1.210", "R$ 1.100", "R$ 1.331"],
+   "ans": "B",
+   "exp": "M = 1.000 · 1,1² = 1.000 · 1,21 = 1.210."
+  },
+  {
+   "q": "Para achar o capital que gera M em n períodos, faz-se:",
+   "alts": ["C = M · (1 + i)ⁿ", "C = M − i · n", "C = M / (1 + i)ⁿ", "C = M / (1 + i · n)"],
+   "ans": "C",
+   "exp": "Voltar no tempo é dividir pelo fator (1 + i)ⁿ. A última opção é a de juros simples."
+  },
+  {
+   "q": "Quando o prazo é a incógnita, a ferramenta usada é:",
+   "alts": ["Raiz quadrada", "Logaritmo", "Regra de três", "MMC"],
+   "ans": "B",
+   "exp": "O prazo está no expoente; para “descê-lo”, usa-se logaritmo."
+  },
+  {
+   "q": "Para um prazo de meio período, qual regime rende mais?",
+   "alts": ["Compostos", "Simples", "Os dois rendem igual", "Depende do capital"],
+   "ans": "B",
+   "exp": "Com prazo menor que 1 período, os juros simples superam os compostos."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um cliente aplicou R$ 5.000,00 em um fundo que rende 2% ao mês, no regime de juros compostos. Após 2 meses, sem novos depósitos nem saques, o saldo será de:",
+   "alts": ["R$ 5.200,00", "R$ 5.202,00", "R$ 5.204,00", "R$ 5.400,00", "R$ 5.020,00"],
+   "ans": "B",
+   "exp": "1,02² = 1,0404. M = 5.000 · 1,0404 = 5.202,00."
+  },
+  {
+   "tipo": "me",
+   "q": "Um investimento de R$ 20.000,00 rende 10% ao ano, com capitalização anual. Os juros acumulados ao fim de 3 anos são de:",
+   "alts": ["R$ 6.000,00", "R$ 6.620,00", "R$ 6.300,00", "R$ 26.620,00", "R$ 7.320,00"],
+   "ans": "B",
+   "exp": "M = 20.000 · 1,331 = 26.620. Juros = 26.620 − 20.000 = 6.620. A alternativa D é o montante, não os juros."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma pessoa deseja ter R$ 14.641,00 daqui a 4 meses. Considerando uma aplicação a 10% ao mês, em juros compostos, e 1,1⁴ = 1,4641, quanto ela deve aplicar hoje?",
+   "alts": ["R$ 9.000,00", "R$ 10.000,00", "R$ 10.459,00", "R$ 11.000,00", "R$ 12.000,00"],
+   "ans": "B",
+   "exp": "C = 14.641 / 1,4641 = 10.000."
+  },
+  {
+   "tipo": "me",
+   "q": "Um capital de R$ 1.000,00 é aplicado por 2 meses à taxa de 10% ao mês. A diferença entre o montante obtido em juros compostos e o obtido em juros simples é de:",
+   "alts": ["R$ 0,00", "R$ 1,00", "R$ 10,00", "R$ 21,00", "R$ 100,00"],
+   "ans": "C",
+   "exp": "Compostos: 1.000 · 1,21 = 1.210. Simples: 1.000 · (1 + 0,2) = 1.200. Diferença: R$ 10,00."
+  },
+  {
+   "tipo": "me",
+   "q": "Um capital de R$ 2.500,00, aplicado em juros compostos por 2 anos, gerou montante de R$ 3.600,00. A taxa anual da aplicação foi de:",
+   "alts": ["11%", "18%", "20%", "22%", "44%"],
+   "ans": "C",
+   "exp": "(1 + i)² = 3.600 / 2.500 = 1,44 → 1 + i = 1,2 → i = 20% ao ano. 44% é o rendimento acumulado nos 2 anos."
+  },
+  {
+   "tipo": "me",
+   "q": "Dois investidores aplicaram o mesmo capital à mesma taxa mensal, por 15 dias: um em juros simples e outro em juros compostos. Considerando o mês comercial de 30 dias, é correto afirmar que:",
+   "alts": ["os dois obtiveram o mesmo rendimento", "o rendimento em juros compostos foi maior", "o rendimento em juros simples foi maior", "o rendimento em juros compostos foi o dobro", "não é possível comparar sem a taxa"],
+   "ans": "C",
+   "exp": "Com prazo inferior a 1 período da taxa (15 dias de um mês), os juros simples rendem mais que os compostos, qualquer que seja a taxa positiva."
+  },
+  {
+   "tipo": "ce",
+   "q": "No regime de juros compostos, um capital de R$ 1.000,00 aplicado a 10% ao mês, por 3 meses, rende juros de R$ 300,00.",
+   "ans": "E",
+   "exp": "M = 1.000 · 1,331 = 1.331. Os juros são R$ 331,00. R$ 300,00 seria o resultado em juros simples."
+  },
+  {
+   "tipo": "ce",
+   "q": "No regime de juros compostos, os montantes ao fim de cada período formam uma progressão geométrica de razão (1 + i).",
+   "ans": "C",
+   "exp": "A cada período o saldo é multiplicado por (1 + i): C, C(1 + i), C(1 + i)², … é uma PG."
+  }
+ ],
+ "preTeste": {
+  "q": "R$ 1.000,00 aplicados a 10% ao mês, em juros compostos, por 2 meses, resultam em:",
+  "alts": ["R$ 1.020,00", "R$ 1.100,00", "R$ 1.200,00", "R$ 1.210,00", "R$ 1.331,00"],
+  "ans": "D",
+  "exp": "M = 1.000 · 1,1² = 1.210. Em juros simples seriam 1.200."
+ },
+ "cartoes": [
+  {"f": "Fórmula do montante em juros compostos?", "b": "M = C · (1 + i)ⁿ."},
+  {"f": "Como achar o capital a partir do montante?", "b": "C = M / (1 + i)ⁿ (dividir pelo fator)."},
+  {"f": "Prazo desconhecido: como resolver?", "b": "Com logaritmo: n = log(M/C) / log(1 + i)."},
+  {"f": "Abaixo de 1 período, qual regime rende mais?", "b": "Juros simples."},
+  {"f": "O que a palavra “capitalização” indica?", "b": "Que os juros são incorporados ao saldo: regime composto."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Direção Concursos – 10 questões comentadas de matemática financeira da Cesgranrio", "url": "https://www.direcaoconcursos.com.br/noticias/concurso-publico-questoes-comentadas-cesgranrio-matematica"},
+  {"titulo": "Gran Faculdade – Juros compostos: como calcular", "url": "https://faculdade.grancursosonline.com.br/blog/juros-compostos/amp/"},
+  {"titulo": "Toda Matéria – Juros compostos: fórmula, como calcular e exercícios", "url": "https://www.todamateria.com.br/juros-compostos/"},
+  {"titulo": "ENAP – Matemática Financeira, Unidade 1: Taxas de juros", "url": "https://repositorio.enap.gov.br/bitstream/1/2704/1/Unidade%201%20-%20Taxa%20de%20Juros.pdf"}
+ ]
+}

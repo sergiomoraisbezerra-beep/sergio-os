@@ -1,0 +1,268 @@
+{
+ "nome": "Princípios da Administração Pública",
+ "materia": "direito-administrativo",
+ "nivel": "medio",
+ "id": "direito-admi-principios-da-administracao-publica",
+ "atualizado": "2026-12-29",
+ "autor": "Claude",
+ "objetivos": [
+  "Explicar cada princípio do LIMPE com exemplos práticos",
+  "Reconhecer os principais princípios implícitos e as súmulas ligadas a eles",
+  "Evitar as trocas de conceito mais cobradas pelas bancas"
+ ],
+ "abertura": "Princípios da Administração Pública são a porta de entrada do Direito Administrativo, e caem em praticamente todos os concursos que cobram a matéria. Eles explicam **por que** o servidor não pode fazer o que quiser, por que um prefeito não pode pôr o próprio rosto na placa da obra e por que a Administração pode desfazer um ato errado sem pedir licença ao juiz.\n\nNesta aula vamos ver os cinco princípios expressos do art. 37 (o famoso LIMPE), um por um, e depois os princípios implícitos que mais aparecem em prova, com as súmulas que a banca adora citar.",
+ "topicos": [
+  {
+   "h": "O LIMPE e a quem ele se aplica",
+   "curto": "LIMPE",
+   "conceito": "O art. 37, caput, da Constituição diz que a Administração Pública **direta e indireta**, de **qualquer dos Poderes**, da União, dos Estados, do DF e dos Municípios, obedecerá aos princípios de ==legalidade, impessoalidade, moralidade, publicidade e eficiência==. As iniciais formam o mnemônico **LIMPE**.\n\nRepare na abrangência: vale para o Executivo, mas também para o Legislativo e o Judiciário quando eles **administram** (compram material, nomeiam servidores). E vale para autarquias, fundações, empresas públicas e sociedades de economia mista.\n\nA **eficiência** não estava no texto original de 1988: foi incluída pela **Emenda Constitucional 19/1998**, a da reforma administrativa.",
+   "exemplos": [
+    {
+     "f": "Uma sociedade de economia mista deve observar os princípios do art. 37.",
+     "nota": "Correto: ela integra a Administração indireta.",
+     "ok": true
+    },
+    {
+     "f": "Os princípios do art. 37 se aplicam somente ao Poder Executivo.",
+     "nota": "Errado: aplicam-se à Administração de qualquer dos Poderes.",
+     "ok": false
+    },
+    {
+     "f": "A eficiência consta do texto original da Constituição de 1988.",
+     "nota": "Errado: entrou com a EC 19/1998.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca costuma incluir na lista do art. 37 princípios que são **implícitos** na Constituição, como razoabilidade, finalidade ou supremacia do interesse público, e dizer que são “expressos”. Expressos no caput do art. 37 são **só os cinco** do LIMPE."
+  },
+  {
+   "h": "Legalidade e impessoalidade",
+   "curto": "L e I",
+   "conceito": "A **legalidade** do administrador é diferente da legalidade do cidadão. O particular pode fazer tudo o que a lei **não proíbe** (art. 5º, II). Já o agente público ==só pode fazer o que a lei autoriza ou determina==. É a chamada **legalidade estrita**: sem base legal, não há ato válido.\n\nA **impessoalidade** tem duas faces. A primeira é a **finalidade**: o ato deve buscar o interesse público, e não beneficiar ou perseguir alguém. Daí vêm o concurso público e a licitação. A segunda é a **vedação à promoção pessoal**: o § 1º do art. 37 diz que a publicidade oficial deve ter caráter educativo, informativo ou de orientação social, sem nomes, símbolos ou imagens que promovam autoridades ou servidores. O ato é do **órgão**, não da pessoa que o assina.",
+   "exemplos": [
+    {
+     "f": "O servidor concede um benefício não previsto em lei, mas também não proibido.",
+     "nota": "Ato ilegal: para a Administração, o silêncio da lei não é autorização.",
+     "ok": false
+    },
+    {
+     "f": "A placa da obra traz a foto e o slogan pessoal do prefeito.",
+     "nota": "Viola a impessoalidade (art. 37, § 1º): é promoção pessoal com dinheiro público.",
+     "ok": false
+    },
+    {
+     "f": "A prefeitura contrata servidores por concurso público.",
+     "nota": "Concretiza a impessoalidade: todos disputam em igualdade.",
+     "ok": true
+    }
+   ],
+   "naProva": "Pegadinha clássica: atribuir à Administração a frase “pode fazer tudo o que a lei não proíbe”. Essa é a legalidade **do particular**. Outra: dizer que propaganda com o nome do governante fere a **publicidade**; na verdade fere a **impessoalidade**."
+  },
+  {
+   "h": "Moralidade e publicidade",
+   "curto": "M e P",
+   "conceito": "A **moralidade** administrativa não é a moral pessoal de cada um: é um padrão **jurídico** de honestidade, lealdade e boa-fé. Um ato pode até seguir a letra da lei e ainda assim ser imoral, por exemplo quando é usado para favorecer parentes. O caso mais cobrado é o **nepotismo**: a ==Súmula Vinculante 13== proíbe nomear cônjuge, companheiro ou parente até o **3º grau**, inclusive, para cargo em comissão, de confiança ou função gratificada, e alcança também as **designações recíprocas** (o “nepotismo cruzado”). O STF costuma afastar a súmula para cargos de natureza **política**, como secretário, salvo fraude ou falta de qualificação.\n\nA **publicidade** exige transparência: os atos devem ser divulgados para que a sociedade possa controlá-los, e a publicação oficial é, em regra, condição para que o ato produza efeitos. Mas ela **não é absoluta**: a Constituição admite sigilo para proteger a intimidade e quando ele for imprescindível à segurança da sociedade e do Estado.",
+   "exemplos": [
+    {
+     "f": "O secretário nomeia o sobrinho (3º grau) para cargo em comissão no seu órgão.",
+     "nota": "Nepotismo vedado pela SV 13: viola moralidade e impessoalidade.",
+     "ok": false
+    },
+    {
+     "f": "Dois prefeitos combinam nomear, cada um, o irmão do outro.",
+     "nota": "Nepotismo cruzado: também alcançado pela SV 13.",
+     "ok": false
+    },
+    {
+     "f": "Um processo administrativo tramita em sigilo para proteger a intimidade dos envolvidos.",
+     "nota": "Admitido: a publicidade cede diante das exceções constitucionais.",
+     "ok": true
+    }
+   ],
+   "naProva": "Fique atento ao **grau**: a SV 13 vai até o **3º grau, inclusive** (sobrinho e tio entram; primo, que é 4º grau, não). E desconfie de itens que digam que a publicidade é **absoluta** ou que a moralidade se confunde com a moral **pessoal** do agente."
+  },
+  {
+   "h": "Eficiência",
+   "curto": "Eficiência",
+   "conceito": "Incluída pela **EC 19/1998**, a eficiência marca a passagem para um modelo de administração **gerencial**, preocupado com **resultados**. Ela pede que o serviço público seja prestado com qualidade, rapidez e o menor custo possível, sem desperdício.\n\nExemplos de eficiência na Constituição: a **avaliação periódica de desempenho** do servidor, a avaliação especial de desempenho como condição para a **estabilidade** e os contratos de desempenho com órgãos e entidades.\n\nMas atenção: ==eficiência não autoriza passar por cima da lei==. Fazer mais rápido ou mais barato desrespeitando a legalidade continua sendo ilegal. Os princípios convivem; nenhum anula o outro.",
+   "exemplos": [
+    {
+     "f": "Para agilizar, o órgão contrata sem licitação fora das hipóteses legais.",
+     "nota": "Ilegal: a busca de eficiência não afasta a legalidade.",
+     "ok": false
+    },
+    {
+     "f": "O órgão implanta atendimento digital e reduz o tempo de espera de 30 para 5 dias.",
+     "nota": "Concretiza a eficiência, dentro da lei.",
+     "ok": true
+    }
+   ],
+   "naProva": "As bancas perguntam **quando** a eficiência entrou (EC 19/1998) e se ela **prevalece** sobre a legalidade (não prevalece). Também ligam eficiência à **avaliação de desempenho** e ao modelo gerencial."
+  },
+  {
+   "h": "Princípios implícitos e autotutela",
+   "curto": "Implícitos",
+   "conceito": "Além do LIMPE, há princípios que não estão no caput do art. 37, mas são igualmente obrigatórios. Os dois pilares do regime jurídico-administrativo são a **supremacia do interesse público** (que justifica prerrogativas como a desapropriação) e a **indisponibilidade do interesse público** (o administrador não é dono do que gere, por isso precisa de licitação e concurso). Somam-se a eles: **razoabilidade e proporcionalidade**, **motivação**, **segurança jurídica**, **continuidade do serviço público** e **autotutela**. Vários estão **expressos na Lei 9.784/1999** (art. 2º), embora implícitos na Constituição.\n\nA **autotutela** é o poder de a Administração rever os próprios atos sem precisar ir ao Judiciário. Pela **Súmula 473 do STF**, ela ==anula os atos ilegais e pode revogar os inconvenientes ou inoportunos==, respeitados os direitos adquiridos e ressalvada a apreciação judicial. A Súmula 346 já dizia que a Administração pode declarar a nulidade dos próprios atos. E a Lei 9.784/1999 (art. 54) fixa um limite: o direito de anular atos que favorecem o destinatário **decai em 5 anos**, salvo comprovada má-fé.",
+   "exemplos": [
+    {
+     "f": "A Administração descobre que concedeu uma licença ilegalmente e a anula de ofício.",
+     "nota": "Autotutela: anular ato ilegal é um dever, e independe de ordem judicial.",
+     "ok": true
+    },
+    {
+     "f": "O Judiciário revoga, por inconveniência, um ato válido do Executivo.",
+     "nota": "Errado: o Judiciário pode **anular** atos ilegais, mas não revogar atos de outro Poder por conveniência e oportunidade.",
+     "ok": false
+    },
+    {
+     "f": "Um serviço essencial é interrompido sem aviso por falta de planejamento.",
+     "nota": "Viola a continuidade do serviço público.",
+     "ok": false
+    }
+   ],
+   "naProva": "Decore a lógica: **ato ilegal → anulação**; **ato legal, mas inconveniente → revogação** (só pela própria Administração, respeitando direitos adquiridos). Itens que dizem que a Administração “revoga atos ilegais” ou que “anula por conveniência” estão errados. Lembre também do prazo de **5 anos** da Lei 9.784."
+  }
+ ],
+ "esquema": [
+  ["Princípio", "Ideia central", "Exemplo de violação"],
+  ["Legalidade", "Só faz o que a lei autoriza", "Conceder vantagem sem previsão legal"],
+  ["Impessoalidade", "Finalidade pública; sem promoção pessoal", "Foto do prefeito na placa da obra"],
+  ["Moralidade", "Honestidade e boa-fé jurídicas", "Nomear sobrinho para cargo em comissão (SV 13)"],
+  ["Publicidade", "Transparência, com exceções de sigilo", "Esconder contratos sem justificativa legal"],
+  ["Eficiência (EC 19/98)", "Resultados com qualidade e economia", "Serviço lento e caro sem justificativa"],
+  ["Supremacia e indisponibilidade", "Interesse público acima do privado e fora do alcance do gestor", "Abrir mão de receita pública sem lei"],
+  ["Autotutela (Súm. 346 e 473)", "Anula ilegais; revoga inconvenientes", "Manter ato sabidamente ilegal"],
+  ["Continuidade", "Serviço público não pode parar sem motivo", "Interromper serviço essencial sem aviso"]
+ ],
+ "pegadinhas": [
+  "Dizer que a Administração pode fazer **tudo o que a lei não proíbe** (essa é a legalidade do particular)",
+  "Tratar razoabilidade, finalidade ou supremacia como princípios **expressos** no caput do art. 37",
+  "Afirmar que a eficiência está no texto **original** de 1988 (entrou com a EC 19/1998)",
+  "Inverter a autotutela: **anula-se** o ilegal e **revoga-se** o inconveniente, nunca o contrário",
+  "Achar que a SV 13 alcança parentes de **4º grau** (o limite é o 3º grau, inclusive)"
+ ],
+ "pontos": [
+  "LIMPE: legalidade, impessoalidade, moralidade, publicidade e eficiência",
+  "Legalidade estrita: o agente só faz o que a lei permite",
+  "Impessoalidade proíbe promoção pessoal (art. 37, § 1º)",
+  "SV 13: nepotismo vedado até o 3º grau, inclusive o cruzado",
+  "Eficiência entrou com a EC 19/1998 e não se sobrepõe à lei",
+  "Autotutela: anula o ilegal, revoga o inconveniente; anulação decai em 5 anos"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "Os princípios expressos no caput do art. 37 da CF são:",
+   "alts": ["Legalidade, impessoalidade, moralidade, publicidade e eficiência", "Legalidade, razoabilidade, moralidade, publicidade e eficiência", "Legalidade, impessoalidade, motivação, publicidade e economicidade", "Supremacia, indisponibilidade, legalidade, moralidade e eficiência"],
+   "ans": "A",
+   "exp": "O LIMPE. Razoabilidade, motivação e supremacia são implícitos na Constituição."
+  },
+  {
+   "q": "Pelo princípio da legalidade, o agente público pode:",
+   "alts": ["Fazer tudo o que a lei não proíbe", "Fazer apenas o que a lei autoriza ou determina", "Agir conforme sua consciência", "Ignorar a lei para atingir resultados"],
+   "ans": "B",
+   "exp": "Para a Administração vale a legalidade estrita."
+  },
+  {
+   "q": "Uma campanha oficial com o nome e a foto do governador viola principalmente o princípio da:",
+   "alts": ["Publicidade", "Eficiência", "Impessoalidade", "Continuidade"],
+   "ans": "C",
+   "exp": "O art. 37, § 1º, veda promoção pessoal na publicidade oficial, desdobramento da impessoalidade."
+  },
+  {
+   "q": "A Súmula Vinculante 13 proíbe a nomeação de parentes até o:",
+   "alts": ["1º grau", "2º grau", "3º grau, inclusive", "4º grau, inclusive"],
+   "ans": "C",
+   "exp": "A súmula alcança cônjuge, companheiro e parentes até o 3º grau, inclusive."
+  },
+  {
+   "q": "O princípio da eficiência foi incluído na Constituição pela:",
+   "alts": ["Redação original de 1988", "EC 19/1998", "EC 45/2004", "Lei 9.784/1999"],
+   "ans": "B",
+   "exp": "A EC 19/1998 (reforma administrativa) acrescentou a eficiência ao art. 37."
+  },
+  {
+   "q": "Pela autotutela, diante de um ato legal, mas inconveniente, a Administração pode:",
+   "alts": ["Anulá-lo", "Revogá-lo", "Convalidá-lo obrigatoriamente", "Pedir ao Judiciário que o revogue"],
+   "ans": "B",
+   "exp": "Ato válido e inconveniente é revogado pela própria Administração; anulação é para ato ilegal."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "O art. 37 da Constituição Federal estabelece que a Administração Pública direta e indireta de qualquer dos Poderes obedecerá a determinados princípios. NÃO consta expressamente do caput desse artigo o princípio da:",
+   "alts": ["legalidade", "impessoalidade", "razoabilidade", "publicidade", "eficiência"],
+   "ans": "C",
+   "exp": "Razoabilidade é princípio implícito na Constituição (expresso na Lei 9.784/1999). Os expressos no caput do art. 37 formam o LIMPE."
+  },
+  {
+   "tipo": "me",
+   "q": "Um servidor concedeu a um cidadão um benefício que não está previsto em nenhuma lei, alegando que também não há lei proibindo. Essa conduta:",
+   "alts": ["é válida, pois ao agente público é permitido tudo o que a lei não proíbe", "viola o princípio da legalidade, pois o agente público só pode agir conforme autorização legal", "viola apenas o princípio da publicidade", "é válida se o benefício for eficiente", "viola apenas o princípio da continuidade"],
+   "ans": "B",
+   "exp": "Para a Administração vale a legalidade estrita: sem previsão legal, o ato é ilegal. “Tudo o que não é proibido” é regra dos particulares."
+  },
+  {
+   "tipo": "me",
+   "q": "Em uma placa de inauguração de escola municipal foram inseridos a foto do prefeito e o slogan de sua campanha eleitoral. Essa conduta afronta, de forma mais direta, o princípio da:",
+   "alts": ["eficiência", "publicidade", "impessoalidade", "continuidade do serviço público", "supremacia do interesse público"],
+   "ans": "C",
+   "exp": "O art. 37, § 1º, proíbe na publicidade oficial nomes, símbolos ou imagens que caracterizem promoção pessoal, o que concretiza a impessoalidade."
+  },
+  {
+   "tipo": "me",
+   "q": "Conforme a Súmula Vinculante 13 do STF, viola a Constituição a nomeação, para cargo em comissão, de:",
+   "alts": ["primo da autoridade nomeante", "sobrinho da autoridade nomeante", "qualquer candidato aprovado em concurso", "amigo pessoal da autoridade", "servidor efetivo de outro órgão sem parentesco"],
+   "ans": "B",
+   "exp": "O sobrinho é parente colateral de 3º grau, alcançado pela súmula. O primo é de 4º grau e fica de fora."
+  },
+  {
+   "tipo": "me",
+   "q": "Acerca do princípio da eficiência, é correto afirmar que:",
+   "alts": ["consta da redação original da Constituição de 1988", "autoriza o administrador a afastar a lei quando ela atrasar resultados", "foi incluído pela Emenda Constitucional 19/1998 e se relaciona ao modelo gerencial", "aplica-se apenas às empresas estatais", "substituiu o princípio da legalidade"],
+   "ans": "C",
+   "exp": "A eficiência entrou com a EC 19/1998, ligada à administração gerencial. Ela convive com a legalidade e não a afasta."
+  },
+  {
+   "tipo": "me",
+   "q": "Segundo a Súmula 473 do STF, a Administração pode:",
+   "alts": ["revogar seus atos ilegais e anular os inconvenientes", "anular seus atos ilegais e revogar os inconvenientes ou inoportunos, respeitados os direitos adquiridos", "apenas anular atos, mediante autorização judicial", "revogar atos de outros Poderes por conveniência", "anular atos ilegais apenas quando provocada"],
+   "ans": "B",
+   "exp": "A súmula consagra a autotutela: anula o ilegal e revoga o inconveniente ou inoportuno, respeitados os direitos adquiridos e ressalvada a apreciação judicial. Não depende de provocação."
+  },
+  {
+   "tipo": "ce",
+   "q": "O princípio da publicidade é absoluto, de modo que todos os atos administrativos devem ser divulgados, sem exceção.",
+   "ans": "E",
+   "exp": "A Constituição admite sigilo para proteger a intimidade e quando imprescindível à segurança da sociedade e do Estado."
+  },
+  {
+   "tipo": "ce",
+   "q": "Conforme a Lei 9.784/1999, o direito de a Administração anular atos administrativos de que decorram efeitos favoráveis para os destinatários decai em cinco anos, salvo comprovada má-fé.",
+   "ans": "C",
+   "exp": "É a regra do art. 54 da Lei 9.784/1999, que limita a autotutela em nome da segurança jurídica."
+  }
+ ],
+ "preTeste": {
+  "q": "Qual destes princípios está EXPRESSO no caput do art. 37 da Constituição?",
+  "alts": ["Razoabilidade", "Supremacia do interesse público", "Moralidade", "Autotutela", "Continuidade"],
+  "ans": "C",
+  "exp": "Moralidade é o “M” do LIMPE. Os demais são princípios implícitos na Constituição."
+ },
+ "cartoes": [
+  {"f": "O que significa LIMPE?", "b": "Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência (art. 37, caput)."},
+  {"f": "Legalidade para o administrador × para o particular?", "b": "Administrador: só o que a lei autoriza. Particular: tudo o que a lei não proíbe."},
+  {"f": "Foto do governante em propaganda oficial fere qual princípio?", "b": "Impessoalidade (art. 37, § 1º)."},
+  {"f": "Até que grau vai a SV 13 (nepotismo)?", "b": "Até o 3º grau, inclusive, abrangendo designações recíprocas."},
+  {"f": "Anular × revogar?", "b": "Anula-se o ato ilegal; revoga-se o ato legal, mas inconveniente ou inoportuno."},
+  {"f": "Prazo para anular ato favorável ao destinatário?", "b": "5 anos (Lei 9.784/1999, art. 54), salvo comprovada má-fé."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Insper – Saiba quais são os princípios da Administração Pública", "url": "https://www.insper.edu.br/noticias/principios-da-administracao-publica/"},
+  {"titulo": "Jus.com.br – LIMPE: os 5 princípios constitucionais da Administração Pública", "url": "https://jus.com.br/artigos/97375/principios-constitucionais-da-administracao-publica"},
+  {"titulo": "Trilhante – Princípios da Administração Pública (OAB 1ª fase)", "url": "https://trilhante.com.br/trilha/oab-1-fase/curso/plano-de-estudos-45-dias/aula/principios-da-administracao-publica-1"},
+  {"titulo": "Jus.com.br – O princípio da autotutela", "url": "https://jus.com.br/artigos/56061/o-principio-da-autotutela"}
+ ]
+}

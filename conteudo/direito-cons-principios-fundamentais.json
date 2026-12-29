@@ -1,0 +1,259 @@
+{
+ "nome": "Princípios fundamentais",
+ "materia": "direito-constitucional",
+ "nivel": "medio",
+ "id": "direito-cons-principios-fundamentais",
+ "atualizado": "2026-12-29",
+ "autor": "Claude",
+ "objetivos": [
+  "Distinguir fundamentos, objetivos e princípios das relações internacionais",
+  "Identificar forma de Estado, forma e sistema de governo e regime político",
+  "Reconhecer as trocas de artigo que as bancas fazem nos itens"
+ ],
+ "abertura": "Os artigos 1º a 4º da Constituição são a “carteira de identidade” do Brasil: dizem que tipo de Estado somos, sobre quais valores fomos construídos, aonde queremos chegar e como nos comportamos diante de outros países. São só quatro artigos, mas aparecem em praticamente todo edital que cobra Direito Constitucional, do nível médio ao superior.\n\nA cobrança é quase sempre **literal**: a banca pega um item do art. 3º e diz que é fundamento, ou coloca um objetivo dentro da lista do art. 4º. Nesta aula você vai entender a lógica de cada artigo, para não depender só de decoreba, e aprender a separar as três listas sem confusão.",
+ "topicos": [
+  {
+   "h": "Art. 1º: quem é a República Federativa do Brasil",
+   "curto": "Art. 1º",
+   "conceito": "O art. 1º diz que o Brasil é uma **República Federativa**, formada pela **união indissolúvel** dos Estados, dos Municípios e do Distrito Federal, e que se constitui em **Estado Democrático de Direito**. Daí se tiram quatro classificações:\n\n- **Forma de Estado**: federação (poder repartido entre entes autônomos)\n- **Forma de governo**: república (governantes eleitos, por mandato, que respondem pelos seus atos)\n- **Regime político**: democrático\n- **Sistema de governo**: presidencialismo (não está no art. 1º; decorre de outros dispositivos)\n\nA palavra “indissolúvel” significa que ==nenhum ente tem direito de se separar== (não existe direito de secessão). O parágrafo único completa: todo o poder emana do povo, que o exerce por representantes eleitos ou **diretamente** (plebiscito, referendo, iniciativa popular). Por isso se fala em democracia **semidireta** ou participativa.",
+   "exemplos": [
+    {
+     "f": "Os Municípios integram a federação brasileira.",
+     "nota": "Correto: o art. 1º os menciona expressamente ao lado dos Estados e do DF.",
+     "ok": true
+    },
+    {
+     "f": "Um Estado-membro pode deixar a federação por plebiscito da sua população.",
+     "nota": "Errado: a união é indissolúvel, e a forma federativa é cláusula pétrea (art. 60, § 4º, I).",
+     "ok": false
+    },
+    {
+     "f": "O povo exerce o poder apenas por meio de representantes eleitos.",
+     "nota": "Errado: também o exerce diretamente, nos termos da Constituição.",
+     "ok": false
+    }
+   ],
+   "naProva": "Cuidado com a **cláusula pétrea**: a forma **federativa** está expressamente protegida no art. 60, § 4º. A república e o presidencialismo **não aparecem** nessa lista. A banca também gosta de dizer que o sistema de governo está no art. 1º: não está."
+  },
+  {
+   "h": "Os fundamentos: a base da República",
+   "curto": "Fundamentos",
+   "conceito": "Os **fundamentos** (incisos do art. 1º) são os alicerces que já sustentam o Estado. São cinco, e o mnemônico clássico é ==SoCiDiVaPlu==:\n\n- **So**berania\n- **Ci**dadania\n- **Di**gnidade da pessoa humana\n- **Va**lores sociais do trabalho e da livre iniciativa\n- **Plu**ralismo político\n\nUm detalhe que vale ponto: fundamentos são **substantivos** (soberania, cidadania…), enquanto os objetivos do art. 3º começam com **verbos**. Se o item começa com “construir”, “garantir”, “erradicar” ou “promover”, não é fundamento.",
+   "exemplos": [
+    {
+     "f": "A dignidade da pessoa humana é fundamento da República.",
+     "nota": "Correto: inciso III do art. 1º.",
+     "ok": true
+    },
+    {
+     "f": "O pluripartidarismo é fundamento da República.",
+     "nota": "Errado: o fundamento é o **pluralismo político**, que é a convivência de ideias diferentes na sociedade, algo bem mais amplo que existir vários partidos.",
+     "ok": false
+    },
+    {
+     "f": "Os valores sociais do trabalho e da livre iniciativa.",
+     "nota": "Fundamento (inciso IV). A banca às vezes corta pela metade (“valores sociais do trabalho”) e o item continua certo, mas troca “livre iniciativa” por “livre concorrência” para errar."
+    }
+   ],
+   "naProva": "As trocas mais comuns: **soberania** (fundamento, art. 1º) por **independência nacional** (relações internacionais, art. 4º); **pluralismo político** por “pluralismo partidário”; e **garantir o desenvolvimento nacional** (objetivo, art. 3º) apresentado como fundamento."
+  },
+  {
+   "h": "Art. 2º: a separação dos Poderes",
+   "curto": "Poderes",
+   "conceito": "O art. 2º diz que são Poderes da União o **Legislativo**, o **Executivo** e o **Judiciário**, ==independentes e harmônicos entre si==. Na verdade o poder do Estado é um só; o que se divide são as **funções**, para que nenhum órgão concentre tudo.\n\nCada Poder tem uma **função típica** (legislar, administrar, julgar) e exerce também **funções atípicas**: o Judiciário administra seus servidores, o Legislativo julga o Presidente no crime de responsabilidade, o Executivo edita medidas provisórias. Os mecanismos em que um Poder limita o outro (veto, controle de constitucionalidade, impeachment) são os **freios e contrapesos**.\n\nA separação dos Poderes também é **cláusula pétrea** (art. 60, § 4º, III).",
+   "exemplos": [
+    {
+     "f": "São Poderes da União, independentes e harmônicos entre si, o Legislativo, o Executivo e o Judiciário.",
+     "nota": "Texto do art. 2º. Ministério Público e Tribunais de Contas não estão nessa lista.",
+     "ok": true
+    },
+    {
+     "f": "Os Poderes são independentes e hierarquizados, cabendo ao Legislativo a supremacia.",
+     "nota": "Errado: não há hierarquia entre os Poderes; eles são harmônicos.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca troca “harmônicos” por “subordinados” ou “hierarquizados”, ou inclui o **Ministério Público** como quarto Poder. Também pode afirmar que cada Poder exerce **apenas** sua função típica: errado, existem as atípicas."
+  },
+  {
+   "h": "Art. 3º: os objetivos fundamentais",
+   "curto": "Objetivos",
+   "conceito": "Se os fundamentos são a base, os **objetivos** são as **metas**: aquilo que o país ainda precisa alcançar. Por isso todos começam com ==verbo no infinitivo==:\n\n- **Construir** uma sociedade livre, justa e solidária\n- **Garantir** o desenvolvimento nacional\n- **Erradicar** a pobreza e a marginalização e **reduzir** as desigualdades sociais e regionais\n- **Promover** o bem de todos, sem preconceitos de origem, raça, sexo, cor, idade e quaisquer outras formas de discriminação\n\nRepare no inciso III: a pobreza e a marginalização devem ser **erradicadas**, mas as desigualdades devem ser **reduzidas**. A Constituição foi realista: acabar com toda desigualdade não é meta possível.",
+   "exemplos": [
+    {
+     "f": "Constitui objetivo fundamental erradicar as desigualdades sociais e regionais.",
+     "nota": "Errado: o verbo para as desigualdades é **reduzir**. Erradicar vale para pobreza e marginalização.",
+     "ok": false
+    },
+    {
+     "f": "Garantir o desenvolvimento nacional é objetivo fundamental da República.",
+     "nota": "Correto: inciso II do art. 3º.",
+     "ok": true
+    },
+    {
+     "f": "Promover o bem de todos, sem preconceitos de origem, raça, sexo, cor, idade.",
+     "nota": "Correto (inciso IV). A lista termina com “quaisquer outras formas de discriminação”, ou seja, é exemplificativa."
+    }
+   ],
+   "naProva": "O truque do **verbo** resolve muitas questões: começou com verbo, pense em art. 3º. As bancas também trocam **reduzir** por **erradicar** nas desigualdades, ou inventam objetivos que não estão no texto, como “erradicar o capitalismo”."
+  },
+  {
+   "h": "Art. 4º: as relações internacionais",
+   "curto": "Art. 4º",
+   "conceito": "O art. 4º diz como o Brasil se comporta **perante outros países**. São dez princípios:\n\n- Independência nacional\n- Prevalência dos direitos humanos\n- Autodeterminação dos povos\n- Não intervenção\n- Igualdade entre os Estados\n- Defesa da paz\n- Solução pacífica dos conflitos\n- Repúdio ao terrorismo e ao racismo\n- Cooperação entre os povos para o progresso da humanidade\n- Concessão de asilo político\n\nO parágrafo único traz uma meta regional: o Brasil buscará a ==integração econômica, política, social e cultural dos povos da América Latina==, visando formar uma comunidade latino-americana de nações.",
+   "exemplos": [
+    {
+     "f": "A concessão de asilo político rege o Brasil nas relações internacionais.",
+     "nota": "Correto: inciso X do art. 4º.",
+     "ok": true
+    },
+    {
+     "f": "O Brasil buscará a integração dos povos das Américas, visando à formação de uma comunidade americana de nações.",
+     "nota": "Errado: o texto fala em **América Latina** e comunidade **latino-americana**.",
+     "ok": false
+    },
+    {
+     "f": "A soberania é princípio das relações internacionais.",
+     "nota": "Errado pela letra da Constituição: soberania é **fundamento** (art. 1º); no art. 4º aparece a **independência nacional**.",
+     "ok": false
+    }
+   ],
+   "naProva": "Fique de olho em três trocas: **soberania** × **independência nacional**; **América Latina** × “Américas” ou “Mercosul”; e itens de outros artigos infiltrados na lista, como **garantir o desenvolvimento nacional** (art. 3º). Outra pegadinha: “repúdio ao terrorismo e ao racismo” é princípio; “repúdio à guerra” não está no texto (o que está é **defesa da paz**)."
+  }
+ ],
+ "esquema": [
+  ["Artigo", "O que traz", "Como reconhecer"],
+  ["Art. 1º, caput", "Federação, república, Estado Democrático de Direito", "União indissolúvel de Estados, Municípios e DF"],
+  ["Art. 1º, incisos", "Fundamentos: SoCiDiVaPlu", "Substantivos: soberania, cidadania…"],
+  ["Art. 1º, parágrafo único", "Todo poder emana do povo", "Representantes eleitos ou diretamente"],
+  ["Art. 2º", "Legislativo, Executivo e Judiciário", "Independentes e harmônicos"],
+  ["Art. 3º", "Objetivos fundamentais", "Verbos: construir, garantir, erradicar/reduzir, promover"],
+  ["Art. 4º, incisos", "10 princípios das relações internacionais", "Independência nacional, não intervenção, asilo político…"],
+  ["Art. 4º, parágrafo único", "Integração da América Latina", "Comunidade latino-americana de nações"],
+  ["Art. 60, § 4º", "Cláusulas pétreas ligadas ao tema", "Forma federativa e separação dos Poderes"]
+ ],
+ "pegadinhas": [
+  "Trocar **soberania** (fundamento) por **independência nacional** (relações internacionais)",
+  "Dizer que o objetivo é **erradicar** as desigualdades: o verbo correto é **reduzir**",
+  "Confundir **pluralismo político** com pluripartidarismo",
+  "Afirmar que a **república** é cláusula pétrea expressa: só a forma **federativa** está no art. 60, § 4º",
+  "Trocar **América Latina** por “Américas” no parágrafo único do art. 4º"
+ ],
+ "pontos": [
+  "Forma de Estado federativa, forma de governo republicana, regime democrático",
+  "Fundamentos: soberania, cidadania, dignidade, valores sociais do trabalho e da livre iniciativa, pluralismo político",
+  "Poderes independentes e harmônicos entre si",
+  "Objetivos começam com verbo; desigualdades são reduzidas, não erradicadas",
+  "Art. 4º rege as relações internacionais e busca a integração latino-americana"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "A forma de Estado adotada pela Constituição de 1988 é:",
+   "alts": ["Unitária", "Federativa", "Confederativa", "Parlamentarista"],
+   "ans": "B",
+   "exp": "O Brasil é uma República Federativa; parlamentarismo seria sistema de governo, e nem é o nosso."
+  },
+  {
+   "q": "É fundamento da República Federativa do Brasil:",
+   "alts": ["Defesa da paz", "Garantir o desenvolvimento nacional", "Pluralismo político", "Não intervenção"],
+   "ans": "C",
+   "exp": "Pluralismo político está no art. 1º. Defesa da paz e não intervenção são do art. 4º; desenvolvimento nacional, do art. 3º."
+  },
+  {
+   "q": "Segundo o art. 2º, os Poderes da União são:",
+   "alts": ["Independentes e harmônicos entre si", "Hierarquizados, com supremacia do Executivo", "Subordinados ao Judiciário", "Independentes e incomunicáveis"],
+   "ans": "A",
+   "exp": "Texto literal do art. 2º; não há hierarquia entre os Poderes."
+  },
+  {
+   "q": "Quanto às desigualdades sociais e regionais, o objetivo fundamental é:",
+   "alts": ["Erradicá-las", "Reduzi-las", "Eliminá-las", "Congelá-las"],
+   "ans": "B",
+   "exp": "Art. 3º, III: erradicar a pobreza e a marginalização e reduzir as desigualdades."
+  },
+  {
+   "q": "O parágrafo único do art. 4º prevê a integração dos povos:",
+   "alts": ["Do Mercosul", "Das Américas", "Da América Latina", "Lusófonos"],
+   "ans": "C",
+   "exp": "O texto fala em integração dos povos da América Latina, visando a uma comunidade latino-americana de nações."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "De acordo com a Constituição Federal de 1988, constitui fundamento da República Federativa do Brasil:",
+   "alts": ["a independência nacional", "a prevalência dos direitos humanos", "a dignidade da pessoa humana", "a erradicação da pobreza", "a defesa da paz"],
+   "ans": "C",
+   "exp": "Dignidade da pessoa humana é o inciso III do art. 1º. Independência nacional, prevalência dos direitos humanos e defesa da paz estão no art. 4º; erradicar a pobreza é objetivo (art. 3º)."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa que apresenta, respectivamente, um fundamento, um objetivo fundamental e um princípio das relações internacionais da República Federativa do Brasil:",
+   "alts": ["cidadania; defesa da paz; garantir o desenvolvimento nacional", "valores sociais do trabalho e da livre iniciativa; garantir o desenvolvimento nacional; solução pacífica dos conflitos", "soberania; não intervenção; construir uma sociedade livre, justa e solidária", "pluralismo político; concessão de asilo político; autodeterminação dos povos", "independência nacional; reduzir as desigualdades regionais; cidadania"],
+   "ans": "B",
+   "exp": "Valores sociais do trabalho e da livre iniciativa (art. 1º, IV), garantir o desenvolvimento nacional (art. 3º, II) e solução pacífica dos conflitos (art. 4º, VII) estão na ordem pedida."
+  },
+  {
+   "tipo": "me",
+   "q": "Segundo o art. 3º da Constituição, é objetivo fundamental da República:",
+   "alts": ["erradicar a pobreza e a marginalização e reduzir as desigualdades sociais e regionais", "erradicar a pobreza e as desigualdades sociais e regionais", "reduzir a pobreza e erradicar as desigualdades regionais", "assegurar a soberania nacional", "conceder asilo político"],
+   "ans": "A",
+   "exp": "O texto erradica pobreza e marginalização e reduz desigualdades. As alternativas B e C trocam os verbos; D e E pertencem aos arts. 1º e 4º."
+  },
+  {
+   "tipo": "me",
+   "q": "Um município planeja um programa de urbanização de bairros periféricos com participação popular, critérios técnicos transparentes e foco em diminuir as diferenças entre regiões da cidade. Esse programa se alinha mais diretamente a qual objetivo fundamental do art. 3º da CF?",
+   "alts": ["garantir a independência nacional", "reduzir as desigualdades sociais e regionais", "assegurar a autodeterminação dos povos", "promover a integração latino-americana", "manter a forma federativa de Estado"],
+   "ans": "B",
+   "exp": "Diminuir diferenças entre regiões e grupos corresponde a reduzir as desigualdades sociais e regionais (art. 3º, III). As demais alternativas estão em outros artigos ou nem são objetivos."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre a organização do Estado brasileiro prevista no art. 1º da Constituição, é correto afirmar:",
+   "alts": ["a República é formada pela união dos Estados e do Distrito Federal, excluídos os Municípios", "é admitido o direito de secessão mediante plebiscito", "a República é formada pela união indissolúvel dos Estados, Municípios e Distrito Federal", "o sistema parlamentarista está previsto expressamente no art. 1º", "o poder emana do Estado, que o exerce por meio de representantes"],
+   "ans": "C",
+   "exp": "O art. 1º fala em união indissolúvel dos Estados, Municípios e DF. Não há direito de secessão, o sistema de governo não está no art. 1º (e é presidencialista) e o poder emana do povo."
+  },
+  {
+   "tipo": "me",
+   "q": "Conforme o art. 4º da Constituição, NÃO é princípio que rege o Brasil nas relações internacionais:",
+   "alts": ["repúdio ao terrorismo e ao racismo", "igualdade entre os Estados", "cooperação entre os povos para o progresso da humanidade", "garantir o desenvolvimento nacional", "concessão de asilo político"],
+   "ans": "D",
+   "exp": "Garantir o desenvolvimento nacional é objetivo fundamental (art. 3º, II). As demais alternativas estão no art. 4º."
+  },
+  {
+   "tipo": "ce",
+   "q": "A soberania, a cidadania e o pluralismo político estão entre os fundamentos da República Federativa do Brasil.",
+   "ans": "C",
+   "exp": "Os três são incisos do art. 1º (I, II e V)."
+  },
+  {
+   "tipo": "ce",
+   "q": "A República Federativa do Brasil buscará a integração econômica, política, social e cultural dos povos das Américas, visando à formação de uma comunidade americana de nações.",
+   "ans": "E",
+   "exp": "O parágrafo único do art. 4º fala em povos da América Latina e em comunidade latino-americana de nações."
+  }
+ ],
+ "preTeste": {
+  "q": "Qual das opções é um OBJETIVO fundamental da República (art. 3º), e não um fundamento?",
+  "alts": ["Soberania", "Cidadania", "Construir uma sociedade livre, justa e solidária", "Pluralismo político", "Dignidade da pessoa humana"],
+  "ans": "C",
+  "exp": "Objetivos começam com verbo (construir, garantir, erradicar, promover). As demais opções são fundamentos do art. 1º."
+ },
+ "cartoes": [
+  {"f": "Mnemônico dos fundamentos (art. 1º)?", "b": "SoCiDiVaPlu: soberania, cidadania, dignidade, valores sociais do trabalho e da livre iniciativa, pluralismo político."},
+  {"f": "Como reconhecer um objetivo do art. 3º?", "b": "Começa com verbo: construir, garantir, erradicar/reduzir, promover."},
+  {"f": "Desigualdades: erradicar ou reduzir?", "b": "Reduzir. Erradicar vale para pobreza e marginalização."},
+  {"f": "Soberania ou independência nacional no art. 4º?", "b": "Independência nacional. Soberania é fundamento (art. 1º)."},
+  {"f": "Qual forma é cláusula pétrea expressa?", "b": "A forma federativa de Estado (art. 60, § 4º, I)."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "Direção Concursos – Princípios fundamentais da Constituição Federal para concursos", "url": "https://www.direcaoconcursos.com.br/noticias/concursos-publicos-principios-fundamentais-constituicao"},
+  {"titulo": "Aprova Concursos – Saiba tudo sobre os Princípios Fundamentais da Constituição", "url": "https://www.aprovaconcursos.com.br/blog/saiba-tudo-sobre-os-principios-fundamentais-da-constituicao/"},
+  {"titulo": "Jus.com.br – Princípios fundamentais da Constituição de 1988", "url": "https://jus.com.br/artigos/58465/principios-fundamentais-da-republica-federativa-do-brasil"},
+  {"titulo": "Gran Questões – Objetivos fundamentais (art. 3º da CF)", "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/direito-constitucional-objetivos-fundamentais-da-republica-federativa-do-brasil-artigo-3o-da-cf-405215"},
+  {"titulo": "Gran Questões – Princípios das relações internacionais (art. 4º da CF)", "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/direito-constitucional-principios-que-regem-o-brasil-nas-relacoes-internacionais-artigo-4o-da-cf-405216"}
+ ]
+}

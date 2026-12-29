@@ -1,0 +1,279 @@
+{
+ "nome": "Volumes",
+ "materia": "matematica",
+ "nivel": "medio",
+ "id": "matematica-volumes",
+ "atualizado": "2026-12-29",
+ "autor": "Claude",
+ "objetivos": [
+  "Calcular o volume de prismas, cilindros, pirâmides, cones e esferas",
+  "Converter metros cúbicos e decímetros cúbicos em litros",
+  "Prever o efeito de ampliar ou reduzir as medidas de um sólido"
+ ],
+ "abertura": "Volume é a matemática da caixa d’água, da piscina, da lata de tinta e do tanque de combustível. Por isso as bancas gostam tanto do assunto: dá para montar uma questão “do dia a dia” em duas linhas e ainda cobrar conversão de unidades no meio. Em prova de nível médio, quase sempre basta saber **meia dúzia de fórmulas** e não se atrapalhar com as unidades.\n\nNesta aula vamos ver a ideia que está por trás de todas as fórmulas (área da base vezes altura), depois os sólidos “pontudos”, que levam o famoso 1/3, a esfera, e por fim a parte que mais derruba candidato: transformar m³ em litros e entender o que acontece quando as medidas dobram.",
+ "topicos": [
+  {
+   "h": "A ideia central: área da base × altura",
+   "curto": "Base × altura",
+   "conceito": "Pense numa pilha de folhas de papel. Cada folha é a **base**; empilhando folhas até certa **altura**, você forma um bloco. O volume desse bloco é a área de uma folha multiplicada pela altura da pilha. É por isso que, nos sólidos “retos”, vale ==V = área da base × altura==.\n\nEssa regra serve para o **cubo**, o **paralelepípedo** e qualquer **prisma** (base triangular, hexagonal, o que for). O trabalho de verdade costuma estar em achar a área da base; depois é só multiplicar pela altura.\n\n- Cubo de aresta *a*: V = a³\n- Paralelepípedo de medidas a, b e c: V = a · b · c\n- Prisma qualquer: V = Ab · h",
+   "exemplos": [
+    {
+     "f": "Caixa de 5 cm × 4 cm × 3 cm.",
+     "nota": "V = 5 · 4 · 3 = 60 cm³. A base tem 5 · 4 = 20 cm², e 20 · 3 = 60."
+    },
+    {
+     "f": "Prisma de base triangular (triângulo retângulo de catetos 3 m e 4 m) e altura 10 m.",
+     "nota": "Área da base = (3 · 4) / 2 = 6 m². V = 6 · 10 = 60 m³."
+    },
+    {
+     "f": "Cubo de aresta 0,5 m.",
+     "nota": "V = 0,5³ = 0,125 m³. Cuidado: 0,5 ao cubo não é 1,5; é 0,5 · 0,5 · 0,5."
+    }
+   ],
+   "naProva": "A banca raramente diz “calcule o volume do prisma”. Ela fala de uma **caçamba**, um **contêiner** ou uma **piscina**. Identifique a base, calcule a área dela e só então multiplique. Se a base não for um retângulo, desenhe: muita gente erra a área do triângulo esquecendo de dividir por 2."
+  },
+  {
+   "h": "O cilindro",
+   "curto": "Cilindro",
+   "conceito": "O cilindro é um “prisma de base redonda”. A lógica é a mesma: área da base vezes altura. Como a base é um círculo, a área dela é π · r², e o volume fica ==V = π · r² · h==.\n\nO ponto sensível é o **raio**. Muitos enunciados dão o **diâmetro** (a medida de uma borda à outra), justamente para ver se você lembra de dividir por 2 antes de elevar ao quadrado. Também é comum a banca mandar usar π = 3 ou π = 3,14: use exatamente o valor que ela pedir.",
+   "exemplos": [
+    {
+     "f": "Cilindro de raio 2 m e altura 5 m, com π = 3.",
+     "nota": "V = 3 · 2² · 5 = 3 · 4 · 5 = 60 m³."
+    },
+    {
+     "f": "Lata de diâmetro 6 cm e altura 10 cm, com π = 3,14.",
+     "nota": "Raio = 3 cm. V = 3,14 · 9 · 10 = 282,6 cm³.",
+     "ok": true
+    },
+    {
+     "f": "Mesma lata calculada com 6 no lugar do raio: 3,14 · 36 · 10 = 1.130,4 cm³.",
+     "nota": "Errado: usou o diâmetro. O resultado sai 4 vezes maior.",
+     "ok": false
+    }
+   ],
+   "naProva": "Leia duas vezes se o número dado é **raio ou diâmetro**. Usar o diâmetro multiplica o volume por 4, e a banca costuma colocar esse valor errado entre as alternativas para pegar quem foi rápido demais."
+  },
+  {
+   "h": "Pirâmide e cone: o famoso 1/3",
+   "curto": "Pirâmide e cone",
+   "conceito": "Pirâmide e cone são sólidos que terminam em ponta. Eles “perdem” muito espaço em relação ao prisma e ao cilindro de mesma base e mesma altura. Quanto? Exatamente dois terços. Sobra um terço, e daí vem a regra: ==V = (área da base × altura) / 3==.\n\nUma imagem ajuda a lembrar: com a água de **três cones** cheios você enche **um cilindro** de mesma base e mesma altura. Para o cone, então, V = π · r² · h / 3. Para a pirâmide, V = Ab · h / 3.\n\nAtenção à **altura**: no cone ela é a distância do vértice até o centro da base, e não a **geratriz** (a “lateral inclinada”). As três medidas se ligam por Pitágoras: g² = r² + h².",
+   "exemplos": [
+    {
+     "f": "Pirâmide de base quadrada de lado 6 m e altura 4 m.",
+     "nota": "Ab = 36 m². V = 36 · 4 / 3 = 48 m³."
+    },
+    {
+     "f": "Cone de raio 3 cm e altura 4 cm, com π = 3.",
+     "nota": "V = 3 · 9 · 4 / 3 = 36 cm³. O cilindro de mesma base e altura teria 108 cm³, o triplo."
+    },
+    {
+     "f": "Cone de raio 3 cm e geratriz 5 cm. Qual a altura?",
+     "nota": "5² = 3² + h² → 25 = 9 + h² → h = 4 cm. Só depois disso se aplica a fórmula do volume."
+    }
+   ],
+   "naProva": "O erro número um é **esquecer de dividir por 3**. A alternativa “sem o 1/3” quase sempre aparece. Outra armadilha é a banca dar a **geratriz** do cone e você usá-la como altura: calcule a altura por Pitágoras antes."
+  },
+  {
+   "h": "A esfera",
+   "curto": "Esfera",
+   "conceito": "A esfera é o único sólido da lista que não segue a lógica de “base × altura”, então a fórmula precisa ser decorada: ==V = (4/3) · π · r³==. Repare no **cubo** do raio: o volume cresce muito depressa quando o raio aumenta.\n\nA meia esfera (o **hemisfério**) tem metade desse volume. Em questões de “derreter e remodelar”, a ideia é simples: o volume de material não muda, só a forma. Você iguala o volume antigo ao novo e descobre a medida que falta.",
+   "exemplos": [
+    {
+     "f": "Esfera de raio 3 cm.",
+     "nota": "V = (4/3) · π · 27 = 36π cm³. Com π = 3, dá 108 cm³."
+    },
+    {
+     "f": "Hemisfério de raio 3 cm.",
+     "nota": "Metade da esfera: 18π cm³."
+    },
+    {
+     "f": "Uma esfera de raio 2 cm e outra de raio 4 cm.",
+     "nota": "O raio dobrou, mas o volume ficou 2³ = 8 vezes maior: 32π/3 contra 256π/3."
+    }
+   ],
+   "naProva": "Fique atento ao **r³**: é raio vezes raio vezes raio, não raio vezes 3. Nas questões de fundir uma peça e moldar outra, não procure fórmula nova: **iguale os volumes**."
+  },
+  {
+   "h": "Unidades, litros e mudança de escala",
+   "curto": "Unidades",
+   "conceito": "A ponte entre volume e capacidade é uma só: ==1 dm³ = 1 litro==. Daí saem as outras: 1 m³ = 1.000 L e 1 cm³ = 1 mL. Por que 1 m³ tem 1.000 litros? Porque 1 m = 10 dm, e um cubo de 10 dm de aresta tem 10 · 10 · 10 = 1.000 dm³.\n\nNa conversão entre unidades cúbicas, cada “degrau” vale **1.000**, e não 10: 1 m³ = 1.000 dm³ = 1.000.000 cm³. E sempre deixe todas as medidas na **mesma unidade** antes de multiplicar.\n\nPor fim, a mudança de escala: se todas as medidas de um sólido forem multiplicadas por k, a área fica multiplicada por k² e o **volume por k³**.",
+   "exemplos": [
+    {
+     "f": "Piscina de 8 m × 4 m × 1,5 m.",
+     "nota": "V = 48 m³ = 48.000 litros."
+    },
+    {
+     "f": "Caixa de 1,2 m × 1 m × 50 cm.",
+     "nota": "Passe tudo para metro: 1,2 · 1 · 0,5 = 0,6 m³ = 600 L."
+    },
+    {
+     "f": "Um cubo teve a aresta triplicada.",
+     "nota": "O volume ficou 3³ = 27 vezes maior, e não 3 vezes."
+    }
+   ],
+   "naProva": "Questões de caixa d’água e piscina quase sempre terminam em **litros** ou em **tempo de enchimento** (litros ÷ vazão). Converta antes de dividir. E, quando a banca falar em “dobrar as dimensões”, lembre que o volume vai a **8 vezes**."
+  }
+ ],
+ "esquema": [
+  ["Sólido", "Fórmula", "Exemplo"],
+  ["Cubo", "V = a³", "a = 4 → 64"],
+  ["Paralelepípedo", "V = a · b · c", "5 · 4 · 3 = 60"],
+  ["Prisma", "V = Ab · h", "Ab = 6, h = 10 → 60"],
+  ["Cilindro", "V = π · r² · h", "r = 2, h = 5 → 20π"],
+  ["Pirâmide", "V = Ab · h / 3", "Ab = 36, h = 4 → 48"],
+  ["Cone", "V = π · r² · h / 3", "r = 3, h = 4 → 12π"],
+  ["Esfera", "V = 4 · π · r³ / 3", "r = 3 → 36π"],
+  ["Capacidade", "1 dm³ = 1 L; 1 m³ = 1.000 L", "0,6 m³ = 600 L"],
+  ["Escala", "Medidas × k → volume × k³", "Dobrar → volume × 8"]
+ ],
+ "pegadinhas": [
+  "Esquecer o **1/3** no volume da pirâmide e do cone",
+  "Usar o **diâmetro** no lugar do raio (o volume do cilindro sai 4 vezes maior)",
+  "Usar a **geratriz** do cone como se fosse a altura",
+  "Misturar **cm e m** na mesma conta, ou achar que 1 m³ = 100 L",
+  "Achar que dobrar as medidas **dobra** o volume: na verdade multiplica por 8"
+ ],
+ "pontos": [
+  "Prisma e cilindro: V = área da base × altura",
+  "Pirâmide e cone: um terço do prisma ou cilindro de mesma base e altura",
+  "Esfera: V = 4 · π · r³ / 3",
+  "1 dm³ = 1 L e 1 m³ = 1.000 L",
+  "Medidas multiplicadas por k → volume multiplicado por k³"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Qual o volume de um cubo de aresta 4 cm?",
+   "exp": "V = a³ = 4 · 4 · 4.\n\nV = **64 cm³**."
+  },
+  {
+   "t": "(Fácil) Um aquário mede 60 cm × 30 cm × 40 cm. Quantos litros ele comporta?",
+   "exp": "V = 60 · 30 · 40 = 72.000 cm³.\n\nComo 1.000 cm³ = 1 L, são **72 litros**."
+  },
+  {
+   "t": "(Médio) Um tanque cilíndrico tem 2 m de diâmetro e 3 m de altura. Use π = 3,14. Qual a capacidade em litros?",
+   "exp": "Raio = 2 / 2 = 1 m.\n\nV = 3,14 · 1² · 3 = 9,42 m³.\n\n9,42 · 1.000 = **9.420 litros**."
+  },
+  {
+   "t": "(Médio) Uma casquinha de sorvete tem forma de cone com raio 3 cm e altura 10 cm. Use π = 3. Qual o volume?",
+   "exp": "V = π · r² · h / 3 = 3 · 9 · 10 / 3.\n\nV = 270 / 3 = **90 cm³**."
+  },
+  {
+   "t": "(Nível banca) Uma esfera maciça de raio 6 cm é derretida e todo o material vira um cilindro de raio 6 cm. Qual a altura do cilindro?",
+   "exp": "Volume da esfera: (4/3) · π · 6³ = (4/3) · π · 216 = 288π cm³.\n\nVolume do cilindro: π · 6² · h = 36π · h.\n\nIgualando: 36π · h = 288π → h = 288 / 36 = **8 cm**."
+  },
+  {
+   "t": "(Nível banca) Um reservatório cúbico de 2 m de aresta está com 3/4 da capacidade. Uma bomba retira 50 litros por minuto. Em quanto tempo ele esvazia?",
+   "exp": "Volume total: 2³ = 8 m³ = 8.000 L.\n\n3/4 de 8.000 = 6.000 L.\n\nTempo: 6.000 / 50 = 120 minutos = **2 horas**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "O volume de um prisma é calculado por:",
+   "alts": ["Área da base × altura", "Área da base × altura / 3", "Perímetro da base × altura", "Área da base + altura"],
+   "ans": "A",
+   "exp": "Prismas e cilindros seguem V = Ab · h. O 1/3 é só para pirâmide e cone."
+  },
+  {
+   "q": "Um cone e um cilindro têm a mesma base e a mesma altura. O volume do cone é:",
+   "alts": ["Igual ao do cilindro", "Metade do cilindro", "Um terço do cilindro", "O dobro do cilindro"],
+   "ans": "C",
+   "exp": "V do cone = π · r² · h / 3, ou seja, um terço do cilindro correspondente."
+  },
+  {
+   "q": "O volume de uma esfera de raio r é:",
+   "alts": ["4 · π · r²", "4 · π · r³ / 3", "π · r² · h", "π · r³ / 3"],
+   "ans": "B",
+   "exp": "4 · π · r² é a área da superfície da esfera; o volume é 4 · π · r³ / 3."
+  },
+  {
+   "q": "Quantos litros cabem em 2,5 m³?",
+   "alts": ["25 L", "250 L", "2.500 L", "25.000 L"],
+   "ans": "C",
+   "exp": "1 m³ = 1.000 L, então 2,5 m³ = 2.500 L."
+  },
+  {
+   "q": "Se todas as medidas de uma caixa forem multiplicadas por 2, o volume fica multiplicado por:",
+   "alts": ["2", "4", "6", "8"],
+   "ans": "D",
+   "exp": "Volume é proporcional ao cubo da escala: 2³ = 8."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Uma prefeitura vai instalar em uma escola uma caixa d’água em forma de paralelepípedo, com medidas internas de 2 m de comprimento, 1,5 m de largura e 1 m de altura. A capacidade máxima dessa caixa é de:",
+   "alts": ["300 litros", "3.000 litros", "30.000 litros", "4.500 litros", "450 litros"],
+   "ans": "B",
+   "exp": "V = 2 · 1,5 · 1 = 3 m³. Como 1 m³ = 1.000 L, a capacidade é de 3.000 litros."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma indústria produz latas cilíndricas com raio da base de 5 cm e altura de 12 cm. Considerando π = 3,14, o volume de cada lata é:",
+   "alts": ["942 cm³", "1.884 cm³", "314 cm³", "471 cm³", "188,4 cm³"],
+   "ans": "A",
+   "exp": "V = 3,14 · 5² · 12 = 3,14 · 25 · 12 = 3,14 · 300 = 942 cm³."
+  },
+  {
+   "tipo": "me",
+   "q": "Um recipiente cilíndrico comporta 900 mL. Um recipiente em forma de cone, com a mesma base e a mesma altura do cilindro, comporta:",
+   "alts": ["100 mL", "300 mL", "450 mL", "600 mL", "2.700 mL"],
+   "ans": "B",
+   "exp": "O cone tem um terço do volume do cilindro de mesma base e altura: 900 / 3 = 300 mL."
+  },
+  {
+   "tipo": "me",
+   "q": "Um depósito tem forma de cubo. Em uma reforma, sua aresta foi dobrada. Em relação ao volume original, o novo volume é:",
+   "alts": ["2 vezes maior", "4 vezes maior", "6 vezes maior", "8 vezes maior", "16 vezes maior"],
+   "ans": "D",
+   "exp": "Novo volume = (2a)³ = 8a³. Multiplicar a aresta por 2 multiplica o volume por 2³ = 8."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma fábrica produz bolinhas maciças de raio 3 cm. Considerando π = 3 e que não há perdas, quantas bolinhas podem ser feitas com 1,08 litro de material?",
+   "alts": ["5", "8", "10", "12", "36"],
+   "ans": "C",
+   "exp": "Volume de uma bolinha: (4/3) · 3 · 27 = 108 cm³. Como 1,08 L = 1.080 cm³, são 1.080 / 108 = 10 bolinhas."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma piscina retangular tem 10 m de comprimento, 5 m de largura e 1,4 m de profundidade. Ela será enchida por uma mangueira com vazão de 35 litros por minuto. O tempo necessário para enchê-la completamente é de:",
+   "alts": ["200 minutos", "700 minutos", "2.000 minutos", "7.000 minutos", "20.000 minutos"],
+   "ans": "C",
+   "exp": "V = 10 · 5 · 1,4 = 70 m³ = 70.000 L. Tempo = 70.000 / 35 = 2.000 minutos (cerca de 33 horas e 20 minutos)."
+  },
+  {
+   "tipo": "ce",
+   "q": "Uma pirâmide de base quadrada com 3 m de lado e 4 m de altura tem volume de 36 m³.",
+   "ans": "E",
+   "exp": "V = Ab · h / 3 = 9 · 4 / 3 = 12 m³. O valor 36 m³ seria o do prisma de mesma base e altura (faltou dividir por 3)."
+  },
+  {
+   "tipo": "ce",
+   "q": "Um recipiente com dimensões internas de 20 cm, 10 cm e 5 cm comporta exatamente 1 litro.",
+   "ans": "C",
+   "exp": "V = 20 · 10 · 5 = 1.000 cm³ = 1 dm³ = 1 litro."
+  }
+ ],
+ "preTeste": {
+  "q": "Um tanque em forma de cubo, com 1 m de aresta, comporta quantos litros?",
+  "alts": ["10 litros", "100 litros", "1.000 litros", "10.000 litros", "1.000.000 litros"],
+  "ans": "C",
+  "exp": "V = 1 m³. Como 1 m³ = 1.000 dm³ e 1 dm³ = 1 L, o tanque comporta 1.000 litros."
+ },
+ "cartoes": [
+  {"f": "Fórmula do volume do cilindro?", "b": "V = π · r² · h (área do círculo da base × altura)."},
+  {"f": "Por que pirâmide e cone têm o 1/3?", "b": "Têm um terço do volume do prisma ou cilindro de mesma base e altura."},
+  {"f": "Volume da esfera?", "b": "V = 4 · π · r³ / 3."},
+  {"f": "Quantos litros há em 1 m³?", "b": "1.000 litros (1 dm³ = 1 L)."},
+  {"f": "Dobrando todas as medidas, o volume…", "b": "…fica 8 vezes maior (2³)."}
+ ],
+ "videos": [],
+ "fontes": [
+  {"titulo": "InfoEscola – Volume de sólidos geométricos", "url": "https://www.infoescola.com/matematica/volume-de-solidos-geometricos"},
+  {"titulo": "PrePara Enem – Volume de sólidos geométricos", "url": "https://www.preparaenem.com/matematica/volume-de-solidos-geometricos.html"},
+  {"titulo": "PrePara Enem – Geometria espacial", "url": "https://www.preparaenem.com/matematica/geometria-espacial.html"},
+  {"titulo": "Quero Bolsa – Cubos e volumes (Manual do Enem)", "url": "https://querobolsa.com.br/enem/matematica/cubos-e-volumes"},
+  {"titulo": "Valor Final – Sólidos geométricos: prisma, cilindro, cone e esfera", "url": "https://valorfinal.com.br/guia/volume-de-solidos"}
+ ]
+}
