@@ -3770,7 +3770,7 @@ const billCat = b => /marmita|casa|mercado/i.test(b.name) ? 'Mercado & Casa' : /
 const txById = id => S.transactions.find(t => t.id === id);
 const words = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(w => w.length > 2);
 const nameHit = (a, b) => { const A = words(a); return words(b).some(w => A.includes(w)); };
-const WEAK = ['pix', 'dezembro', 'janeiro', 'parcela', 'trabalho', 'combo', 'casa', 'conta', 'contas', 'pagamento', 'transferencia', 'para', 'com', 'onibus', 'moto'];
+const WEAK = ['pix', 'dezembro', 'janeiro', 'parcela', 'trabalho', 'combo', 'casa', 'conta', 'contas', 'pagamento', 'transferencia', 'para', 'com', 'onibus', 'moto', 'transporte', 'compras', 'marmitas'];
 const strongHit = (a, b) => { const A = words(a); return words(b).filter(w => !WEAK.includes(w)).some(w => A.includes(w)); };
 /* mantém b.paid = paga no mês atual (o resto do app e a agenda usam esse campo) */
 function billSyncFlags() {
@@ -3794,7 +3794,7 @@ function linkAll() {
   });
   // pago com valor diferente (ex.: aluguel com condomínio): nome forte igual, ±10 dias
   f.decemberBills.filter(b => billActive(b) && !b.paidIn[m]).forEach(b => {
-    const t = free.find(x => x.type === 'expense' && !x.billId && !x.friendId && strongHit(x.desc, b.name) && nearDay(x.dateISO, b.dueDay, 10)); if (!t) return;
+    const t = free.find(x => x.type === 'expense' && !x.billId && !x.friendId && strongHit(x.desc, b.name) && x.amount >= b.amount * 0.5 && nearDay(x.dateISO, b.dueDay, 10)); if (!t) return;
     b.paidIn[m] = t.id; b.paid = true; t.billId = b.id;
   });
   // parcelas do amigo (dezembro): valor da parcela, ±5 dias
