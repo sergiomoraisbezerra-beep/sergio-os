@@ -2773,7 +2773,7 @@ SCREENS.hoje = {
       <div class="kpis k3"><button type="button" class="kpi tap" data-act="openFin"><span class="k">Gastou hoje</span><span class="v num">${brl(gastoHoje)}</span></button><button type="button" class="kpi tap" data-act="openFin"><span class="k">No mês</span><span class="v num">${shortBrl(gastoMes)}</span></button><button type="button" class="kpi tap" data-act="push" data-to="plano"><span class="k">Contas</span><span class="v num ${bs && bs.late.length ? 'neg' : ''}">${bs ? `${bs.paid}/${bs.total}` : '—'}</span></button></div>
       ${soon.length ? `<div class="list inset">${soon.slice(0, 3).map(b => row({ lead: check(false, 'billPaid', { id: b.id }, 'var(--green)'), title: esc(b.name), sub: Number(b.dueDay) < now.getDate() ? `<span class="neg">Venceu dia ${pad(Number(b.dueDay))}</span>` : Number(b.dueDay) === now.getDate() ? '<b>Vence hoje</b>' : `Vence dia ${pad(Number(b.dueDay))}`, trail: `<span class="num">${brl(b.amount)}</span>` })).join('')}</div>` : ''}
     </div>`;
-    return { title: `${greet}${name ? ', ' + esc(name) : ''}`, navTitle: 'Hoje', sub, right: gearBtn, body: `${hero}${notesAccess}${agenda}${dinheiro}${workoutCard()}${focus}${vidaCard()}${monthCard()}` };
+    return { title: `${greet}${name ? ', ' + esc(name) : ''}`, navTitle: 'Hoje', sub, right: gearBtn, body: `${hero}${agenda}${dinheiro}${workoutCard()}${focus}${vidaCard()}${monthCard()}${notesAccess}` };
   }
 };
 A.openFin = () => { ui.seg.pessoal = 'financas'; go('pessoal', { force: true }); };
