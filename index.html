@@ -1394,20 +1394,25 @@ button.row.tapr .row-trail .chev{width:16px;height:16px}
 
 #voice-fab{position:fixed;z-index:39;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 84px);width:52px;height:52px;min-width:52px;min-height:52px;padding:0;border:1px solid color-mix(in srgb,var(--edge-top) 72%,var(--accent) 28%);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--label);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 11%,var(--glass-strong)),var(--glass-strong));-webkit-backdrop-filter:blur(18px) saturate(155%);backdrop-filter:blur(18px) saturate(155%);box-shadow:0 7px 20px rgba(0,0,0,.18),inset 0 1px 0 var(--edge-top),inset 0 0 0 1px var(--edge-c);font-size:0;touch-action:manipulation;transition:opacity .18s,transform .18s}#voice-fab .voice-fab-ic{width:20px;height:20px;display:grid;place-items:center;flex:none;color:var(--accent)}#voice-fab .voice-fab-ic svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#voice-fab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#voice-fab:active{transform:scale(.96)}body.voice-hidden #voice-fab{opacity:0;visibility:hidden;pointer-events:none}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#voice-fab{background:var(--solid)}}@media(prefers-reduced-transparency:reduce){#voice-fab{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}@media(min-width:820px){#voice-fab{right:28px;bottom:28px}}
 
-/* celular: tudo um pouco menor (pedido do Sergio) */
+/* celular: tudo menor (pedido do Sergio) */
 @media (max-width:500px){
-body{font-size:15px}
-.lt h1{font-size:28px}.lt p,.lt .sub{font-size:13px}
-.card{border-radius:22px;padding:14px;gap:11px}.cards{gap:12px}
-.row{padding:8px 13px;min-height:46px;gap:10px}.row-t{font-size:15px}.row-s{font-size:12px}.row-trail{font-size:14px}.row .emoji{font-size:20px;width:26px}
-.card-h h3{font-size:17px}.card-h .link{font-size:14px}
-.big{font-size:32px}.kpi .k{font-size:12px}.kpi .v{font-size:16px!important}
-.btn{min-height:40px;padding:0 15px;font-size:15px;border-radius:20px}.btn-sm{min-height:32px;padding:0 12px;font-size:13px}
-.seg button{min-height:32px;font-size:13px}.chip{min-height:34px;padding:0 12px;font-size:13.5px}
-.grp-h{font-size:12px}.grp-h .more{font-size:13px}.grp-f{font-size:12px}
-.dr-ring,.dr-ring svg{width:104px!important;height:104px!important}.dr-c b{font-size:23px}.dr-t b{font-size:14px}.dr-t span{font-size:12px}.dayring{gap:12px}.dr-list{gap:8px}
-.cashsync{font-size:12px}
+body{font-size:14px}
+.screen{padding-left:12px;padding-right:12px;gap:14px;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+.nav-in{height:48px}.nav-t{font-size:15px}.tbn{min-width:36px;height:36px;font-size:14px}
+.lt h1{font-size:24px}.lt p,.lt .sub{font-size:12px}
+.card{border-radius:18px;padding:12px;gap:9px}.cards{gap:10px}
+.row{padding:6px 11px;min-height:40px;gap:9px}.row-t{font-size:14px}.row-s{font-size:11.5px}.row-trail{font-size:13px}.row .emoji{font-size:18px;width:22px}.row-ic{transform:scale(.85)}
+.card-h h3{font-size:15px}.card-h .link{font-size:13px;min-height:28px}
+.big{font-size:27px}.kpis{gap:8px}.kpi{padding:8px 10px;border-radius:14px}.kpi .k{font-size:11px}.kpi .v{font-size:14px!important}
+.btn{min-height:36px;padding:0 13px;font-size:14px;border-radius:18px}.btn-sm{min-height:30px;padding:0 11px;font-size:12.5px}
+.paybtn{min-height:36px;font-size:13px}
+.seg button{min-height:30px;font-size:12.5px}.chip{min-height:30px;padding:0 10px;font-size:12.5px}
+.grp-h{font-size:11.5px}.grp-h .more{font-size:12.5px;min-height:26px}.grp-f{font-size:11.5px}
+.dr-ring,.dr-ring svg{width:92px!important;height:92px!important}.dr-c b{font-size:20px}.dr-c span{font-size:11px}.dr-t b{font-size:13.5px}.dr-t span{font-size:11.5px}.dayring{gap:10px}.dr-list{gap:6px}
+.cashsync{font-size:11.5px}
+#tabbar{height:58px;border-radius:29px}#tabbar .tb{font-size:10px}#tabbar .tb svg{width:20px;height:20px}
 }
+.screen{zoom:var(--ui-scale,1)}
 </style>
 </head>
 <body>
@@ -2380,6 +2385,7 @@ function applyTheme() {
   if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t); else r.removeAttribute('data-theme');
   const dark = t === 'dark' || (t !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   const m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#000000' : '#e8eef9');
+  r.style.setProperty('--ui-scale', String(Number(S.settings.scale) || 1));
 }
 
 /* ---------- folhas (sheets) e formulários ---------- */
@@ -2498,6 +2504,7 @@ A.seg = el => {
   else if (name === 'bankmode') ui.seg.bankmode = val;
   else if (name === 'nbmode') ui.nbMode = val;
   else if (name === 'theme') { S.settings.theme = val; save(); }
+  else if (name === 'scale') { S.settings.scale = Number(val) || 1; applyTheme(); save(); }
   else if (name === 'fstatus') ui.seg.fstatus = val;
   else if (name === 'mtab') ui.seg.mtab = val;
   else if (name === 'cqtab') ui.seg.cqtab = val;
@@ -2870,6 +2877,7 @@ SCREENS.ajustes = {
       ${grp('Você', row({ title: 'Nome', trail: esc(S.settings.name || 'Sem nome'), act: 'editName', chev: true }))}
       ${grp('Integrações', row({ lead: `<span class="row-ic" style="background:#4285f4">${ico('calendar')}</span>`, title: 'Google Agenda e Lembretes do iPhone', sub: gSyncActive() ? 'Google conectado' : Gx.status === 'expired' ? 'Google precisa reconectar' : 'Avisos no seu celular', act: 'integracoes', chev: true }))}
       ${(() => { const range = agendaGoogleRange(); if (agendaGoogleReader.connected && agendaGoogleReader.authorized && agendaGoogleReader.rangeKey !== `${range.start}/${range.end}` && agendaGooglePendingKey !== `${range.start}/${range.end}`) agendaGoogleLoadRange(range); return grp('Google Agenda · eventos pessoais', agendaGooglePanel(range)); })()}
+      ${grp('Tamanho da tela', `<div class="row">${seg('scale', [['0.8', '80%'], ['0.9', '90%'], ['1', '100%'], ['1.1', '110%']], String(Number(S.settings.scale) || 1))}</div>`, 'Diminui ou aumenta textos, cartões e botões neste e nos outros aparelhos.')}
       ${grp('Aparência', `<div class="row">${seg('theme', [['dark', 'Preto'], ['auto', 'Automático'], ['light', 'Claro']].map(([v, l]) => [v === 'auto' ? 'auto' : v, l]), S.settings.theme || 'dark')}</div>`, 'Preto de verdade, ideal para tela OLED do iPhone. No automático, segue o tema do aparelho.')}
       ${!IS_ARTIFACT ? grp('Calendário', row({ lead: `<span class="row-ic" style="background:var(--red)">${ico('calendar')}</span>`, title: 'Enviar ao Calendário do iPhone', sub: 'Hábitos, demandas, provas e contas com data', act: 'exportIcs', chev: true }), 'Cada vez que exportar, apague os eventos antigos do Sergio OS no Calendário para não duplicar.') : ''}
       ${grp('Seus dados', row({ lead: `<span class="row-ic" style="background:var(--emerald-f)">${ico('share')}</span>`, title: 'Exportar backup', sub: 'Arquivo .json com tudo', act: 'exportBackup', chev: true }) + row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('doc')}</span>`, title: 'Importar backup', sub: 'Do app antigo ou de outro aparelho', act: 'importBackup', chev: true }) + row({ title: '<span class="neg">Apagar tudo</span>', act: 'resetAll' }))}
