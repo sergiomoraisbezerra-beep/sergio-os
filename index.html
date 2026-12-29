@@ -1417,6 +1417,7 @@ body{font-size:14px}
 @supports (height:100lvh){html,body{height:100lvh}#app,#bg{bottom:auto;height:100lvh;min-height:100%}}
 .wc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}.wc>span{font-size:11px;color:var(--label2);font-weight:600}.wc-d{aspect-ratio:1;max-width:40px;width:100%;margin:0 auto;border-radius:50%;background:var(--fill);font-size:13px;font-weight:600;color:var(--label);display:grid;place-items:center}.wc-d.on{background:var(--emerald-f);color:#fff}.wc-d.today{box-shadow:0 0 0 2px var(--emerald-f) inset}.wc-d.on.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--emerald-f)}.wc-d:disabled{opacity:.35}.wc-nav{display:flex;gap:6px}
 .wt-d{position:relative;overflow:hidden;aspect-ratio:1;max-width:42px;width:100%;margin:0 auto;border-radius:50%;background:var(--fill);color:var(--label);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.wt-d i{position:absolute;left:0;right:0;bottom:0;height:var(--p);background:linear-gradient(180deg,rgba(56,189,248,.75),rgba(14,116,224,.9));transition:height .4s}.wt-d b{position:relative;font-size:12.5px}.wt-d small{position:relative;font-size:8.5px;font-weight:700;margin-top:1px;opacity:.9}.wt-d.full{box-shadow:0 0 0 2px var(--sky-f) inset}.wt-d.today{outline:2px solid var(--sky-f);outline-offset:2px}.wt-d:disabled{opacity:.35}
+.wt-d.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--label)}.wt-det{border-top:1px solid var(--sep);padding-top:10px;display:flex;flex-direction:column;gap:8px}.wt-det-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.wt-det-h span{font-size:13px;color:var(--label2)}.wt-det-l{display:flex;flex-wrap:wrap;gap:6px}.wt-det-l>span{font-size:12px;background:var(--fill);border-radius:10px;padding:4px 8px;color:var(--label2)}.wt-det-l b{color:var(--label);font-weight:600}.wt-det-f{display:flex;justify-content:space-between;align-items:center;font-size:12.5px}.wt-det-f .more{color:var(--accent);font-weight:600;font-size:13px}
 </style>
 </head>
 <body>
@@ -4002,15 +4003,24 @@ function waterCalCard(goal) {
   for (let d = 1; d <= days; d++) {
     const iso = `${ym}-${pad(d)}`, v = waterOn(iso), pc = Math.min(100, Math.round(v / goal * 100)), fut = iso > t;
     if (!fut) { cnt++; sum += v; if (v >= goal) hit++; }
-    cells += `<button type="button" class="wt-d${v >= goal ? ' full' : ''}${iso === t ? ' today' : ''}" data-act="wtrDay" data-d="${iso}"${fut ? ' disabled' : ''} aria-label="${d}: ${nfmt(v / 1000, 2)} L, ${pc}% da meta" style="--p:${fut ? 0 : pc}%"><i></i><b>${d}</b>${!fut && v ? `<small>${pc}%</small>` : ''}</button>`;
+    cells += `<button type="button" class="wt-d${v >= goal ? ' full' : ''}${iso === t ? ' today' : ''}${iso === (ui.wtrSel || t) ? ' sel' : ''}" data-act="wtrDay" data-d="${iso}"${fut ? ' disabled' : ''} aria-label="${d}: ${nfmt(v / 1000, 2)} L, ${pc}% da meta" style="--p:${fut ? 0 : pc}%"><i></i><b>${d}</b>${!fut && v ? `<small>${pc}%</small>` : ''}</button>`;
   }
   const prev = m === 1 ? `${y - 1}-12` : `${y}-${pad(m - 1)}`, next = m === 12 ? `${y + 1}-01` : `${y}-${pad(m + 1)}`;
   return card(`<div class="card-h"><h3>${monthTitle(ym)}</h3><span class="wc-nav"><button type="button" class="tbn" data-act="wtrM" data-m="${prev}" aria-label="Mês anterior">‹</button><button type="button" class="tbn" data-act="wtrM" data-m="${next}" aria-label="Próximo mês"${next > t.slice(0, 7) ? ' disabled' : ''}>›</button></span></div>
     <div class="wc"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span>${cells}</div>
-    <p class="phint" style="margin:0">Meta batida em ${hit} de ${cnt} dias · média ${nfmt(cnt ? sum / cnt / 1000 : 0, 2)} L · toque num dia para corrigir</p>`);
+    <p class="phint" style="margin:0">Meta batida em ${hit} de ${cnt} dias · média ${nfmt(cnt ? sum / cnt / 1000 : 0, 2)} L</p>${waterDayDetail(goal)}`);
 }
+function waterDayDetail(goal) {
+  const t = todayISO(), iso = ui.wtrSel || t, v = waterOn(iso), pc = Math.round(v / goal * 100), L = S.waterLog.filter(x => x.iso === iso).sort((a, b) => a.t - b.t);
+  const lbl = iso === t ? 'Hoje' : iso === isoAdd(t, -1) ? 'Ontem' : `${new Date(iso + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long' }).replace('-feira', '')}, ${shortDate(iso)}`;
+  return `<div class="wt-det"><div class="wt-det-h"><b>${lbl}</b><span class="num">${nfmt(v / 1000, 2)} de ${nfmt(goal / 1000, 1)} L · ${pc}%</span></div>${bar(Math.min(100, pc), 'var(--sky-f)')}
+    <div class="wt-det-l">${L.length ? L.map(x => `<span>${iso === t || x.ml < v || L.length > 1 ? hhmm(x.t) : 'total'} <b>+${x.ml} ml</b></span>`).join('') : '<span class="muted">Nenhum registro neste dia</span>'}</div>
+    <div class="wt-det-f"><span class="muted">${v >= goal ? 'Meta batida 🎉' : `Faltaram ${Math.max(0, goal - v)} ml`}</span><button type="button" class="more" data-act="wtrEdit" data-d="${iso}">Corrigir total</button></div></div>`;
+}
+A.wtrPick = el => { ui.wtrSel = el.dataset.d; render(); };
 A.wtrM = el => { ui.wtrM = el.dataset.m; render(); };
-A.wtrDay = el => {
+A.wtrDay = el => { ui.wtrSel = el.dataset.d; render(); };
+A.wtrEdit = el => {
   const iso = el.dataset.d, v = waterOn(iso);
   openForm({ title: `Água em ${shortDate(iso)}`, submit: 'Salvar', fields: [{ name: 'ml', label: 'Total do dia (ml)', type: 'number', min: 0, max: 10000, step: '50', required: true, value: v }],
     onSubmit: f => { const ml = Math.round(num(f.ml, NaN)); if (!(ml >= 0) || ml > 10000) return 'Digite um valor entre 0 e 10000 ml.'; S.waterLog = S.waterLog.filter(x => x.iso !== iso); if (ml) S.waterLog.push({ id: uid(), iso, t: Date.now(), ml }); waterSync(); commit(); toast(`${shortDate(iso)}: ${nfmt(ml / 1000, 2)} L`); } });
