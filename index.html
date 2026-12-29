@@ -3372,7 +3372,8 @@ function finBody() {
   const hero = card(`<button type="button" class="hero-bal" data-act="push" data-to="extrato">${top}</button>
     <div class="kpis k3"><button type="button" class="kpi tap" data-act="finReport" data-k="debito"><span class="k">Entrou</span><span class="v num pos">${shortBrl(mIn)}</span></button><button type="button" class="kpi tap" data-act="finReport" data-k="debito"><span class="k">Dia a dia</span><span class="v num">${shortBrl(day)}</span></button><button type="button" class="kpi tap" data-act="push" data-to="emprestimos"><span class="k">Dívidas pagas</span><span class="v num">${shortBrl(debt)}</span></button></div>
     ${isNow ? `<div class="cashsync">O mês está em <b class="num ${net < 0 ? 'neg' : 'pos'}">${brlSigned(net)}</b></div>` : ''}
-    <div class="btns">${btn(`${ico('plus')} Lançar`, 'newTx', {}, 'btn-primary')}${btn('Extrato', 'push', { to: 'extrato' }, 'btn-glass')}</div>`);
+    <div class="btns">${btn(`${ico('plus')} Lançar`, 'newTx', {}, 'btn-primary')}${btn('Extrato', 'push', { to: 'extrato' }, 'btn-glass')}</div>
+    ${typeof bankOk === 'function' && bankOk() ? `<button type="button" class="paybtn" data-act="bankManual">${ico('repeat')} Atualizar saldos no Meu Pluggy${bk().last ? ` · últ. ${new Date(bk().last).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : ''}</button>` : ''}`);
   const tx = S.transactions.filter(t => typeof txInAcc !== 'function' || txInAcc(t)).slice().sort((a, b) => (b.dateISO || '').localeCompare(a.dateISO || '') || b.id - a.id).slice(0, 12);
   const trf = tx.filter(t => NON_FLOW.includes(t.category)), recent = tx.filter(t => !NON_FLOW.includes(t.category)).slice(0, 5);
   const recentHTML = (recent.length ? recent.map(txRow).join('') : empty('Nenhum lançamento', 'Toque em Lançar para começar.')) + (trf.length ? row({ lead: `<span class="row-ic" style="background:var(--indigo-f)">${ico('repeat')}</span>`, title: `${trf.length} ${trf.length === 1 ? 'transferência ou fatura' : 'transferências e faturas'}`, sub: 'Entre suas contas · não contam como gasto', act: 'push', data: { to: 'extrato' }, chev: true }) : '');
@@ -7517,6 +7518,14 @@ async function bankSync(quiet) {
   finally { bankBusy = false; }
 }
 A.bankSync = () => bankSync(false);
+/* o Meu Pluggy só atualiza pelo próprio site: abre lá; quando o Sergio volta para o app, busca de novo */
+let bankBackAt = 0;
+A.bankManual = () => { bankBackAt = Date.now(); window.open('https://passport.pluggy.ai/', '_blank', 'noopener'); toast('Toque em Atualizar no Meu Pluggy e volte aqui'); };
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !bankBackAt || Date.now() - bankBackAt < 4000) return;
+  bankBackAt = 0; [8000, 45000].forEach(ms => setTimeout(() => bankSync(ms > 10000), ms)); toast('Buscando os valores novos do banco…');
+});
+
 /* o saldo em caixa passa a ser o saldo real da conta: guarda a diferença entre o que o app calcula e o que o banco diz */
 function bankReconcile() {
   const contas = bankAccs('BANK').filter(a => a.balance != null); if (!contas.length || S.finance.cashAuto === false) return;
