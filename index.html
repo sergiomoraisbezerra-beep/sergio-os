@@ -1433,6 +1433,8 @@ body{font-size:14px}
 @media (min-width:900px){.screen{max-width:1180px}.tcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.tcols.ag{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.tcol{display:flex;flex-direction:column;gap:18px;min-width:0}.tsticky{position:sticky;top:8px}}
 @media (min-width:600px) and (max-width:899px){.screen{max-width:720px}body{font-size:16px}.dr-ring,.dr-ring svg{width:120px!important;height:120px!important}.dr-c b{font-size:26px}}
 @media (min-width:900px){.agx-d{min-height:52px}.agx-d>span{width:36px;height:36px}}
+.dot.on.mix{background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.5),transparent 55%),var(--dg)}
+.mask-h{display:flex;align-items:center;gap:10px}.mask-h>div{flex:1;min-width:0;display:flex;flex-direction:column}.mask-h b{font-size:15px}.mask-h span{font-size:12px;color:var(--label2)}.mask-ball{width:30px;height:30px;border-radius:50%;flex:none;background:var(--fill)}.mask-h .linkish{color:var(--label2)}
 </style>
 </head>
 <body>
@@ -1952,6 +1954,7 @@ function normalizeState(raw) {
   st.sources = Array.isArray(p.sources) ? p.sources.filter(x => x && x.id && x.discId !== undefined).map(x => { const { uploading, ...r } = x; return r; }) : [];
   st.noteSort = ['recent', 'title', 'created'].includes(p.noteSort) ? p.noteSort : 'recent';
   st.moodLog = (p.moodLog && typeof p.moodLog === 'object' && !Array.isArray(p.moodLog)) ? { ...p.moodLog } : {};
+  st.moodDay = {}; if (p.moodDay && typeof p.moodDay === 'object') Object.entries(p.moodDay).forEach(([k, v]) => { if (/^\d{4}-\d{2}-\d{2}$/.test(k) && Array.isArray(v)) st.moodDay[k] = v.filter(x => x && typeof x.m === 'string').slice(-12); });
   if (st.health.waterGoalMl) st.health.waterGoalMl = clamp(Number(st.health.waterGoalMl) || 2500, 500, 8000);
   st.workoutGoal = { ...def.workoutGoal, ...(p.workoutGoal || {}) };
   st.gcal = { ...def.gcal, ...(p.gcal || {}) };
@@ -2840,7 +2843,7 @@ SCREENS.hoje = {
       <div class="kpis k3"><button type="button" class="kpi tap" data-act="openFin"><span class="k">Gastou hoje</span><span class="v num">${brl(gastoHoje)}</span></button><button type="button" class="kpi tap" data-act="openFin"><span class="k">No mês</span><span class="v num">${shortBrl(gastoMes)}</span></button><button type="button" class="kpi tap" data-act="push" data-to="plano"><span class="k">Contas</span><span class="v num ${bs && bs.late.length ? 'neg' : ''}">${bs ? `${bs.paid}/${bs.total}` : '—'}</span></button></div>
       ${soon.length ? `<div class="list inset">${soon.slice(0, 3).map(b => row({ lead: check(false, 'billPaid', { id: b.id }, 'var(--green)'), title: esc(b.name), sub: Number(b.dueDay) < now.getDate() ? `<span class="neg">Venceu dia ${pad(Number(b.dueDay))}</span>` : Number(b.dueDay) === now.getDate() ? '<b>Vence hoje</b>' : `Vence dia ${pad(Number(b.dueDay))}`, trail: `<span class="num">${brl(b.amount)}</span>` })).join('')}</div>` : ''}
     </div>`;
-    return { title: `${greet}${name ? ', ' + esc(name) : ''}`, navTitle: 'Hoje', sub, right: gearBtn, body: isWide() ? `<div class="tcols"><div class="tcol">${hero}${agenda}${focus}${notesAccess}</div><div class="tcol">${dinheiro}${workoutCard()}${vidaCard()}${monthCard()}</div></div>` : `${hero}${agenda}${dinheiro}${workoutCard()}${focus}${vidaCard()}${monthCard()}${notesAccess}` };
+    return { title: `${greet}${name ? ', ' + esc(name) : ''}`, navTitle: 'Hoje', sub, right: gearBtn, body: isWide() ? `<div class="tcols"><div class="tcol">${hero}${moodAskHTML()}${agenda}${focus}${notesAccess}</div><div class="tcol">${dinheiro}${workoutCard()}${vidaCard()}${monthCard()}</div></div>` : `${hero}${moodAskHTML()}${agenda}${dinheiro}${workoutCard()}${focus}${vidaCard()}${monthCard()}${notesAccess}` };
   }
 };
 A.openFin = () => { ui.seg.pessoal = 'financas'; go('pessoal', { force: true }); };
@@ -4113,7 +4116,21 @@ A.moodDay = el => {
     <div class="chips" style="flex-wrap:wrap">${MOODS.map(m => `<button type="button" class="chip" data-act="moodSet" data-iso="${iso}" data-m="${esc(m)}" aria-pressed="${S.moodLog[iso] === m}">${esc(m)}</button>`).join('')}</div>
     ${S.moodLog[iso] ? `<button type="button" class="btn btn-glass btn-block" data-act="moodSet" data-iso="${iso}" data-m="">Remover humor deste dia</button>` : ''}</div>`);
 };
-A.moodSet = el => { const iso = el.dataset.iso, m = el.dataset.m; if (m) S.moodLog[iso] = m; else delete S.moodLog[iso]; if (iso === todayISO()) S.wellness.mood = m; closeSheet(); commit(); };
+A.moodSet = el => { const iso = el.dataset.iso, m = el.dataset.m; if (m) { moodPush(iso, m, iso === todayISO() ? Date.now() : new Date(iso + 'T12:00').getTime()); } else { delete S.moodLog[iso]; delete S.moodDay[iso]; if (iso === todayISO()) S.wellness.mood = ''; } closeSheet(); commit(); };
+/* humor ao longo do dia: várias respostas por dia, que se misturam na bolinha do calendário */
+const moodPeriod = (h = new Date().getHours()) => h < 12 ? 'manhã' : h < 18 ? 'tarde' : 'noite';
+const moodsOn = iso => (S.moodDay && S.moodDay[iso] && S.moodDay[iso].length) ? S.moodDay[iso] : (S.moodLog[iso] ? [{ t: 0, m: S.moodLog[iso] }] : []);
+function moodPush(iso, m, t) { S.moodDay = S.moodDay || {}; const L = (S.moodDay[iso] = S.moodDay[iso] || []); L.push({ t, m, p: moodPeriod(new Date(t).getHours()) }); L.sort((a, b) => a.t - b.t); S.moodLog[iso] = L[L.length - 1].m; if (iso === todayISO()) S.wellness.mood = S.moodLog[iso]; }
+function moodBg(iso) { const c = moodsOn(iso).map(x => MOOD_COLOR[x.m]).filter(Boolean); if (!c.length) return ''; return c.length === 1 ? c[0] : `linear-gradient(160deg,${c.map((x, i) => `${x} ${Math.round(i / (c.length - 1) * 100)}%`).join(',')})`; }
+function moodAskHTML() {
+  const t = todayISO(), per = moodPeriod(), L = moodsOn(t);
+  if (L.some(x => x.p === per) || (S.wellness.moodSkip === `${t}:${per}`)) return '';
+  const bg = moodBg(t);
+  return card(`<div class="mask-h"><span class="mask-ball"${bg ? ` style="background:${bg}"` : ''}></span><div><b>Como você está nesta ${per}?</b><span>${L.length ? `Hoje: ${L.map(x => esc(x.m.split(' ')[0])).join(' → ')}` : 'Cada resposta pinta a bolinha do dia'}</span></div><button type="button" class="linkish" data-act="moodSkip" aria-label="Agora não">${ico('x')}</button></div>
+    <div class="chips" role="group" aria-label="Como você está">${MOODS.map(m => `<button type="button" class="chip" data-act="moodCheck" data-m="${esc(m)}">${esc(m)}</button>`).join('')}</div>`);
+}
+A.moodCheck = el => { moodPush(todayISO(), el.dataset.m, Date.now()); commit(); toast(`${el.dataset.m} registrado nesta ${moodPeriod()}`); };
+A.moodSkip = () => { S.wellness.moodSkip = `${todayISO()}:${moodPeriod()}`; commit(); };
 A.sleepAdd = () => openForm({ title: 'Registrar sono', fields: [
   { name: 'iso', label: 'Noite do dia', type: 'date', required: true, value: todayISO() },
   { name: 'h', label: 'Horas dormidas', type: 'number', step: '0.25', min: 0, max: 16, required: true, value: S.wellness.sleepHours }],
@@ -4126,10 +4143,11 @@ SCREENS.bemestar = {
     let days = '', counts = {};
     for (let i = 0; i < first; i++) days += '<span class="day blank"></span>';
     for (let d = 1; d <= dim; d++) { const iso = `${y}-${pad(m + 1)}-${pad(d)}`, mo = S.moodLog[iso]; if (mo) counts[mo] = (counts[mo] || 0) + 1;
-      days += `<button type="button" class="dot ${mo ? 'on' : ''} ${iso === t ? 'today' : ''} ${iso > t ? 'future' : ''}" ${mo ? `style="--dc:${MOOD_COLOR[mo]}"` : ''} data-act="moodDay" data-iso="${iso}" aria-label="Dia ${d}${mo ? ': ' + esc(mo) : ''}">${d}</button>`; }
+      const mx = moodsOn(iso).length > 1;
+      days += `<button type="button" class="dot ${mo ? 'on' : ''}${mx ? ' mix' : ''} ${iso === t ? 'today' : ''} ${iso > t ? 'future' : ''}" ${mo ? `style="--dc:${MOOD_COLOR[mo]}${mx ? `;--dg:${moodBg(iso)}` : ''}"` : ''} data-act="moodDay" data-iso="${iso}" aria-label="Dia ${d}${mo ? ': ' + esc(mo) : ''}">${d}</button>`; }
     const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
     const mood = card(`<div class="card-h"><h3>Humor</h3>${top ? `<span class="pill on">mais comum: ${esc(top[0])}</span>` : ''}</div>
-      <div class="chips" role="group" aria-label="Como você está hoje">${MOODS.map(mm => `<button type="button" class="chip" data-act="mood" data-m="${esc(mm)}" aria-pressed="${W.mood === mm}">${esc(mm)}</button>`).join('')}</div>
+      <div class="chips" role="group" aria-label="Como você está agora">${MOODS.map(mm => `<button type="button" class="chip" data-act="moodCheck" data-m="${esc(mm)}">${esc(mm)}</button>`).join('')}</div><p class="muted" style="margin:0">Agora: registre como está; cada resposta do dia se mistura na bolinha.</p>
       <div class="cal-h"><button type="button" class="nbtn" data-act="moodPrev" aria-label="Mês anterior">${ico('back')}</button><strong>${MONTHS[m]} ${y}</strong><button type="button" class="nbtn" data-act="moodNext" aria-label="Próximo mês"${ui.moodOff >= 0 ? ' disabled style="opacity:.3"' : ''}>${ico('chev')}</button></div>
       <div class="dots7">${WD1.map(w => `<span class="w">${w}</span>`).join('')}${days}</div>
       <div class="legend">${MOODS.map(x => `<span class="lg"><i style="background:${MOOD_COLOR[x]}"></i>${esc(x.split(' ').slice(1).join(' '))}${counts[x] ? ` · ${counts[x]}` : ''}</span>`).join('')}</div><p class="muted">Toque num dia para definir ou mudar o humor dele.</p>`);
