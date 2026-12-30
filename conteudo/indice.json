@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "aulas": [
   "lingua-portu-concordancia-verbal",
   "matematica-f-juros-simples",
@@ -63,6 +63,11 @@
   "matematica-f-juros-compostos",
   "direito-cons-principios-fundamentais",
   "matematica-f-taxas-equivalentes-e-proporcionais",
-  "direito-admi-principios-da-administracao-publica"
+  "direito-admi-principios-da-administracao-publica",
+  "matematica-f-taxa-nominal-e-efetiva",
+  "direito-cons-direitos-e-garantias-fundamentais",
+  "matematica-f-desconto-simples",
+  "direito-admi-organizacao-administrativa",
+  "administraca-modelos-de-administracao-publica-patrimonialista-burocrat"
  ]
 }

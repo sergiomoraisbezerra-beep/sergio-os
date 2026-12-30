@@ -1,0 +1,408 @@
+{
+ "nome": "Modelos de administração pública (patrimonialista, burocrático, gerencial)",
+ "materia": "administracao-publica",
+ "nivel": "medio",
+ "id": "administraca-modelos-de-administracao-publica-patrimonialista-burocrat",
+ "atualizado": "2026-12-30",
+ "autor": "Claude",
+ "objetivos": [
+  "Identificar as características de cada modelo de administração pública",
+  "Situar no tempo as reformas administrativas brasileiras",
+  "Distinguir as variações do modelo gerencial"
+ ],
+ "abertura": "Por que existe concurso público? Por que o servidor precisa seguir tantos procedimentos? E por que, de uns anos para cá, todo órgão fala em metas e indicadores? Cada resposta vem de um **modelo de administração pública** diferente. Esse tema abre quase todo edital de Administração Pública, e a Cebraspe, em especial, adora itens que trocam características de um modelo pelas de outro.\n\nNesta aula vamos percorrer os três modelos clássicos (patrimonialista, burocrático e gerencial), ver como cada um apareceu no Brasil, conhecer as variações do gerencialismo e entender por que nenhum modelo apagou totalmente o anterior.",
+ "topicos": [
+  {
+   "h": "Patrimonialismo: o Estado como propriedade do governante",
+   "curto": "Patrimonial",
+   "conceito": "No **patrimonialismo**, típico das monarquias absolutas, o governante trata o Estado como extensão da sua casa. ==Não há separação entre o patrimônio público e o privado== (entre a *res publica* e a *res principis*). Os cargos são distribuídos como favores, e a autoridade se apoia na tradição e na vontade pessoal.\n\nDaí nascem os vícios que definem o modelo: **nepotismo**, **clientelismo** (troca de cargos e benefícios por apoio), **corrupção** e arbitrariedade. Não há impessoalidade, nem carreira, nem regra clara.\n\nNo Brasil, o modelo predominou do período colonial até a década de 1930, na chamada República Velha, com um Estado dominado pelas oligarquias.",
+   "exemplos": [
+    {
+     "f": "O rei nomeia os parentes para os cargos de arrecadação de impostos.",
+     "nota": "Nepotismo: traço típico do patrimonialismo."
+    },
+    {
+     "f": "Um político distribui cargos a correligionários em troca de votos.",
+     "nota": "Clientelismo: o cargo público vira moeda de troca.",
+     "ok": true
+    },
+    {
+     "f": "No patrimonialismo, o controle é feito por regras impessoais e escritas.",
+     "nota": "Errado: isso é burocracia. No patrimonialismo prevalece a vontade pessoal do governante.",
+     "ok": false
+    }
+   ],
+   "naProva": "Palavras como **nepotismo**, **clientelismo**, **fusão entre o público e o privado** e **poder pessoal** apontam para o patrimonialismo. Itens que associam esse modelo a impessoalidade, mérito ou profissionalização estão errados."
+  },
+  {
+   "h": "Burocracia: regras, mérito e controle dos processos",
+   "curto": "Burocrático",
+   "conceito": "O modelo **burocrático** surgiu para combater os vícios do patrimonialismo. Seu grande teórico é **Max Weber**, que descreveu a burocracia como o tipo ideal da **dominação racional-legal**: a autoridade vem da lei e do cargo, não da pessoa. As características são **impessoalidade**, **formalismo** (tudo escrito e padronizado), **hierarquia** rígida, **profissionalização** e **meritocracia** (ingresso por concurso, carreira).\n\nComo parte da desconfiança em relação ao agente, o controle é ==a priori e focado nos processos==: verifica-se antes se cada passo seguiu a regra. Isso protege contra a corrupção, mas torna a máquina lenta e **autorreferida**, voltada para si mesma.\n\nOs exageros do modelo são as **disfunções da burocracia** (estudadas por Robert Merton): apego excessivo às regras, excesso de papelório, resistência a mudanças, despersonalização das relações e superconformidade às rotinas.",
+   "exemplos": [
+    {
+     "f": "Ingresso no serviço público por concurso e progressão por carreira.",
+     "nota": "Meritocracia e profissionalização: pilares burocráticos."
+    },
+    {
+     "f": "O servidor nega um pedido justo porque falta um carimbo irrelevante.",
+     "nota": "Disfunção: apego excessivo às regras e ao formalismo."
+    },
+    {
+     "f": "A burocracia é marcada pelo controle de resultados a posteriori.",
+     "nota": "Errado: o controle burocrático é a priori, sobre os processos.",
+     "ok": false
+    }
+   ],
+   "naProva": "No Brasil, o marco é a **Era Vargas**, nos anos 1930, com a criação do **DASP** (1938), que trouxe concurso e padronização. A Cebraspe já considerou errado dizer que o DASP “iniciou a desburocratização”: ele fez o contrário, **burocratizou** a máquina para afastar o patrimonialismo."
+  },
+  {
+   "h": "Administração gerencial: foco em resultados e no cidadão",
+   "curto": "Gerencial",
+   "conceito": "O modelo **gerencial** (ou Nova Gestão Pública) ganhou força a partir da crise fiscal do Estado, nos anos 1970 e 1980. A ideia é trazer técnicas do setor privado para ganhar **eficiência**. Suas marcas são ==foco em resultados e controle a posteriori==, **descentralização** e delegação de autoridade, estruturas mais **horizontais**, flexibilidade, **contratualização** (contratos de gestão com metas e indicadores) e orientação para o **cidadão-cliente**.\n\nRepare a mudança de lógica: na burocracia, desconfia-se do agente e controla-se cada passo; no gerencial, confia-se de forma limitada no gestor e cobra-se o resultado.\n\nNo Brasil, a primeira tentativa foi o **Decreto-Lei 200/1967**, que descentralizou atividades para autarquias, fundações, empresas públicas e sociedades de economia mista. A Constituição de 1988 é vista como um **retrocesso burocrático** (mais rigidez e centralização). A reforma gerencial propriamente dita veio com o **PDRAE**, em 1995, no Ministério de Bresser-Pereira (MARE), e com a **EC 19/1998**, que incluiu a eficiência entre os princípios do art. 37.",
+   "exemplos": [
+    {
+     "f": "Um hospital público assina contrato de gestão com metas de atendimento.",
+     "nota": "Contratualização e controle por resultados: modelo gerencial.",
+     "ok": true
+    },
+    {
+     "f": "O modelo gerencial é caracterizado pela centralização das decisões.",
+     "nota": "Errado: ele defende a descentralização.",
+     "ok": false
+    },
+    {
+     "f": "Avaliação de desempenho com indicadores e metas.",
+     "nota": "Ferramenta típica do gerencial, e não da burocracia clássica."
+    }
+   ],
+   "naProva": "As trocas preferidas da banca: dizer que o gerencial é **centralizado**, que se baseia em **controle de processos** ou que a dominação **racional-legal** é sua base. Tudo isso é burocrático. Outra: dizer que a nova gestão pública é “mais efetiva, porém menos eficiente”; a eficiência é justamente sua bandeira."
+  },
+  {
+   "h": "As variações do gerencialismo",
+   "curto": "Variações",
+   "conceito": "O gerencialismo não é um bloco único. A doutrina (no Brasil, sobretudo Fernando Abrucio) identifica três fases. O **gerencialismo puro** (*managerialism*) vê o cidadão como **contribuinte** e se concentra em cortar custos e aumentar a produtividade. O **consumerismo** (*consumerism*) passa a ver o cidadão como **consumidor/cliente** e foca a **qualidade** dos serviços, com descentralização e competição entre prestadores.\n\nA terceira fase é a **orientação para o serviço público** (*Public Service Orientation*, PSO). Ela critica a ideia de cliente e resgata o **cidadão**, com direitos e deveres, valorizando ==transparência, *accountability*, participação e equidade==.\n\nA sequência é lógica: primeiro se busca gastar menos; depois, servir melhor; por fim, envolver o cidadão nas decisões.",
+   "exemplos": [
+    {
+     "f": "Programa de corte de gastos e enxugamento da máquina.",
+     "nota": "Gerencialismo puro: cidadão como contribuinte, foco em eficiência."
+    },
+    {
+     "f": "Pesquisa de satisfação e padrões de qualidade no atendimento.",
+     "nota": "Consumerismo: cidadão como cliente, foco em qualidade."
+    },
+    {
+     "f": "Orçamento participativo e conselhos com a sociedade.",
+     "nota": "PSO: cidadão participante, foco em accountability e equidade.",
+     "ok": true
+    }
+   ],
+   "naProva": "A associação **cidadão ↔ visão** é o que mais cai: contribuinte (puro), cliente/consumidor (consumerismo), cidadão (PSO). Cuidado: muitas questões chamam todo o modelo gerencial de “cidadão-cliente”; quando a banca pedir a fase específica, use as três categorias acima."
+  },
+  {
+   "h": "Os modelos convivem",
+   "curto": "Convivência",
+   "conceito": "Um erro comum é imaginar que cada modelo apagou o anterior. Não foi assim. ==Nenhum modelo rompe completamente com o anterior==: eles **coexistem**, com predominância de um deles em cada época.\n\nO gerencial, por exemplo, **conserva** pilares burocráticos, como o concurso, a carreira, a remuneração estruturada e a avaliação de desempenho, apenas flexibilizando o que engessava a gestão. Bresser-Pereira defendia até que o núcleo estratégico do Estado mantivesse traços burocráticos atualizados. E práticas patrimonialistas, como o clientelismo, ainda aparecem na administração brasileira.",
+   "exemplos": [
+    {
+     "f": "O modelo gerencial rompeu totalmente com os princípios burocráticos.",
+     "nota": "Errado: ele mantém o mérito, as carreiras e o concurso, flexibilizando procedimentos.",
+     "ok": false
+    },
+    {
+     "f": "Ainda hoje há casos de nomeações por apadrinhamento político.",
+     "nota": "Resquício patrimonialista convivendo com estruturas burocráticas e gerenciais."
+    },
+    {
+     "f": "O gerencial se construiu sobre as conquistas da burocracia.",
+     "nota": "Correto: o concurso e a profissionalização continuam como base.",
+     "ok": true
+    }
+   ],
+   "naProva": "Desconfie de itens com **“rompeu completamente”**, **“eliminou”** ou **“substituiu integralmente”**. Para a banca, a evolução é cumulativa: um modelo predomina, mas os outros continuam presentes."
+  }
+ ],
+ "esquema": [
+  [
+   "Modelo",
+   "Características",
+   "Marco no Brasil"
+  ],
+  [
+   "Patrimonialista",
+   "Público = privado; nepotismo, clientelismo, corrupção",
+   "Colônia, Império e República Velha (até 1930)"
+  ],
+  [
+   "Burocrático",
+   "Racional-legal, impessoalidade, mérito, controle a priori dos processos",
+   "Era Vargas; DASP (1938)"
+  ],
+  [
+   "Gerencial",
+   "Resultados, controle a posteriori, descentralização, contratos de gestão",
+   "DL 200/1967; PDRAE (1995); EC 19/1998"
+  ],
+  [
+   "Gerencialismo puro",
+   "Cidadão contribuinte; eficiência e corte de custos",
+   "1ª fase do gerencialismo"
+  ],
+  [
+   "Consumerismo",
+   "Cidadão cliente; qualidade dos serviços",
+   "2ª fase"
+  ],
+  [
+   "Public Service Orientation",
+   "Cidadão; accountability, participação, equidade",
+   "3ª fase"
+  ],
+  [
+   "Retrocesso burocrático",
+   "Mais rigidez e centralização",
+   "Constituição de 1988"
+  ]
+ ],
+ "pegadinhas": [
+  "Associar o modelo gerencial à **centralização** ou ao controle de **processos**",
+  "Dizer que o DASP **desburocratizou** a administração: ele a burocratizou",
+  "Afirmar que o gerencial **rompeu completamente** com a burocracia",
+  "Trocar as visões do cidadão: contribuinte (puro), cliente (consumerismo), cidadão (PSO)",
+  "Situar o PDRAE fora de **1995** ou atribuí-lo a outro governo que não o de FHC"
+ ],
+ "pontos": [
+  "Patrimonialismo: confusão entre público e privado",
+  "Burocracia: racional-legal, mérito e controle a priori",
+  "Disfunções: excesso de formalismo e apego às regras",
+  "Gerencial: resultados, controle a posteriori e descentralização",
+  "Brasil: DASP (1938), DL 200 (1967), PDRAE (1995)",
+  "Gerencialismo: puro, consumerismo e PSO",
+  "Os modelos coexistem; nenhum rompe totalmente com o anterior"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "A ausência de separação entre patrimônio público e privado caracteriza o modelo:",
+   "alts": [
+    "Burocrático",
+    "Gerencial",
+    "Patrimonialista",
+    "Consumerista"
+   ],
+   "ans": "C",
+   "exp": "É o traço definidor do patrimonialismo."
+  },
+  {
+   "q": "O tipo de dominação associado à burocracia weberiana é a:",
+   "alts": [
+    "Tradicional",
+    "Carismática",
+    "Racional-legal",
+    "Patrimonial"
+   ],
+   "ans": "C",
+   "exp": "Na burocracia, a autoridade decorre da lei e do cargo."
+  },
+  {
+   "q": "O apego excessivo às normas, a ponto de prejudicar os objetivos, é:",
+   "alts": [
+    "Uma disfunção da burocracia",
+    "Característica do gerencialismo",
+    "Traço do PSO",
+    "Exemplo de accountability"
+   ],
+   "ans": "A",
+   "exp": "É uma das disfunções descritas por Merton."
+  },
+  {
+   "q": "O controle típico do modelo gerencial é:",
+   "alts": [
+    "A priori, sobre processos",
+    "A posteriori, sobre resultados",
+    "Pessoal, pelo governante",
+    "Inexistente"
+   ],
+   "ans": "B",
+   "exp": "O gerencial cobra resultados, depois da execução."
+  },
+  {
+   "q": "O Plano Diretor da Reforma do Aparelho do Estado (PDRAE) é de:",
+   "alts": [
+    "1938",
+    "1967",
+    "1988",
+    "1995"
+   ],
+   "ans": "D",
+   "exp": "O PDRAE foi lançado em 1995, no governo FHC, pelo MARE."
+  },
+  {
+   "q": "A vertente do gerencialismo que valoriza accountability, participação e equidade é:",
+   "alts": [
+    "Gerencialismo puro",
+    "Consumerismo",
+    "Public Service Orientation",
+    "Patrimonialismo"
+   ],
+   "ans": "C",
+   "exp": "A PSO resgata o conceito de cidadão e a participação."
+  },
+  {
+   "q": "Sobre a relação entre os modelos, é correto afirmar:",
+   "alts": [
+    "Cada modelo eliminou totalmente o anterior",
+    "Os modelos coexistem, com predominância de um",
+    "O gerencial aboliu o concurso público",
+    "O patrimonialismo não existe mais em nenhuma forma"
+   ],
+   "ans": "B",
+   "exp": "A evolução é cumulativa: os modelos convivem."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "A nomeação de correligionários para cargos públicos como moeda de troca por apoio político é prática característica do:",
+   "alts": [
+    "Clientelismo",
+    "Gerencialismo",
+    "Consumerismo",
+    "Insulamento burocrático",
+    "Universalismo de procedimentos"
+   ],
+   "ans": "A",
+   "exp": "O clientelismo, herança patrimonialista, usa cargos e benefícios como moeda de troca."
+  },
+  {
+   "tipo": "me",
+   "q": "A reforma administrativa promovida na Era Vargas, com a criação do DASP, teve como objetivo principal:",
+   "alts": [
+    "Introduzir a gestão por resultados",
+    "Tornar a administração mais profissional e menos patrimonialista",
+    "Privatizar as empresas estatais",
+    "Implantar o orçamento participativo",
+    "Descentralizar serviços para organizações sociais"
+   ],
+   "ans": "B",
+   "exp": "A reforma de Vargas foi burocrática: buscou mérito, concurso e padronização contra o patrimonialismo."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a característica típica do modelo de administração pública gerencial:",
+   "alts": [
+    "Controle rígido dos procedimentos a priori",
+    "Centralização das decisões na cúpula",
+    "Foco em resultados e controle a posteriori",
+    "Dominação racional-legal como fundamento",
+    "Confusão entre o público e o privado"
+   ],
+   "ans": "C",
+   "exp": "Resultado e controle posterior são marcas do gerencial. As demais pertencem à burocracia ou ao patrimonialismo."
+  },
+  {
+   "tipo": "me",
+   "q": "O Decreto-Lei 200/1967 é considerado a primeira tentativa de reforma gerencial no Brasil porque:",
+   "alts": [
+    "Criou o DASP",
+    "Instituiu o Regime Jurídico Único",
+    "Transferiu atividades para autarquias, fundações, empresas públicas e sociedades de economia mista",
+    "Incluiu a eficiência no art. 37 da Constituição",
+    "Extinguiu o concurso público"
+   ],
+   "ans": "C",
+   "exp": "O DL 200 descentralizou a execução para a Administração indireta, buscando flexibilidade."
+  },
+  {
+   "tipo": "me",
+   "q": "Na fase do gerencialismo conhecida como consumerismo, o cidadão é visto principalmente como:",
+   "alts": [
+    "Contribuinte",
+    "Súdito",
+    "Cliente/consumidor",
+    "Eleitor",
+    "Servidor"
+   ],
+   "ans": "C",
+   "exp": "O consumerismo foca a qualidade dos serviços e trata o cidadão como cliente. Contribuinte é a visão do gerencialismo puro."
+  },
+  {
+   "tipo": "me",
+   "q": "A Constituição de 1988 é frequentemente apontada pela literatura de administração pública como:",
+   "alts": [
+    "O marco inicial do patrimonialismo",
+    "Um retrocesso burocrático, por enrijecer a administração",
+    "A origem do modelo gerencial no Brasil",
+    "O documento que criou o DASP",
+    "A responsável pela extinção da Administração indireta"
+   ],
+   "ans": "B",
+   "exp": "Ao ampliar a rigidez e a centralização (como no regime único e nas regras uniformes), a CF/88 é vista como retrocesso burocrático, corrigido em parte pela EC 19/1998."
+  },
+  {
+   "tipo": "ce",
+   "q": "A administração pública gerencial rompeu completamente com os princípios da administração burocrática, abandonando o mérito e a estruturação de carreiras.",
+   "ans": "E",
+   "exp": "O gerencial conserva pilares burocráticos, como mérito, carreiras, concurso e avaliação de desempenho, flexibilizando os procedimentos."
+  },
+  {
+   "tipo": "ce",
+   "q": "A administração burocrática é autorreferida, voltada para os próprios processos, ao passo que a gerencial é orientada para o cidadão e para a obtenção de resultados.",
+   "ans": "C",
+   "exp": "É exatamente a distinção feita no PDRAE e pela doutrina."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "O concurso público e a organização do serviço em carreiras surgiram como marcas de qual modelo?",
+  "alts": [
+   "Patrimonialista",
+   "Burocrático",
+   "Gerencial",
+   "Consumerista",
+   "Clientelista"
+  ],
+  "ans": "B",
+  "exp": "Mérito e profissionalização são pilares da burocracia weberiana, criada para combater o patrimonialismo."
+ },
+ "cartoes": [
+  {
+   "f": "Traço definidor do patrimonialismo?",
+   "b": "Confusão entre o patrimônio público e o privado (res publica × res principis)."
+  },
+  {
+   "f": "Base da burocracia segundo Weber?",
+   "b": "Dominação racional-legal: impessoalidade, formalismo, hierarquia e mérito."
+  },
+  {
+   "f": "Controle burocrático × gerencial?",
+   "b": "Burocrático: a priori, sobre processos. Gerencial: a posteriori, sobre resultados."
+  },
+  {
+   "f": "Marcos da reforma no Brasil?",
+   "b": "DASP (1938, burocrático); DL 200 (1967, 1ª tentativa gerencial); PDRAE (1995); EC 19 (1998)."
+  },
+  {
+   "f": "Fases do gerencialismo e a visão do cidadão?",
+   "b": "Puro: contribuinte. Consumerismo: cliente. PSO: cidadão."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Patrimonialismo, burocracia e gerencialismo",
+   "url": "https://concursos.estrategia.com/portal/patrimonialismo-burocracia-gerencialismo/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Modelos teóricos de Administração Pública para a RFB",
+   "url": "https://concursos.estrategia.com/portal/modelos-teoricos-administracao-rfb/"
+  },
+  {
+   "titulo": "Direção Concursos – Modelos e evolução da Administração Pública: questões (Prof. Marcelo Soares, PDF)",
+   "url": "https://cdn.direcaoconcursos.com.br/uploads/2021/04/Evoluc%CC%A7a%CC%83o-da-Administrac%CC%A7a%CC%83o-Pu%CC%81blica-Direc%CC%A7a%CC%83o-QUESTO%CC%83ES-Versa%CC%83o-1.0-Gravado-em-15-04-21.pdf"
+  },
+  {
+   "titulo": "ENAP – Bresser-Pereira, “A administração pública gerencial: estratégia e estrutura para um novo Estado” (Texto para discussão 9)",
+   "url": "https://repositorio.enap.gov.br/bitstream/1/817/1/9texto.pdf"
+  }
+ ]
+}

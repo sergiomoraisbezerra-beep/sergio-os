@@ -1,0 +1,421 @@
+{
+ "nome": "Organização administrativa",
+ "materia": "direito-administrativo",
+ "nivel": "medio",
+ "id": "direito-admi-organizacao-administrativa",
+ "atualizado": "2026-12-30",
+ "autor": "Claude",
+ "objetivos": [
+  "Diferenciar desconcentração de descentralização sem hesitar",
+  "Explicar o que é órgão público e por que ele não tem personalidade",
+  "Comparar autarquias, fundações, empresas públicas e sociedades de economia mista"
+ ],
+ "abertura": "Quem é o INSS? E a Receita Federal? E a Petrobras? Parecem todos “governo”, mas juridicamente são coisas muito diferentes: um é autarquia, outro é órgão, a terceira é sociedade de economia mista. **Organização administrativa** é o capítulo que ensina a separar essas peças, e cai em praticamente todo edital que cobra Direito Administrativo.\n\nNesta aula vamos entender como o Estado distribui suas tarefas (desconcentração e descentralização), o que é um órgão público, e conhecer as entidades da Administração indireta, com as diferenças que a banca mais adora explorar.",
+ "topicos": [
+  {
+   "h": "Desconcentração × descentralização",
+   "curto": "Des-",
+   "conceito": "O Estado tem trabalho demais para fazer tudo num lugar só. Ele pode dividir esse trabalho de duas formas. Na **desconcentração**, ele distribui competências **dentro da mesma pessoa jurídica**, criando **órgãos**: a União cria o Ministério da Saúde, que cria secretarias. Entre eles existe **hierarquia**.\n\nNa **descentralização**, ele transfere a atividade para **outra pessoa**, física ou jurídica. Entre o ente e essa outra pessoa **não há hierarquia**, e sim **controle finalístico** (tutela ou supervisão ministerial), nos limites da lei.\n\nO macete que resolve metade das questões: ==desconcentração cria órgão; descentralização cria (ou usa) entidade==. Centralização e concentração são os movimentos contrários.",
+   "exemplos": [
+    {
+     "f": "Um município cria uma nova Secretaria de Saúde.",
+     "nota": "Desconcentração: um novo órgão dentro da mesma pessoa jurídica (FGV, 2019).",
+     "ok": true
+    },
+    {
+     "f": "A União cria, por lei, uma autarquia para cuidar da previdência.",
+     "nota": "Descentralização: surge outra pessoa jurídica, com personalidade própria."
+    },
+    {
+     "f": "Há hierarquia entre a União e as autarquias federais.",
+     "nota": "Errado: há controle finalístico (tutela), não hierarquia.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca troca os prefixos e as relações: diz que a desconcentração “cria entidade” ou que na descentralização há “subordinação hierárquica”. Associe: órgão ↔ desconcentração ↔ hierarquia; entidade ↔ descentralização ↔ tutela."
+  },
+  {
+   "h": "Formas de descentralização: outorga e delegação",
+   "curto": "Outorga",
+   "conceito": "A descentralização administrativa pode acontecer de três jeitos. Na **outorga** (também chamada por serviços, funcional ou técnica), o Estado, **por lei**, cria ou autoriza a criação de uma entidade e transfere a ela a **titularidade e a execução** do serviço. É assim que nasce a Administração indireta.\n\nNa **delegação** (ou por colaboração), o Estado transfere **apenas a execução** a um particular, por **contrato ou ato unilateral**, e não por lei, em regra por prazo determinado. São as concessões, permissões e autorizações. ==Na delegação, a titularidade continua com o Poder Público==.\n\nHá ainda a descentralização **territorial**, que ocorre com a criação de territórios federais (art. 33 da CF).",
+   "exemplos": [
+    {
+     "f": "A União cria uma autarquia por lei para executar um serviço.",
+     "nota": "Outorga: a autarquia recebe titularidade e execução."
+    },
+    {
+     "f": "Um estado concede a uma empresa privada a operação de uma rodovia.",
+     "nota": "Delegação por contrato de concessão: só a execução é transferida."
+    },
+    {
+     "f": "Na concessão, a empresa privada passa a ser titular do serviço público.",
+     "nota": "Errado: ela só executa; a titularidade continua com o Estado.",
+     "ok": false
+    }
+   ],
+   "naProva": "Fique atento ao instrumento: **lei** aponta para outorga; **contrato ou ato** aponta para delegação. E à palavra **titularidade**: se o item disser que a concessionária se torna titular do serviço, está errado."
+  },
+  {
+   "h": "Órgãos públicos",
+   "curto": "Órgãos",
+   "conceito": "Órgão é uma **unidade de atuação** dentro da estrutura do Estado, **sem personalidade jurídica própria**. A Lei 9.784/1999 define assim: órgão integra a estrutura da Administração; entidade é a unidade **dotada de personalidade jurídica**.\n\nSe o órgão não tem personalidade, como ele age? Pela **teoria do órgão** (ou da imputação), associada a Otto Gierke: ==o que o agente faz é imputado à pessoa jurídica a que o órgão pertence==. Quando o servidor da Receita autua alguém, quem age, juridicamente, é a União.\n\nPor isso, em regra, órgão não vai a juízo: quem é parte é a pessoa jurídica. A exceção são alguns órgãos de cúpula, que podem defender em juízo suas **prerrogativas institucionais**; é o caso da Câmara de Vereadores (Súmula 525 do STJ: tem personalidade judiciária, mas não jurídica).",
+   "exemplos": [
+    {
+     "f": "A Receita Federal, a Polícia Federal e os Ministérios.",
+     "nota": "Órgãos da Administração direta da União, sem personalidade própria."
+    },
+    {
+     "f": "Um cidadão quer indenização por dano causado por servidor do Ministério da Saúde.",
+     "nota": "Processa a União, e não o Ministério, que é órgão."
+    },
+    {
+     "f": "Órgãos públicos possuem personalidade jurídica própria.",
+     "nota": "Errado: quem tem personalidade é a entidade (pessoa jurídica).",
+     "ok": false
+    }
+   ],
+   "naProva": "Cebraspe gosta de afirmar que órgãos têm “personalidade jurídica” ou que “nunca” podem estar em juízo. As duas afirmações são falsas: não têm personalidade, mas alguns têm capacidade processual excepcional para defender suas prerrogativas. Lembre também que existem órgãos na Administração indireta: uma autarquia pode ter seus próprios órgãos internos."
+  },
+  {
+   "h": "Autarquias e fundações públicas",
+   "curto": "Autarquias",
+   "conceito": "A **autarquia** é uma pessoa jurídica de **direito público**, criada para desempenhar atividade típica de Estado com mais especialização. Pelo art. 37, XIX, da CF, ==somente por lei específica pode ser criada autarquia==: a lei, sozinha, já a faz nascer, sem registro. Como é pessoa de direito público, tem bens públicos (impenhoráveis e imprescritíveis), imunidade tributária recíproca e prerrogativas processuais. Exemplos: INSS, Banco Central, Ibama.\n\nAs **agências reguladoras** são autarquias em **regime especial**, com mais autonomia (dirigentes com mandato fixo). Já a **agência executiva** não é um novo tipo de entidade: é uma **qualificação** dada por ato do Presidente da República a autarquia ou fundação que tenha plano estratégico de reestruturação e celebre **contrato de gestão**.\n\nA **fundação pública** é um patrimônio personalizado para fins sociais. Pelo mesmo inciso XIX, a lei específica **autoriza** sua criação, e uma **lei complementar** definirá suas áreas de atuação. Ela pode ser de direito público (a chamada fundação autárquica, espécie de autarquia) ou de direito privado.",
+   "exemplos": [
+    {
+     "f": "Uma autarquia é criada por decreto do Executivo.",
+     "nota": "Errado: autarquia só nasce por lei específica.",
+     "ok": false
+    },
+    {
+     "f": "A Anatel e a Aneel.",
+     "nota": "Agências reguladoras: autarquias em regime especial."
+    },
+    {
+     "f": "O Inmetro recebe a qualificação de agência executiva.",
+     "nota": "Correto: é qualificação de autarquia que celebrou contrato de gestão, não uma nova entidade.",
+     "ok": true
+    }
+   ],
+   "naProva": "Duas trocas clássicas: “autarquia tem **criação autorizada** por lei” (não, é **criada** por lei; autorizadas são fundações, EP e SEM) e “lei complementar **cria** a fundação” (não, a LC só define as áreas de atuação). Também é falso dizer que agência executiva é uma nova pessoa jurídica."
+  },
+  {
+   "h": "Empresas públicas e sociedades de economia mista",
+   "curto": "Estatais",
+   "conceito": "As **empresas estatais** são pessoas jurídicas de **direito privado**, com criação **autorizada por lei**. Elas nascem de fato com o **registro** dos atos constitutivos, como qualquer empresa. Seus empregados são contratados por concurso, sob regime celetista, e o estatuto jurídico delas é a **Lei 13.303/2016**.\n\nAs diferenças entre as duas espécies são três. **Capital**: na empresa pública ele é ==integralmente público== (pode haver vários entes ou entidades públicas, mas nenhum particular); na sociedade de economia mista há capital privado, com a **maioria das ações com direito a voto** nas mãos do Poder Público. **Forma**: a empresa pública pode adotar qualquer forma societária; a SEM é sempre **sociedade anônima**. **Foro**: a empresa pública federal é julgada na **Justiça Federal** (art. 109, I); a SEM federal, na **Justiça Estadual** (Súmulas 517 e 556 do STF), salvo se a União intervier no processo.",
+   "exemplos": [
+    {
+     "f": "Caixa Econômica Federal, Correios e BNDES.",
+     "nota": "Empresas públicas federais: capital 100% público."
+    },
+    {
+     "f": "Banco do Brasil e Petrobras.",
+     "nota": "Sociedades de economia mista: sociedades anônimas com capital privado e controle votante da União."
+    },
+    {
+     "f": "Uma ação contra o Banco do Brasil, em regra, corre na Justiça Federal.",
+     "nota": "Errado: SEM federal, em regra, é julgada pela Justiça comum estadual.",
+     "ok": false
+    }
+   ],
+   "naProva": "A FCC costuma descrever a entidade e pedir o nome: “pessoa de direito privado, capital público e privado, sob a forma de S.A.” é SEM; “capital exclusivamente público, qualquer forma societária” é EP. E lembre-se dos **consórcios públicos**: quando formam uma **associação pública** (direito público), ela integra a Administração indireta de todos os entes consorciados (Lei 11.107/2005)."
+  }
+ ],
+ "esquema": [
+  [
+   "Entidade / conceito",
+   "Natureza e criação",
+   "Ponto-chave"
+  ],
+  [
+   "Desconcentração",
+   "Cria órgãos na mesma pessoa",
+   "Há hierarquia"
+  ],
+  [
+   "Descentralização",
+   "Transfere a outra pessoa",
+   "Controle finalístico, sem hierarquia"
+  ],
+  [
+   "Órgão público",
+   "Sem personalidade jurídica",
+   "Atos imputados à pessoa jurídica"
+  ],
+  [
+   "Autarquia",
+   "Direito público; criada por lei específica",
+   "Bens públicos, imunidade recíproca"
+  ],
+  [
+   "Fundação pública",
+   "Lei autoriza; LC define áreas",
+   "Pode ser de direito público ou privado"
+  ],
+  [
+   "Empresa pública",
+   "Direito privado; lei autoriza + registro",
+   "Capital 100% público; qualquer forma; foro federal"
+  ],
+  [
+   "Sociedade de economia mista",
+   "Direito privado; lei autoriza + registro",
+   "S.A.; maioria do capital votante público; foro estadual"
+  ],
+  [
+   "Agência reguladora",
+   "Autarquia em regime especial",
+   "Mandato fixo dos dirigentes"
+  ],
+  [
+   "Agência executiva",
+   "Qualificação de autarquia ou fundação",
+   "Plano estratégico + contrato de gestão"
+  ]
+ ],
+ "pegadinhas": [
+  "Dizer que a **desconcentração** cria entidade ou que a descentralização gera hierarquia",
+  "Afirmar que a autarquia tem criação **autorizada** por lei (ela é **criada** por lei)",
+  "Dar personalidade jurídica a **órgãos** públicos",
+  "Dizer que empresa pública pode ter capital **privado** ou que SEM pode ter qualquer forma societária",
+  "Tratar **agência executiva** como nova espécie de entidade, e não como qualificação"
+ ],
+ "pontos": [
+  "Desconcentração cria órgão; descentralização cria entidade",
+  "Outorga é por lei; delegação é por contrato ou ato",
+  "Órgão não tem personalidade jurídica",
+  "Autarquia: direito público, criada por lei específica",
+  "EP: capital 100% público, qualquer forma societária",
+  "SEM: sociedade anônima com controle votante público"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "A criação de um novo ministério pela União é exemplo de:",
+   "alts": [
+    "Descentralização por outorga",
+    "Desconcentração",
+    "Delegação",
+    "Descentralização territorial"
+   ],
+   "ans": "B",
+   "exp": "Ministério é órgão dentro da mesma pessoa jurídica: desconcentração."
+  },
+  {
+   "q": "Na concessão de serviço público, o Estado transfere:",
+   "alts": [
+    "A titularidade e a execução",
+    "Apenas a titularidade",
+    "Apenas a execução",
+    "Nada, apenas fiscaliza"
+   ],
+   "ans": "C",
+   "exp": "Na delegação, só a execução passa ao particular."
+  },
+  {
+   "q": "Órgão público é:",
+   "alts": [
+    "Pessoa jurídica de direito público",
+    "Unidade de atuação sem personalidade jurídica",
+    "Entidade da Administração indireta",
+    "Sinônimo de autarquia"
+   ],
+   "ans": "B",
+   "exp": "Órgãos não têm personalidade; seus atos são imputados à pessoa jurídica."
+  },
+  {
+   "q": "Segundo o art. 37, XIX, da CF, a autarquia:",
+   "alts": [
+    "É criada por decreto",
+    "Tem criação autorizada por lei",
+    "É criada por lei específica",
+    "É criada por lei complementar"
+   ],
+   "ans": "C",
+   "exp": "Somente por lei específica pode ser criada autarquia."
+  },
+  {
+   "q": "Uma entidade com capital exclusivamente público, que adotou a forma de sociedade limitada, é:",
+   "alts": [
+    "Autarquia",
+    "Sociedade de economia mista",
+    "Empresa pública",
+    "Fundação pública"
+   ],
+   "ans": "C",
+   "exp": "Capital 100% público e qualquer forma societária: empresa pública."
+  },
+  {
+   "q": "A sociedade de economia mista deve adotar a forma de:",
+   "alts": [
+    "Qualquer forma societária",
+    "Sociedade anônima",
+    "Sociedade limitada",
+    "Fundação"
+   ],
+   "ans": "B",
+   "exp": "A SEM é sempre sociedade anônima."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Determinado município criou, em sua estrutura, um novo órgão para gerir os hospitais municipais. Essa medida caracteriza:",
+   "alts": [
+    "Desconcentração administrativa",
+    "Descentralização por outorga",
+    "Descentralização por delegação",
+    "Concentração administrativa",
+    "Descentralização territorial"
+   ],
+   "ans": "A",
+   "exp": "Criou-se órgão dentro da mesma pessoa jurídica (o município): desconcentração."
+  },
+  {
+   "tipo": "me",
+   "q": "Pessoa jurídica de direito privado, integrante da Administração indireta, cujo capital pertence em parte a entes públicos e em parte a particulares, sob controle do Poder Público, e que presta serviço público, é uma:",
+   "alts": [
+    "Sociedade de economia mista",
+    "Autarquia",
+    "Fundação pública",
+    "Empresa pública",
+    "Autarquia em regime especial"
+   ],
+   "ans": "A",
+   "exp": "Capital misto com controle público: SEM. Na empresa pública, todo o capital é público."
+  },
+  {
+   "tipo": "me",
+   "q": "Acerca das autarquias, assinale a alternativa CORRETA:",
+   "alts": [
+    "Sua existência começa com o registro dos atos constitutivos.",
+    "Subordinam-se hierarquicamente ao ente que as criou.",
+    "São pessoas jurídicas de direito público.",
+    "Integram a Administração direta.",
+    "São criadas por decreto do chefe do Executivo."
+   ],
+   "ans": "C",
+   "exp": "Autarquias têm personalidade de direito público, nascem da lei, sofrem tutela (não hierarquia) e integram a indireta."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma entidade federal com personalidade de direito público, criada por lei específica para fiscalizar o ensino superior, deve ser considerada:",
+   "alts": [
+    "Regida predominantemente pelo direito privado",
+    "Integrante da Administração direta",
+    "Titular de direitos e obrigações próprios, com autonomia administrativa",
+    "Empresa pública",
+    "Exemplo de desconcentração"
+   ],
+   "ans": "C",
+   "exp": "Trata-se de autarquia (ou fundação autárquica): pessoa jurídica própria, com autonomia, fruto de descentralização."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre as empresas públicas e as sociedades de economia mista federais, é correto afirmar:",
+   "alts": [
+    "Ambas são pessoas jurídicas de direito público.",
+    "Ambas devem adotar a forma de sociedade anônima.",
+    "As causas da empresa pública federal são, em regra, da Justiça Federal; as da SEM federal, da Justiça Estadual.",
+    "A empresa pública admite capital privado minoritário.",
+    "Ambas são criadas diretamente por lei, sem necessidade de registro."
+   ],
+   "ans": "C",
+   "exp": "É a distinção de foro (art. 109, I; Súmulas 517 e 556 do STF). As estatais são de direito privado; só a SEM é obrigatoriamente S.A.; a EP não tem capital privado; ambas têm criação autorizada por lei e nascem com o registro."
+  },
+  {
+   "tipo": "me",
+   "q": "A qualificação de uma autarquia como agência executiva exige:",
+   "alts": [
+    "Lei específica que a transforme em nova entidade",
+    "Plano estratégico de reestruturação e contrato de gestão com o ministério supervisor",
+    "Transformação em empresa pública",
+    "Mandato fixo para os dirigentes e independência total do Executivo",
+    "Aprovação do Senado Federal"
+   ],
+   "ans": "B",
+   "exp": "Agência executiva é qualificação, conferida por ato do Presidente da República, a autarquia ou fundação com plano estratégico e contrato de gestão."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na descentralização por colaboração, o Estado transfere a um particular, mediante contrato ou ato unilateral, apenas a execução do serviço público, conservando sua titularidade.",
+   "ans": "C",
+   "exp": "É a delegação: concessão, permissão ou autorização. A titularidade fica com o Poder Público."
+  },
+  {
+   "tipo": "ce",
+   "q": "Os órgãos públicos, por resultarem da desconcentração, possuem personalidade jurídica própria e respondem diretamente pelos danos causados por seus agentes.",
+   "ans": "E",
+   "exp": "Órgãos não têm personalidade jurídica. Pela teoria do órgão, a atuação é imputada à pessoa jurídica, que responde pelos danos."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "O INSS, entidade com personalidade jurídica própria criada por lei para gerir benefícios previdenciários, é exemplo de:",
+  "alts": [
+   "Órgão da Administração direta",
+   "Autarquia",
+   "Empresa pública",
+   "Sociedade de economia mista",
+   "Concessionária de serviço público"
+  ],
+  "ans": "B",
+  "exp": "O INSS é autarquia federal: pessoa de direito público criada por lei, fruto de descentralização por outorga."
+ },
+ "cartoes": [
+  {
+   "f": "Desconcentração × descentralização?",
+   "b": "Desconcentração cria órgão (mesma pessoa, hierarquia); descentralização transfere a outra pessoa (tutela, sem hierarquia)."
+  },
+  {
+   "f": "Outorga × delegação?",
+   "b": "Outorga: por lei, transfere titularidade e execução. Delegação: por contrato ou ato, só a execução."
+  },
+  {
+   "f": "Órgão público tem personalidade jurídica?",
+   "b": "Não. Pela teoria do órgão, seus atos são imputados à pessoa jurídica."
+  },
+  {
+   "f": "Como nasce uma autarquia?",
+   "b": "Por lei específica (art. 37, XIX), sem necessidade de registro."
+  },
+  {
+   "f": "Três diferenças entre EP e SEM?",
+   "b": "Capital (100% público × misto), forma (qualquer × S.A.) e foro federal (Justiça Federal × Estadual)."
+  },
+  {
+   "f": "Agência executiva é nova entidade?",
+   "b": "Não: é qualificação de autarquia ou fundação com plano estratégico e contrato de gestão."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Compilado sobre organização da Administração indireta",
+   "url": "https://concursos.estrategia.com/portal/compilado-sobre-organizacao-da-administracao-indireta/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Organização administrativa: resumo para a PP-ES",
+   "url": "https://concursos.estrategia.com/portal/organizacao-administrativa-resumo-ppes/amp/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Organização administrativa: resumo para o TJ-RN",
+   "url": "https://concursos.estrategia.com/portal/organizacao-administrativa-resumo/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Administração direta e indireta",
+   "url": "https://concursos.estrategia.com/portal/administracao-direta-e-indireta/"
+  },
+  {
+   "titulo": "Direção Concursos – Concurso INSS: organização administrativa",
+   "url": "https://www.direcaoconcursos.com.br/artigos/concurso-inss-organizacao-administrativa"
+  },
+  {
+   "titulo": "Qconcursos – Resumo: organização da Administração Pública",
+   "url": "https://www.qconcursos.com/resumos/organizacao-da-administracao-publica-no-direito-administrativo"
+  },
+  {
+   "titulo": "Gran Cursos – Agências reguladoras × agências executivas",
+   "url": "https://blog.grancursosonline.com.br/agencias-reguladoras-x-agencias-executivas/"
+  }
+ ]
+}

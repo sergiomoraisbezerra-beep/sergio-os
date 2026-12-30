@@ -1,0 +1,440 @@
+{
+ "nome": "Direitos e garantias fundamentais",
+ "materia": "direito-constitucional",
+ "nivel": "medio",
+ "id": "direito-cons-direitos-e-garantias-fundamentais",
+ "atualizado": "2026-12-30",
+ "autor": "Claude",
+ "objetivos": [
+  "Classificar os direitos do Título II e diferenciar direito de garantia",
+  "Reconhecer as gerações e as características dos direitos fundamentais",
+  "Aplicar as regras de eficácia, destinatários e tratados internacionais"
+ ],
+ "abertura": "Direitos fundamentais são o coração da Constituição de 1988 e, de longe, o tema de Direito Constitucional que mais cai em concurso. Antes de decorar os incisos do art. 5º, porém, você precisa da **teoria geral**: o que são esses direitos, de onde vieram, como se comportam e quem pode invocá-los. É aí que Cebraspe, FCC, FGV e Vunesp montam as pegadinhas mais elegantes.\n\nNesta aula vamos ver a classificação do Título II, a diferença entre direito e garantia, as gerações, as características, os destinatários e a eficácia, e terminar com os parágrafos do art. 5º que tratam de aplicação imediata e de tratados internacionais.",
+ "topicos": [
+  {
+   "h": "O Título II e a diferença entre direito e garantia",
+   "curto": "Classificação",
+   "conceito": "A Constituição reúne os direitos fundamentais no **Título II**, dividido em ==cinco espécies: direitos individuais e coletivos (art. 5º), direitos sociais (arts. 6º a 11), nacionalidade (arts. 12 e 13), direitos políticos (arts. 14 a 16) e partidos políticos (art. 17)==.\n\nDentro disso, a doutrina separa **direitos** de **garantias**. O direito é o próprio bem protegido: a vida, a liberdade, a propriedade. A garantia é o instrumento que assegura esse bem. Uma forma fácil de lembrar: os direitos se **declaram**, as garantias se **estabelecem** para protegê-los. O habeas corpus, por exemplo, é a garantia da liberdade de locomoção.\n\nE o rol não é fechado: o § 2º do art. 5º diz que os direitos expressos não excluem outros decorrentes do regime, dos princípios da Constituição ou de tratados de que o Brasil seja parte.",
+   "exemplos": [
+    {
+     "f": "O direito à vida e a proibição da pena de morte (salvo guerra declarada).",
+     "nota": "A vida é o direito; a vedação da pena de morte é uma garantia que o protege."
+    },
+    {
+     "f": "O habeas corpus é um direito fundamental à liberdade.",
+     "nota": "Mais preciso: é uma garantia (remédio constitucional) que protege o direito de locomoção.",
+     "ok": false
+    },
+    {
+     "f": "Existem direitos fundamentais fora do art. 5º.",
+     "nota": "Correto: o rol é exemplificativo (art. 5º, § 2º). Há direitos espalhados por toda a Constituição.",
+     "ok": true
+    }
+   ],
+   "naProva": "Duas pegadinhas frequentes. A primeira: dizer que os direitos fundamentais estão “todos” no art. 5º, ou que o rol é taxativo. A segunda: confundir as cinco espécies do Título II com os cinco direitos do caput do art. 5º (vida, liberdade, igualdade, segurança e propriedade)."
+  },
+  {
+   "h": "Gerações (ou dimensões) de direitos",
+   "curto": "Gerações",
+   "conceito": "A doutrina organiza os direitos pela época em que foram conquistados, seguindo o lema da Revolução Francesa. A **1ª geração** é a da **liberdade**: direitos civis e políticos, que exigem que o Estado se **abstenha** de interferir (por isso, “liberdades negativas”). A **2ª geração** é a da **igualdade**: direitos sociais, econômicos e culturais, que exigem **prestações** do Estado, como saúde e educação; marcos são as Constituições do México (1917) e de Weimar (1919). A **3ª geração** é a da **fraternidade** ou solidariedade: direitos difusos e coletivos, como o meio ambiente equilibrado e a paz.\n\nParte da doutrina fala ainda em 4ª geração (para Paulo Bonavides, democracia, informação e pluralismo). Hoje se prefere o termo **dimensões**, porque ==uma geração não substitui a anterior: elas se somam==.",
+   "exemplos": [
+    {
+     "f": "Liberdade de expressão e direito de voto.",
+     "nota": "1ª geração: civis e políticos, ligados à liberdade."
+    },
+    {
+     "f": "Direito à saúde, à educação e direitos trabalhistas.",
+     "nota": "2ª geração: sociais, ligados à igualdade material."
+    },
+    {
+     "f": "Interesses transindividuais, como o meio ambiente, são de 1ª geração.",
+     "nota": "Errado: direitos difusos e coletivos são de 3ª geração.",
+     "ok": false
+    }
+   ],
+   "naProva": "O padrão das bancas é **trocar a geração**: colocar um direito social na 1ª, ou um difuso na 2ª. Use o lema: Liberdade, Igualdade, Fraternidade = 1ª, 2ª, 3ª. A palavra “transindividual” ou “difuso” quase sempre aponta para a 3ª."
+  },
+  {
+   "h": "Características dos direitos fundamentais",
+   "curto": "Características",
+   "conceito": "As características mais cobradas são poucas e lógicas. **Historicidade**: os direitos nascem e evoluem com a história. **Universalidade**: valem para todos os seres humanos. **Inalienabilidade**: não podem ser vendidos nem transferidos. **Imprescritibilidade**: não se perdem pelo tempo sem uso. **Irrenunciabilidade**: o titular não pode abrir mão deles, embora possa **deixar de exercê-los** em um caso concreto. **Concorrência**: vários podem ser exercidos ao mesmo tempo.\n\nA mais importante para prova é a **relatividade** (ou limitabilidade): ==nenhum direito fundamental é absoluto==. Quando dois colidem, como liberdade de imprensa e intimidade, busca-se harmonizá-los, sem sacrificar um por inteiro.",
+   "exemplos": [
+    {
+     "f": "O direito à vida é absoluto e não admite exceção.",
+     "nota": "Errado: a própria Constituição admite pena de morte em caso de guerra declarada.",
+     "ok": false
+    },
+    {
+     "f": "Um participante de reality show aceita ser filmado o tempo todo.",
+     "nota": "Não renunciou à intimidade; apenas deixou de exercê-la temporariamente."
+    },
+    {
+     "f": "Ninguém perde a liberdade de crença por passar anos sem praticar religião.",
+     "nota": "Imprescritibilidade: o não uso não extingue o direito.",
+     "ok": true
+    }
+   ],
+   "naProva": "Itens com **“absoluto”**, **“ilimitado”** ou **“sem exceções”** costumam estar errados. E cuidado com a irrenunciabilidade: a banca pode dizer que “o titular nunca pode deixar de exercer o direito”, o que é falso. Ele não pode renunciar, mas pode não exercer."
+  },
+  {
+   "h": "Destinatários e eficácia",
+   "curto": "Destinatários",
+   "conceito": "O caput do art. 5º fala em “brasileiros e estrangeiros **residentes** no País”. Mas o STF interpreta esse texto de forma ampla: ==os direitos fundamentais protegem também o estrangeiro não residente==, como o turista ou quem está de passagem. Também alcançam, no que for compatível, as **pessoas jurídicas**, inclusive as de direito público em alguns casos (como o direito ao devido processo).\n\nQuanto a quem deve respeitá-los, fala-se em eficácia **vertical** (Estado × indivíduo, a relação clássica), **horizontal** (entre particulares) e **diagonal** (entre particulares em posição desigual, como empregador e empregado ou fornecedor e consumidor). O STF admite a eficácia horizontal: já exigiu, por exemplo, ampla defesa antes de uma associação privada excluir um associado.",
+   "exemplos": [
+    {
+     "f": "Um turista estrangeiro preso no Brasil pode impetrar habeas corpus.",
+     "nota": "Correto: a proteção alcança estrangeiros não residentes.",
+     "ok": true
+    },
+    {
+     "f": "Os direitos fundamentais só podem ser opostos contra o Estado.",
+     "nota": "Errado: há eficácia horizontal, entre particulares.",
+     "ok": false
+    },
+    {
+     "f": "Relação de consumo entre um grande banco e um cliente.",
+     "nota": "Exemplo típico de eficácia diagonal: particulares em posição de desequilíbrio."
+    }
+   ],
+   "naProva": "Se o item disser que estrangeiro **não residente** está fora da proteção por causa da letra do art. 5º, está errado segundo o STF. E não confunda: horizontal é entre particulares em pé de igualdade; diagonal é entre particulares em posição desigual."
+  },
+  {
+   "h": "Aplicação imediata, tratados e cláusula pétrea",
+   "curto": "§§ do art. 5º",
+   "conceito": "O **§ 1º** do art. 5º diz que as normas definidoras de direitos e garantias fundamentais têm **aplicação imediata**. Isso significa que não dependem, em regra, de lei para valer; mas há normas que, pela própria redação, precisam de regulamentação para produzir todos os efeitos.\n\nO **§ 3º** (incluído pela EC 45/2004) trata dos tratados de direitos humanos: ==se aprovados em cada Casa do Congresso, em dois turnos, por três quintos dos votos, equivalem a emendas constitucionais==. Os tratados de direitos humanos que não passaram por esse rito têm, para o STF, status **supralegal**: acima das leis, abaixo da Constituição. Foi por isso que o STF afastou a prisão civil do depositário infiel (Súmula Vinculante 25), já que o Pacto de São José da Costa Rica a proíbe.\n\nO **§ 4º** submete o Brasil ao Tribunal Penal Internacional a cuja criação aderiu. E o art. 60, § 4º, IV, protege como **cláusula pétrea** os “direitos e garantias individuais”: não pode haver emenda **tendente a aboli-los**.",
+   "exemplos": [
+    {
+     "f": "Tratado de direitos humanos aprovado por 3/5, em dois turnos, em cada Casa.",
+     "nota": "Equivale a emenda constitucional (art. 5º, § 3º).",
+     "ok": true
+    },
+    {
+     "f": "Tratado de direitos humanos aprovado pelo rito comum.",
+     "nota": "Status supralegal: acima da lei ordinária, abaixo da Constituição."
+    },
+    {
+     "f": "É lícita a prisão civil do depositário infiel.",
+     "nota": "Errado: a SV 25 diz que é ilícita, qualquer que seja a modalidade do depósito.",
+     "ok": false
+    },
+    {
+     "f": "Uma emenda que amplie direitos individuais viola cláusula pétrea.",
+     "nota": "Errado: o que se proíbe é a emenda tendente a abolir; ampliar é permitido.",
+     "ok": false
+    }
+   ],
+   "naProva": "Confira os números do § 3º: **três quintos**, **dois turnos**, **cada Casa**. A banca troca por “maioria absoluta” ou “dois terços”. Outra pegadinha: dizer que todo tratado de direitos humanos tem status constitucional. Só os aprovados pelo rito especial; os demais são supralegais."
+  }
+ ],
+ "esquema": [
+  [
+   "Tema",
+   "Regra",
+   "Exemplo / dispositivo"
+  ],
+  [
+   "Espécies do Título II",
+   "Individuais e coletivos, sociais, nacionalidade, políticos, partidos",
+   "Arts. 5º a 17"
+  ],
+  [
+   "Direito × garantia",
+   "Direito é o bem; garantia é o instrumento que o protege",
+   "Liberdade × habeas corpus"
+  ],
+  [
+   "1ª, 2ª e 3ª gerações",
+   "Liberdade, igualdade, fraternidade",
+   "Voto; saúde; meio ambiente"
+  ],
+  [
+   "Relatividade",
+   "Nenhum direito é absoluto",
+   "Pena de morte na guerra"
+  ],
+  [
+   "Destinatários",
+   "Brasileiros e estrangeiros, residentes ou não (STF); PJ no que couber",
+   "Turista pode impetrar HC"
+  ],
+  [
+   "Eficácia",
+   "Vertical, horizontal e diagonal",
+   "Exclusão de associado exige defesa"
+  ],
+  [
+   "Aplicação imediata",
+   "Regra geral do § 1º",
+   "Art. 5º, § 1º"
+  ],
+  [
+   "Tratados de DH",
+   "3/5, 2 turnos, cada Casa = emenda; demais = supralegal",
+   "Art. 5º, § 3º; SV 25"
+  ],
+  [
+   "Cláusula pétrea",
+   "Vedada emenda tendente a abolir direitos e garantias individuais",
+   "Art. 60, § 4º, IV"
+  ]
+ ],
+ "pegadinhas": [
+  "Dizer que o rol do art. 5º é **taxativo**: ele é exemplificativo (§ 2º)",
+  "Trocar as gerações: **difusos** são de 3ª, **sociais** são de 2ª",
+  "Afirmar que algum direito fundamental é **absoluto**, inclusive a vida",
+  "Excluir o estrangeiro **não residente** da proteção, lendo só a letra do art. 5º",
+  "Dar status de emenda a **todo** tratado de direitos humanos ou trocar o quórum de **3/5**"
+ ],
+ "pontos": [
+  "Título II: cinco espécies de direitos fundamentais",
+  "Direito é o bem; garantia é o instrumento",
+  "Gerações: liberdade, igualdade, fraternidade",
+  "Direitos fundamentais são relativos",
+  "Protegem estrangeiros residentes e não residentes",
+  "Tratado de DH com 3/5 em dois turnos = emenda; sem isso, supralegal",
+  "Direitos e garantias individuais são cláusula pétrea"
+ ],
+ "exemplos": [],
+ "fixacao": [
+  {
+   "q": "Qual NÃO é uma das espécies de direitos fundamentais do Título II da CF?",
+   "alts": [
+    "Direitos sociais",
+    "Direitos políticos",
+    "Direitos da administração pública",
+    "Nacionalidade"
+   ],
+   "ans": "C",
+   "exp": "As espécies são: individuais e coletivos, sociais, nacionalidade, políticos e partidos políticos."
+  },
+  {
+   "q": "O habeas corpus, em relação à liberdade de locomoção, é:",
+   "alts": [
+    "Um direito",
+    "Uma garantia",
+    "Um dever",
+    "Uma geração de direitos"
+   ],
+   "ans": "B",
+   "exp": "É o instrumento que assegura o direito; logo, uma garantia."
+  },
+  {
+   "q": "Os direitos sociais, como saúde e educação, pertencem à:",
+   "alts": [
+    "1ª geração",
+    "2ª geração",
+    "3ª geração",
+    "4ª geração"
+   ],
+   "ans": "B",
+   "exp": "São direitos de igualdade, que exigem prestações do Estado: 2ª geração."
+  },
+  {
+   "q": "A afirmação “nenhum direito fundamental é absoluto” expressa a característica da:",
+   "alts": [
+    "Historicidade",
+    "Imprescritibilidade",
+    "Relatividade",
+    "Inalienabilidade"
+   ],
+   "ans": "C",
+   "exp": "Relatividade ou limitabilidade: os direitos podem ser limitados e harmonizados."
+  },
+  {
+   "q": "Segundo o STF, um turista estrangeiro no Brasil:",
+   "alts": [
+    "Não tem direitos fundamentais",
+    "Só tem direitos se houver reciprocidade",
+    "Também é protegido pelos direitos fundamentais",
+    "Só pode invocar direitos sociais"
+   ],
+   "ans": "C",
+   "exp": "O STF estende a proteção aos estrangeiros não residentes."
+  },
+  {
+   "q": "Tratado de direitos humanos aprovado pelo rito comum, sem o quórum do § 3º, tem status:",
+   "alts": [
+    "Constitucional",
+    "Supralegal",
+    "De lei ordinária",
+    "De decreto"
+   ],
+   "ans": "B",
+   "exp": "Fica acima das leis e abaixo da Constituição, segundo o STF."
+  },
+  {
+   "q": "O art. 60, § 4º, IV, impede emenda constitucional:",
+   "alts": [
+    "Que trate de direitos sociais",
+    "Tendente a abolir direitos e garantias individuais",
+    "Que amplie direitos individuais",
+    "Sobre tratados internacionais"
+   ],
+   "ans": "B",
+   "exp": "A cláusula pétrea veda a emenda tendente a abolir; ampliar é permitido."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Acerca da teoria geral dos direitos fundamentais, assinale a alternativa CORRETA:",
+   "alts": [
+    "Os direitos de primeira geração exigem prestações positivas do Estado.",
+    "Os direitos difusos, como o meio ambiente equilibrado, pertencem à terceira geração.",
+    "As gerações de direitos substituem-se umas às outras ao longo do tempo.",
+    "Os direitos sociais são típicos da primeira geração.",
+    "A fraternidade é o valor central da segunda geração."
+   ],
+   "ans": "B",
+   "exp": "Difusos e coletivos ligam-se à fraternidade: 3ª geração. A 1ª exige abstenção; as gerações se somam; sociais são de 2ª; fraternidade é a 3ª."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre as características dos direitos fundamentais, é correto afirmar que:",
+   "alts": [
+    "São absolutos, não admitindo restrição.",
+    "Podem ser vendidos pelo titular, se houver contrato.",
+    "Extinguem-se se não forem exercidos por cinco anos.",
+    "O titular não pode renunciar a eles, mas pode deixar de exercê-los em situações concretas.",
+    "Só existem os previstos expressamente no art. 5º."
+   ],
+   "ans": "D",
+   "exp": "É a irrenunciabilidade. As demais violam a relatividade, a inalienabilidade, a imprescritibilidade e o caráter exemplificativo do rol."
+  },
+  {
+   "tipo": "me",
+   "q": "Um turista argentino, de passagem pelo Brasil, é preso ilegalmente. Segundo o entendimento do STF:",
+   "alts": [
+    "Não pode impetrar habeas corpus, pois não é residente.",
+    "Pode impetrar habeas corpus, pois os direitos fundamentais alcançam estrangeiros não residentes.",
+    "Só pode impetrar habeas corpus se houver tratado com a Argentina.",
+    "Depende de autorização do Ministério das Relações Exteriores.",
+    "Só pode ser defendido pelo consulado argentino."
+   ],
+   "ans": "B",
+   "exp": "O STF interpreta o art. 5º de forma ampla, protegendo também o estrangeiro não residente."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma associação privada excluiu um associado sem lhe dar oportunidade de defesa. A aplicação do contraditório e da ampla defesa a esse caso é exemplo de eficácia:",
+   "alts": [
+    "Vertical",
+    "Horizontal",
+    "Programática",
+    "Contida",
+    "Limitada"
+   ],
+   "ans": "B",
+   "exp": "É a incidência de direitos fundamentais na relação entre particulares: eficácia horizontal, já admitida pelo STF."
+  },
+  {
+   "tipo": "me",
+   "q": "De acordo com o art. 5º, § 3º, da CF, os tratados e convenções internacionais sobre direitos humanos serão equivalentes às emendas constitucionais se aprovados:",
+   "alts": [
+    "Pelo Senado, em turno único, por maioria absoluta.",
+    "Em cada Casa do Congresso, em dois turnos, por três quintos dos votos dos respectivos membros.",
+    "Em sessão conjunta do Congresso, por dois terços.",
+    "Em cada Casa, em turno único, por três quintos.",
+    "Pela Câmara dos Deputados, em dois turnos, por maioria simples."
+   ],
+   "ans": "B",
+   "exp": "Rito idêntico ao das emendas: cada Casa, dois turnos, três quintos."
+  },
+  {
+   "tipo": "me",
+   "q": "Quanto ao Pacto de São José da Costa Rica e à prisão civil por dívida, o STF entende que:",
+   "alts": [
+    "O Pacto tem status de lei ordinária e não afeta a CF.",
+    "É lícita a prisão do depositário infiel, por previsão constitucional expressa.",
+    "O Pacto tem status supralegal, e é ilícita a prisão civil do depositário infiel.",
+    "O Pacto tem status de emenda e revogou o art. 5º, LXVII.",
+    "Também é ilícita a prisão do devedor de alimentos."
+   ],
+   "ans": "C",
+   "exp": "Tratado de DH não aprovado pelo rito do § 3º é supralegal e paralisa a legislação que permitia a prisão do depositário infiel (SV 25). A do devedor de alimentos continua possível."
+  },
+  {
+   "tipo": "ce",
+   "q": "As normas definidoras dos direitos e garantias fundamentais têm aplicação imediata, nos termos do art. 5º, § 1º, da Constituição Federal.",
+   "ans": "C",
+   "exp": "É o texto do § 1º. Isso não impede que algumas normas dependam de regulamentação para produzir todos os efeitos."
+  },
+  {
+   "tipo": "ce",
+   "q": "O direito à vida, por ser cláusula pétrea, é absoluto e não admite nenhuma exceção no ordenamento brasileiro.",
+   "ans": "E",
+   "exp": "Ser cláusula pétrea não o torna absoluto. A própria CF admite pena de morte em caso de guerra declarada (art. 5º, XLVII, a)."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Os direitos de terceira geração estão ligados principalmente ao valor da:",
+  "alts": [
+   "Liberdade",
+   "Igualdade",
+   "Fraternidade",
+   "Propriedade",
+   "Legalidade"
+  ],
+  "ans": "C",
+  "exp": "Liberdade, igualdade e fraternidade correspondem à 1ª, 2ª e 3ª gerações. A 3ª reúne direitos difusos, como o meio ambiente."
+ },
+ "cartoes": [
+  {
+   "f": "Quais as cinco espécies de direitos do Título II?",
+   "b": "Individuais e coletivos, sociais, nacionalidade, políticos e partidos políticos."
+  },
+  {
+   "f": "Direito × garantia?",
+   "b": "Direito é o bem protegido; garantia é o instrumento que o assegura (ex.: liberdade × habeas corpus)."
+  },
+  {
+   "f": "Valores das três primeiras gerações?",
+   "b": "1ª liberdade, 2ª igualdade, 3ª fraternidade."
+  },
+  {
+   "f": "Estrangeiro não residente tem direitos fundamentais?",
+   "b": "Sim, segundo o STF, apesar da letra do art. 5º."
+  },
+  {
+   "f": "Quórum do art. 5º, § 3º?",
+   "b": "Cada Casa do Congresso, dois turnos, três quintos dos votos: equivale a emenda."
+  },
+  {
+   "f": "O que diz a SV 25?",
+   "b": "É ilícita a prisão civil do depositário infiel, qualquer que seja a modalidade do depósito."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Teoria geral dos direitos e garantias fundamentais",
+   "url": "https://concursos.estrategia.com/portal/teoria-geral-direitos-garantias-fundamentais/"
+  },
+  {
+   "titulo": "Direção Concursos – Gerações de direitos fundamentais",
+   "url": "https://www.direcaoconcursos.com.br/artigos/geracoes-de-direitos-fundamentais"
+  },
+  {
+   "titulo": "Direção Concursos – Eficácia dos direitos fundamentais",
+   "url": "https://www.direcaoconcursos.com.br/artigos/eficacia-dos-direitos-fundamentais"
+  },
+  {
+   "titulo": "Gran Cursos – Aplicabilidade e eficácia das normas de direitos e garantias fundamentais",
+   "url": "https://blog.grancursosonline.com.br/aplicabilidade-e-eficacia-das-normas-que-definem-os-direitos-e-as-garantias-fundamentais/"
+  },
+  {
+   "titulo": "Gran Cursos – Direitos e garantias fundamentais: entenda quais são",
+   "url": "https://blog.grancursosonline.com.br/direitos-e-garantias-fundamentais/"
+  },
+  {
+   "titulo": "Direção Concursos – Direito Constitucional para PF (Prof. Nathalia Masson, PDF)",
+   "url": "https://cdn.direcaoconcursos.com.br/uploads/2021/01/pf-direito.pdf"
+  },
+  {
+   "titulo": "Gran Questões – IBFC (PM-BA 2020): destinatários dos direitos fundamentais",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/direito-constitucional-405199/1173179"
+  }
+ ]
+}

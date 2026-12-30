@@ -1,0 +1,421 @@
+{
+ "nome": "Desconto simples",
+ "materia": "matematica-financeira",
+ "nivel": "medio",
+ "id": "matematica-f-desconto-simples",
+ "atualizado": "2026-12-30",
+ "autor": "Claude",
+ "objetivos": [
+  "Calcular o desconto comercial (por fora) e o racional (por dentro)",
+  "Relacionar os dois descontos e saber qual é maior",
+  "Achar a taxa efetiva de uma operação de desconto comercial"
+ ],
+ "abertura": "Desconto é o “juro ao contrário”. Uma empresa tem uma duplicata que só vence daqui a três meses, mas precisa do dinheiro hoje. O banco antecipa o valor e, em troca, fica com uma parte: esse abatimento é o **desconto**. É assunto clássico de prova de banco (Cesgranrio), de tribunais (FCC) e de fiscos (Cebraspe, FGV), justamente porque tem duas versões parecidas que confundem.\n\nNesta aula vamos montar o vocabulário, entender o desconto **comercial** (por fora) e o **racional** (por dentro), comparar os dois e, por fim, descobrir quanto o banco realmente cobra numa operação de desconto.",
+ "topicos": [
+  {
+   "h": "O vocabulário do desconto",
+   "curto": "Termos",
+   "conceito": "Quatro letras resolvem tudo. **N** é o **valor nominal**: o que está escrito no título e seria pago no vencimento (também chamado de valor de face, de resgate ou valor futuro). **A** é o **valor atual**: quanto o título vale hoje, o que efetivamente se recebe (valor presente, líquido ou descontado). **n** é o tempo de antecipação, e **D** é o desconto.\n\nA relação entre eles é sempre a mesma: ==D = N − A==. O desconto é a diferença entre o valor do futuro e o valor de hoje.\n\nAté aqui, nada muda entre as duas modalidades. O que muda é **sobre qual valor** a taxa é aplicada: sobre N (por fora) ou sobre A (por dentro).",
+   "exemplos": [
+    {
+     "f": "Duplicata de R$ 8.000 descontada por R$ 7.600.",
+     "nota": "N = 8.000; A = 7.600; D = 8.000 − 7.600 = R$ 400."
+    },
+    {
+     "f": "O valor atual é sempre menor que o valor nominal.",
+     "nota": "Correto: quem antecipa recebe menos do que receberia no vencimento.",
+     "ok": true
+    },
+    {
+     "f": "Valor de face e valor presente são a mesma coisa.",
+     "nota": "Errado: valor de face é o nominal (N); valor presente é o atual (A).",
+     "ok": false
+    }
+   ],
+   "naProva": "Antes de qualquer conta, sublinhe no enunciado o que é N e o que é A. A banca troca os sinônimos de propósito: “valor de resgate”, “valor de face”, “valor líquido”, “valor presente”. Se você souber em qual lado cada um fica, metade da questão está feita."
+  },
+  {
+   "h": "Desconto comercial (bancário, por fora)",
+   "curto": "Comercial",
+   "conceito": "É o desconto que os bancos usam na prática. A taxa incide sobre o **valor nominal**, que está “fora” do valor atual, daí o apelido. Fórmulas: ==D = N · d · n e A = N · (1 − d · n)==.\n\nPor que o banco prefere esse? Porque a base N é maior que A. Aplicando a mesma taxa sobre um valor maior, o desconto sai maior, e o banco ganha mais.\n\nDetalhe importante: taxa e prazo precisam estar na **mesma unidade**. Se a taxa é mensal e o prazo é de 45 dias, use n = 1,5 mês (no comercial, o mês tem 30 dias).",
+   "exemplos": [
+    {
+     "f": "N = R$ 5.000, 3 meses antes, taxa de 2% a.m., comercial.",
+     "nota": "D = 5.000 · 0,02 · 3 = R$ 300; A = R$ 4.700."
+    },
+    {
+     "f": "N = R$ 15.000, 45 dias antes, 3% a.m., comercial.",
+     "nota": "n = 1,5 mês; D = 15.000 · 0,03 · 1,5 = R$ 675; A = R$ 14.325."
+    },
+    {
+     "f": "N = R$ 12.000, 5 meses antes, 4% a.m., comercial.",
+     "nota": "D = 12.000 · 0,04 · 5 = R$ 2.400 (questão Cebraspe, 2013)."
+    }
+   ],
+   "naProva": "Quando o enunciado diz só “desconto bancário”, “comercial” ou “por fora”, use a fórmula sobre N. E fique de olho no que se pede: a Vunesp já pediu “o valor presente” em uma questão cujo desconto era R$ 675, mas a resposta era R$ 14.325. Responder o desconto quando se pede o valor atual (ou o contrário) é erro comum."
+  },
+  {
+   "h": "Desconto racional (por dentro)",
+   "curto": "Racional",
+   "conceito": "No desconto racional, a taxa incide sobre o **valor atual**, que está “dentro” do nominal. Ele funciona exatamente como os juros simples ao contrário: A é o capital, N é o montante. Por isso, ==N = A · (1 + i · n), ou seja, A = N ÷ (1 + i · n)==, e o desconto é D = A · i · n.\n\nO nome “racional” vem justamente daí: é o desconto matematicamente coerente com os juros simples. Se você aplicar a taxa sobre A pelo prazo, volta exatamente em N.\n\nNo mercado brasileiro ele é pouco usado, mas aparece bastante em prova, principalmente em comparação com o comercial.",
+   "exemplos": [
+    {
+     "f": "N = R$ 6.600, 2 meses antes, 5% a.m., racional.",
+     "nota": "A = 6.600 ÷ 1,10 = R$ 6.000; D = R$ 600."
+    },
+    {
+     "f": "N = R$ 1.200, 3 meses antes, 3% a.m., racional.",
+     "nota": "A = 1.200 ÷ 1,09 ≈ R$ 1.100,92; D ≈ R$ 99,08."
+    },
+    {
+     "f": "No racional, D = N · i · n.",
+     "nota": "Errado: essa é a fórmula do comercial. No racional, a base é A: D = A · i · n.",
+     "ok": false
+    }
+   ],
+   "naProva": "Procure as palavras **“racional”** ou **“por dentro”**. Sem elas, e falando em banco ou duplicata, a banca normalmente quer o comercial. Quando o enunciado diz apenas “desconto simples”, leia as alternativas: às vezes só uma das modalidades produz um valor que aparece entre elas."
+  },
+  {
+   "h": "Comercial × racional: quem é maior?",
+   "curto": "Comparar",
+   "conceito": "Com a mesma taxa e o mesmo prazo, o **desconto comercial é sempre maior** que o racional, porque incide sobre uma base maior (N > A). E há uma ponte exata entre os dois: ==Dc = Dr · (1 + i · n)==.\n\nRepare que (1 + i · n) é o mesmo fator dos juros simples. Faz sentido: o desconto comercial é o desconto racional “corrigido” pelo prazo. Essa relação permite resolver questões em que a banca dá a diferença entre os dois descontos e pede o valor do título.",
+   "exemplos": [
+    {
+     "f": "N = R$ 6.000, 5 meses, 2% a.m.",
+     "nota": "Dc = 6.000 · 0,10 = R$ 600. Dr = 600 ÷ 1,10 ≈ R$ 545,45. Conferindo: 545,45 × 1,10 ≈ 600."
+    },
+    {
+     "f": "Dr = R$ 500, prazo 4 meses, taxa 2,5% a.m. Quanto vale Dc?",
+     "nota": "Dc = 500 · (1 + 0,10) = R$ 550."
+    },
+    {
+     "f": "4 meses a 2% a.m.; a diferença entre os descontos é R$ 70,40. Qual é N?",
+     "nota": "Dc = 0,08N e Dr = 0,08N ÷ 1,08. Dc − Dr = 0,08N · 0,08 ÷ 1,08 = 70,40 → N = R$ 11.880 (FCC, 2015)."
+    }
+   ],
+   "naProva": "A FCC adora dar a **diferença** entre os dois descontos (ou entre os dois valores atuais, que é o mesmo número) e pedir N ou A. Monte as duas expressões em função de N e subtraia. A relação Dc = Dr(1 + i · n) também resolve rapidamente questões que dão um desconto e pedem o outro."
+  },
+  {
+   "h": "A taxa efetiva do desconto comercial",
+   "curto": "Taxa efetiva",
+   "conceito": "Quando o banco aplica 5% ao mês “por fora”, quanto ele está cobrando de verdade? A conta certa compara o desconto com o que **você recebeu** (A), não com N. Por isso, a taxa efetiva é maior que a taxa de desconto: ==i_ef = d ÷ (1 − d · n)== por período, no regime simples.\n\nPense no exemplo: o banco fica com R$ 1.500 de um cheque de R$ 30.000 que vence em 30 dias. Você recebeu R$ 28.500. Os R$ 1.500 são juros sobre 28.500, e não sobre 30.000: 1.500 ÷ 28.500 ≈ 5,26%.\n\nNa prática, os bancos ainda podem cobrar uma **taxa administrativa** sobre N, que reduz ainda mais o valor líquido e aumenta a taxa efetiva.",
+   "exemplos": [
+    {
+     "f": "Cheque de R$ 30.000 descontado 1 mês antes a 5% a.m. (comercial).",
+     "nota": "A = 28.500; i_ef = 1.500 ÷ 28.500 ≈ 5,26% a.m. (Cesgranrio, 2013)."
+    },
+    {
+     "f": "d = 10% a.m., 1 mês, comercial.",
+     "nota": "i_ef = 0,10 ÷ 0,90 ≈ 11,11% a.m."
+    },
+    {
+     "f": "A taxa efetiva de um desconto comercial é igual à taxa de desconto.",
+     "nota": "Errado: como a base do juro é A (menor), a efetiva é sempre maior.",
+     "ok": false
+    }
+   ],
+   "naProva": "Se a questão perguntar “qual a taxa de juros efetivamente cobrada”, divida o desconto pelo **valor líquido recebido**. A alternativa que repete a taxa de desconto é a armadilha. Se o prazo for de vários meses e a banca falar em taxa efetiva **composta**, aí a conta é (N ÷ A)^(1/n) − 1."
+  }
+ ],
+ "esquema": [
+  [
+   "Item",
+   "Comercial (por fora)",
+   "Racional (por dentro)"
+  ],
+  [
+   "Taxa incide sobre",
+   "Valor nominal (N)",
+   "Valor atual (A)"
+  ],
+  [
+   "Desconto",
+   "D = N · d · n",
+   "D = A · i · n = N · i · n ÷ (1 + i · n)"
+  ],
+  [
+   "Valor atual",
+   "A = N · (1 − d · n)",
+   "A = N ÷ (1 + i · n)"
+  ],
+  [
+   "Uso",
+   "Bancos e duplicatas",
+   "Coerente com juros simples"
+  ],
+  [
+   "Tamanho (mesma taxa)",
+   "Maior",
+   "Menor"
+  ],
+  [
+   "Relação",
+   "Dc = Dr · (1 + i · n)",
+   "Dr = Dc ÷ (1 + i · n)"
+  ],
+  [
+   "Taxa efetiva",
+   "d ÷ (1 − d · n), maior que d",
+   "Igual à própria taxa i"
+  ]
+ ],
+ "pegadinhas": [
+  "Aplicar a fórmula do comercial (sobre N) quando o enunciado pede desconto **racional**",
+  "Responder o **desconto** quando a questão pede o **valor atual** (ou vice-versa)",
+  "Esquecer de converter o prazo: 45 dias com taxa mensal é n = **1,5**",
+  "Achar que a taxa efetiva do desconto comercial é igual à taxa de desconto",
+  "Dizer que o racional é maior que o comercial: com a mesma taxa, o **comercial é maior**"
+ ],
+ "pontos": [
+  "D = N − A em qualquer modalidade",
+  "Comercial: taxa sobre N; A = N(1 − d·n)",
+  "Racional: taxa sobre A; A = N ÷ (1 + i·n)",
+  "Mesma taxa: desconto comercial > racional",
+  "Dc = Dr · (1 + i·n)",
+  "Taxa efetiva do comercial = D ÷ A, maior que d"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Um título de R$ 2.000,00 é descontado 3 meses antes do vencimento a 3% ao mês, desconto comercial simples. Quanto se recebe?",
+   "exp": "D = 2.000 × 0,03 × 3 = R$ 180,00.\n\nA = 2.000 − 180 = **R$ 1.820,00**."
+  },
+  {
+   "t": "(Fácil) Um título de R$ 3.000,00 é descontado 4 meses antes a 2% ao mês, desconto racional simples. Qual o desconto?",
+   "exp": "1 + 0,02 × 4 = 1,08.\n\nA = 3.000 ÷ 1,08 ≈ R$ 2.777,78.\n\nD = 3.000 − 2.777,78 = **R$ 222,22**."
+  },
+  {
+   "t": "(Médio) Uma duplicata de R$ 10.000,00 é descontada 45 dias antes do vencimento a 2,5% ao mês (comercial). Qual o valor líquido?",
+   "exp": "45 dias = 1,5 mês.\n\nD = 10.000 × 0,025 × 1,5 = R$ 375,00.\n\nA = **R$ 9.625,00**."
+  },
+  {
+   "t": "(Médio) Num desconto comercial de 4 meses a 3% ao mês, o desconto foi de R$ 480,00. Qual era o valor nominal?",
+   "exp": "D = N × 0,03 × 4 = 0,12N.\n\n0,12N = 480 → **N = R$ 4.000,00** (e o valor recebido foi R$ 3.520,00)."
+  },
+  {
+   "t": "(Banca) O desconto racional simples de um título, 4 meses antes do vencimento, à taxa de 18% ao ano, foi de R$ 2.100,00. Se fosse usado o desconto comercial simples, qual seria o valor atual?",
+   "exp": "18% a.a. = 1,5% a.m.; i · n = 0,06.\n\nRacional: D = A × 0,06 → A = 2.100 ÷ 0,06 = 35.000; N = 35.000 + 2.100 = R$ 37.100.\n\nComercial: D = 37.100 × 0,06 = 2.226 → A = 37.100 − 2.226 = **R$ 34.874,00**."
+  },
+  {
+   "t": "(Banca) Um banco desconta títulos 3 meses antes do vencimento a 4% ao mês (comercial simples). Qual a taxa mensal de juros simples efetivamente cobrada?",
+   "exp": "d · n = 0,12; A = 0,88N; D = 0,12N.\n\nTaxa no período: 0,12N ÷ 0,88N ≈ 13,64% em 3 meses.\n\nPor mês (simples): 13,64 ÷ 3 ≈ **4,55% ao mês**. Pela fórmula: 0,04 ÷ (1 − 0,12) ≈ 4,55%."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Em qualquer modalidade de desconto, vale:",
+   "alts": [
+    "D = N + A",
+    "D = N − A",
+    "D = A − N",
+    "D = N · A"
+   ],
+   "ans": "B",
+   "exp": "O desconto é a diferença entre o valor nominal e o valor atual."
+  },
+  {
+   "q": "No desconto comercial simples, a taxa incide sobre:",
+   "alts": [
+    "O valor atual",
+    "O valor nominal",
+    "O desconto",
+    "A média entre N e A"
+   ],
+   "ans": "B",
+   "exp": "Por fora: a base é o valor nominal (de face)."
+  },
+  {
+   "q": "N = R$ 2.200, 2 meses, 5% a.m., racional. O valor atual é:",
+   "alts": [
+    "R$ 1.980",
+    "R$ 2.000",
+    "R$ 2.090",
+    "R$ 2.100"
+   ],
+   "ans": "B",
+   "exp": "A = 2.200 ÷ 1,10 = R$ 2.000."
+  },
+  {
+   "q": "Com a mesma taxa e o mesmo prazo, é correto afirmar que:",
+   "alts": [
+    "Os dois descontos são iguais",
+    "O racional é maior",
+    "O comercial é maior",
+    "Depende do valor do título"
+   ],
+   "ans": "C",
+   "exp": "O comercial incide sobre N, que é maior que A."
+  },
+  {
+   "q": "Se Dr = R$ 200, i = 5% a.m. e n = 2 meses, Dc vale:",
+   "alts": [
+    "R$ 180",
+    "R$ 210",
+    "R$ 220",
+    "R$ 240"
+   ],
+   "ans": "C",
+   "exp": "Dc = Dr · (1 + i·n) = 200 · 1,10 = R$ 220."
+  },
+  {
+   "q": "A taxa efetiva de um desconto comercial é calculada dividindo o desconto por:",
+   "alts": [
+    "O valor nominal",
+    "O valor atual recebido",
+    "O prazo em dias",
+    "A taxa de desconto"
+   ],
+   "ans": "B",
+   "exp": "O juro real é medido sobre o dinheiro efetivamente recebido (A)."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Uma empresa descontou em um banco uma duplicata de R$ 15.000,00, 90 dias antes do vencimento, à taxa de desconto comercial simples de 2,5% ao mês. O valor do desconto foi de:",
+   "alts": [
+    "R$ 375,00",
+    "R$ 750,00",
+    "R$ 1.000,00",
+    "R$ 1.125,00",
+    "R$ 1.500,00"
+   ],
+   "ans": "D",
+   "exp": "90 dias = 3 meses. D = 15.000 × 0,025 × 3 = R$ 1.125,00."
+  },
+  {
+   "tipo": "me",
+   "q": "Um título de R$ 4.000,00 foi descontado em um banco 1 mês antes do vencimento, à taxa de desconto bancário simples de 3% ao mês. O valor recebido foi de:",
+   "alts": [
+    "R$ 3.700,00",
+    "R$ 3.880,00",
+    "R$ 3.883,50",
+    "R$ 3.920,00",
+    "R$ 3.970,00"
+   ],
+   "ans": "B",
+   "exp": "D = 4.000 × 0,03 × 1 = 120. A = 4.000 − 120 = R$ 3.880,00."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma loja vende um produto por R$ 1.200,00 para pagamento em 3 meses ou à vista com desconto racional simples de 3% ao mês. O preço à vista, desprezados os centavos, é:",
+   "alts": [
+    "R$ 1.092,00",
+    "R$ 1.100,00",
+    "R$ 1.108,00",
+    "R$ 1.164,00",
+    "R$ 1.170,00"
+   ],
+   "ans": "B",
+   "exp": "A = 1.200 ÷ (1 + 0,09) = 1.200 ÷ 1,09 ≈ R$ 1.100,92. R$ 1.092,00 seria o resultado do desconto comercial."
+  },
+  {
+   "tipo": "me",
+   "q": "Um cheque de R$ 30.000,00, com vencimento em 30 dias, foi descontado a uma taxa de desconto comercial simples de 5% ao mês. A taxa mensal de juros efetivamente paga pelo cliente é de aproximadamente:",
+   "alts": [
+    "4,76%",
+    "5,00%",
+    "5,26%",
+    "5,50%",
+    "10,00%"
+   ],
+   "ans": "C",
+   "exp": "D = 1.500; A = 28.500. Taxa efetiva = 1.500 ÷ 28.500 ≈ 5,26% ao mês. A alternativa 5% é a armadilha."
+  },
+  {
+   "tipo": "me",
+   "q": "Um título foi descontado 4 meses antes do vencimento, à taxa de 2% ao mês. A diferença entre o desconto comercial simples e o desconto racional simples seria de R$ 70,40. O valor nominal do título é:",
+   "alts": [
+    "R$ 8.800,00",
+    "R$ 10.929,60",
+    "R$ 11.000,00",
+    "R$ 11.880,00",
+    "R$ 12.320,00"
+   ],
+   "ans": "D",
+   "exp": "Dc = 0,08N; Dr = 0,08N ÷ 1,08. Dc − Dr = 0,08N × 0,08 ÷ 1,08 = 70,40 → N = 70,40 × 1,08 ÷ 0,0064 = R$ 11.880,00. (R$ 10.929,60 é o valor atual comercial.)"
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre o desconto simples, assinale a alternativa CORRETA:",
+   "alts": [
+    "No desconto racional, a taxa incide sobre o valor nominal.",
+    "O desconto comercial é também chamado de desconto por dentro.",
+    "Com a mesma taxa e prazo, o desconto racional supera o comercial.",
+    "No desconto racional, N = A · (1 + i · n).",
+    "A taxa efetiva do desconto comercial é sempre igual à taxa de desconto."
+   ],
+   "ans": "D",
+   "exp": "No racional, A funciona como capital e N como montante de juros simples. As demais estão trocadas."
+  },
+  {
+   "tipo": "ce",
+   "q": "Uma duplicata de R$ 12.000,00 descontada 5 meses antes do vencimento, à taxa de desconto comercial simples de 4% ao mês, gera desconto superior a R$ 2.000,00 e inferior a R$ 2.700,00.",
+   "ans": "C",
+   "exp": "D = 12.000 × 0,04 × 5 = R$ 2.400,00, que está no intervalo."
+  },
+  {
+   "tipo": "ce",
+   "q": "Considerando a mesma taxa e o mesmo prazo, o valor atual obtido no desconto racional simples é menor que o obtido no desconto comercial simples.",
+   "ans": "E",
+   "exp": "É o contrário: o desconto racional é menor, logo o valor atual racional é MAIOR que o comercial."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Uma duplicata de R$ 1.000,00 é descontada 2 meses antes do vencimento a 5% ao mês, desconto comercial simples. O valor recebido é:",
+  "alts": [
+   "R$ 900,00",
+   "R$ 909,09",
+   "R$ 950,00",
+   "R$ 990,00",
+   "R$ 1.100,00"
+  ],
+  "ans": "A",
+  "exp": "D = 1.000 × 0,05 × 2 = 100; A = R$ 900,00. R$ 909,09 seria o valor atual racional."
+ },
+ "cartoes": [
+  {
+   "f": "Desconto comercial: fórmulas?",
+   "b": "D = N · d · n; A = N · (1 − d · n). Taxa sobre o valor nominal."
+  },
+  {
+   "f": "Desconto racional: fórmulas?",
+   "b": "A = N ÷ (1 + i · n); D = A · i · n. Taxa sobre o valor atual."
+  },
+  {
+   "f": "Qual é maior, com a mesma taxa: Dc ou Dr?",
+   "b": "Dc. E vale Dc = Dr · (1 + i · n)."
+  },
+  {
+   "f": "Sinônimos de valor nominal?",
+   "b": "Valor de face, de resgate, valor futuro (o do vencimento)."
+  },
+  {
+   "f": "Como achar a taxa efetiva de um desconto comercial?",
+   "b": "Desconto ÷ valor recebido. Fórmula: d ÷ (1 − d · n)."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Só Matemática – Descontos simples (comercial e racional)",
+   "url": "https://www.somatematica.com.br/emedio/descontos-simples.php"
+  },
+  {
+   "titulo": "USP e-Disciplinas – Descontos (slides de aula)",
+   "url": "https://edisciplinas.usp.br/pluginfile.php/4299177/mod_resource/content/1/Descontos_slides.pdf"
+  },
+  {
+   "titulo": "Cursa – Matemática financeira para o concurso da Caixa: desconto simples",
+   "url": "https://cursa.app/pt/pagina/matematica-financeira-para-o-concurso-da-caixa-economica-federal-desconto-simples"
+  },
+  {
+   "titulo": "Estude Grátis – Questões de concurso de desconto simples (FCC, Cesgranrio, Cebraspe, Vunesp)",
+   "url": "https://www.estudegratis.com.br/questoes-de-concurso/materia/matematica-financeira/assunto/desconto-simples?pag=3"
+  },
+  {
+   "titulo": "Estratégia Concursos – TCU: resumo de Matemática Financeira",
+   "url": "https://concursos.estrategia.com/portal/tcu-resumo-matematica-financeira/"
+  }
+ ]
+}

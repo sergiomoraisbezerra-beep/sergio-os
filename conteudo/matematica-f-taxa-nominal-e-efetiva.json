@@ -1,0 +1,434 @@
+{
+ "nome": "Taxa nominal e taxa efetiva",
+ "materia": "matematica-financeira",
+ "nivel": "medio",
+ "id": "matematica-f-taxa-nominal-e-efetiva",
+ "atualizado": "2026-12-30",
+ "autor": "Claude",
+ "objetivos": [
+  "Reconhecer quando uma taxa é nominal",
+  "Converter taxa nominal em taxa efetiva e vice-versa",
+  "Comparar ofertas de crédito e investimento pela taxa efetiva"
+ ],
+ "abertura": "Banco nenhum mente no anúncio, mas muitos contam só metade da história. Quando você lê “24% ao ano com capitalização mensal”, o custo real do dinheiro não é 24%: é mais. Entender essa diferença entre **taxa nominal** e **taxa efetiva** é o que separa quem acerta de quem cai na alternativa “óbvia” das questões de Cesgranrio, Cebraspe, FCC e FGV.\n\nNesta aula você vai aprender a identificar a taxa nominal, transformá-la na taxa que realmente incide, levar essa taxa para qualquer outro período e fazer o caminho de volta. No fim, vai saber comparar duas propostas como um gerente de banco.",
+ "topicos": [
+  {
+   "h": "O que é taxa nominal",
+   "curto": "Nominal",
+   "conceito": "Toda taxa de juros tem dois relógios: o **período da taxa** (ao mês, ao ano) e o **período de capitalização** (de quanto em quanto tempo os juros são somados ao capital). Quando os dois relógios marcam a mesma coisa, a taxa é **efetiva**. Quando não marcam, ela é **nominal**.\n\nPor que existe a taxa nominal? Porque é uma forma cômoda de anunciar. Dizer “12% ao ano, capitalizados mensalmente” soa mais simples do que dizer “1% ao mês”. Mas ==a taxa nominal não é a taxa que você paga==: ela é só um rótulo, que esconde uma taxa efetiva por trás.\n\nPor isso, no regime composto, a taxa nominal **nunca** entra direto na fórmula do montante. Antes, ela precisa ser convertida.",
+   "exemplos": [
+    {
+     "f": "24% ao ano com capitalização mensal.",
+     "nota": "Taxa ao ano, capitalização ao mês: períodos diferentes, logo é nominal.",
+     "ok": true
+    },
+    {
+     "f": "2% ao mês com capitalização mensal.",
+     "nota": "Períodos iguais: é taxa efetiva. Muitas vezes o enunciado nem escreve a capitalização.",
+     "ok": true
+    },
+    {
+     "f": "36% ao ano capitalizados trimestralmente é uma taxa efetiva anual.",
+     "nota": "Errado: o período da taxa (ano) é diferente do da capitalização (trimestre). É nominal.",
+     "ok": false
+    }
+   ],
+   "naProva": "Procure no enunciado as palavras **“capitalizada”**, **“capitalização”** ou **“composta”** seguidas de um período diferente do da taxa. Achou? É taxa nominal, e o primeiro passo é sempre convertê-la. Usar o número anunciado direto na fórmula é exatamente o erro que a banca espera."
+  },
+  {
+   "h": "Da nominal para a efetiva do período: divida",
+   "curto": "Dividir",
+   "conceito": "O primeiro passo é descobrir a taxa efetiva que está escondida na nominal. E aqui vai uma boa notícia: essa conversão é feita de forma **proporcional**, como nos juros simples. ==Divida a taxa nominal pelo número de capitalizações que cabem no período da taxa.==\n\nEm um ano cabem 12 meses, 6 bimestres, 4 trimestres e 2 semestres. Assim, 24% ao ano capitalizados mensalmente viram 24 ÷ 12 = 2% ao mês. E esse 2% ao mês já é efetivo: é a taxa que realmente incide a cada capitalização.\n\nGuarde a lógica: a divisão serve **só** para sair da nominal e chegar à efetiva do período de capitalização. Daí em diante, quem manda é a potência.",
+   "exemplos": [
+    {
+     "f": "18% ao ano, capitalização mensal.",
+     "nota": "18 ÷ 12 = 1,5% ao mês (efetiva)."
+    },
+    {
+     "f": "36% ao ano, capitalização trimestral.",
+     "nota": "36 ÷ 4 = 9% ao trimestre (efetiva)."
+    },
+    {
+     "f": "10% ao semestre, capitalização bimestral.",
+     "nota": "Um semestre tem 3 bimestres: 10 ÷ 3 ≈ 3,33% ao bimestre."
+    },
+    {
+     "f": "12% ao ano, capitalização semestral.",
+     "nota": "12 ÷ 2 = 6% ao semestre (efetiva)."
+    }
+   ],
+   "naProva": "Atenção ao número de subperíodos. Bimestre dentro de semestre é **3**, não 2. Trimestre dentro de semestre é **2**. Muita gente erra a conta antes mesmo de chegar à potência."
+  },
+  {
+   "h": "Da efetiva do período para outro período: potência",
+   "curto": "Potência",
+   "conceito": "Agora que você tem a taxa efetiva do período de capitalização, pode levá-la para qualquer outro período usando **taxas equivalentes** do regime composto: ==(1 + i_longo) = (1 + i_curto)ⁿ==, em que n é quantas vezes o período curto cabe no longo.\n\nPor que potência e não multiplicação? Porque, nos juros compostos, cada mês rende juros sobre os juros do mês anterior. Multiplicar 1% por 12 ignoraria esse “juro sobre juro”. É por isso que 12% ao ano com capitalização mensal dá **mais** do que 12% ao ano de taxa efetiva.\n\nJuntando os dois passos numa fórmula só: i_ef = (1 + j/k)ᵏ − 1, em que j é a nominal e k o número de capitalizações.",
+   "exemplos": [
+    {
+     "f": "12% ao ano, capitalização mensal. Qual a efetiva anual?",
+     "nota": "1º passo: 12 ÷ 12 = 1% a.m. 2º passo: 1,01¹² ≈ 1,1268. Efetiva ≈ 12,68% ao ano."
+    },
+    {
+     "f": "36% ao ano, capitalização trimestral. Qual a efetiva semestral?",
+     "nota": "36 ÷ 4 = 9% a.t. Um semestre tem 2 trimestres: 1,09² = 1,1881. Efetiva = 18,81% ao semestre."
+    },
+    {
+     "f": "24% ao ano, capitalização trimestral. Qual a efetiva anual?",
+     "nota": "24 ÷ 4 = 6% a.t. 1,06⁴ ≈ 1,2625. Efetiva ≈ 26,25% ao ano."
+    },
+    {
+     "f": "24% ao ano, capitalização mensal, é o mesmo que 24% ao ano efetivos.",
+     "nota": "Errado: 2% a.m. compostos por 12 meses dão ≈ 26,82% ao ano.",
+     "ok": false
+    }
+   ],
+   "naProva": "A questão da Cebraspe para a SEFAZ-RS (2018) pediu exatamente a efetiva semestral de 36% a.a. capitalizados trimestralmente. As alternativas traziam 18% (quem só dividiu por 2) e 18,81% (a resposta). Sempre que houver uma alternativa “redonda” igual à divisão simples, desconfie dela."
+  },
+  {
+   "h": "O caminho de volta: da efetiva para a nominal",
+   "curto": "Volta",
+   "conceito": "Às vezes a banca dá a taxa efetiva e pede a nominal. A lógica é a mesma, só que ao contrário: primeiro você usa a **raiz** para achar a efetiva do período de capitalização e, depois, **multiplica** pelo número de capitalizações para montar a nominal.\n\nPense assim: a nominal é sempre “efetiva do período × número de períodos”. Se 1% ao mês é a efetiva, a nominal anual correspondente é 12% ao ano capitalizados mensalmente.\n\nComo as raízes costumam dar números feios, a banca quase sempre fornece um dado do tipo “considere 1,07⁶ = 1,5007”. Esse dado é a pista de qual raiz você vai precisar.",
+   "exemplos": [
+    {
+     "f": "Efetiva de 21% ao ano. Qual a nominal anual com capitalização semestral?",
+     "nota": "1,21 = 1,1², então a efetiva semestral é 10%. Nominal: 10 × 2 = 20% ao ano, capitalizada semestralmente."
+    },
+    {
+     "f": "Efetiva de 50% ao ano; dado 1,07⁶ ≈ 1,5. Nominal semestral com capitalização bimestral?",
+     "nota": "Um ano tem 6 bimestres: efetiva bimestral ≈ 7%. Um semestre tem 3 bimestres: nominal = 3 × 7 = 21% ao semestre."
+    },
+    {
+     "f": "Efetiva de 12,68% ao ano corresponde a 12% ao ano com capitalização mensal.",
+     "nota": "Correto: 1,1268 é ≈ 1,01¹², efetiva mensal de 1%, nominal 12 × 1% = 12%.",
+     "ok": true
+    }
+   ],
+   "naProva": "A Cesgranrio (Caixa, 2008) cobrou exatamente o exemplo dos 50% ao ano e ainda pediu o número de divisores de i = 21 (que são 1, 3, 7 e 21). Leia o comando até o fim: às vezes a taxa é só o meio do caminho."
+  },
+  {
+   "h": "Comparando taxas: quem cobra mais?",
+   "curto": "Comparar",
+   "conceito": "Para comparar duas propostas, ==coloque as duas na forma efetiva e no mesmo período==. Comparar uma nominal com uma efetiva é comparar laranja com banana.\n\nUma regra que ajuda muito a conferir as contas: com a mesma taxa nominal, **quanto mais capitalizações, maior a efetiva**. 12% ao ano capitalizados semestralmente viram 12,36%; trimestralmente, cerca de 12,55%; mensalmente, cerca de 12,68%. E a efetiva é sempre maior que a nominal (com mais de uma capitalização).",
+   "exemplos": [
+    {
+     "f": "Proposta A: 2% ao mês efetivos. Proposta B: 25% ao ano efetivos. Qual rende mais em um ano?",
+     "nota": "1,02¹² ≈ 1,2682: A equivale a ≈ 26,82% a.a. A rende mais que B."
+    },
+    {
+     "f": "12% ao ano capitalizados semestralmente.",
+     "nota": "6% a.s.; 1,06² = 1,1236. Efetiva de 12,36% ao ano."
+    },
+    {
+     "f": "12% ao ano capitalizados trimestralmente.",
+     "nota": "3% a.t.; 1,03⁴ ≈ 1,1255. Efetiva ≈ 12,55% ao ano."
+    }
+   ],
+   "naProva": "Em questões de “qual a melhor opção”, a banca costuma colocar taxas parecidas com capitalizações diferentes. Converta tudo para efetiva anual (ou mensal) antes de decidir. Se o resultado contrariar a regra “mais capitalizações, maior efetiva”, refaça a conta."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "O que fazer",
+   "Exemplo"
+  ],
+  [
+   "Identificar nominal",
+   "Período da taxa ≠ período de capitalização",
+   "24% a.a. cap. mensal"
+  ],
+  [
+   "Nominal → efetiva do período",
+   "Dividir pelo nº de capitalizações",
+   "24% ÷ 12 = 2% a.m."
+  ],
+  [
+   "Efetiva curta → efetiva longa",
+   "Potência: (1 + i)ⁿ − 1",
+   "1,02¹² − 1 ≈ 26,82% a.a."
+  ],
+  [
+   "Efetiva longa → efetiva curta",
+   "Raiz: (1 + i)^(1/n) − 1",
+   "1,21^(1/2) − 1 = 10% a.s."
+  ],
+  [
+   "Efetiva do período → nominal",
+   "Multiplicar pelo nº de períodos",
+   "10% a.s. × 2 = 20% a.a. cap. sem."
+  ],
+  [
+   "Fórmula direta",
+   "i_ef = (1 + j/k)ᵏ − 1",
+   "(1 + 0,12/4)⁴ − 1 ≈ 12,55%"
+  ],
+  [
+   "Comparar propostas",
+   "Tudo em efetiva, mesmo período",
+   "26,82% a.a. > 25% a.a."
+  ]
+ ],
+ "pegadinhas": [
+  "Usar a taxa **nominal** direto na fórmula do montante composto",
+  "Multiplicar a taxa mensal por 12 para achar a anual em **juros compostos** (só vale nos simples)",
+  "Errar o número de subperíodos: há **3 bimestres** num semestre e **2 trimestres** num semestre",
+  "Marcar a alternativa “redonda” que resulta da simples divisão, como 18% em vez de 18,81%",
+  "Comparar uma taxa nominal com uma efetiva sem converter antes"
+ ],
+ "pontos": [
+  "Nominal: período da taxa diferente do de capitalização",
+  "Nominal → efetiva do período: divide",
+  "Mudar de período no composto: potência ou raiz",
+  "Efetiva é maior que a nominal com mais de uma capitalização",
+  "Efetiva → nominal: raiz e depois multiplica",
+  "Compare sempre taxas efetivas no mesmo período"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Uma financeira anuncia 30% ao ano com capitalização mensal. Qual a taxa efetiva mensal?",
+   "exp": "Um ano tem 12 meses.\n\n30 ÷ 12 = **2,5% ao mês**."
+  },
+  {
+   "t": "(Fácil) Qual a taxa efetiva semestral de 8% ao semestre com capitalização trimestral?",
+   "exp": "Um semestre tem 2 trimestres: 8 ÷ 2 = 4% ao trimestre.\n\n1,04² = 1,0816.\n\nEfetiva: **8,16% ao semestre**."
+  },
+  {
+   "t": "(Médio) Qual a taxa efetiva anual de 20% ao ano capitalizados semestralmente?",
+   "exp": "20 ÷ 2 = 10% ao semestre.\n\n1,10² = 1,21.\n\nEfetiva: **21% ao ano**."
+  },
+  {
+   "t": "(Médio) R$ 5.000,00 são aplicados por 1 ano a 12% ao ano com capitalização trimestral. Quanto rendem de juros?",
+   "exp": "12 ÷ 4 = 3% ao trimestre; 1 ano = 4 trimestres.\n\n1,03⁴ = 1,12550881.\n\nM = 5.000 × 1,12550881 ≈ R$ 5.627,54.\n\nJ = 5.627,54 − 5.000 = **R$ 627,54**."
+  },
+  {
+   "t": "(Banca) Uma taxa efetiva de 44% ao ano corresponde a qual taxa nominal anual com capitalização semestral?",
+   "exp": "Um ano tem 2 semestres: 1,44^(1/2) = 1,2, logo a efetiva semestral é 20%.\n\nNominal anual: 20 × 2 = **40% ao ano, capitalizados semestralmente**."
+  },
+  {
+   "t": "(Banca) Banco A: 24% ao ano com capitalização mensal. Banco B: 25% ao ano com capitalização semestral. Qual empréstimo é mais caro?",
+   "exp": "A: 2% a.m.; 1,02¹² ≈ 1,2682 → ≈ 26,82% a.a.\n\nB: 12,5% a.s.; 1,125² = 1,265625 → ≈ 26,56% a.a.\n\nO empréstimo do **banco A** é mais caro, embora a taxa anunciada seja menor."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Uma taxa é nominal quando:",
+   "alts": [
+    "É maior que 10% ao ano",
+    "O período da taxa difere do período de capitalização",
+    "É cobrada em juros simples",
+    "É anunciada pelo Banco Central"
+   ],
+   "ans": "B",
+   "exp": "O que define a nominal é a diferença entre o período da taxa e o da capitalização."
+  },
+  {
+   "q": "36% ao ano capitalizados mensalmente correspondem a qual taxa efetiva mensal?",
+   "alts": [
+    "3% ao mês",
+    "36% ao mês",
+    "2,6% ao mês",
+    "12% ao mês"
+   ],
+   "ans": "A",
+   "exp": "Da nominal para a efetiva do período, divide-se: 36 ÷ 12 = 3% a.m."
+  },
+  {
+   "q": "Em juros compostos, 2% ao mês equivalem, em 2 meses, a:",
+   "alts": [
+    "4%",
+    "4,04%",
+    "4,2%",
+    "2%"
+   ],
+   "ans": "B",
+   "exp": "1,02² = 1,0404, ou seja, 4,04% no bimestre."
+  },
+  {
+   "q": "Com a mesma taxa nominal anual, qual capitalização gera a maior taxa efetiva anual?",
+   "alts": [
+    "Anual",
+    "Semestral",
+    "Trimestral",
+    "Mensal"
+   ],
+   "ans": "D",
+   "exp": "Quanto mais capitalizações no ano, maior a taxa efetiva."
+  },
+  {
+   "q": "A efetiva semestral é 10%. A nominal anual com capitalização semestral é:",
+   "alts": [
+    "21%",
+    "10%",
+    "20%",
+    "5%"
+   ],
+   "ans": "C",
+   "exp": "Nominal = efetiva do período × número de períodos: 10 × 2 = 20% ao ano."
+  },
+  {
+   "q": "Para comparar duas propostas de crédito, o correto é:",
+   "alts": [
+    "Comparar as taxas anunciadas",
+    "Converter ambas em taxa efetiva no mesmo período",
+    "Converter ambas em taxa nominal",
+    "Escolher a de menor número de parcelas"
+   ],
+   "ans": "B",
+   "exp": "Só a taxa efetiva mostra o custo real; e as duas precisam estar no mesmo período."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um banco cobra, no regime de juros compostos, juros nominais de 36% ao ano, capitalizados trimestralmente. A taxa efetiva semestral cobrada é igual a:",
+   "alts": [
+    "15,98%",
+    "16,62%",
+    "18%",
+    "18,81%",
+    "19,40%"
+   ],
+   "ans": "D",
+   "exp": "36 ÷ 4 = 9% ao trimestre. Um semestre tem 2 trimestres: 1,09² = 1,1881, ou seja, 18,81%. A alternativa 18% é a armadilha da divisão simples."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma loja financia compras a 24% ao ano com capitalização mensal. Considerando 1,02¹² ≈ 1,268, a taxa efetiva anual é de aproximadamente:",
+   "alts": [
+    "24,0%",
+    "24,8%",
+    "25,4%",
+    "26,8%",
+    "28,0%"
+   ],
+   "ans": "D",
+   "exp": "24 ÷ 12 = 2% a.m.; 1,02¹² ≈ 1,268, logo a efetiva é ≈ 26,8% ao ano."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma taxa efetiva de 50% ao ano, no regime composto, equivale a uma taxa nominal de i% ao semestre, capitalizada bimestralmente. Considerando 1,07⁶ ≈ 1,5, o valor de i é:",
+   "alts": [
+    "7",
+    "14",
+    "21",
+    "25",
+    "42"
+   ],
+   "ans": "C",
+   "exp": "Um ano tem 6 bimestres: efetiva bimestral ≈ 7%. Um semestre tem 3 bimestres: nominal = 3 × 7 = 21% ao semestre."
+  },
+  {
+   "tipo": "me",
+   "q": "Um investidor aplicou R$ 10.000,00 por 1 ano a 24% ao ano com capitalização trimestral. Considerando 1,06⁴ ≈ 1,2625, o juro obtido foi de aproximadamente:",
+   "alts": [
+    "R$ 2.400,00",
+    "R$ 2.500,00",
+    "R$ 2.625,00",
+    "R$ 2.682,00",
+    "R$ 2.880,00"
+   ],
+   "ans": "C",
+   "exp": "24 ÷ 4 = 6% ao trimestre; M = 10.000 × 1,2625 = 12.625; J = R$ 2.625,00."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a afirmação CORRETA sobre taxas no regime de juros compostos:",
+   "alts": [
+    "A taxa nominal pode ser usada diretamente na fórmula M = C(1 + i)ⁿ.",
+    "12% ao ano capitalizados mensalmente equivalem a 12% ao ano efetivos.",
+    "Com a mesma taxa nominal, quanto mais capitalizações, maior a taxa efetiva.",
+    "A taxa efetiva é sempre menor que a nominal.",
+    "Para passar de taxa mensal para anual, multiplica-se por 12."
+   ],
+   "ans": "C",
+   "exp": "Mais capitalizações geram mais juros sobre juros e, portanto, maior efetiva. As demais descrevem erros clássicos."
+  },
+  {
+   "tipo": "me",
+   "q": "Qual taxa nominal anual, com capitalização semestral, corresponde à taxa efetiva de 21% ao ano?",
+   "alts": [
+    "10,5%",
+    "20%",
+    "21%",
+    "22%",
+    "42%"
+   ],
+   "ans": "B",
+   "exp": "1,21 = 1,10², então a efetiva semestral é 10%. Nominal anual: 10 × 2 = 20% ao ano capitalizados semestralmente."
+  },
+  {
+   "tipo": "ce",
+   "q": "A taxa de 12% ao ano com capitalização mensal corresponde a uma taxa efetiva mensal de 1%.",
+   "ans": "C",
+   "exp": "Da nominal para a efetiva do período de capitalização, basta dividir: 12 ÷ 12 = 1% ao mês."
+  },
+  {
+   "tipo": "ce",
+   "q": "A taxa nominal de 20% ao ano, capitalizada semestralmente, é menos vantajosa para o tomador de empréstimo do que a taxa efetiva de 22% ao ano.",
+   "ans": "E",
+   "exp": "20% a.a. cap. semestral = 10% a.s.; 1,1² = 1,21 → 21% a.a. efetivos. Como 21% < 22%, a nominal de 20% é MAIS vantajosa (mais barata) para quem toma o empréstimo."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Um cartão cobra 12% ao ano com capitalização mensal. A taxa efetiva anual é:",
+  "alts": [
+   "Exatamente 12%",
+   "Menor que 12%",
+   "Maior que 12%",
+   "Igual a 1% ao ano",
+   "Impossível de calcular"
+  ],
+  "ans": "C",
+  "exp": "12% a.a. cap. mensal = 1% a.m.; 1,01¹² ≈ 1,1268, ou seja, cerca de 12,68% ao ano: maior que a nominal."
+ },
+ "cartoes": [
+  {
+   "f": "Como reconhecer uma taxa nominal?",
+   "b": "O período da taxa é diferente do período de capitalização (ex.: 24% a.a. cap. mensal)."
+  },
+  {
+   "f": "Nominal → efetiva do período de capitalização?",
+   "b": "Divide-se pelo número de capitalizações: 24% a.a. cap. mensal = 2% a.m."
+  },
+  {
+   "f": "Efetiva mensal → efetiva anual (composto)?",
+   "b": "(1 + i)¹² − 1. Ex.: 1,01¹² − 1 ≈ 12,68%."
+  },
+  {
+   "f": "Efetiva → nominal?",
+   "b": "Raiz para achar a efetiva do período e, depois, multiplica pelo número de períodos."
+  },
+  {
+   "f": "Mesma nominal, mais capitalizações: a efetiva sobe ou desce?",
+   "b": "Sobe. Ex.: 12% a.a.: semestral 12,36%, trimestral ≈ 12,55%, mensal ≈ 12,68%."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Taxas de juros nominal, efetiva e equivalente",
+   "url": "https://concursos.estrategia.com/portal/taxas-juros-nominal-efetiva-equivalente/"
+  },
+  {
+   "titulo": "Estratégia Concursos – TCU: resumo de Matemática Financeira",
+   "url": "https://concursos.estrategia.com/portal/tcu-resumo-matematica-financeira/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Questão Cesgranrio (Caixa 2008): taxa efetiva anual de 50%",
+   "url": "https://concursos.estrategia.com/public/questoes/taxa-efetiva-anual-5035fcb9ce49/"
+  },
+  {
+   "titulo": "Gran Questões – Cebraspe (SEFAZ-RS 2018): juros nominais de 36% a.a. capitalizados trimestralmente",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-financeira/1025486"
+  },
+  {
+   "titulo": "ENAP – Matemática Financeira, Unidade 1: Taxas de juros",
+   "url": "https://repositorio.enap.gov.br/bitstream/1/2704/1/Unidade%201%20-%20Taxa%20de%20Juros.pdf"
+  },
+  {
+   "titulo": "Cursa – Matemática Financeira para Caixa: juros, descontos e equivalências",
+   "url": "https://cursa.app/pt/pagina/matematica-financeira-para-caixa-juros-descontos-e-equivalencias"
+  }
+ ]
+}
