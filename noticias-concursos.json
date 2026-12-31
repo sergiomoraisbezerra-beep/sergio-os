@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-31",
  "items": [
+  {
+   "id": "dpu-defensor-2026",
+   "titulo": "DPU abre concurso para Defensor Público Federal",
+   "resumo": "Saiu o edital com 14 vagas imediatas e cadastro de reserva para Defensor Público Federal de Segunda Categoria. As inscrições vão de 31/12/2026 a 19/1/2027 e o salário inicial passa de R$ 28,9 mil.",
+   "orgao": "Defensoria Pública da União",
+   "banca": "",
+   "uf": "DF",
+   "esfera": "federal",
+   "area": [
+    "jurídica"
+   ],
+   "status": "inscrições abertas",
+   "publicado": "2026-12-30",
+   "datas": {
+    "edital": "2026-12-30",
+    "inscIni": "2026-12-31",
+    "inscFim": "2027-01-19"
+   },
+   "vagas": 14,
+   "salario": "R$ 28.955,25",
+   "escolaridade": "Superior",
+   "fonte": "Gran Cursos Online",
+   "url": "https://blog.grancursosonline.com.br/concurso-publico-30-dezembro-2026/",
+   "tags": [
+    "federal"
+   ]
+  },
+  {
+   "id": "dpu-servidores-2027",
+   "titulo": "DPU publica regras do concurso para técnico e analista em 2027",
+   "resumo": "Resolução publicada no DOU em 29/12 define as regras da seleção de servidores, com técnico de nível médio e analista em áreas como Contabilidade e Economia. Vagas e banca ainda não foram definidas, e haverá prova discursiva.",
+   "orgao": "Defensoria Pública da União",
+   "banca": "",
+   "uf": "DF",
+   "esfera": "federal",
+   "area": [
+    "administrativa",
+    "contábil",
+    "jurídica"
+   ],
+   "status": "previsto",
+   "publicado": "2026-12-29",
+   "datas": {},
+   "escolaridade": "Médio/Superior",
+   "fonte": "O Povo",
+   "url": "https://www.opovo.com.br/noticias/economia/2026/12/29/concurso-da-dpu-em-2027-tera-vagas-de-tecnico-de-nivel-medio.html",
+   "tags": [
+    "federal",
+    "financeira"
+   ]
+  },
   {
    "id": "bacen-2026",
    "titulo": "Banco Central: edital publicado com 150 vagas de auditor e técnico",
@@ -170,6 +221,36 @@
    ]
   },
   {
+   "id": "pge-ba-analista-assistente-2026",
+   "titulo": "PGE-BA: 115 vagas de analista e assistente de procuradoria pela FCC",
+   "resumo": "O edital da Saeb e da PGE-BA tem 65 vagas de analista, 26 delas de apoio calculista para formados em Contábeis, Economia e áreas afins, e 50 de assistente. Inscrições de 11/1 a 19/2/2027 e provas em 25/4, em Salvador.",
+   "orgao": "Procuradoria-Geral do Estado da Bahia / Saeb",
+   "banca": "FCC",
+   "uf": "BA",
+   "esfera": "estadual",
+   "area": [
+    "contábil",
+    "administrativa",
+    "jurídica"
+   ],
+   "status": "edital publicado",
+   "publicado": "2026-12-20",
+   "datas": {
+    "edital": "2026-12-19",
+    "inscIni": "2027-01-11",
+    "inscFim": "2027-02-19",
+    "prova": "2027-04-25"
+   },
+   "vagas": 115,
+   "salario": "até R$ 5.534,14 (vencimento + GEAP)",
+   "escolaridade": "Médio/Superior",
+   "fonte": "Atlas Público",
+   "url": "https://atlaspublico.com.br/estados/ba/noticias/bahia-abre-concurso-com-115-vagas-para-analistas-e-113023",
+   "tags": [
+    "financeira"
+   ]
+  },
+  {
    "id": "pc-to-2026",
    "titulo": "PC-TO: edital publicado com 452 vagas e salários de até R$ 21,9 mil",
    "resumo": "O Cebraspe abriu concurso para Oficial Investigador, Perito e Delegado, com inscrições de 11/1 a 1/2/2027. As provas serão em 18 e 25 de abril, em Palmas, Araguaína e Gurupi.",
@@ -320,63 +401,6 @@
    "datas": {},
    "salario": "até R$ 16.040,85",
    "escolaridade": "Superior",
-   "fonte": "Nova Concursos",
-   "url": "https://www.novaconcursos.com.br/portal/noticias/concursos-2026/",
-   "tags": [
-    "federal"
-   ]
-  },
-  {
-   "id": "cofen-2026",
-   "titulo": "Cofen: 450 vagas de nível superior com inscrições até 11/1",
-   "resumo": "O Conselho Federal de Enfermagem abriu concurso com 6 vagas imediatas e 444 de reserva em 13 cargos. As provas serão em 28 de fevereiro.",
-   "orgao": "Conselho Federal de Enfermagem (Cofen)",
-   "banca": "Quadrix",
-   "uf": "DF",
-   "esfera": "federal",
-   "area": [
-    "administrativa",
-    "saúde"
-   ],
-   "status": "inscrições abertas",
-   "publicado": "2026-12-14",
-   "datas": {
-    "edital": "2026-11-25",
-    "inscIni": "2026-11-26",
-    "inscFim": "2027-01-11",
-    "prova": "2027-02-28"
-   },
-   "vagas": 450,
-   "salario": "R$ 18.950,52",
-   "escolaridade": "Superior",
-   "fonte": "Nova Concursos",
-   "url": "https://www.novaconcursos.com.br/portal/noticias/concursos-2026/",
-   "tags": [
-    "federal"
-   ]
-  },
-  {
-   "id": "confef-2026",
-   "titulo": "Confef: 1.000 vagas com inscrições abertas até 11/1",
-   "resumo": "O Conselho Federal de Educação Física oferece 32 vagas imediatas e 968 de reserva em 18 cargos de nível médio, técnico e superior. A prova será em Brasília em 7 de março.",
-   "orgao": "Conselho Federal de Educação Física (Confef)",
-   "banca": "Quadrix",
-   "uf": "DF",
-   "esfera": "federal",
-   "area": [
-    "administrativa"
-   ],
-   "status": "inscrições abertas",
-   "publicado": "2026-12-14",
-   "datas": {
-    "edital": "2026-12-01",
-    "inscIni": "2026-12-02",
-    "inscFim": "2027-01-11",
-    "prova": "2027-03-07"
-   },
-   "vagas": 1000,
-   "salario": "até R$ 9.350",
-   "escolaridade": "Médio",
    "fonte": "Nova Concursos",
    "url": "https://www.novaconcursos.com.br/portal/noticias/concursos-2026/",
    "tags": [
