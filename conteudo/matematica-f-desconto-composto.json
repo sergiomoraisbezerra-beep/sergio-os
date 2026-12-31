@@ -1,0 +1,380 @@
+{
+ "nome": "Desconto composto",
+ "materia": "matematica-financeira",
+ "nivel": "superior",
+ "id": "matematica-f-desconto-composto",
+ "atualizado": "2026-12-31",
+ "autor": "Claude",
+ "objetivos": [
+  "Calcular o desconto racional composto (por dentro) e o comercial composto (por fora)",
+  "Converter a taxa de um tipo de desconto na taxa equivalente do outro",
+  "Usar o desconto racional composto para trazer parcelas a valor presente e comparar propostas"
+ ],
+ "abertura": "Você já viu o desconto simples: o banco antecipa um título e cobra um abatimento proporcional ao tempo. O **desconto composto** é a mesma ideia, só que o abatimento é feito “mês a mês, sobre o que sobrou”, como nos juros compostos. Ele aparece pouco no dia a dia do balcão, mas é muito cobrado em provas de nível superior: FGV e Cesgranrio gostam do comercial composto, Cebraspe e FCC usam o racional composto para equivalência de capitais e valor presente.\n\nNesta aula vamos lembrar o vocabulário, montar as duas fórmulas, comparar os dois descontos, aprender a relação entre as taxas e, por fim, usar o desconto para trazer pagamentos futuros para hoje, que é onde mora a maior parte das questões difíceis.",
+ "topicos": [
+  {
+   "h": "Desconto racional composto (por dentro)",
+   "curto": "Racional",
+   "conceito": "O vocabulário é o mesmo do desconto simples: **N** é o valor nominal (do vencimento), **A** é o valor atual (o que se recebe hoje), **n** é o tempo de antecipação e **D = N − A**.\n\nO racional composto é simplesmente o juro composto “ao contrário”. Se A aplicado a juros compostos vira N, então N = A · (1 + i)ⁿ. Isolando: ==A = N ÷ (1 + i)ⁿ==. Ou seja, descontar por dentro é **descapitalizar**: dividir pelo fator de juros.\n\nPor isso ele é chamado de desconto “verdadeiro”: o valor atual, aplicado à mesma taxa, reconstitui exatamente o valor nominal. É a ferramenta que você vai usar para trazer qualquer valor futuro para hoje.",
+   "exemplos": [
+    {
+     "f": "N = R$ 5.832, 2 meses antes, 8% a.m., racional composto.",
+     "nota": "1,08² = 1,1664; A = 5.832 ÷ 1,1664 = R$ 5.000; D = R$ 832."
+    },
+    {
+     "f": "N = R$ 13.310, 3 meses antes, 10% a.m., racional composto.",
+     "nota": "1,1³ = 1,331; A = 13.310 ÷ 1,331 = R$ 10.000; D = R$ 3.310."
+    },
+    {
+     "f": "No racional composto, A aplicado à taxa i durante n períodos volta a ser N.",
+     "nota": "Correto: é a definição de descapitalização.",
+     "ok": true
+    }
+   ],
+   "naProva": "Quando o enunciado diz “desconto racional composto”, “por dentro” ou simplesmente pede o “valor presente” a juros compostos, divida N por (1 + i)ⁿ. Atenção ao que se pede: a banca coloca o desconto D e o valor atual A entre as alternativas."
+  },
+  {
+   "h": "Desconto comercial composto (por fora)",
+   "curto": "Comercial",
+   "conceito": "No comercial composto, a taxa de desconto **d** incide sobre o valor do título, e o abatimento se repete a cada período sobre o valor que restou. No primeiro mês sobra N · (1 − d); no segundo, N · (1 − d) · (1 − d); e assim por diante.\n\nDaí a fórmula: ==A = N · (1 − d)ⁿ==, com D = N − A. Repare que é a mesma lógica de descontos sucessivos em porcentagem: 10% e depois mais 10% dão fator 0,9 × 0,9 = 0,81.\n\nNão confunda com o comercial simples, em que A = N · (1 − d · n). Os parênteses mudam tudo: (1 − d)ⁿ não é o mesmo que 1 − d · n.",
+   "exemplos": [
+    {
+     "f": "N = R$ 20.000, 2 meses antes, comercial composto de 6% a.m.",
+     "nota": "0,94² = 0,8836; A = 20.000 × 0,8836 = R$ 17.672 (FGV, 2018, cobrou o caminho inverso)."
+    },
+    {
+     "f": "N = R$ 10.000, 2 meses antes, comercial composto de 10% a.m.",
+     "nota": "A = 10.000 × 0,81 = R$ 8.100; D = R$ 1.900."
+    },
+    {
+     "f": "Comercial composto de 10% a.m. por 2 meses dá o mesmo que o comercial simples de 20%.",
+     "nota": "Errado: composto dá fator 0,81 (D = 19%); simples dá 0,80 (D = 20%).",
+     "ok": false
+    }
+   ],
+   "naProva": "FGV e Cesgranrio adoram dar o valor recebido e pedir o nominal. Aí você divide: N = A ÷ (1 − d)ⁿ. Ex.: recebeu 17.672 com 6% a.m. em 2 meses → N = 17.672 ÷ 0,8836 = 20.000."
+  },
+  {
+   "h": "Comparação e relação entre as taxas",
+   "curto": "Taxas",
+   "conceito": "Com o **mesmo número** como taxa, o comercial composto dá desconto **maior** que o racional composto. Exemplo: N = 10.000, 4 meses, 2% a.m.: o comercial deixa A ≈ 9.223,68, e o racional deixa A ≈ 9.238,45.\n\nMas as bancas também perguntam: qual taxa de um tipo produz o **mesmo** valor atual que a taxa do outro? Igualando os fatores, (1 − d) = 1 ÷ (1 + i). Daí saem ==i = d ÷ (1 − d) e d = i ÷ (1 + i)==.\n\nO detalhe bonito: essa relação **não depende do prazo n**. Uma taxa comercial de 20% equivale a uma racional de 25% para 1, 2 ou 10 meses.",
+   "exemplos": [
+    {
+     "f": "Taxa comercial composta de 10% a.m. Qual a racional equivalente?",
+     "nota": "i = 0,10 ÷ 0,90 ≈ 11,11% a.m."
+    },
+    {
+     "f": "Taxa racional composta de 25% a.m. Qual a comercial equivalente?",
+     "nota": "d = 0,25 ÷ 1,25 = 20% a.m."
+    },
+    {
+     "f": "Conferindo: N = 1.000, 2 meses.",
+     "nota": "Comercial 20%: 1.000 × 0,8² = 640. Racional 25%: 1.000 ÷ 1,25² = 640. Mesmo valor atual.",
+     "ok": true
+    }
+   ],
+   "naProva": "A taxa racional equivalente é sempre **maior** que a comercial. Se a questão perguntar “taxa efetiva” de uma operação de desconto comercial composto, é a taxa de juros i = d ÷ (1 − d)."
+  },
+  {
+   "h": "Valor presente e equivalência de capitais",
+   "curto": "Equivalência",
+   "conceito": "A aplicação mais cobrada do desconto racional composto é comparar pagamentos em datas diferentes. A regra de ouro: **só se compara dinheiro na mesma data**. Leve todos os valores para uma data focal (geralmente hoje) dividindo cada um por (1 + i)ⁿ, conforme a distância.\n\nDois conjuntos de pagamentos são **equivalentes** quando, numa mesma data, têm o mesmo valor. ==Em juros compostos, a equivalência vale em qualquer data focal==, por isso você pode escolher a mais cômoda.\n\nNa prática: quitar parcelas antecipadamente, trocar um título por outro com vencimento diferente ou escolher a melhor proposta de pagamento.",
+   "exemplos": [
+    {
+     "f": "Três parcelas mensais de R$ 100 a 10% a.m., quitadas na data da primeira.",
+     "nota": "100 + 100 ÷ 1,1 + 100 ÷ 1,21 ≈ 100 + 90,91 + 82,64 = R$ 273,55 (Cesgranrio, 2012)."
+    },
+    {
+     "f": "Trocar um título de R$ 12.100 para 2 meses por outro para 1 mês, a 10% a.m.",
+     "nota": "Volte 1 mês: 12.100 ÷ 1,1 = R$ 11.000."
+    },
+    {
+     "f": "À vista R$ 1.950 ou R$ 2.420 em 2 meses, com dinheiro rendendo 10% a.m.",
+     "nota": "Valor presente da prazo: 2.420 ÷ 1,21 = 2.000 > 1.950. Pagar à vista é melhor."
+    }
+   ],
+   "naProva": "Somar parcelas de datas diferentes sem descontar é o erro mais comum. Monte uma linha do tempo, marque a data focal e só então leve cada valor até ela. Em questões de troca de títulos, Cebraspe costuma indicar a data focal; use a que foi dada."
+  }
+ ],
+ "esquema": [
+  [
+   "Item",
+   "Racional composto (por dentro)",
+   "Comercial composto (por fora)"
+  ],
+  [
+   "Valor atual",
+   "A = N ÷ (1 + i)ⁿ",
+   "A = N · (1 − d)ⁿ"
+  ],
+  [
+   "Desconto",
+   "D = N − A",
+   "D = N − A"
+  ],
+  [
+   "Achar N a partir de A",
+   "N = A · (1 + i)ⁿ",
+   "N = A ÷ (1 − d)ⁿ"
+  ],
+  [
+   "Mesma taxa numérica",
+   "Desconto menor",
+   "Desconto maior"
+  ],
+  [
+   "Taxa equivalente",
+   "i = d ÷ (1 − d)",
+   "d = i ÷ (1 + i)"
+  ],
+  [
+   "Depende do prazo?",
+   "Relação entre taxas não depende de n",
+   "Idem"
+  ],
+  [
+   "Uso típico",
+   "Valor presente e equivalência de capitais",
+   "Antecipação de títulos (FGV, Cesgranrio)"
+  ]
+ ],
+ "pegadinhas": [
+  "Trocar (1 − d)ⁿ por 1 − d · n: isso é o comercial **simples**",
+  "Usar a fórmula do comercial quando o enunciado pede **racional** (ou “valor presente”)",
+  "Responder o desconto quando a questão pede o **valor atual**, ou o inverso",
+  "Achar que taxas comercial e racional de mesmo número são equivalentes: a racional equivalente é **maior**",
+  "Somar parcelas de datas diferentes sem levá-las para a mesma data focal"
+ ],
+ "pontos": [
+  "Racional composto: A = N ÷ (1 + i)ⁿ",
+  "Comercial composto: A = N · (1 − d)ⁿ",
+  "Mesma taxa: comercial dá desconto maior",
+  "Taxas equivalentes: i = d ÷ (1 − d), sem depender de n",
+  "Compare valores sempre na mesma data focal"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Um título de R$ 2.420,00 é descontado 2 meses antes do vencimento a 10% ao mês, desconto racional composto. Qual o valor atual?",
+   "exp": "1,1² = 1,21.\n\nA = 2.420 ÷ 1,21 = **R$ 2.000,00**. O desconto foi de R$ 420,00."
+  },
+  {
+   "t": "(Fácil) Um título de R$ 5.000,00 é descontado 3 meses antes do vencimento a 10% ao mês, desconto comercial composto. Quanto se recebe?",
+   "exp": "0,9³ = 0,729.\n\nA = 5.000 × 0,729 = **R$ 3.645,00**. Desconto de R$ 1.355,00."
+  },
+  {
+   "t": "(Médio) Qual a taxa de desconto comercial composto equivalente a uma taxa racional composta de 20% ao mês?",
+   "exp": "d = i ÷ (1 + i) = 0,20 ÷ 1,20.\n\nd ≈ **16,67% ao mês**."
+  },
+  {
+   "t": "(Médio) Em um desconto comercial composto de 20% ao mês, 2 meses antes do vencimento, o valor atual foi de R$ 1.843,20. Qual o valor nominal? E qual seria o valor atual pelo desconto racional composto à mesma taxa?",
+   "exp": "0,8² = 0,64 → N = 1.843,20 ÷ 0,64 = R$ 2.880,00.\n\nRacional: 1,2² = 1,44 → A = 2.880 ÷ 1,44 = **R$ 2.000,00** (questão no estilo FGV, 2018)."
+  },
+  {
+   "t": "(Nível de banca) Uma loja oferece: pagar uma mercadoria com cheque para 90 dias ou à vista com 10% de desconto. Qual a taxa mensal de desconto comercial composto embutida na oferta?",
+   "exp": "Pagar 90% hoje no lugar de 100% em 3 meses: (1 − d)³ = 0,90.\n\n1 − d = ∛0,90 ≈ 0,9655 → d ≈ **3,45% ao mês** (Cebraspe, 2012, julgou correto que é inferior a 3,5%)."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "No desconto racional composto, o valor atual é:",
+   "alts": [
+    "A = N ÷ (1 + i)ⁿ",
+    "A = N · (1 − i)ⁿ",
+    "A = N · (1 − i · n)",
+    "A = N ÷ (1 + i · n)"
+   ],
+   "ans": "A",
+   "exp": "Por dentro é descapitalizar: divide-se pelo fator de juros compostos."
+  },
+  {
+   "q": "N = R$ 10.000, 2 meses antes, comercial composto de 10% a.m. O valor atual é:",
+   "alts": [
+    "R$ 8.000",
+    "R$ 8.264,46",
+    "R$ 8.100",
+    "R$ 9.000"
+   ],
+   "ans": "C",
+   "exp": "10.000 × 0,9² = 8.100."
+  },
+  {
+   "q": "Com a mesma taxa e o mesmo prazo:",
+   "alts": [
+    "Os dois descontos compostos são iguais",
+    "O comercial composto é maior",
+    "O racional composto é maior",
+    "Depende do valor nominal"
+   ],
+   "ans": "B",
+   "exp": "O comercial aplica a taxa sobre valores maiores, gerando desconto maior."
+  },
+  {
+   "q": "A taxa racional equivalente a uma comercial composta de 20% a.m. é:",
+   "alts": [
+    "25% a.m.",
+    "20% a.m.",
+    "24% a.m.",
+    "16,67% a.m."
+   ],
+   "ans": "A",
+   "exp": "i = 0,20 ÷ 0,80 = 25%."
+  },
+  {
+   "q": "Para comparar duas propostas com pagamentos em datas diferentes, deve-se:",
+   "alts": [
+    "Somar os valores nominais",
+    "Usar sempre o desconto comercial simples",
+    "Comparar só as parcelas maiores",
+    "Levar todos os valores para a mesma data focal"
+   ],
+   "ans": "D",
+   "exp": "Só se compara dinheiro na mesma data."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Uma nota promissória de R$ 11.025,00 foi resgatada 2 meses antes do vencimento, com desconto racional composto à taxa de 5% ao mês. O valor recebido foi de:",
+   "alts": [
+    "R$ 9.922,50",
+    "R$ 9.950,00",
+    "R$ 10.002,50",
+    "R$ 10.000,00",
+    "R$ 10.500,00"
+   ],
+   "ans": "D",
+   "exp": "1,05² = 1,1025. A = 11.025 ÷ 1,1025 = R$ 10.000,00."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma empresa deseja descontar um título de R$ 50.000,00 dois meses antes do vencimento, em um banco que pratica desconto comercial composto de 4% ao mês. O valor do desconto será de:",
+   "alts": [
+    "R$ 2.000,00",
+    "R$ 3.920,00",
+    "R$ 3.846,15",
+    "R$ 4.000,00",
+    "R$ 46.080,00"
+   ],
+   "ans": "B",
+   "exp": "A = 50.000 × 0,96² = 50.000 × 0,9216 = 46.080. D = 50.000 − 46.080 = R$ 3.920,00. R$ 46.080 é o valor atual, não o desconto."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma letra de câmbio foi resgatada 2 meses antes do vencimento, com desconto comercial composto de 6% ao mês, e o valor descontado (recebido) foi de R$ 17.672,00. O valor nominal do título era de:",
+   "alts": [
+    "R$ 18.733,00",
+    "R$ 19.792,64",
+    "R$ 20.200,00",
+    "R$ 20.080,00",
+    "R$ 20.000,00"
+   ],
+   "ans": "E",
+   "exp": "N = A ÷ (1 − d)² = 17.672 ÷ 0,8836 = R$ 20.000,00."
+  },
+  {
+   "tipo": "me",
+   "q": "A taxa mensal de desconto racional composto equivalente a uma taxa de desconto comercial composto de 4% ao mês é de, aproximadamente:",
+   "alts": [
+    "3,85%",
+    "4,00%",
+    "4,17%",
+    "4,08%",
+    "4,40%"
+   ],
+   "ans": "C",
+   "exp": "i = d ÷ (1 − d) = 0,04 ÷ 0,96 ≈ 4,17%. 3,85% seria o caminho inverso (0,04 ÷ 1,04)."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma dívida será paga em três parcelas mensais e iguais de R$ 100,00, vencendo a primeira em 30 dias. Se o devedor quiser quitá-la na data da primeira parcela, com desconto racional composto de 10% ao mês sobre as demais, pagará, aproximadamente:",
+   "alts": [
+    "R$ 248,69",
+    "R$ 260,00",
+    "R$ 270,00",
+    "R$ 273,55",
+    "R$ 300,00"
+   ],
+   "ans": "D",
+   "exp": "100 + 100 ÷ 1,1 + 100 ÷ 1,21 ≈ 100 + 90,91 + 82,64 = R$ 273,55."
+  },
+  {
+   "tipo": "me",
+   "q": "Um título de R$ 66.550,00, com vencimento em 3 meses, será substituído por um pagamento à vista. Usando desconto racional composto de 10% ao mês, o valor à vista é de:",
+   "alts": [
+    "R$ 50.000,00",
+    "R$ 48.514,95",
+    "R$ 45.000,00",
+    "R$ 51.191,67",
+    "R$ 59.895,00"
+   ],
+   "ans": "A",
+   "exp": "1,1³ = 1,331. A = 66.550 ÷ 1,331 = R$ 50.000,00. R$ 48.514,95 seria o comercial composto (66.550 × 0,729)."
+  },
+  {
+   "tipo": "ce",
+   "q": "Considerando o mesmo valor nominal, o mesmo prazo e a mesma taxa numérica, o desconto comercial composto é maior que o desconto racional composto.",
+   "ans": "C",
+   "exp": "O comercial aplica a taxa sobre o valor do título, que é maior que o valor atual; por isso o abatimento é maior."
+  },
+  {
+   "tipo": "ce",
+   "q": "Um título de R$ 40.000,00 descontado 2 meses antes do vencimento, com desconto comercial composto de 5% ao mês, gera valor atual de R$ 36.000,00.",
+   "ans": "E",
+   "exp": "A = 40.000 × 0,95² = 40.000 × 0,9025 = R$ 36.100,00. R$ 36.000 seria o comercial simples (1 − 0,10)."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Um título de R$ 12.100,00 é descontado 2 meses antes do vencimento, com desconto racional composto de 10% ao mês. O valor atual é:",
+  "alts": [
+   "R$ 9.801,00",
+   "R$ 11.000,00",
+   "R$ 10.083,33",
+   "R$ 10.890,00",
+   "R$ 10.000,00"
+  ],
+  "ans": "E",
+  "exp": "12.100 ÷ 1,21 = R$ 10.000,00. R$ 9.801 seria o comercial composto (12.100 × 0,81)."
+ },
+ "cartoes": [
+  {
+   "f": "Fórmula do racional composto?",
+   "b": "A = N ÷ (1 + i)ⁿ. É descapitalizar o valor nominal."
+  },
+  {
+   "f": "Fórmula do comercial composto?",
+   "b": "A = N · (1 − d)ⁿ. Abatimentos sucessivos sobre o que resta."
+  },
+  {
+   "f": "Taxa racional equivalente a uma comercial d?",
+   "b": "i = d ÷ (1 − d). Ex.: d = 20% → i = 25%. Não depende do prazo."
+  },
+  {
+   "f": "Com a mesma taxa, qual desconto composto é maior?",
+   "b": "O comercial (por fora)."
+  },
+  {
+   "f": "Como comparar pagamentos em datas diferentes?",
+   "b": "Levando todos à mesma data focal, dividindo cada um por (1 + i)ⁿ."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Só Matemática – Descontos compostos",
+   "url": "https://www.somatematica.com.br/emedio/descontos-compostos.php"
+  },
+  {
+   "titulo": "Estude Grátis – Questões de concurso de desconto composto (FGV, Cesgranrio, FCC, Cebraspe)",
+   "url": "https://www.estudegratis.com.br/questoes-de-concurso/materia/matematica-financeira/assunto/desconto-composto"
+  },
+  {
+   "titulo": "USP e-Disciplinas – Descontos (slides de aula)",
+   "url": "https://edisciplinas.usp.br/pluginfile.php/4299177/mod_resource/content/1/Descontos_slides.pdf"
+  },
+  {
+   "titulo": "Estratégia Concursos – TCU: resumo de Matemática Financeira",
+   "url": "https://concursos.estrategia.com/portal/tcu-resumo-matematica-financeira/"
+  }
+ ]
+}

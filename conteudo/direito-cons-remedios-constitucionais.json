@@ -1,0 +1,415 @@
+{
+ "nome": "Remédios constitucionais",
+ "materia": "direito-constitucional",
+ "nivel": "superior",
+ "id": "direito-cons-remedios-constitucionais",
+ "atualizado": "2026-12-31",
+ "autor": "Claude",
+ "objetivos": [
+  "Escolher o remédio certo para cada situação de violação de direito",
+  "Saber quem pode propor cada ação, se é gratuita e se exige advogado",
+  "Reconhecer as súmulas e as regras legais mais cobradas (MS, HD, MI e ação popular)"
+ ],
+ "abertura": "Ter direitos no papel não basta: é preciso um jeito de fazê-los valer quando o Estado (ou quem age em nome dele) os viola. Os **remédios constitucionais** são essas ferramentas, previstas no art. 5º da Constituição: habeas corpus, habeas data, mandado de segurança, mandado de injunção e ação popular. É um dos temas mais cobrados de Direito Constitucional, em qualquer banca. Cebraspe adora itens de “cabe ou não cabe”; FCC e Vunesp cobram a letra da Constituição; FGV monta casos concretos e pede o remédio adequado.\n\nNesta aula vamos ver cada remédio com a mesma lente: **para que serve, quem pode usar, quanto custa e quais as exceções**. No final, a tabela-resumo junta tudo para você revisar em dois minutos.",
+ "topicos": [
+  {
+   "h": "Habeas corpus: a liberdade de ir e vir",
+   "curto": "HC",
+   "conceito": "O **habeas corpus** (art. 5º, LXVIII) protege uma coisa só: a **liberdade de locomoção**, contra ilegalidade ou abuso de poder. Pode ser **preventivo** (quando há ameaça de prisão, e o juiz expede um salvo-conduto) ou **repressivo** (quando a pessoa já está presa ilegalmente).\n\nComo a liberdade é o bem mais urgente, a Constituição facilitou ao máximo o acesso: ==qualquer pessoa pode impetrar HC, em favor próprio ou de outro, sem advogado e de graça==. Vale para estrangeiro, analfabeto, menor e até pessoa jurídica, que pode impetrar em favor de uma pessoa física.\n\nGuarde a diferença de papéis: quem pede é o **impetrante**; quem sofre a restrição é o **paciente**. Pessoa jurídica pode ser impetrante, mas nunca paciente, porque não tem corpo para ser preso.",
+   "exemplos": [
+    {
+     "f": "Um vizinho, sem advogado, impetra HC em favor de alguém preso sem ordem judicial.",
+     "nota": "Cabe: a legitimidade é universal e não se exige capacidade postulatória.",
+     "ok": true
+    },
+    {
+     "f": "Uma empresa impetra HC para ser paciente e evitar uma multa.",
+     "nota": "Não cabe: pessoa jurídica não tem liberdade de locomoção, e multa não restringe o ir e vir.",
+     "ok": false
+    },
+    {
+     "f": "HC para discutir o mérito de uma punição disciplinar militar.",
+     "nota": "Não cabe (art. 142, § 2º). O STF admite HC apenas para examinar a legalidade da punição, como competência e cumprimento das formalidades, não a conveniência dela."
+    }
+   ],
+   "naProva": "Súmulas que caem: não cabe HC quando a única pena possível é **multa** (Súmula 693 do STF), nem quando a pena privativa de liberdade **já foi extinta** (Súmula 695). A lógica é a mesma: sem risco à liberdade, não há HC."
+  },
+  {
+   "h": "Habeas data: informações sobre você",
+   "curto": "HD",
+   "conceito": "O **habeas data** (art. 5º, LXXII) serve para **conhecer** ou **retificar** informações **relativas à pessoa do impetrante** que estejam em registros ou bancos de dados de entidades governamentais ou de **caráter público** (como cadastros de proteção ao crédito). A Lei 9.507/97 ainda acrescenta a possibilidade de anotar uma explicação ou contestação sobre um dado verdadeiro.\n\nÉ uma ação **personalíssima**: protege informação sobre o próprio impetrante. Para pedir dados de terceiros ou certidões de interesse geral, o caminho é outro (em regra, mandado de segurança).\n\nO ponto mais cobrado: ==é preciso ter havido recusa (ou demora) na via administrativa antes de impetrar o HD==. Sem pedido prévio negado, falta interesse de agir (Súmula 2 do STJ). O HD é **gratuito**, mas, diferente do HC, **exige advogado**.",
+   "exemplos": [
+    {
+     "f": "Cidadão pede ao órgão seus dados funcionais, o pedido é negado e ele impetra HD.",
+     "nota": "Cabe: há informação pessoal e recusa administrativa prévia.",
+     "ok": true
+    },
+    {
+     "f": "HD impetrado sem nenhum pedido administrativo anterior.",
+     "nota": "Não cabe: a jurisprudência exige a prova da recusa ou da omissão.",
+     "ok": false
+    },
+    {
+     "f": "HD para obter certidão sobre um processo de licitação.",
+     "nota": "Não cabe: não é informação sobre a pessoa do impetrante. O direito de certidão se protege por mandado de segurança.",
+     "ok": false
+    }
+   ],
+   "naProva": "Duas trocas clássicas: “HD para obter informações de terceiros” (errado) e “HD dispensa advogado” (errado, quem dispensa é o HC). E lembre: tanto pessoa física quanto jurídica podem impetrar HD sobre seus próprios dados."
+  },
+  {
+   "h": "Mandado de segurança individual e coletivo",
+   "curto": "MS",
+   "conceito": "O **mandado de segurança** (art. 5º, LXIX; Lei 12.016/2009) protege **direito líquido e certo** não amparado por HC ou HD, contra ato ilegal ou abusivo de autoridade pública ou de agente de pessoa jurídica no exercício de atribuições do poder público. É, portanto, um remédio **residual**: se couber HC ou HD, não cabe MS.\n\n“Líquido e certo” não quer dizer que o direito é simples; quer dizer que os **fatos estão provados por documentos** desde a petição inicial. Não há fase de produção de provas. O prazo é de ==120 dias, contados da ciência do ato, e é decadencial== (não se suspende nem se interrompe).\n\nO **MS coletivo** (art. 5º, LXX) pode ser impetrado por **partido político com representação no Congresso Nacional** e por **organização sindical, entidade de classe ou associação** legalmente constituída e em funcionamento há pelo menos um ano, em defesa de seus membros. Segundo o STF, o requisito de um ano se aplica só às associações, e a entidade não precisa de autorização dos associados (Súmula 629).",
+   "exemplos": [
+    {
+     "f": "Candidato aprovado dentro das vagas, com documentos que provam a nomeação preterida, impetra MS no 90º dia.",
+     "nota": "Cabe: há prova pré-constituída e o prazo de 120 dias foi respeitado.",
+     "ok": true
+    },
+    {
+     "f": "MS contra lei em tese, que ainda não produziu nenhum efeito concreto.",
+     "nota": "Não cabe (Súmula 266 do STF). É preciso um ato concreto que atinja o impetrante.",
+     "ok": false
+    },
+    {
+     "f": "MS usado para cobrar salários atrasados de anos anteriores.",
+     "nota": "Não cabe como ação de cobrança (Súmula 269), e a concessão não gera efeitos patrimoniais pretéritos (Súmula 271).",
+     "ok": false
+    }
+   ],
+   "naProva": "Súmulas campeãs: 266 (não cabe contra lei em tese), 269 e 271 (não substitui ação de cobrança), 101 (não substitui ação popular), 625 (controvérsia sobre matéria de direito não impede o MS), 629 e 630 (MS coletivo sem autorização e mesmo que interesse só a parte da categoria). No MS não há condenação em honorários de sucumbência."
+  },
+  {
+   "h": "Mandado de injunção: quando falta a lei",
+   "curto": "MI",
+   "conceito": "Às vezes a Constituição garante um direito, mas diz que ele será exercido “na forma da lei”, e a lei nunca vem. O **mandado de injunção** (art. 5º, LXXI; Lei 13.300/2016) combate essa **omissão**: cabe quando a falta de norma regulamentadora torna inviável o exercício de direitos e liberdades constitucionais e das prerrogativas inerentes à nacionalidade, à soberania e à cidadania.\n\nPor muito tempo, o STF só avisava o Legislativo da omissão. Hoje a lei adotou a posição **concretista**: o tribunal fixa prazo para a edição da norma e estabelece as condições para o exercício do direito, se a omissão continuar. ==Em regra, a decisão vale só entre as partes (inter partes), mas pode receber eficácia ultra partes ou erga omnes== quando isso for indispensável.\n\nO caso mais famoso é a **greve dos servidores públicos**: diante da falta de lei específica, o STF mandou aplicar, no que couber, a lei de greve da iniciativa privada (Lei 7.783/89).",
+   "exemplos": [
+    {
+     "f": "Servidor impetra MI porque não existe lei regulamentando um direito constitucional que ele não consegue exercer.",
+     "nota": "Cabe: há omissão normativa que inviabiliza o direito.",
+     "ok": true
+    },
+    {
+     "f": "MI contra uma lei que existe, mas que o autor considera injusta.",
+     "nota": "Não cabe: MI combate a falta da norma, não o conteúdo de uma norma existente.",
+     "ok": false
+    },
+    {
+     "f": "MI coletivo impetrado pela Defensoria Pública.",
+     "nota": "Cabe: no MI coletivo, a Lei 13.300 inclui MP e Defensoria, além dos legitimados do MS coletivo.",
+     "ok": true
+    }
+   ],
+   "naProva": "Cuidado com a frase “a decisão no MI sempre tem efeitos erga omnes”: errada, a regra é inter partes. E não confunda MI com ação direta de inconstitucionalidade por omissão (ADO): a ADO é controle abstrato, só para os legitimados do art. 103; o MI protege um direito concreto e pode ser proposto por qualquer titular do direito."
+  },
+  {
+   "h": "Ação popular: o cidadão fiscal",
+   "curto": "Ação popular",
+   "conceito": "A **ação popular** (art. 5º, LXXIII; Lei 4.717/65) permite ao cidadão pedir a **anulação de ato lesivo** ao patrimônio público ou de entidade de que o Estado participe, à **moralidade administrativa**, ao **meio ambiente** e ao **patrimônio histórico e cultural**.\n\nQuem pode propor é só o ==cidadão, no sentido técnico: o brasileiro no gozo dos direitos políticos (eleitor)==. Pessoa jurídica não pode (Súmula 365 do STF), nem o estrangeiro, nem o Ministério Público como autor. O MP atua como fiscal da lei e pode assumir a ação se o autor desistir.\n\nPara não desestimular o cidadão, o autor fica **isento de custas e do ônus da sucumbência, salvo comprovada má-fé**. Mas é preciso advogado. E não há foro especial: mesmo contra ato do Presidente da República, a ação começa na primeira instância.",
+   "exemplos": [
+    {
+     "f": "Eleitor de 17 anos propõe ação popular contra contrato superfaturado do município.",
+     "nota": "Cabe: o eleitor de 16 ou 17 anos já é cidadão para esse fim.",
+     "ok": true
+    },
+    {
+     "f": "Associação de moradores propõe ação popular em nome próprio.",
+     "nota": "Não cabe: pessoa jurídica não tem legitimidade (Súmula 365).",
+     "ok": false
+    },
+    {
+     "f": "Autor perde a ação popular, sem má-fé, e é condenado a pagar custas.",
+     "nota": "Errado: sem má-fé comprovada, ele é isento de custas e sucumbência.",
+     "ok": false
+    }
+   ],
+   "naProva": "As bancas trocam “qualquer pessoa” por “qualquer cidadão”: na ação popular só serve a segunda. Também é comum dizer que a ação popular tem foro no STF quando o ato é do Presidente: errado, a competência é do juiz de primeiro grau."
+  }
+ ],
+ "esquema": [
+  [
+   "Remédio",
+   "Protege / cabimento",
+   "Quem propõe; custo e advogado"
+  ],
+  [
+   "Habeas corpus",
+   "Liberdade de locomoção",
+   "Qualquer pessoa; gratuito; sem advogado"
+  ],
+  [
+   "Habeas data",
+   "Conhecer ou retificar dados do próprio impetrante",
+   "Pessoa física ou jurídica titular dos dados; gratuito; com advogado; exige recusa administrativa"
+  ],
+  [
+   "MS individual",
+   "Direito líquido e certo não amparado por HC ou HD",
+   "Titular do direito; 120 dias decadenciais; com advogado"
+  ],
+  [
+   "MS coletivo",
+   "Direitos coletivos e individuais homogêneos dos membros",
+   "Partido com representação no Congresso; sindicato, entidade de classe, associação (1 ano)"
+  ],
+  [
+   "MI individual",
+   "Falta de norma que inviabiliza direito constitucional",
+   "Titular do direito; efeitos em regra inter partes"
+  ],
+  [
+   "MI coletivo",
+   "Mesma omissão, em favor de coletividade",
+   "Legitimados do MS coletivo + MP + Defensoria"
+  ],
+  [
+   "Ação popular",
+   "Anular ato lesivo ao patrimônio público, moralidade, meio ambiente, patrimônio cultural",
+   "Só o cidadão (eleitor); isento de custas salvo má-fé; com advogado"
+  ]
+ ],
+ "pegadinhas": [
+  "Dizer que o habeas data dispensa advogado: só o **habeas corpus** dispensa",
+  "Admitir HD sem pedido administrativo prévio negado",
+  "Afirmar que pessoa jurídica ou o Ministério Público podem propor **ação popular**",
+  "Tratar o prazo de 120 dias do MS como prescricional ou suspensível: ele é **decadencial**",
+  "Dizer que a decisão do mandado de injunção sempre vale para todos: a regra é **inter partes**"
+ ],
+ "pontos": [
+  "HC: liberdade de locomoção; qualquer pessoa, gratuito e sem advogado",
+  "HD: dados do próprio impetrante e recusa administrativa prévia",
+  "MS: direito líquido e certo, residual, 120 dias decadenciais",
+  "MS coletivo: partido no Congresso, sindicato, entidade de classe e associação com 1 ano",
+  "MI: falta de norma; efeitos em regra inter partes",
+  "Ação popular: só o cidadão; isento de custas salvo má-fé"
+ ],
+ "exemplos": [
+  {
+   "t": "Caso: João teve o nome negativado por um cadastro público com uma dívida que já pagou. Pediu a correção ao órgão e não obteve resposta em prazo razoável. Qual o remédio?",
+   "exp": "**Habeas data**, para retificar informação sobre a própria pessoa em banco de caráter público. A omissão da Administração no prazo legal equivale à recusa exigida pela Lei 9.507/97."
+  },
+  {
+   "t": "Caso: um partido político sem nenhum parlamentar no Congresso quer impetrar mandado de segurança coletivo em favor de seus filiados. Pode?",
+   "exp": "**Não**. A Constituição exige representação no Congresso Nacional, e basta um parlamentar em qualquer das Casas. Sem nenhum, o partido não tem legitimidade para o MS coletivo."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Quanto ao habeas corpus, é correto afirmar:",
+   "alts": [
+    "Exige advogado",
+    "Só pode ser impetrado pelo próprio paciente",
+    "Pode ser impetrado por qualquer pessoa, gratuitamente",
+    "Protege qualquer direito líquido e certo"
+   ],
+   "ans": "C",
+   "exp": "Legitimidade universal, gratuidade e dispensa de advogado são marcas do HC."
+  },
+  {
+   "q": "Para impetrar habeas data, é necessário:",
+   "alts": [
+    "Autorização do Ministério Público",
+    "Prova da recusa ou omissão na via administrativa",
+    "Ser servidor público",
+    "Que os dados sejam de terceiros"
+   ],
+   "ans": "B",
+   "exp": "Sem pedido administrativo prévio negado, falta interesse de agir."
+  },
+  {
+   "q": "O prazo para impetrar mandado de segurança é de:",
+   "alts": [
+    "120 dias, decadencial",
+    "30 dias, prescricional",
+    "1 ano, decadencial",
+    "5 anos, prescricional"
+   ],
+   "ans": "A",
+   "exp": "Art. 23 da Lei 12.016/2009: 120 dias da ciência do ato, prazo decadencial."
+  },
+  {
+   "q": "Pode impetrar mandado de segurança coletivo:",
+   "alts": [
+    "Qualquer cidadão",
+    "Apenas o Ministério Público",
+    "Pessoa física em nome da categoria",
+    "Partido político com representação no Congresso Nacional"
+   ],
+   "ans": "D",
+   "exp": "Art. 5º, LXX: partido com representação no Congresso e entidades sindicais, de classe e associações."
+  },
+  {
+   "q": "No mandado de injunção, a decisão em regra produz efeitos:",
+   "alts": [
+    "Erga omnes",
+    "Ultra partes",
+    "Inter partes",
+    "Apenas consultivos"
+   ],
+   "ans": "C",
+   "exp": "Art. 9º da Lei 13.300/2016: a regra é inter partes, podendo ser estendida."
+  },
+  {
+   "q": "Tem legitimidade para propor ação popular:",
+   "alts": [
+    "Pessoa jurídica",
+    "Estrangeiro residente",
+    "Ministério Público, como autor originário",
+    "Cidadão no gozo dos direitos políticos"
+   ],
+   "ans": "D",
+   "exp": "Só o cidadão (eleitor). A Súmula 365 afasta a pessoa jurídica."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Marta requereu à autarquia federal em que trabalha cópia dos registros funcionais a seu respeito. O pedido foi indeferido sem fundamentação. Para obter essas informações, o remédio constitucional adequado é o:",
+   "alts": [
+    "habeas corpus",
+    "habeas data",
+    "mandado de injunção",
+    "ação popular",
+    "mandado de segurança coletivo"
+   ],
+   "ans": "B",
+   "exp": "Informação relativa à pessoa da impetrante, em registro de entidade governamental, com recusa administrativa prévia: habeas data."
+  },
+  {
+   "tipo": "me",
+   "q": "Acerca do mandado de segurança, assinale a alternativa correta.",
+   "alts": [
+    "Cabe mandado de segurança contra lei em tese.",
+    "Cabe mandado de segurança para proteger a liberdade de locomoção.",
+    "O mandado de segurança pode ser usado como substituto de ação de cobrança.",
+    "Admite ampla produção de provas após a impetração.",
+    "O direito de impetrar se extingue após 120 dias da ciência do ato impugnado."
+   ],
+   "ans": "E",
+   "exp": "O prazo é decadencial de 120 dias. Não cabe contra lei em tese (Súm. 266), nem como ação de cobrança (Súm. 269), não há dilação probatória e a liberdade de locomoção é campo do HC."
+  },
+  {
+   "tipo": "me",
+   "q": "Um sindicato pretende impetrar mandado de segurança coletivo em defesa de direito de apenas parte de seus filiados. Segundo a jurisprudência do STF, o sindicato:",
+   "alts": [
+    "precisa de autorização expressa de cada filiado",
+    "só pode agir se o direito interessar a toda a categoria",
+    "pode impetrar, independentemente de autorização, ainda que o direito interesse só a parte da categoria",
+    "não tem legitimidade, que é exclusiva dos partidos políticos",
+    "precisa estar constituído há pelo menos cinco anos"
+   ],
+   "ans": "C",
+   "exp": "Súmulas 629 e 630 do STF: dispensa-se autorização dos associados, e a entidade é legitimada mesmo que a pretensão interesse apenas a parte da categoria."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre o mandado de injunção, conforme a Lei 13.300/2016, é correto afirmar que:",
+   "alts": [
+    "cabe contra lei existente considerada inconstitucional",
+    "a decisão tem sempre eficácia erga omnes",
+    "apenas partidos políticos podem impetrá-lo",
+    "a Defensoria Pública pode impetrar mandado de injunção coletivo",
+    "não pode estabelecer condições para o exercício do direito"
+   ],
+   "ans": "D",
+   "exp": "O art. 12 inclui MP, partido com representação, entidades sindicais e de classe, associações e Defensoria Pública. A regra de eficácia é inter partes, e o tribunal pode fixar condições para o exercício do direito."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma associação de moradores, constituída há três anos, deseja anular um contrato municipal que considera lesivo ao patrimônio público. Por meio de ação popular, a associação:",
+   "alts": [
+    "não pode propô-la, pois pessoa jurídica não tem legitimidade para ação popular",
+    "pode propô-la, desde que comprove ausência de má-fé",
+    "pode propô-la, pois está constituída há mais de um ano",
+    "pode propô-la apenas em litisconsórcio com o Ministério Público",
+    "não pode propô-la, pois a ação popular só cabe contra atos federais"
+   ],
+   "ans": "A",
+   "exp": "A legitimidade é exclusiva do cidadão (Súmula 365 do STF). A associação poderia, por exemplo, provocar o MP ou usar outra via, como a ação civil pública."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa que indica corretamente a situação em que NÃO cabe habeas corpus.",
+   "alts": [
+    "Prisão preventiva decretada por autoridade incompetente",
+    "Ameaça concreta de prisão ilegal",
+    "Prisão efetuada sem ordem judicial e fora do flagrante",
+    "Processo em curso por infração penal cuja única pena prevista é a de multa",
+    "Excesso de prazo na prisão cautelar"
+   ],
+   "ans": "D",
+   "exp": "Súmula 693 do STF: não cabe HC quando a infração tem a pena pecuniária como única cominada, pois não há risco à liberdade de locomoção."
+  },
+  {
+   "tipo": "ce",
+   "q": "O habeas data pode ser impetrado tanto por pessoa física quanto por pessoa jurídica, mas, ao contrário do habeas corpus, exige a representação por advogado.",
+   "ans": "C",
+   "exp": "Ambos são gratuitos, mas só o HC dispensa capacidade postulatória. Pessoa jurídica pode buscar seus próprios dados por HD."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na ação popular, o autor, ainda que vencido, nunca arca com custas judiciais ou ônus da sucumbência.",
+   "ans": "E",
+   "exp": "A isenção vale salvo comprovada má-fé. O “nunca” torna o item errado."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Um cidadão foi preso sem ordem judicial e fora de flagrante. Seu irmão, que não é advogado, quer ajudá-lo. O remédio adequado é:",
+  "alts": [
+   "habeas corpus, que o irmão pode impetrar sem advogado",
+   "mandado de segurança, impetrado pelo irmão com advogado",
+   "habeas data, após pedido administrativo",
+   "ação popular, por ser ato lesivo",
+   "mandado de injunção, por omissão do Estado"
+  ],
+  "ans": "A",
+  "exp": "Restrição à liberdade de locomoção: habeas corpus, que qualquer pessoa pode impetrar em favor de outra, sem advogado."
+ },
+ "cartoes": [
+  {
+   "f": "Qual remédio dispensa advogado?",
+   "b": "Só o habeas corpus. HD, MS, MI e ação popular exigem advogado."
+  },
+  {
+   "f": "Quais remédios são gratuitos?",
+   "b": "HC e HD (art. 5º, LXXVII). A ação popular isenta o autor de custas, salvo má-fé."
+  },
+  {
+   "f": "Prazo do mandado de segurança?",
+   "b": "120 dias da ciência do ato, decadencial (Lei 12.016/2009, art. 23)."
+  },
+  {
+   "f": "Requisito prévio do habeas data?",
+   "b": "Recusa ou omissão na via administrativa (Lei 9.507/97; Súmula 2 do STJ)."
+  },
+  {
+   "f": "Efeitos da decisão no mandado de injunção?",
+   "b": "Em regra inter partes; pode ter eficácia ultra partes ou erga omnes quando indispensável (Lei 13.300/2016, art. 9º)."
+  },
+  {
+   "f": "Quem propõe ação popular?",
+   "b": "Só o cidadão (eleitor). Pessoa jurídica não (Súmula 365); o MP atua como fiscal."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Resumo sobre os remédios constitucionais para PF e PRF",
+   "url": "https://concursos.estrategia.com/portal/resumo-remedios-constitucionais/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Remédios constitucionais: uma visão geral",
+   "url": "https://concursos.estrategia.com/portal/remedios-constitucionais-v2/"
+  },
+  {
+   "titulo": "Gran Cursos Online – Remédios constitucionais: o que são, para que servem e seus tipos",
+   "url": "https://oab.grancursosonline.com.br/blog/remedios-constitucionais/"
+  },
+  {
+   "titulo": "Estude Grátis – Remédios constitucionais: resumo",
+   "url": "https://www.estudegratis.com.br/dicas/remedios-constitucionais"
+  }
+ ]
+}

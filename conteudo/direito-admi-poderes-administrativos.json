@@ -1,0 +1,434 @@
+{
+ "nome": "Poderes administrativos",
+ "materia": "direito-administrativo",
+ "nivel": "medio",
+ "id": "direito-admi-poderes-administrativos",
+ "atualizado": "2026-12-31",
+ "autor": "Claude",
+ "objetivos": [
+  "Diferenciar os poderes hierárquico, disciplinar, regulamentar e de polícia",
+  "Aplicar as regras de delegação e avocação da Lei 9.784/99",
+  "Reconhecer os atributos e o ciclo do poder de polícia e as formas de abuso de poder"
+ ],
+ "abertura": "Para cuidar do interesse público, a Administração precisa de instrumentos que o particular não tem: dar ordens aos subordinados, punir infrações, regulamentar leis, multar e interditar. Esses instrumentos são os **poderes administrativos**. E eles vêm com uma contrapartida: não são favores, são **poderes-deveres**. Se a situação exige, o agente é obrigado a agir. É um dos temas preferidos de Cebraspe, FCC, FGV e Vunesp, quase sempre em questões que trocam um poder pelo outro.\n\nNesta aula vamos separar poder vinculado e discricionário, ver o abuso de poder, e depois estudar os quatro poderes que mais caem: hierárquico, disciplinar, regulamentar e de polícia, com as regras de delegação e a jurisprudência recente do STF.",
+ "topicos": [
+  {
+   "h": "Vinculado, discricionário e abuso de poder",
+   "curto": "Vinculado e abuso",
+   "conceito": "Quando a lei descreve todos os elementos do ato e não deixa margem de escolha, a atuação é **vinculada**: preenchidos os requisitos, o agente tem de praticar o ato. Quando a lei deixa espaço para avaliar **conveniência e oportunidade**, a atuação é **discricionária**. Mas discricionariedade não é liberdade total: ela vive dentro da lei, da razoabilidade e da proporcionalidade. Fora disso, vira arbitrariedade, que é ilegal.\n\nAtenção a um detalhe de doutrina: muitos autores tratam vinculado e discricionário não como “poderes” autônomos, mas como **formas de atuação** que aparecem dentro dos outros poderes.\n\nO **abuso de poder** tem duas espécies: ==excesso de poder, quando o agente vai além da sua competência; desvio de poder (ou de finalidade), quando age dentro da competência, mas buscando fim diverso do interesse público==. Os dois tornam o ato ilegal, e o Judiciário pode anulá-lo.",
+   "exemplos": [
+    {
+     "f": "Servidor com todos os requisitos pede aposentadoria voluntária.",
+     "nota": "Ato vinculado: preenchidos os requisitos, a Administração deve conceder.",
+     "ok": true
+    },
+    {
+     "f": "Chefe remove servidor de cidade para puni-lo por uma desavença pessoal.",
+     "nota": "Desvio de finalidade: a remoção é competência dele, mas foi usada para fim diverso (punir)."
+    },
+    {
+     "f": "Fiscal municipal aplica multa que só a autoridade estadual poderia aplicar.",
+     "nota": "Excesso de poder: a atuação foi além da competência legal."
+    }
+   ],
+   "naProva": "Se o agente é competente, mas a intenção é errada, é **desvio**. Se a intenção até é boa, mas ele não tinha competência para aquilo, é **excesso**. E lembre: o Judiciário pode controlar a legalidade do ato discricionário, mas não pode substituir o mérito (conveniência e oportunidade) pelo seu."
+  },
+  {
+   "h": "Poder hierárquico: delegação e avocação",
+   "curto": "Hierárquico",
+   "conceito": "O **poder hierárquico** organiza a estrutura interna: permite dar ordens, fiscalizar, rever atos dos subordinados, **delegar** e **avocar** competências. Ele existe **dentro de uma mesma pessoa jurídica**. Não há hierarquia entre União e estados, nem entre os Poderes, nem entre a União e uma autarquia (aí o vínculo é de controle finalístico).\n\nA Lei 9.784/99 traz as regras. A **delegação** transfere parte da competência, pode ser feita até a órgão **não subordinado**, deve ser publicada e é **revogável a qualquer tempo**; o ato praticado por delegação é considerado editado pelo delegado. A **avocação** é o superior chamar para si uma competência do subordinado: só em caráter excepcional e temporário, por motivos relevantes justificados.\n\nE o que mais cai: ==não podem ser delegados a edição de atos normativos, a decisão de recursos administrativos e as matérias de competência exclusiva (art. 13)==. O macete é **NO-RE-EX**: normativos, recursos, exclusivos.",
+   "exemplos": [
+    {
+     "f": "Ministro delega ao secretário-executivo a assinatura de contratos.",
+     "nota": "Possível: delegação parcial, publicada, revogável a qualquer tempo.",
+     "ok": true
+    },
+    {
+     "f": "Diretor delega a um subordinado a decisão de recursos administrativos contra seus próprios atos.",
+     "nota": "Vedado: decisão de recurso administrativo não pode ser delegada (art. 13, II).",
+     "ok": false
+    },
+    {
+     "f": "Mandado de segurança contra ato praticado por delegação.",
+     "nota": "A autoridade coatora é o delegado, pois o ato se considera editado por ele (Súmula 510 do STF)."
+    }
+   ],
+   "naProva": "Pegadinhas frequentes: dizer que a delegação só pode ser feita a subordinados (errado, também a não subordinados), que a avocação pode ser permanente (errado, é temporária e excepcional), ou que existe hierarquia entre a Administração direta e a indireta (errado, há vinculação e tutela)."
+  },
+  {
+   "h": "Poder disciplinar",
+   "curto": "Disciplinar",
+   "conceito": "O **poder disciplinar** permite apurar infrações e aplicar penalidades a quem tem **vínculo especial** com a Administração: os **servidores** e também os **particulares contratados** (como uma empresa que descumpre contrato administrativo, ou um estudante de escola pública).\n\nQuem não tem esse vínculo, o cidadão comum, é alcançado pelo **poder de polícia**, não pelo disciplinar. Essa fronteira é a pergunta preferida das bancas.\n\nSobre a natureza: ==instaurar a apuração é dever (vinculado); já a escolha e a gradação da pena costumam ter alguma margem de discricionariedade==, porque a lei usa conceitos como “falta grave” e manda considerar a natureza da infração e os danos causados. Em qualquer caso, a punição exige processo com **contraditório e ampla defesa** (art. 5º, LV, da CF).",
+   "exemplos": [
+    {
+     "f": "Advertência aplicada a uma empresa terceirizada por descumprir cláusula contratual.",
+     "nota": "Poder disciplinar: a empresa tem vínculo contratual com a Administração.",
+     "ok": true
+    },
+    {
+     "f": "Multa de trânsito aplicada a um motorista particular.",
+     "nota": "Não é disciplinar, é poder de polícia: o motorista não tem vínculo especial com o Estado.",
+     "ok": false
+    },
+    {
+     "f": "Demissão de servidor sem processo administrativo, com base em notícia de jornal.",
+     "nota": "Ilegal: punição disciplinar exige processo com contraditório e ampla defesa.",
+     "ok": false
+    }
+   ],
+   "naProva": "Hierárquico e disciplinar andam juntos, mas não são iguais: o disciplinar alcança também quem não está na hierarquia (o contratado). Já o poder hierárquico, sozinho, não pune ninguém; ele organiza. Se a pergunta for sobre aplicar sanção a servidor, a resposta é disciplinar, mesmo que a punição decorra indiretamente da hierarquia."
+  },
+  {
+   "h": "Poder regulamentar (normativo)",
+   "curto": "Regulamentar",
+   "conceito": "Leis costumam ser gerais. Para que sejam aplicadas de forma uniforme, o chefe do Executivo edita **decretos regulamentares** (ou de execução), com base no art. 84, IV, da CF. Eles detalham a lei, mas ==não podem inovar: não criam direitos nem obrigações que a lei não criou==. Essa competência é **privativa** do chefe do Executivo e é **indelegável**.\n\nA exceção é o **decreto autônomo** (art. 84, VI), que não regulamenta lei nenhuma: trata da organização e do funcionamento da administração federal, **sem aumento de despesa nem criação ou extinção de órgãos**, e da **extinção de cargos ou funções vagos**. Esse pode ser delegado a ministros, ao PGR e ao AGU.\n\nSe o decreto exorbitar o poder regulamentar, o **Congresso Nacional pode sustá-lo** (art. 49, V). Em sentido amplo, também se fala em poder normativo para atos de outras autoridades, como resoluções de agências reguladoras e instruções normativas.",
+   "exemplos": [
+    {
+     "f": "Decreto que regulamenta como será feito o requerimento de um benefício já criado por lei.",
+     "nota": "Decreto de execução válido: só detalha a lei.",
+     "ok": true
+    },
+    {
+     "f": "Decreto que cria uma nova obrigação tributária não prevista em lei.",
+     "nota": "Inválido: inova na ordem jurídica, o que é reservado à lei.",
+     "ok": false
+    },
+    {
+     "f": "Decreto que extingue cargos públicos vagos.",
+     "nota": "Decreto autônomo válido (art. 84, VI, b).",
+     "ok": true
+    }
+   ],
+   "naProva": "Duas trocas clássicas: dizer que o decreto autônomo pode extinguir cargos **ocupados** (errado, só vagos) ou criar órgãos (errado). E lembre que quem susta o ato que exorbita o poder regulamentar é o **Congresso Nacional**, por decreto legislativo, não o Presidente da Câmara."
+  },
+  {
+   "h": "Poder de polícia",
+   "curto": "Polícia",
+   "conceito": "O **poder de polícia** é a atividade que **limita ou condiciona direitos individuais** (liberdade e propriedade) em benefício do interesse coletivo. O conceito legal está no art. 78 do CTN, e ele justifica a cobrança de **taxa**. Alcança qualquer pessoa, sem precisar de vínculo especial: é um poder **extroverso**.\n\nSeus **atributos** clássicos são **discricionariedade**, **autoexecutoriedade** e **coercibilidade** (alguns autores somam a imperatividade). Mas nem todo ato de polícia tem todos eles: a licença para construir, preenchidos os requisitos, é **vinculada**, e a cobrança forçada de uma multa não paga depende do Judiciário.\n\nO **ciclo de polícia** tem quatro fases: **ordem** (a norma), **consentimento** (licença, autorização), **fiscalização** e **sanção**. Sobre a delegação, o STF (Tema 532) decidiu que ==é constitucional delegar por lei o poder de polícia, inclusive a aplicação de sanções, a estatais de direito privado com capital majoritariamente público que prestem exclusivamente serviço público em regime não concorrencial==. A fase de ordem segue indelegável, e particulares sem esse perfil só podem fazer atividades materiais de apoio, como instalar radares.",
+   "exemplos": [
+    {
+     "f": "Vigilância sanitária interdita restaurante com alimentos estragados, sem ordem judicial.",
+     "nota": "Autoexecutoriedade: em situação de risco, a Administração age diretamente.",
+     "ok": true
+    },
+    {
+     "f": "Empresa privada contratada opera radares e envia as imagens ao órgão de trânsito.",
+     "nota": "Válido: é atividade material de apoio; quem autua continua sendo o órgão público.",
+     "ok": true
+    },
+    {
+     "f": "Lei delega a uma empresa privada sem vínculo com o Estado a edição das normas de trânsito.",
+     "nota": "Inválido: a fase de ordem (legislação) não se delega.",
+     "ok": false
+    }
+   ],
+   "naProva": "Saiba separar: a **polícia administrativa** atua sobre bens, direitos e atividades, em regra de forma preventiva, e é exercida por vários órgãos (vigilância sanitária, trânsito, meio ambiente). A **polícia judiciária** atua sobre pessoas, apurando crimes, e é exercida pelas polícias civil e federal. A ação punitiva no exercício do poder de polícia federal prescreve em 5 anos (Lei 9.873/99)."
+  }
+ ],
+ "esquema": [
+  [
+   "Poder",
+   "O que faz",
+   "Exemplo"
+  ],
+  [
+   "Vinculado",
+   "Lei fixa todos os elementos; sem escolha",
+   "Conceder aposentadoria com requisitos cumpridos"
+  ],
+  [
+   "Discricionário",
+   "Margem de conveniência e oportunidade, dentro da lei",
+   "Escolher a data de uma obra"
+  ],
+  [
+   "Hierárquico",
+   "Ordenar, fiscalizar, rever, delegar e avocar (dentro da mesma pessoa jurídica)",
+   "Ministro delega assinatura de contratos"
+  ],
+  [
+   "Disciplinar",
+   "Punir quem tem vínculo especial (servidor ou contratado)",
+   "Suspensão de servidor após PAD"
+  ],
+  [
+   "Regulamentar",
+   "Detalhar a lei sem inovar (art. 84, IV); decreto autônomo (art. 84, VI)",
+   "Decreto que regulamenta um benefício"
+  ],
+  [
+   "De polícia",
+   "Limitar direitos individuais em favor do interesse público",
+   "Interdição de restaurante pela vigilância sanitária"
+  ],
+  [
+   "Abuso: excesso",
+   "Agir além da competência",
+   "Fiscal aplica sanção de outra esfera"
+  ],
+  [
+   "Abuso: desvio",
+   "Competência certa, finalidade errada",
+   "Remoção usada como punição"
+  ]
+ ],
+ "pegadinhas": [
+  "Chamar de **disciplinar** a multa aplicada a um particular sem vínculo: é poder de **polícia**",
+  "Dizer que há hierarquia entre a União e suas autarquias: há **controle finalístico**",
+  "Esquecer o que não se delega: atos **normativos**, decisão de **recursos** e competência **exclusiva**",
+  "Achar que o decreto autônomo pode extinguir cargo **ocupado** ou criar órgão",
+  "Afirmar que todo ato de polícia é discricionário e autoexecutório: a licença é vinculada e a cobrança de multa exige o Judiciário"
+ ],
+ "pontos": [
+  "Excesso: fora da competência; desvio: finalidade errada",
+  "Não se delegam atos normativos, recursos e competências exclusivas",
+  "Avocação: excepcional, temporária e motivada",
+  "Disciplinar alcança servidores e contratados",
+  "Decreto regulamentar não inova; autônomo só nos casos do art. 84, VI",
+  "Poder de polícia: discricionariedade, autoexecutoriedade e coercibilidade",
+  "Tema 532: delegação a estatais de capital público, serviço exclusivamente público e não concorrencial"
+ ],
+ "exemplos": [
+  {
+   "t": "Caso: o prefeito, para prejudicar um adversário político, desapropria o terreno dele alegando a construção de uma escola que nunca sai do papel. Que vício há?",
+   "exp": "**Desvio de finalidade** (desvio de poder). O prefeito tem competência para desapropriar, mas usou o instrumento para perseguir, não para atender ao interesse público. O ato é nulo."
+  },
+  {
+   "t": "Caso: uma sociedade de economia mista municipal, de capital majoritariamente público, que presta com exclusividade o serviço de trânsito, aplica multas por estacionamento irregular. É válido?",
+   "exp": "Sim, se houver **lei** delegando. Pela tese do STF no Tema 532, a delegação a estatais com esse perfil (capital majoritariamente público, serviço exclusivamente público, regime não concorrencial) é constitucional, inclusive para aplicar sanções."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "O agente que, dentro da sua competência, pratica ato visando fim diverso do interesse público incorre em:",
+   "alts": [
+    "Excesso de poder",
+    "Desvio de finalidade",
+    "Omissão",
+    "Usurpação de função"
+   ],
+   "ans": "B",
+   "exp": "Competência certa e finalidade errada caracterizam o desvio de poder."
+  },
+  {
+   "q": "Segundo a Lei 9.784/99, pode ser objeto de delegação:",
+   "alts": [
+    "A assinatura de contratos administrativos",
+    "A decisão de recursos administrativos",
+    "A edição de atos normativos",
+    "A matéria de competência exclusiva"
+   ],
+   "ans": "A",
+   "exp": "As três outras são vedações do art. 13."
+  },
+  {
+   "q": "A avocação de competência é:",
+   "alts": [
+    "Permanente e livre",
+    "Possível só entre órgãos de pessoas diferentes",
+    "Proibida pela Lei 9.784/99",
+    "Excepcional e temporária, com motivos relevantes justificados"
+   ],
+   "ans": "D",
+   "exp": "Art. 15 da Lei 9.784/99."
+  },
+  {
+   "q": "A aplicação de penalidade a empresa contratada pela Administração decorre do poder:",
+   "alts": [
+    "De polícia",
+    "Regulamentar",
+    "Disciplinar",
+    "Hierárquico"
+   ],
+   "ans": "C",
+   "exp": "Há vínculo especial (contratual), por isso o poder é disciplinar."
+  },
+  {
+   "q": "O decreto autônomo pode:",
+   "alts": [
+    "Criar órgãos públicos",
+    "Extinguir cargos ocupados",
+    "Criar obrigações tributárias",
+    "Extinguir cargos públicos vagos"
+   ],
+   "ans": "D",
+   "exp": "Art. 84, VI, b: extinção de funções ou cargos públicos quando vagos."
+  },
+  {
+   "q": "São atributos clássicos do poder de polícia:",
+   "alts": [
+    "Discricionariedade, autoexecutoriedade e coercibilidade",
+    "Hierarquia, disciplina e tutela",
+    "Vinculação, gratuidade e delegabilidade total",
+    "Presunção de legitimidade, tipicidade e motivação"
+   ],
+   "ans": "A",
+   "exp": "São os três atributos citados pela doutrina majoritária."
+  },
+  {
+   "q": "Pelo Tema 532 do STF, o poder de polícia pode ser delegado por lei a:",
+   "alts": [
+    "Qualquer empresa privada contratada",
+    "Associações de moradores",
+    "Estatal de direito privado com capital majoritariamente público que preste exclusivamente serviço público em regime não concorrencial",
+    "Concessionárias de serviços em regime de concorrência"
+   ],
+   "ans": "C",
+   "exp": "É exatamente o perfil fixado na tese do RE 633.782."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um servidor público municipal, ocupante do cargo de fiscal de posturas, aplicou multa a um comerciante que mantinha mercadorias na calçada, obstruindo a passagem de pedestres. Nesse caso, a Administração exerceu o poder:",
+   "alts": [
+    "hierárquico",
+    "disciplinar",
+    "regulamentar",
+    "vinculado de tutela",
+    "de polícia"
+   ],
+   "ans": "E",
+   "exp": "O comerciante não tem vínculo especial com o município; a limitação ao uso do espaço público em favor da coletividade é poder de polícia."
+  },
+  {
+   "tipo": "me",
+   "q": "De acordo com a Lei 9.784/99, NÃO pode ser objeto de delegação:",
+   "alts": [
+    "a assinatura de convênios",
+    "a concessão de férias a servidores",
+    "a decisão de recursos administrativos",
+    "a homologação de licitações",
+    "a designação de comissões de sindicância"
+   ],
+   "ans": "C",
+   "exp": "Art. 13: não se delegam atos normativos, decisão de recursos administrativos e matérias de competência exclusiva."
+  },
+  {
+   "tipo": "me",
+   "q": "O diretor de um órgão aplicou suspensão a um servidor que faltou ao trabalho sem justificativa, após regular processo administrativo. Esse ato decorre do poder:",
+   "alts": [
+    "de polícia",
+    "regulamentar",
+    "normativo",
+    "disciplinar",
+    "discricionário puro"
+   ],
+   "ans": "D",
+   "exp": "Punir servidor por infração funcional, com processo e ampla defesa, é poder disciplinar."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre o poder regulamentar, assinale a alternativa correta.",
+   "alts": [
+    "Compete ao Congresso Nacional sustar os atos normativos do Executivo que exorbitem do poder regulamentar.",
+    "O decreto autônomo pode criar e extinguir órgãos públicos.",
+    "O decreto regulamentar pode criar obrigações não previstas em lei, desde que de interesse público.",
+    "A competência para expedir decretos de execução de lei pode ser delegada a qualquer secretário.",
+    "O decreto autônomo pode extinguir cargos públicos ocupados."
+   ],
+   "ans": "A",
+   "exp": "Art. 49, V, da CF. O decreto regulamentar não inova; o autônomo não cria nem extingue órgãos e só extingue cargos vagos; a competência do art. 84, IV, é indelegável."
+  },
+  {
+   "tipo": "me",
+   "q": "Um secretário, por inimizade pessoal, removeu um servidor para uma unidade distante, sob o pretexto de necessidade do serviço. O ato está viciado por:",
+   "alts": [
+    "excesso de poder, porque o secretário não tinha competência",
+    "ausência de discricionariedade",
+    "vício de forma, porque faltou publicação",
+    "desvio de finalidade, porque a remoção foi usada para fim diverso do previsto",
+    "usurpação de função pública"
+   ],
+   "ans": "D",
+   "exp": "Ele tinha competência, mas buscou fim pessoal: desvio de poder (de finalidade)."
+  },
+  {
+   "tipo": "me",
+   "q": "Acerca do poder de polícia, é correto afirmar que:",
+   "alts": [
+    "só pode ser exercido sobre servidores públicos",
+    "pode ter fases delegadas por lei a estatais de direito privado com capital majoritariamente público que prestem exclusivamente serviço público em regime não concorrencial",
+    "todos os seus atos são discricionários",
+    "a fase de ordem pode ser delegada a particulares",
+    "a cobrança forçada de multa não paga dispensa o Poder Judiciário"
+   ],
+   "ans": "B",
+   "exp": "É a tese do Tema 532 do STF. A licença é vinculada, a ordem é indelegável e a execução forçada da multa depende do Judiciário."
+  },
+  {
+   "tipo": "ce",
+   "q": "A delegação de competência pode ser feita a órgãos ou titulares que não sejam hierarquicamente subordinados ao delegante, e o ato de delegação é revogável a qualquer tempo.",
+   "ans": "C",
+   "exp": "Arts. 12 e 14, § 2º, da Lei 9.784/99."
+  },
+  {
+   "tipo": "ce",
+   "q": "Há relação hierárquica entre a União e as autarquias federais, o que permite ao ministro supervisor anular e rever livremente os atos dessas entidades.",
+   "ans": "E",
+   "exp": "Entre ente e entidade da indireta não há hierarquia, e sim controle finalístico (tutela), nos limites da lei."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "A vigilância sanitária fecha um restaurante que vendia alimentos impróprios para consumo. Esse ato é manifestação do poder:",
+  "alts": [
+   "hierárquico",
+   "de polícia",
+   "regulamentar",
+   "disciplinar",
+   "judiciário"
+  ],
+  "ans": "B",
+  "exp": "Limitação de atividade particular em favor da saúde pública, sem vínculo especial: poder de polícia."
+ },
+ "cartoes": [
+  {
+   "f": "Excesso x desvio de poder?",
+   "b": "Excesso: agir além da competência. Desvio: agir na competência, mas com finalidade diversa."
+  },
+  {
+   "f": "O que não se delega (Lei 9.784/99, art. 13)?",
+   "b": "Atos normativos, decisão de recursos administrativos e matérias de competência exclusiva."
+  },
+  {
+   "f": "Poder disciplinar alcança quem?",
+   "b": "Servidores e particulares com vínculo especial (contratados). O cidadão comum é alcançado pelo poder de polícia."
+  },
+  {
+   "f": "Limites do decreto autônomo?",
+   "b": "Organizar a administração federal sem aumento de despesa nem criação/extinção de órgãos; extinguir cargos vagos."
+  },
+  {
+   "f": "Fases do ciclo de polícia?",
+   "b": "Ordem, consentimento, fiscalização e sanção. A ordem é indelegável."
+  },
+  {
+   "f": "Tema 532 do STF?",
+   "b": "Pode-se delegar por lei o poder de polícia, inclusive sanção, a estatais de capital majoritariamente público que prestem só serviço público em regime não concorrencial."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Resumo dos poderes administrativos: tipos e características",
+   "url": "https://concursos.estrategia.com/portal/poderes-administrativos/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Poder de polícia para o CNU",
+   "url": "https://concursos.estrategia.com/portal/poder-policia-cnu/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Resumo sobre poder de polícia",
+   "url": "https://concursos.estrategia.com/portal/resumo-poder-policia/"
+  },
+  {
+   "titulo": "Nova Concursos – Poderes administrativos para concursos: tipos e características",
+   "url": "https://www.novaconcursos.com.br/portal/teoria/poderes-administrativos/"
+  },
+  {
+   "titulo": "Estude Grátis – Poderes administrativos",
+   "url": "https://www.estudegratis.com.br/dicas/poderes-administrativos"
+  }
+ ]
+}

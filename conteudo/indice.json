@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "aulas": [
   "lingua-portu-concordancia-verbal",
   "matematica-f-juros-simples",
@@ -68,6 +68,11 @@
   "direito-cons-direitos-e-garantias-fundamentais",
   "matematica-f-desconto-simples",
   "direito-admi-organizacao-administrativa",
-  "administraca-modelos-de-administracao-publica-patrimonialista-burocrat"
+  "administraca-modelos-de-administracao-publica-patrimonialista-burocrat",
+  "matematica-f-taxa-real-e-inflacao",
+  "matematica-f-desconto-composto",
+  "direito-cons-remedios-constitucionais",
+  "direito-admi-poderes-administrativos",
+  "estatistica-medidas-de-tendencia-central"
  ]
 }

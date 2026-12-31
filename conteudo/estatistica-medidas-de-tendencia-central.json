@@ -1,0 +1,436 @@
+{
+ "nome": "Medidas de tendência central",
+ "materia": "estatistica",
+ "nivel": "medio",
+ "id": "estatistica-medidas-de-tendencia-central",
+ "atualizado": "2026-12-31",
+ "autor": "Claude",
+ "objetivos": [
+  "Calcular média simples e ponderada, mediana e moda, inclusive com tabelas de frequência",
+  "Usar as propriedades da média para resolver questões sem refazer contas",
+  "Escolher a medida mais adequada e relacioná-las com a assimetria dos dados"
+ ],
+ "abertura": "Quando alguém pergunta “quanto ganha, em geral, um analista?”, a resposta é um número só que tenta representar um conjunto inteiro. Esse número é uma **medida de tendência central**: média, mediana ou moda. Parece matéria de ensino fundamental, mas a prova cobra com detalhes: média ponderada disfarçada de porcentagem (Vunesp, FCC), propriedades da média em itens de certo/errado (Cebraspe), tabelas de frequência e assimetria (FGV, Cesgranrio).\n\nNesta aula vamos calcular cada medida, entender as propriedades que economizam conta, ver como cada uma reage a valores extremos e fechar com a relação entre média, mediana, moda e o formato da distribuição.",
+ "topicos": [
+  {
+   "h": "Média aritmética simples e ponderada",
+   "curto": "Média",
+   "conceito": "A **média aritmética simples** é a soma dos valores dividida pela quantidade de valores. É o “valor que cada um teria se tudo fosse dividido igualmente”.\n\nQuando os valores têm importâncias diferentes, usa-se a **média ponderada**: ==multiplica-se cada valor pelo seu peso, soma-se tudo e divide-se pela soma dos pesos==. Tabela de frequência é média ponderada disfarçada: a frequência é o peso.\n\nUm caso que cai muito é juntar grupos. A média geral de duas turmas **não** é a média das duas médias, a não ser que as turmas tenham o mesmo tamanho. É preciso ponderar pelo número de pessoas de cada grupo.",
+   "exemplos": [
+    {
+     "f": "Idades: 28, 27, 19, 23 e 21.",
+     "nota": "Soma = 118; média = 118 ÷ 5 = 23,6 anos."
+    },
+    {
+     "f": "Notas 6, 8 e 4 com pesos 1, 2 e 2.",
+     "nota": "(6·1 + 8·2 + 4·2) ÷ 5 = 30 ÷ 5 = 6."
+    },
+    {
+     "f": "Produtos de R$ 10, R$ 12 e R$ 15 representam 25%, 40% e 35% das vendas.",
+     "nota": "10·0,25 + 12·0,40 + 15·0,35 = 2,5 + 4,8 + 5,25 = R$ 12,55 de preço médio (Vunesp, 2020)."
+    }
+   ],
+   "naProva": "Quando o enunciado dá porcentagens ou proporções, elas são os pesos, e já somam 1 (ou 100%). Quando pede a média de grupos de tamanhos diferentes, nunca faça a média das médias: pondere pelo tamanho de cada grupo."
+  },
+  {
+   "h": "Propriedades da média",
+   "curto": "Propriedades",
+   "conceito": "As propriedades da média servem para resolver questões sem refazer a conta inteira. As principais: a média fica sempre entre o menor e o maior valor; ==somar (ou subtrair) uma constante a todos os valores soma (ou subtrai) essa constante à média; multiplicar (ou dividir) todos por uma constante multiplica (ou divide) a média por ela==.\n\nOutra propriedade clássica: a **soma dos desvios** em relação à média é sempre **zero**. Os valores acima da média compensam exatamente os que estão abaixo. É por isso que, para medir dispersão, a estatística eleva os desvios ao quadrado.\n\nE um truque útil: a média vezes a quantidade de valores dá a soma. Com a soma, você acrescenta ou retira valores com facilidade.",
+   "exemplos": [
+    {
+     "f": "Salários com média de R$ 2.000 recebem aumento de 10% e, depois, bônus de R$ 100.",
+     "nota": "Nova média = 2.000 × 1,10 + 100 = R$ 2.300. Não precisa conhecer os salários."
+    },
+    {
+     "f": "Valores 1, 2 e 3, média 2.",
+     "nota": "Desvios: −1, 0 e +1. Soma = 0, como manda a propriedade.",
+     "ok": true
+    },
+    {
+     "f": "Somar 5 a todos os valores não altera a média.",
+     "nota": "Errado: a média também aumenta 5. Quem não muda com essa soma são as medidas de dispersão.",
+     "ok": false
+    }
+   ],
+   "naProva": "Cebraspe gosta de itens do tipo “se cada valor for multiplicado por 2 e somado a 3, a média será multiplicada por 5”. Faça a transformação na própria média: nova média = 2 × média + 3. As mesmas transformações valem para a mediana e a moda."
+  },
+  {
+   "h": "Mediana",
+   "curto": "Mediana",
+   "conceito": "A **mediana** é o valor que divide o conjunto **ordenado** ao meio: metade dos dados fica abaixo dela, metade acima. Por isso o primeiro passo é sempre **colocar os dados em ordem**.\n\nCom quantidade **ímpar** de dados, a mediana é o termo central, que ocupa a posição (n + 1) ÷ 2. Com quantidade **par**, ==a mediana é a média dos dois termos centrais==, que ocupam as posições n ÷ 2 e n ÷ 2 + 1.\n\nA grande vantagem da mediana é que ela **não se deixa levar por valores extremos**. Trocar o maior salário de 10 mil por 1 milhão não muda a mediana em nada.",
+   "exemplos": [
+    {
+     "f": "Dados: 8, 7, 12, 3, 15.",
+     "nota": "Ordenados: 3, 7, 8, 12, 15. São 5 valores; posição (5 + 1) ÷ 2 = 3ª → mediana = 8."
+    },
+    {
+     "f": "Dados: 32, 27, 15, 44, 15, 32.",
+     "nota": "Ordenados: 15, 15, 27, 32, 32, 44. Centrais: 27 e 32 → mediana = 29,5."
+    },
+    {
+     "f": "A mediana de 8, 7, 12, 3, 15 é 12, o valor do meio da lista.",
+     "nota": "Errado: sem ordenar, pega-se o termo errado. A mediana é 8.",
+     "ok": false
+    }
+   ],
+   "naProva": "Em tabela de frequência, não liste os valores um a um: some as frequências acumuladas até chegar à posição central. E não confunda a posição com o valor: (n + 1) ÷ 2 diz **onde** está a mediana, não quanto ela vale."
+  },
+  {
+   "h": "Moda",
+   "curto": "Moda",
+   "conceito": "A **moda** é o valor que mais se repete. É a única medida que funciona também com dados **qualitativos**: a cor de carro mais vendida, o tamanho de calçado mais procurado.\n\nUm conjunto pode ter uma moda (**unimodal**), duas (**bimodal**), várias (**multimodal**) ou nenhuma: ==se todos os valores aparecem o mesmo número de vezes, o conjunto é amodal==.\n\nEm dados agrupados em classes, a forma mais simples é a **moda bruta**: o ponto médio da classe com maior frequência. Existem fórmulas mais refinadas (Czuber, King, Pearson), que aparecem em provas de nível superior.",
+   "exemplos": [
+    {
+     "f": "Calçados vendidos: 34, 39, 36, 35, 37, 40, 36, 38, 36, 38, 41.",
+     "nota": "O 36 aparece 3 vezes, mais que qualquer outro → moda = 36."
+    },
+    {
+     "f": "Dados: 2, 4, 4, 5, 5, 7.",
+     "nota": "4 e 5 aparecem duas vezes cada → conjunto bimodal, modas 4 e 5."
+    },
+    {
+     "f": "Dados: 3, 6, 9, 12. A moda é zero.",
+     "nota": "Errado: nenhum valor se repete, então o conjunto é amodal. Moda “zero” não existe.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca gosta de perguntar qual medida usar para dados qualitativos (moda) e qual não se altera com valores extremos (mediana e moda). Também é comum o aluno marcar a frequência como se fosse a moda: a moda é o **valor** que se repete, não quantas vezes ele aparece."
+  },
+  {
+   "h": "Qual medida usar e a assimetria",
+   "curto": "Assimetria",
+   "conceito": "A média usa todos os valores, por isso é **sensível a extremos**. Num grupo de salários 1.800, 2.000, 2.200, 2.200 e 10.000, a média é 3.640, mas quase ninguém ganha isso. A mediana (2.200) representa melhor o grupo. Regra prática: com dados muito desiguais, a mediana é mais confiável.\n\nA posição das três medidas revela o formato da distribuição. ==Distribuição simétrica: média = mediana = moda. Assimetria positiva (cauda à direita): moda < mediana < média. Assimetria negativa (cauda à esquerda): média < mediana < moda==.\n\nO macete: a média é “puxada” para o lado da cauda, onde estão os valores extremos. Salários costumam ter assimetria positiva, porque poucos ganham muito.",
+   "exemplos": [
+    {
+     "f": "Salários: 1.800; 2.000; 2.200; 2.200; 10.000.",
+     "nota": "Média = 3.640; mediana = 2.200; moda = 2.200. Média maior que a mediana: assimetria positiva."
+    },
+    {
+     "f": "Numa distribuição com média 50, mediana 55 e moda 60.",
+     "nota": "Média < mediana < moda: assimetria negativa (cauda à esquerda)."
+    },
+    {
+     "f": "Em distribuição simétrica unimodal, as três medidas coincidem.",
+     "nota": "Correto.",
+     "ok": true
+    }
+   ],
+   "naProva": "Para lembrar a ordem, pense na cauda: na positiva, a média fica à direita (maior); na negativa, à esquerda (menor). E a mediana fica sempre **entre** a média e a moda nessas distribuições típicas."
+  }
+ ],
+ "esquema": [
+  [
+   "Medida",
+   "Como calcular",
+   "Exemplo"
+  ],
+  [
+   "Média simples",
+   "Soma ÷ quantidade",
+   "4, 7, 9, 10, 15 → 45 ÷ 5 = 9"
+  ],
+  [
+   "Média ponderada",
+   "Σ(valor × peso) ÷ Σ pesos",
+   "6, 8, 4 com pesos 1, 2, 2 → 6"
+  ],
+  [
+   "Mediana (n ímpar)",
+   "Termo central dos dados ordenados",
+   "3, 7, 8, 12, 15 → 8"
+  ],
+  [
+   "Mediana (n par)",
+   "Média dos dois centrais",
+   "15, 15, 27, 32, 32, 44 → 29,5"
+  ],
+  [
+   "Moda",
+   "Valor mais frequente",
+   "2, 4, 4, 5, 5, 7 → 4 e 5 (bimodal)"
+  ],
+  [
+   "Somar constante",
+   "Média, mediana e moda somam a constante",
+   "Média 10, +5 → 15"
+  ],
+  [
+   "Multiplicar por constante",
+   "As três ficam multiplicadas",
+   "Média 10, ×2 → 20"
+  ],
+  [
+   "Assimetria positiva",
+   "Moda < mediana < média",
+   "Salários: poucos ganham muito"
+  ],
+  [
+   "Assimetria negativa",
+   "Média < mediana < moda",
+   "Notas de prova fácil"
+  ]
+ ],
+ "pegadinhas": [
+  "Calcular a mediana **sem ordenar** os dados",
+  "Fazer a **média das médias** de grupos de tamanhos diferentes",
+  "Dar como moda a **frequência** (quantas vezes aparece) em vez do valor",
+  "Dizer que somar uma constante não altera a média: ela soma a constante; quem não muda é a dispersão",
+  "Inverter a ordem na assimetria: na positiva, a **média** é a maior das três"
+ ],
+ "pontos": [
+  "Média ponderada: Σ(valor × peso) ÷ Σ pesos",
+  "Somar ou multiplicar constante afeta a média da mesma forma",
+  "Soma dos desvios em relação à média é zero",
+  "Mediana: ordene; com n par, média dos dois centrais",
+  "Moda: valor mais frequente; pode não existir (amodal)",
+  "Média é sensível a extremos; mediana e moda não"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Calcule a média dos valores 4, 7, 9, 10 e 15.",
+   "exp": "Soma = 4 + 7 + 9 + 10 + 15 = 45.\n\nMédia = 45 ÷ 5 = **9**."
+  },
+  {
+   "t": "(Fácil) Qual a mediana de 3, 9, 4, 12, 7, 5, 10 e 8?",
+   "exp": "Ordene: 3, 4, 5, 7, 8, 9, 10, 12. São 8 valores (par).\n\nCentrais: 4º e 5º termos, 7 e 8.\n\nMediana = (7 + 8) ÷ 2 = **7,5**."
+  },
+  {
+   "t": "(Médio) Uma turma de 30 alunos teve média 7 e outra, de 20 alunos, média 8. Qual a média dos 50 alunos juntos?",
+   "exp": "Soma das notas: 30 × 7 = 210 e 20 × 8 = 160; total 370.\n\nMédia geral = 370 ÷ 50 = **7,4** (e não 7,5, que seria a média das médias)."
+  },
+  {
+   "t": "(Médio) Em uma tabela agrupada em classes, os pontos médios são 1, 3, 5, 7 e 9, com frequências 1, 2, 2, 3 e 2. Qual a média?",
+   "exp": "Use o ponto médio como valor e a frequência como peso.\n\nΣ = 1·1 + 3·2 + 5·2 + 7·3 + 9·2 = 1 + 6 + 10 + 21 + 18 = 56; Σ f = 10.\n\nMédia = 56 ÷ 10 = **5,6**."
+  },
+  {
+   "t": "(Nível de banca) A média de cinco números é 8. Acrescentando-se um sexto número, igual a 14, qual passa a ser a média?",
+   "exp": "Soma original = 5 × 8 = 40.\n\nNova soma = 40 + 14 = 54; agora são 6 números.\n\nNova média = 54 ÷ 6 = **9**."
+  },
+  {
+   "t": "(Nível de banca) Um conjunto tem média 4 e mediana 5. Cada valor é multiplicado por 3 e, em seguida, somado a 2. Quais serão a nova média e a nova mediana?",
+   "exp": "As transformações se aplicam diretamente às medidas.\n\nMédia: 3 × 4 + 2 = **14**. Mediana: 3 × 5 + 2 = **17**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Notas 7 (peso 2) e 9 (peso 3). A média ponderada é:",
+   "alts": [
+    "8,2",
+    "8",
+    "8,5",
+    "16"
+   ],
+   "ans": "A",
+   "exp": "(7·2 + 9·3) ÷ 5 = 41 ÷ 5 = 8,2."
+  },
+  {
+   "q": "Se a média de um conjunto é 10 e todos os valores são multiplicados por 3, a nova média é:",
+   "alts": [
+    "10",
+    "13",
+    "33",
+    "30"
+   ],
+   "ans": "D",
+   "exp": "Multiplicar todos os valores multiplica a média: 10 × 3 = 30."
+  },
+  {
+   "q": "A soma dos desvios dos valores em relação à média aritmética é:",
+   "alts": [
+    "Sempre positiva",
+    "Igual à variância",
+    "Sempre zero",
+    "Igual à média"
+   ],
+   "ans": "C",
+   "exp": "Os desvios positivos e negativos se compensam exatamente."
+  },
+  {
+   "q": "A mediana de 10, 2, 8, 6 é:",
+   "alts": [
+    "5",
+    "6",
+    "8",
+    "7"
+   ],
+   "ans": "D",
+   "exp": "Ordenados: 2, 6, 8, 10. Média dos centrais: (6 + 8) ÷ 2 = 7."
+  },
+  {
+   "q": "O conjunto 1, 3, 5, 7 é:",
+   "alts": [
+    "Amodal",
+    "Bimodal",
+    "Unimodal",
+    "Multimodal"
+   ],
+   "ans": "A",
+   "exp": "Nenhum valor se repete; não há moda."
+  },
+  {
+   "q": "A medida mais afetada por um valor muito alto no conjunto é a:",
+   "alts": [
+    "Moda",
+    "Mediana",
+    "Média",
+    "Nenhuma delas"
+   ],
+   "ans": "C",
+   "exp": "A média usa todos os valores, inclusive o extremo."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Os tempos de atendimento, em minutos, de cinco clientes foram: 12, 15, 18, 15 e 20. A média, a mediana e a moda desses tempos são, respectivamente:",
+   "alts": [
+    "15, 15 e 16",
+    "16, 18 e 15",
+    "16, 15 e 15",
+    "15, 16 e 15",
+    "16, 16 e 15"
+   ],
+   "ans": "C",
+   "exp": "Média = 80 ÷ 5 = 16. Ordenados: 12, 15, 15, 18, 20 → mediana 15. O 15 aparece duas vezes → moda 15."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um concurso, as provas de Português, Matemática e Conhecimentos Específicos têm pesos 2, 3 e 5. Um candidato tirou 8, 6 e 7, respectivamente. Sua média final foi:",
+   "alts": [
+    "6,8",
+    "7,1",
+    "7,0",
+    "6,9",
+    "7,2"
+   ],
+   "ans": "D",
+   "exp": "(8·2 + 6·3 + 7·5) ÷ 10 = (16 + 18 + 35) ÷ 10 = 69 ÷ 10 = 6,9."
+  },
+  {
+   "tipo": "me",
+   "q": "Em uma escola, a turma A tem 20 alunos e média 5,0 em uma prova, e a turma B tem 30 alunos e média 7,5 na mesma prova. A média dos 50 alunos é:",
+   "alts": [
+    "6,50",
+    "6,25",
+    "6,00",
+    "6,75",
+    "7,00"
+   ],
+   "ans": "A",
+   "exp": "Soma: 20 × 5 + 30 × 7,5 = 100 + 225 = 325. Média = 325 ÷ 50 = 6,5. A alternativa 6,25 é a média das médias, que ignora o tamanho das turmas."
+  },
+  {
+   "tipo": "me",
+   "q": "A média aritmética de seis números é 8. Retirando-se o número 9 do conjunto, a média dos cinco números restantes passa a ser:",
+   "alts": [
+    "7,0",
+    "7,5",
+    "8,0",
+    "7,8",
+    "8,2"
+   ],
+   "ans": "D",
+   "exp": "Soma = 6 × 8 = 48. Sem o 9: 39 ÷ 5 = 7,8."
+  },
+  {
+   "tipo": "me",
+   "q": "Os salários de uma empresa têm média de R$ 2.000,00. Todos os funcionários receberão reajuste de 10% e, em seguida, abono fixo de R$ 100,00. A nova média salarial será de:",
+   "alts": [
+    "R$ 2.100,00",
+    "R$ 2.300,00",
+    "R$ 2.200,00",
+    "R$ 2.310,00",
+    "R$ 2.400,00"
+   ],
+   "ans": "B",
+   "exp": "Aplique as transformações à média: 2.000 × 1,10 + 100 = 2.300. R$ 2.310 seria somar o abono antes do reajuste."
+  },
+  {
+   "tipo": "me",
+   "q": "Em uma distribuição de frequências unimodal, observou-se que a média é maior que a mediana, que por sua vez é maior que a moda. Essa distribuição é:",
+   "alts": [
+    "simétrica",
+    "bimodal",
+    "assimétrica negativa (à esquerda)",
+    "amodal",
+    "assimétrica positiva (à direita)"
+   ],
+   "ans": "E",
+   "exp": "Moda < mediana < média indica cauda à direita, que puxa a média para cima: assimetria positiva."
+  },
+  {
+   "tipo": "ce",
+   "q": "Considere o conjunto de dados 2, 5, 5, 7, 9, 11, 30 e 40. Nesse caso, a mediana é maior que a média aritmética.",
+   "ans": "E",
+   "exp": "Mediana = (7 + 9) ÷ 2 = 8. Média = 109 ÷ 8 = 13,625. Os valores altos (30 e 40) puxam a média para cima; a média é maior."
+  },
+  {
+   "tipo": "ce",
+   "q": "Em qualquer conjunto de dados numéricos, a soma dos desvios de cada valor em relação à média aritmética é igual a zero.",
+   "ans": "C",
+   "exp": "É uma propriedade da média: os desvios positivos compensam os negativos."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Qual é a mediana do conjunto 3, 9, 4, 12, 7?",
+  "alts": [
+   "4",
+   "7,5",
+   "7",
+   "9",
+   "12"
+  ],
+  "ans": "C",
+  "exp": "Ordenados: 3, 4, 7, 9, 12. O termo central (3º) é 7. A resposta 4 vem de pegar o meio sem ordenar."
+ },
+ "cartoes": [
+  {
+   "f": "Média ponderada?",
+   "b": "Σ(valor × peso) ÷ Σ pesos. Em tabela de frequência, o peso é a frequência."
+  },
+  {
+   "f": "Média de dois grupos de tamanhos diferentes?",
+   "b": "Some as somas (n × média de cada grupo) e divida pelo total de elementos. Nunca faça a média das médias."
+  },
+  {
+   "f": "Mediana com n par?",
+   "b": "Média dos dois termos centrais dos dados ordenados."
+  },
+  {
+   "f": "O que é um conjunto amodal?",
+   "b": "Aquele em que nenhum valor se repete mais que os outros: não há moda."
+  },
+  {
+   "f": "Ordem das medidas na assimetria positiva?",
+   "b": "Moda < mediana < média (a cauda à direita puxa a média para cima)."
+  },
+  {
+   "f": "Somar k e multiplicar por c todos os valores: o que acontece com a média?",
+   "b": "A média sofre as mesmas operações. Ex.: média 4, ×3 e +2 → 14."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Concursos – Medidas de tendência central",
+   "url": "https://concursos.estrategia.com/portal/medidas-tendencia-central/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Medidas de posição: média, moda, mediana e quartis",
+   "url": "https://concursos.estrategia.com/portal/medidas-posicao/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Resumo sobre médias para o ISS-BH",
+   "url": "https://concursos.estrategia.com/portal/medias-para-iss-bh-estatistica/"
+  },
+  {
+   "titulo": "Cursa – Estatística para o concurso da Polícia Federal: medidas de tendência central",
+   "url": "https://cursa.app/pt/pagina/estatistica-para-o-concurso-da-policia-federal-medidas-de-tendencia-central"
+  },
+  {
+   "titulo": "Concursos no Brasil – Média, moda e mediana: aprenda a calcular",
+   "url": "https://concursosnobrasil.com/artigo/media-moda-e-mediana-aprenda-a-calcular/"
+  }
+ ]
+}

@@ -1,0 +1,386 @@
+{
+ "nome": "Taxa real e inflação",
+ "materia": "matematica-financeira",
+ "nivel": "superior",
+ "id": "matematica-f-taxa-real-e-inflacao",
+ "atualizado": "2026-12-31",
+ "autor": "Claude",
+ "objetivos": [
+  "Distinguir taxa aparente, taxa real e taxa de inflação",
+  "Aplicar a fórmula de Fisher nos dois sentidos, sem cair na subtração",
+  "Acumular inflações de vários períodos e calcular ganho real em reais"
+ ],
+ "abertura": "Imagine que seu dinheiro rendeu 10% no ano, mas os preços também subiram 10%. Você ficou mais rico? Não: com o dinheiro do fim do ano, você compra exatamente o mesmo que comprava no começo. Essa é a diferença entre o rendimento que aparece no extrato e o ganho de verdade, o **poder de compra**. É um assunto curto, de uma fórmula só, e por isso as bancas adoram: Cebraspe cobra em itens de certo/errado, FCC, FGV e Cesgranrio em contas diretas, sempre com a resposta “errada” da subtração entre as alternativas.\n\nNesta aula vamos separar as três taxas, entender de onde vem a fórmula de Fisher, ver por que subtrair as taxas é só uma aproximação, e treinar os casos de inflação acumulada, taxa real negativa e ganho real em reais.",
+ "topicos": [
+  {
+   "h": "As três taxas: aparente, real e inflação",
+   "curto": "Conceitos",
+   "conceito": "A **taxa aparente** (também chamada de **nominal** ou **efetiva** nesse contexto) é a que você vê na operação: o banco pagou 12%, o empréstimo custou 2% ao mês. Ela não desconta nada; mostra só quanto o valor em reais cresceu.\n\nA **taxa de inflação** mede quanto os preços subiram no mesmo período. E a **taxa real** é o que sobra de ganho depois de tirar o efeito da inflação: quanto o seu **poder de compra** aumentou de fato.\n\nA ideia central é esta: ==a taxa aparente é o efeito combinado de duas coisas, o ganho real e a correção pela inflação==. Se a inflação for zero, aparente e real são iguais. Se a inflação for igual à aparente, o ganho real é zero.",
+   "exemplos": [
+    {
+     "f": "Aplicação rendeu 10% no ano; inflação do ano: 10%.",
+     "nota": "Taxa real = 0%. O dinheiro cresceu, mas o poder de compra ficou igual.",
+     "ok": true
+    },
+    {
+     "f": "Num período sem inflação, taxa real e taxa aparente coincidem.",
+     "nota": "Correto: não há nada a descontar.",
+     "ok": true
+    },
+    {
+     "f": "A taxa aparente já desconta a inflação do período.",
+     "nota": "Errado: quem desconta a inflação é a taxa real. A aparente é a “do extrato”.",
+     "ok": false
+    }
+   ],
+   "naProva": "Antes de calcular, identifique no enunciado qual taxa é qual. A banca troca os nomes: “taxa nominal”, “taxa efetiva”, “rentabilidade obtida” costumam ser a aparente; “ganho real” e “rentabilidade real” são a real; “IPCA”, “índice de preços” e “correção monetária” são a inflação."
+  },
+  {
+   "h": "A fórmula de Fisher",
+   "curto": "Fisher",
+   "conceito": "Pense em dois aumentos em sequência. Primeiro, o seu dinheiro é corrigido pela inflação (multiplica por 1 + inflação). Depois, ganha o juro real em cima disso (multiplica por 1 + real). Aumentos em sequência se **multiplicam**, nunca se somam, como já vimos em porcentagem.\n\nPor isso a relação é: ==(1 + aparente) = (1 + real) × (1 + inflação)==. Essa é a **fórmula de Fisher**. Para achar a real, você divide: 1 + real = (1 + aparente) ÷ (1 + inflação).\n\nUse sempre as taxas na forma unitária (6% = 0,06) e do **mesmo período**. Taxa anual com inflação anual, taxa mensal com inflação mensal.",
+   "exemplos": [
+    {
+     "f": "Taxa aparente de 6% e inflação de 4,5%. Qual a taxa real?",
+     "nota": "1 + r = 1,06 ÷ 1,045 ≈ 1,0144 → r ≈ 1,44% (FGV, 2024, cobrou exatamente esta conta)."
+    },
+    {
+     "f": "Taxa real de 5% e inflação de 3%. Qual a taxa aparente?",
+     "nota": "1 + a = 1,05 × 1,03 = 1,0815 → a = 8,15%."
+    },
+    {
+     "f": "Aparente 15,5% e inflação 5%.",
+     "nota": "1,155 ÷ 1,05 = 1,10 → taxa real de 10%."
+    }
+   ],
+   "naProva": "As alternativas quase sempre trazem a resposta da subtração (6% − 4,5% = 1,50%) ao lado da correta (1,44%). Se as duas aparecem, a banca quer a exata, pela divisão. Faça a conta completa e desconfie de resultado “redondo” demais."
+  },
+  {
+   "h": "A subtração é só uma aproximação",
+   "curto": "Aproximação",
+   "conceito": "Muita gente diz que “taxa real = taxa aparente − inflação”. Isso é uma **aproximação**, que funciona razoavelmente quando as taxas são pequenas, porque o produto real × inflação vira um número minúsculo. Abrindo a fórmula: aparente = real + inflação + real × inflação. O último termo é o que a subtração ignora.\n\nCom taxas altas, o erro cresce. Por isso, em prova, a regra é usar a fórmula exata, a não ser que o enunciado peça a aproximação de forma expressa.\n\nOutro caso importante: quando a inflação supera a taxa aparente, a **taxa real é negativa**. Houve perda de poder de compra, mesmo com o saldo em reais maior.",
+   "exemplos": [
+    {
+     "f": "Real de 5% e inflação de 3% dão aparente de 8%.",
+     "nota": "Errado: 8% é a soma. O correto é 8,15%; os 0,15 p.p. são 5% × 3% (Cebraspe, 2025, item julgado errado).",
+     "ok": false
+    },
+    {
+     "f": "Aplicação rendeu 8% num ano de inflação de 10%.",
+     "nota": "1,08 ÷ 1,10 ≈ 0,9818 → taxa real ≈ −1,82%. Perda real de poder de compra."
+    },
+    {
+     "f": "Taxa real de 0,60% com inflação de 15%.",
+     "nota": "1,006 × 1,15 = 1,1569 → aparente de 15,69%, não 15,60% (FCC, 2014)."
+    }
+   ],
+   "naProva": "Cebraspe gosta de afirmar que “a taxa aparente é a soma da taxa real com a inflação”: item errado. Já se o enunciado disser “considere a aproximação” ou “de forma simplificada”, aí sim você pode subtrair. Leia o comando com calma."
+  },
+  {
+   "h": "Inflação acumulada e ganho real em reais",
+   "curto": "Acumulada",
+   "conceito": "Quando a inflação vem mês a mês, você precisa **acumular** antes de aplicar Fisher. E acumular é multiplicar os fatores: inflação de 1%, 2% e 3% em três meses dá 1,01 × 1,02 × 1,03 = 1,0611, ou seja, 6,11% no trimestre, e não 6%.\n\nSe a aplicação for em **juros simples**, primeiro calcule a taxa aparente do período inteiro (2% ao mês por 6 meses = 12% no semestre) e só depois compare com a inflação do semestre.\n\nPara o **ganho real em reais**, corrija o capital pela inflação e compare com o montante. O ganho real é montante − capital corrigido; a taxa real é esse ganho dividido pelo **capital corrigido**, não pelo capital original.",
+   "exemplos": [
+    {
+     "f": "Inflação de 3% e 2% em dois meses seguidos.",
+     "nota": "1,03 × 1,02 = 1,0506 → acumulada de 5,06% no bimestre."
+    },
+    {
+     "f": "R$ 10.000 aplicados a 12% no ano, inflação de 5%.",
+     "nota": "Montante 11.200; capital corrigido 10.500; ganho real R$ 700; taxa real = 700 ÷ 10.500 ≈ 6,67% (confere: 1,12 ÷ 1,05 ≈ 1,0667)."
+    },
+    {
+     "f": "Juros simples de 2% a.m. por 3 meses e inflação de 4% no trimestre.",
+     "nota": "Aparente do trimestre = 6%. Real = 1,06 ÷ 1,04 ≈ 1,0192 → ≈ 1,92%."
+    }
+   ],
+   "naProva": "Duas armadilhas clássicas: somar inflações mensais (em vez de multiplicar) e dividir o ganho real pelo capital inicial. As bancas montam alternativas com cada um desses erros. Compare taxas do mesmo período e divida sempre pelo valor corrigido."
+  }
+ ],
+ "esquema": [
+  [
+   "Situação",
+   "Como calcular",
+   "Exemplo"
+  ],
+  [
+   "Achar a taxa real",
+   "1 + r = (1 + a) ÷ (1 + inf)",
+   "a = 6%, inf = 4,5% → r ≈ 1,44%"
+  ],
+  [
+   "Achar a taxa aparente",
+   "1 + a = (1 + r) × (1 + inf)",
+   "r = 5%, inf = 3% → a = 8,15%"
+  ],
+  [
+   "Achar a inflação",
+   "1 + inf = (1 + a) ÷ (1 + r)",
+   "a = 21%, r = 10% → inf = 10%"
+  ],
+  [
+   "Inflação igual à aparente",
+   "Taxa real nula",
+   "a = inf = 10% → r = 0"
+  ],
+  [
+   "Inflação maior que a aparente",
+   "Taxa real negativa",
+   "a = 8%, inf = 10% → r ≈ −1,82%"
+  ],
+  [
+   "Inflação de vários meses",
+   "Multiplicar os fatores",
+   "1% e 2% → 1,01 × 1,02 = 3,02%"
+  ],
+  [
+   "Ganho real em reais",
+   "Montante − capital corrigido",
+   "11.200 − 10.500 = R$ 700"
+  ],
+  [
+   "Aproximação (só se pedida)",
+   "r ≈ a − inf",
+   "6% − 4,5% = 1,5% (aprox.)"
+  ]
+ ],
+ "pegadinhas": [
+  "Subtrair a inflação da taxa aparente quando a questão quer a taxa **exata**: a subtração é só aproximação",
+  "**Somar** inflações mensais em vez de multiplicar os fatores",
+  "Comparar taxas de períodos diferentes (taxa mensal com inflação anual)",
+  "Dividir o ganho real pelo capital **inicial** em vez do capital corrigido",
+  "Achar que taxa real não pode ser negativa: se a inflação passa a aparente, ela é negativa"
+ ],
+ "pontos": [
+  "Aparente = a do extrato; real = ganho de poder de compra",
+  "(1 + a) = (1 + r) × (1 + inf)",
+  "Subtrair taxas é só aproximação",
+  "Inflação acumulada: multiplique os fatores",
+  "Inflação maior que a aparente → taxa real negativa"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Uma aplicação tem taxa real de 4% ao ano. Se a inflação do ano for de 5%, qual será a taxa aparente?",
+   "exp": "1 + a = 1,04 × 1,05 = 1,092.\n\nTaxa aparente = **9,2% ao ano**."
+  },
+  {
+   "t": "(Fácil) Um investimento rendeu 21% em um ano em que a inflação foi de 10%. Qual a taxa real?",
+   "exp": "1 + r = 1,21 ÷ 1,10 = 1,10.\n\nTaxa real = **10%** (e não 11%, que seria a subtração)."
+  },
+  {
+   "t": "(Médio) A inflação foi de 1%, 2% e 3% em três meses consecutivos. Qual a inflação acumulada do trimestre?",
+   "exp": "Multiplique os fatores: 1,01 × 1,02 = 1,0302.\n\n1,0302 × 1,03 = 1,061106.\n\nInflação acumulada ≈ **6,11%**."
+  },
+  {
+   "t": "(Médio) Um capital de R$ 20.000,00 foi aplicado a juros simples de 2% ao mês durante 6 meses. A inflação do semestre foi de 8%. Qual a taxa real do semestre?",
+   "exp": "Juros = 20.000 × 0,02 × 6 = 2.400; montante = 22.400 → taxa aparente do semestre = 12%.\n\n1 + r = 1,12 ÷ 1,08 ≈ 1,0370.\n\nTaxa real ≈ **3,70%** no semestre."
+  },
+  {
+   "t": "(Nível de banca) Um investidor quer ganho real de 5% ao ano. Se a inflação esperada é de 6% ao ano, qual taxa aparente ele deve exigir?",
+   "exp": "1 + a = 1,05 × 1,06 = 1,113.\n\nTaxa aparente mínima = **11,3% ao ano** (a soma daria 11%, valor insuficiente)."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "A taxa que mede o aumento do poder de compra é a:",
+   "alts": [
+    "Taxa aparente",
+    "Taxa nominal",
+    "Taxa de inflação",
+    "Taxa real"
+   ],
+   "ans": "D",
+   "exp": "A taxa real desconta a inflação e mostra o ganho de poder de compra."
+  },
+  {
+   "q": "A relação de Fisher entre as taxas é:",
+   "alts": [
+    "(1 + a) = (1 + r) × (1 + inf)",
+    "a = r − inf",
+    "a = r + inf",
+    "(1 + a) = (1 + r) ÷ (1 + inf)"
+   ],
+   "ans": "A",
+   "exp": "Correção pela inflação e ganho real são aumentos sucessivos: os fatores se multiplicam."
+  },
+  {
+   "q": "Taxa aparente de 6% e inflação de 4,5%. A taxa real exata é de, aproximadamente:",
+   "alts": [
+    "1,56%",
+    "1,50%",
+    "1,44%",
+    "10,77%"
+   ],
+   "ans": "C",
+   "exp": "1,06 ÷ 1,045 ≈ 1,0144. O valor 1,50% é a subtração (aproximação)."
+  },
+  {
+   "q": "Inflação de 3% num mês e 2% no seguinte. A inflação acumulada é:",
+   "alts": [
+    "5%",
+    "5,06%",
+    "6%",
+    "1%"
+   ],
+   "ans": "B",
+   "exp": "1,03 × 1,02 = 1,0506 → 5,06%."
+  },
+  {
+   "q": "Uma aplicação rendeu 8% num ano de inflação de 10%. A taxa real foi:",
+   "alts": [
+    "Negativa, de cerca de 1,82%",
+    "Nula",
+    "Positiva, de 2%",
+    "Negativa, de exatamente 2%"
+   ],
+   "ans": "A",
+   "exp": "1,08 ÷ 1,10 ≈ 0,9818 → −1,82%."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um fundo de investimento apresentou rentabilidade de 21% em determinado ano, período em que a inflação medida pelo IPCA foi de 10%. A rentabilidade real do fundo nesse ano foi de:",
+   "alts": [
+    "10%",
+    "9%",
+    "10,5%",
+    "11%",
+    "31%"
+   ],
+   "ans": "A",
+   "exp": "1 + r = 1,21 ÷ 1,10 = 1,10 → 10%. A alternativa 11% é a subtração; 31% é a soma."
+  },
+  {
+   "tipo": "me",
+   "q": "Um contrato prevê ganho real de 2% ao ano. Se a inflação do ano for de 5%, a taxa aparente anual será de:",
+   "alts": [
+    "3%",
+    "7%",
+    "7,2%",
+    "7,1%",
+    "10%"
+   ],
+   "ans": "D",
+   "exp": "1 + a = 1,02 × 1,05 = 1,071 → 7,1%."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma pessoa aplicou R$ 50.000,00 e, um ano depois, resgatou R$ 55.000,00. Sabendo que a inflação do período foi de 4%, a taxa real de rendimento foi de, aproximadamente:",
+   "alts": [
+    "4,00%",
+    "5,77%",
+    "5,50%",
+    "6,00%",
+    "14,40%"
+   ],
+   "ans": "B",
+   "exp": "Taxa aparente = 5.000 ÷ 50.000 = 10%. 1 + r = 1,10 ÷ 1,04 ≈ 1,0577 → ≈ 5,77%."
+  },
+  {
+   "tipo": "me",
+   "q": "Em um bimestre, a inflação foi de 3% no primeiro mês e de 2% no segundo. Uma aplicação rendeu 8% no bimestre. A taxa real da aplicação no bimestre foi de, aproximadamente:",
+   "alts": [
+    "5,06%",
+    "2,94%",
+    "3,00%",
+    "3,06%",
+    "2,80%"
+   ],
+   "ans": "E",
+   "exp": "Inflação acumulada = 1,03 × 1,02 = 1,0506. 1 + r = 1,08 ÷ 1,0506 ≈ 1,0280 → ≈ 2,80%. 3% seria a subtração com a inflação somada."
+  },
+  {
+   "tipo": "me",
+   "q": "A respeito das taxas aparente e real, assinale a alternativa correta.",
+   "alts": [
+    "A taxa real é sempre positiva.",
+    "A taxa aparente é a soma exata da taxa real com a inflação.",
+    "Se a inflação supera a taxa aparente, a taxa real é negativa.",
+    "Inflações mensais sucessivas devem ser somadas para obter a inflação do período.",
+    "Sem inflação, a taxa real é maior que a aparente."
+   ],
+   "ans": "C",
+   "exp": "Se a inflação passa a taxa aparente, (1 + a) ÷ (1 + inf) < 1, e a taxa real fica negativa. As demais trazem os erros clássicos."
+  },
+  {
+   "tipo": "me",
+   "q": "Um banco quer obter juro real de 3% ao ano em um empréstimo, num cenário de inflação projetada de 7% ao ano. A taxa aparente anual a ser cobrada deve ser de:",
+   "alts": [
+    "4%",
+    "10%",
+    "10,30%",
+    "10,21%",
+    "21%"
+   ],
+   "ans": "D",
+   "exp": "1 + a = 1,03 × 1,07 = 1,1021 → 10,21%."
+  },
+  {
+   "tipo": "ce",
+   "q": "Se uma aplicação rendeu 12% em um ano no qual a inflação também foi de 12%, então a taxa real de juros dessa aplicação no ano foi nula.",
+   "ans": "C",
+   "exp": "1,12 ÷ 1,12 = 1 → taxa real de 0%."
+  },
+  {
+   "tipo": "ce",
+   "q": "Considerando uma taxa real de juros de 5% ao ano e inflação de 3% ao ano, a taxa aparente anual é inferior a 8%.",
+   "ans": "E",
+   "exp": "1,05 × 1,03 = 1,0815 → 8,15%, superior a 8%. A soma simples é só aproximação (item no estilo Cebraspe, 2025)."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Um investimento rendeu 26,5% em um período no qual a inflação foi de 15%. A taxa real do período foi de:",
+  "alts": [
+   "9%",
+   "12%",
+   "11,5%",
+   "10%",
+   "41,5%"
+  ],
+  "ans": "D",
+  "exp": "1,265 ÷ 1,15 = 1,10 → 10%. A subtração daria 11,5%, que é só uma aproximação."
+ },
+ "cartoes": [
+  {
+   "f": "Fórmula de Fisher?",
+   "b": "(1 + aparente) = (1 + real) × (1 + inflação)."
+  },
+  {
+   "f": "Como achar a taxa real?",
+   "b": "Divida os fatores: 1 + r = (1 + a) ÷ (1 + inf). Depois subtraia 1."
+  },
+  {
+   "f": "Subtrair a inflação da taxa aparente é correto?",
+   "b": "Só como aproximação, para taxas pequenas. Na prova, use a fórmula exata."
+  },
+  {
+   "f": "Como acumular inflações mensais?",
+   "b": "Multiplicando os fatores: 1% e 2% → 1,01 × 1,02 = 1,0302 (3,02%)."
+  },
+  {
+   "f": "Quando a taxa real é negativa?",
+   "b": "Quando a inflação é maior que a taxa aparente: houve perda de poder de compra."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estude Grátis – Questões de concurso: taxa aparente, taxa de juros reais e inflação",
+   "url": "https://www.estudegratis.com.br/questoes-de-concurso/materia/matematica-financeira/assunto/taxa-aparente-taxa-de-juros-reais-e-inflacao"
+  },
+  {
+   "titulo": "Gran Cursos Online – Questões de Matemática Financeira: taxa aparente",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-financeira-taxa-aparente-425369"
+  },
+  {
+   "titulo": "InfoEscola – Juro real",
+   "url": "https://www.infoescola.com/economia/juro-real/"
+  },
+  {
+   "titulo": "Estratégia Concursos – TCU: resumo de Matemática Financeira",
+   "url": "https://concursos.estrategia.com/portal/tcu-resumo-matematica-financeira/"
+  }
+ ]
+}
