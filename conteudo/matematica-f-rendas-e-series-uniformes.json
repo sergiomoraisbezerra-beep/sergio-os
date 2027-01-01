@@ -1,0 +1,430 @@
+{
+ "nome": "Rendas e séries uniformes",
+ "materia": "matematica-financeira",
+ "nivel": "superior",
+ "id": "matematica-f-rendas-e-series-uniformes",
+ "atualizado": "2027-01-01",
+ "autor": "Claude",
+ "objetivos": [
+  "Calcular o valor presente e o montante de uma série de parcelas iguais",
+  "Diferenciar série postecipada, antecipada, diferida e perpétua",
+  "Usar os fatores dados pela banca para achar a parcela de um financiamento"
+ ],
+ "abertura": "Quase toda compra parcelada, financiamento ou plano de poupança é uma **série uniforme**: parcelas iguais, no mesmo intervalo, a uma taxa fixa. Em vez de descontar parcela por parcela, a matemática financeira junta tudo em uma fórmula só. É assunto certo em provas de banco e de área fiscal (Cesgranrio, Cebraspe, FGV, FCC), quase sempre com uma tabela de fatores no enunciado ou com uma potência dada de presente.\n\nNesta aula vamos entender o que é uma série uniforme e como classificá-la, calcular o valor presente e o montante, tratar os casos com entrada e com carência, e fechar com a perpetuidade, que é a parte mais fácil e mais cobrada pela FGV.",
+ "topicos": [
+  {
+   "h": "O que é uma série uniforme e como classificar",
+   "curto": "Classificação",
+   "conceito": "Uma **série uniforme** (ou renda certa) é uma sequência de pagamentos de **mesmo valor** (a parcela, chamada **PMT**), feitos em **intervalos iguais** e sob uma **taxa constante**. Pense em 10 prestações mensais de R$ 300 a 2% ao mês.\n\nO que muda de uma série para outra é **quando** os pagamentos acontecem:\n\n- **Postecipada**: o 1º pagamento é no **fim** do 1º período (compra “sem entrada”, 1ª parcela daqui a 30 dias). É o modelo padrão das fórmulas.\n- **Antecipada**: o 1º pagamento é **no ato** (“1 + n”, com entrada igual às demais parcelas).\n- **Diferida**: existe uma **carência** antes de começar a pagar.\n- **Perpétua**: os pagamentos **não têm fim**.\n\nA regra de ouro vale para todas: ==a taxa precisa estar na mesma unidade do intervalo entre as parcelas==. Parcelas mensais pedem taxa mensal; se a banca der taxa anual, converta antes.",
+   "exemplos": [
+    {
+     "f": "Geladeira em 5 parcelas mensais iguais, a primeira 30 dias após a compra.",
+     "nota": "Série **postecipada** (sem entrada)."
+    },
+    {
+     "f": "Celular em “1 + 4” parcelas iguais, a primeira no ato da compra.",
+     "nota": "Série **antecipada**: 5 pagamentos, o primeiro hoje."
+    },
+    {
+     "f": "Financiamento estudantil que começa a ser pago 6 meses depois da formatura.",
+     "nota": "Série **diferida**: há carência antes da 1ª parcela."
+    },
+    {
+     "f": "Parcelas mensais com taxa de 24% ao ano usada diretamente como se fosse mensal.",
+     "nota": "Errado: a taxa precisa ser mensal, compatível com o intervalo das parcelas.",
+     "ok": false
+    }
+   ],
+   "naProva": "O Cebraspe gosta de itens conceituais: “numa renda antecipada, o primeiro pagamento ocorre no início do primeiro período” (certo). Fique atento também a itens que trocam o critério: postecipada e antecipada dizem respeito ao **momento** do pagamento, não à **duração** da renda (temporária ou perpétua)."
+  },
+  {
+   "h": "Valor presente de uma série postecipada",
+   "curto": "Valor presente",
+   "conceito": "O **valor presente (VP)** é quanto todas as parcelas valem **hoje**. A ideia é simples: cada parcela é trazida para a data zero dividindo por (1 + i) elevado ao número de períodos. Somando tudo, aparece uma PG, e a soma dessa PG vira a fórmula:\n\n==VP = PMT · [1 − (1 + i)⁻ⁿ] ÷ i==\n\nO colchete dividido por i é o **fator de valor presente**, que os livros escrevem como **aₙ¬ᵢ** (lê-se “a n cantoneira i”). As bancas costumam dar esse fator pronto numa tabela, e aí a conta vira uma multiplicação.\n\nO caminho inverso também cai muito: se você sabe o valor financiado e quer a parcela, basta dividir: **PMT = VP ÷ aₙ¬ᵢ**.",
+   "exemplos": [
+    {
+     "f": "2 parcelas de R$ 1.210, a 10% a.m., postecipadas. Quanto valem hoje?",
+     "nota": "Uma a uma: 1.210 ÷ 1,1 = 1.100 e 1.210 ÷ 1,21 = 1.000. VP = **R$ 2.100**. Com poucas parcelas, descontar uma a uma é mais rápido que a fórmula."
+    },
+    {
+     "f": "3 parcelas de R$ 1.000 a 10% a.m., dado a₃¬₁₀% = 2,486852.",
+     "nota": "VP = 1.000 × 2,486852 ≈ **R$ 2.486,85**."
+    },
+    {
+     "f": "Empréstimo de R$ 3.545,95 em 4 parcelas mensais a 5% a.m., dado a₄¬₅% = 3,545951.",
+     "nota": "PMT = 3.545,95 ÷ 3,545951 ≈ **R$ 1.000**."
+    },
+    {
+     "f": "VP de 3 parcelas de R$ 1.000 a 10% = 3 × 1.000 = R$ 3.000.",
+     "nota": "Errado: somar parcelas ignora os juros. Isso só vale com taxa zero.",
+     "ok": false
+    }
+   ],
+   "naProva": "A Cesgranrio e a FCC dão o fator (ou a potência (1 + i)ⁿ) e pedem a prestação ou o valor à vista. Leia com cuidado qual fator a tabela traz: o de **valor presente** (aₙ¬ᵢ) e o de **acumulação** (sₙ¬ᵢ) têm valores bem diferentes e as bancas colocam os dois."
+  },
+  {
+   "h": "Montante (valor futuro) de uma série",
+   "curto": "Montante",
+   "conceito": "O **montante (VF)** é quanto os depósitos acumulam **na data do último depósito**. Cada depósito rende juros pelo tempo que fica aplicado; o último entra e não rende nada. A soma também é uma PG:\n\n==VF = PMT · [(1 + i)ⁿ − 1] ÷ i==\n\nO colchete dividido por i é o **fator de acumulação de capital**, escrito **sₙ¬ᵢ**. Ele responde à clássica pergunta “quanto vou ter se depositar R$ X por mês?”. E, de novo, o caminho inverso: para juntar um valor-alvo, **PMT = VF ÷ sₙ¬ᵢ**.\n\nRepare que VF = VP · (1 + i)ⁿ: montante e valor presente são o mesmo conjunto de parcelas visto em datas diferentes.",
+   "exemplos": [
+    {
+     "f": "3 depósitos mensais de R$ 1.000 a 10% a.m. Quanto há logo após o 3º?",
+     "nota": "1º rende 2 meses: 1.210; 2º rende 1 mês: 1.100; 3º não rende: 1.000. VF = **R$ 3.310**. Pela fórmula: 1.000 × (1,331 − 1) ÷ 0,1 = 3.310."
+    },
+    {
+     "f": "6 depósitos mensais de R$ 500 a 1% a.m., dado s₆¬₁% = 6,152015.",
+     "nota": "VF = 500 × 6,152015 ≈ **R$ 3.076,01**."
+    },
+    {
+     "f": "4 depósitos de R$ 1.000 a 5%, dado (1,05)⁴ = 1,21550625.",
+     "nota": "s = 0,21550625 ÷ 0,05 = 4,310125. VF ≈ **R$ 4.310,13**."
+    }
+   ],
+   "naProva": "Preste atenção em **quando** o saldo é medido. As fórmulas dão o saldo no dia do último depósito. Se a banca perguntar o saldo um mês depois, multiplique por (1 + i). Se os depósitos forem no **início** de cada mês e o saldo for medido no fim do último mês, também multiplique por (1 + i)."
+  },
+  {
+   "h": "Séries antecipadas e diferidas",
+   "curto": "Entrada e carência",
+   "conceito": "As fórmulas anteriores supõem o modelo postecipado. Para os outros casos, não decore fórmula nova: **ajuste o tempo**.\n\n**Antecipada** (1ª parcela no ato): cada parcela acontece um período antes do que na postecipada, então vale (1 + i) vezes mais. Logo, ==VP antecipada = VP postecipada × (1 + i)==. Outra forma equivalente: a entrada já está em valor presente, então VP = PMT + PMT · aₙ₋₁¬ᵢ.\n\n**Diferida** (com carência): calcule o VP como se a série fosse postecipada e depois traga esse valor para hoje pelos períodos de carência. Se a 1ª parcela ocorre no período k + 1, divida por (1 + i)ᵏ.",
+   "exemplos": [
+    {
+     "f": "3 parcelas de R$ 1.000 a 10%, a 1ª no ato.",
+     "nota": "2.486,85 × 1,1 ≈ **R$ 2.735,54**. Conferindo: 1.000 + 1.000 × a₂¬₁₀% = 1.000 + 1.735,54 = 2.735,54."
+    },
+    {
+     "f": "Para o mesmo valor à vista, a parcela com entrada é menor que a parcela sem entrada.",
+     "nota": "Certo: PMT antecipada = PMT postecipada ÷ (1 + i).",
+     "ok": true
+    },
+    {
+     "f": "3 parcelas de R$ 1.331 a 10% a.m., a 1ª no mês 4.",
+     "nota": "No mês 3 a série vale 1.331 × 2,486852 = 3.310. Trazendo 3 meses: 3.310 ÷ 1,331 = **R$ 2.486,85**."
+    }
+   ],
+   "naProva": "O erro mais comum na diferida é descontar pelo número errado de períodos. Se a 1ª parcela é no mês 4, a série postecipada “começa a contar” no mês 3; são **3** períodos de desconto, não 4. Desenhe a linha do tempo antes de calcular."
+  },
+  {
+   "h": "Perpetuidade",
+   "curto": "Perpetuidade",
+   "conceito": "Quando as parcelas não acabam nunca (um aluguel recebido para sempre, um fundo que paga uma renda mensal sem consumir o capital), o fator aₙ¬ᵢ tende a **1 ÷ i**, porque (1 + i)⁻ⁿ vai a zero quando n cresce muito. A fórmula fica curtíssima:\n\n==VP = PMT ÷ i== (perpetuidade postecipada)\n\nA lógica é intuitiva: se você aplica VP a uma taxa i, o rendimento de cada período é VP · i. Para sacar PMT para sempre sem mexer no capital, basta que VP · i = PMT.\n\nSe o 1º saque é **no ato**, some a parcela de hoje: **VP = PMT + PMT ÷ i**.",
+   "exemplos": [
+    {
+     "f": "Renda perpétua de R$ 500 por mês a 1% a.m., 1º saque daqui a um mês.",
+     "nota": "VP = 500 ÷ 0,01 = **R$ 50.000**."
+    },
+    {
+     "f": "A mesma renda, com o 1º saque no dia da aplicação.",
+     "nota": "VP = 500 + 50.000 = **R$ 50.500**."
+    },
+    {
+     "f": "Perpetuidade de R$ 300 a 2% a.m.: VP = 300 × 0,02 = R$ 6.",
+     "nota": "Errado: é dividir pela taxa, não multiplicar. VP = 300 ÷ 0,02 = R$ 15.000.",
+     "ok": false
+    }
+   ],
+   "naProva": "A FGV adora perpetuidade com o 1º saque “no ato da aplicação”: quem usa só PMT ÷ i erra, porque esquece a parcela de hoje. Se o enunciado não disser nada, o padrão é postecipada."
+  }
+ ],
+ "esquema": [
+  [
+   "Caso",
+   "Fórmula",
+   "Exemplo (i = 10%)"
+  ],
+  [
+   "VP postecipada",
+   "VP = PMT · [1 − (1+i)⁻ⁿ] ÷ i",
+   "3 × 1.000 → 2.486,85"
+  ],
+  [
+   "Montante (VF)",
+   "VF = PMT · [(1+i)ⁿ − 1] ÷ i",
+   "3 × 1.000 → 3.310,00"
+  ],
+  [
+   "Parcela a partir do VP",
+   "PMT = VP ÷ aₙ¬ᵢ",
+   "2.486,85 em 3× → 1.000"
+  ],
+  [
+   "Parcela a partir do VF",
+   "PMT = VF ÷ sₙ¬ᵢ",
+   "3.310 em 3× → 1.000"
+  ],
+  [
+   "Antecipada (com entrada)",
+   "VP postecipada × (1 + i)",
+   "3 × 1.000 → 2.735,54"
+  ],
+  [
+   "Diferida (carência de k)",
+   "VP postecipada ÷ (1 + i)ᵏ",
+   "k = 3: 3 × 1.331 → 2.486,85"
+  ],
+  [
+   "Perpetuidade",
+   "VP = PMT ÷ i",
+   "100 por mês → 1.000"
+  ],
+  [
+   "Perpetuidade com saque hoje",
+   "VP = PMT + PMT ÷ i",
+   "100 por mês → 1.100"
+  ]
+ ],
+ "pegadinhas": [
+  "Usar taxa **anual** com parcelas **mensais**: converta a taxa antes de aplicar qualquer fórmula",
+  "Confundir o fator de **valor presente** (aₙ¬ᵢ) com o de **acumulação** (sₙ¬ᵢ) quando a banca dá uma tabela com os dois",
+  "Na série **diferida**, descontar pelo número de meses até a 1ª parcela (k + 1) em vez de k",
+  "Na **perpetuidade com saque no ato**, esquecer de somar a parcela de hoje",
+  "No montante, achar que o **último depósito** também rende juros"
+ ],
+ "pontos": [
+  "Série uniforme: parcelas iguais, intervalos iguais, taxa constante",
+  "VP = PMT · aₙ¬ᵢ e PMT = VP ÷ aₙ¬ᵢ",
+  "VF = PMT · sₙ¬ᵢ, medido na data do último depósito",
+  "Antecipada vale (1 + i) vezes a postecipada",
+  "Diferida: traga a série para hoje pelos períodos de carência",
+  "Perpetuidade: VP = PMT ÷ i"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Uma pessoa deposita R$ 200 ao fim de cada mês, durante 12 meses, a 2% a.m. Dado (1,02)¹² ≈ 1,2682, quanto terá logo após o último depósito?",
+   "exp": "s₁₂¬₂% = (1,2682 − 1) ÷ 0,02 = 0,2682 ÷ 0,02 = 13,41.\n\nVF = 200 × 13,41 = **R$ 2.682,00**."
+  },
+  {
+   "t": "(Fácil) Um imóvel rende um aluguel líquido de R$ 600 por mês, indefinidamente. Se a taxa de mercado é 1,5% a.m., quanto vale o imóvel hoje por esse critério?",
+   "exp": "Perpetuidade postecipada: VP = 600 ÷ 0,015 = **R$ 40.000**."
+  },
+  {
+   "t": "(Médio) Um empréstimo de R$ 10.000 será pago em 5 parcelas mensais iguais, a primeira um mês após a contratação, a 2% a.m. Dado a₅¬₂% = 4,7135, qual a parcela?",
+   "exp": "PMT = VP ÷ a₅¬₂% = 10.000 ÷ 4,7135 ≈ **R$ 2.121,57**."
+  },
+  {
+   "t": "(Médio) Uma TV de R$ 10.000 à vista pode ser paga em 4 parcelas iguais, a primeira no ato, a 10% a.m. Dado a₄¬₁₀% = 3,1699, qual a parcela?",
+   "exp": "Série antecipada: o fator vira 3,1699 × 1,1 = 3,48689.\n\nPMT = 10.000 ÷ 3,48689 ≈ **R$ 2.867,89**. Sem entrada, seria 10.000 ÷ 3,1699 ≈ 3.154,67, ou seja, a entrada reduz a parcela."
+  },
+  {
+   "t": "(Banca) Um investidor quer fazer saques mensais de R$ 800 para sempre, o primeiro no dia da aplicação. A aplicação rende 2% a.m. Quanto precisa aplicar?",
+   "exp": "Perpetuidade com saque no ato: VP = PMT + PMT ÷ i.\n\nVP = 800 + 800 ÷ 0,02 = 800 + 40.000 = **R$ 40.800**."
+  },
+  {
+   "t": "(Banca) Uma compra será paga em 3 parcelas mensais de R$ 2.000, a primeira 3 meses após a compra, a 5% a.m. Dados a₃¬₅% = 2,7232 e (1,05)² = 1,1025, qual o valor à vista?",
+   "exp": "A 1ª parcela é no mês 3, então a série postecipada começa a contar no mês 2 (k = 2).\n\nNo mês 2: 2.000 × 2,7232 = 5.446,40.\n\nHoje: 5.446,40 ÷ 1,1025 ≈ **R$ 4.940,05**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Qual destas NÃO é característica de uma série uniforme?",
+   "alts": [
+    "Parcelas que crescem a cada mês",
+    "Intervalos iguais entre parcelas",
+    "Taxa constante",
+    "Parcelas de mesmo valor"
+   ],
+   "ans": "A",
+   "exp": "Na série uniforme as parcelas são iguais. Parcelas crescentes formam uma série variável."
+  },
+  {
+   "q": "Para achar a parcela de um financiamento de valor VP, você deve:",
+   "alts": [
+    "Multiplicar VP por aₙ¬ᵢ",
+    "Dividir VP por n",
+    "Dividir VP por sₙ¬ᵢ",
+    "Dividir VP por aₙ¬ᵢ"
+   ],
+   "ans": "D",
+   "exp": "VP = PMT · aₙ¬ᵢ, logo PMT = VP ÷ aₙ¬ᵢ."
+  },
+  {
+   "q": "O montante de uma série postecipada, pela fórmula VF = PMT · sₙ¬ᵢ, é medido:",
+   "alts": [
+    "Na data zero",
+    "Na data do último depósito",
+    "Na data do primeiro depósito",
+    "Um período após o último depósito"
+   ],
+   "ans": "B",
+   "exp": "A fórmula dá o saldo logo após o último depósito, que ainda não rendeu juros."
+  },
+  {
+   "q": "Em relação à postecipada de mesmas parcelas, o valor presente da série antecipada é:",
+   "alts": [
+    "Igual",
+    "Dividido por (1 + i)",
+    "Multiplicado por (1 + i)",
+    "Multiplicado por n"
+   ],
+   "ans": "C",
+   "exp": "Cada parcela ocorre um período antes, então vale (1 + i) vezes mais."
+  },
+  {
+   "q": "Uma série de 4 parcelas começa no mês 6. Para trazê-la a hoje, depois de calcular o VP postecipado, divide-se por:",
+   "alts": [
+    "(1 + i)⁴",
+    "(1 + i)¹⁰",
+    "(1 + i)⁶",
+    "(1 + i)⁵"
+   ],
+   "ans": "D",
+   "exp": "Se a 1ª parcela é no mês 6, a série postecipada conta a partir do mês 5: k = 5."
+  },
+  {
+   "q": "Uma perpetuidade de R$ 250 por mês a 0,5% a.m. (postecipada) vale hoje:",
+   "alts": [
+    "R$ 50.000",
+    "R$ 12.500",
+    "R$ 1.250",
+    "R$ 125.000"
+   ],
+   "ans": "A",
+   "exp": "VP = 250 ÷ 0,005 = R$ 50.000."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Uma loja vende um notebook em 2 parcelas mensais iguais de R$ 1.452, sem entrada, a uma taxa de 10% a.m. O preço à vista equivalente é:",
+   "alts": [
+    "R$ 2.520,00",
+    "R$ 2.420,00",
+    "R$ 2.640,00",
+    "R$ 2.904,00",
+    "R$ 2.200,00"
+   ],
+   "ans": "A",
+   "exp": "1.452 ÷ 1,1 = 1.320 e 1.452 ÷ 1,21 = 1.200. À vista: 1.320 + 1.200 = R$ 2.520."
+  },
+  {
+   "tipo": "me",
+   "q": "Um servidor deposita R$ 1.000 ao fim de cada mês, durante 10 meses, a 3% a.m. Dado (1,03)¹⁰ ≈ 1,3439, o saldo logo após o último depósito é, aproximadamente:",
+   "alts": [
+    "R$ 10.000",
+    "R$ 10.300",
+    "R$ 13.439",
+    "R$ 11.463",
+    "R$ 11.810"
+   ],
+   "ans": "D",
+   "exp": "s₁₀¬₃% = (1,3439 − 1) ÷ 0,03 ≈ 11,463. VF ≈ 1.000 × 11,463 = R$ 11.463."
+  },
+  {
+   "tipo": "me",
+   "q": "Um financiamento de R$ 20.000 será pago em 24 parcelas mensais iguais e postecipadas a 2% a.m. Dado a₂₄¬₂% ≈ 18,9139, a parcela é de aproximadamente:",
+   "alts": [
+    "R$ 833,33",
+    "R$ 1.200,00",
+    "R$ 1.233,33",
+    "R$ 946,70",
+    "R$ 1.057,42"
+   ],
+   "ans": "E",
+   "exp": "PMT = 20.000 ÷ 18,9139 ≈ R$ 1.057,42. R$ 833,33 seria dividir por 24 sem juros."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma fundação quer criar um prêmio anual perpétuo de R$ 12.000, pago ao fim de cada ano, aplicando um capital a 8% a.a. O capital necessário é:",
+   "alts": [
+    "R$ 96.000",
+    "R$ 150.000",
+    "R$ 120.000",
+    "R$ 162.000",
+    "R$ 960.000"
+   ],
+   "ans": "B",
+   "exp": "Perpetuidade postecipada: VP = 12.000 ÷ 0,08 = R$ 150.000."
+  },
+  {
+   "tipo": "me",
+   "q": "Um equipamento é vendido em 6 parcelas mensais de R$ 1.500, a primeira no ato da compra, a 3% a.m. Dado a₆¬₃% ≈ 5,4172, o valor à vista equivalente é, aproximadamente:",
+   "alts": [
+    "R$ 8.125,80",
+    "R$ 9.000,00",
+    "R$ 8.369,57",
+    "R$ 7.889,13",
+    "R$ 8.700,00"
+   ],
+   "ans": "C",
+   "exp": "Postecipada: 1.500 × 5,4172 = 8.125,80. Antecipada: 8.125,80 × 1,03 ≈ R$ 8.369,57."
+  },
+  {
+   "tipo": "me",
+   "q": "Um cliente vai pagar 5 parcelas mensais de R$ 1.000, a primeira 4 meses após a compra, a 4% a.m. Dados a₅¬₄% ≈ 4,4518 e (1,04)³ ≈ 1,1249, o valor à vista é, aproximadamente:",
+   "alts": [
+    "R$ 3.957,51",
+    "R$ 3.805,60",
+    "R$ 4.451,80",
+    "R$ 5.007,80",
+    "R$ 4.115,00"
+   ],
+   "ans": "A",
+   "exp": "A 1ª parcela é no mês 4, então k = 3. No mês 3: 1.000 × 4,4518 = 4.451,80. Hoje: 4.451,80 ÷ 1,1249 ≈ R$ 3.957,51."
+  },
+  {
+   "tipo": "ce",
+   "q": "Considere uma aplicação que permite saques mensais de R$ 1.000 indefinidamente, com o primeiro saque no ato, à taxa de 2% a.m. Nesse caso, o valor a ser aplicado é de R$ 50.000.",
+   "ans": "E",
+   "exp": "Com o primeiro saque no ato, VP = 1.000 + 1.000 ÷ 0,02 = R$ 51.000. R$ 50.000 seria o caso postecipado."
+  },
+  {
+   "tipo": "ce",
+   "q": "Para um mesmo valor financiado, taxa e número de parcelas, a prestação de uma série antecipada é menor que a de uma série postecipada.",
+   "ans": "C",
+   "exp": "PMT antecipada = PMT postecipada ÷ (1 + i). Como cada parcela é paga antes, rende menos juros e a parcela é menor."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Duas parcelas mensais de R$ 1.210, sem entrada, a 10% a.m., equivalem hoje a:",
+  "alts": [
+   "R$ 2.420",
+   "R$ 2.200",
+   "R$ 2.100",
+   "R$ 2.000",
+   "R$ 1.900"
+  ],
+  "ans": "C",
+  "exp": "1.210 ÷ 1,1 = 1.100 e 1.210 ÷ 1,21 = 1.000. Total: R$ 2.100."
+ },
+ "cartoes": [
+  {
+   "f": "Fórmula do valor presente de uma série postecipada?",
+   "b": "VP = PMT · [1 − (1 + i)⁻ⁿ] ÷ i = PMT · aₙ¬ᵢ"
+  },
+  {
+   "f": "Fórmula do montante de uma série?",
+   "b": "VF = PMT · [(1 + i)ⁿ − 1] ÷ i = PMT · sₙ¬ᵢ, na data do último depósito"
+  },
+  {
+   "f": "Como ajustar para série antecipada?",
+   "b": "Multiplique o VP (ou o VF) postecipado por (1 + i)."
+  },
+  {
+   "f": "Como tratar uma carência?",
+   "b": "Calcule o VP postecipado e divida por (1 + i)ᵏ, com a 1ª parcela no período k + 1."
+  },
+  {
+   "f": "Valor presente de uma perpetuidade?",
+   "b": "VP = PMT ÷ i; com saque no ato, VP = PMT + PMT ÷ i."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Só Matemática – Séries de pagamentos",
+   "url": "https://www.somatematica.com.br/emedio/series-pagamentos.php"
+  },
+  {
+   "titulo": "UFRRJ – Aula 6: Séries de pagamentos (PDF)",
+   "url": "https://arquivos.ufrrj.br/arquivos/202200514712c53282291fda1cea9ae02/Aula_06_Sries_de_pagamentos.pdf"
+  },
+  {
+   "titulo": "Gran Questões – Questões de concurso sobre renda uniforme (Cebraspe, FGV, Cesgranrio, Fundatec)",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/matematica-financeira-renda-uniforme-403816"
+  },
+  {
+   "titulo": "Qconcursos – Questões de rendas certas",
+   "url": "https://www.qconcursos.com/questoes-de-concursos/disciplinas/matematica-matematica-financeira/rendas-certas"
+  }
+ ]
+}

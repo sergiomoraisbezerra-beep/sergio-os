@@ -1,0 +1,442 @@
+{
+ "nome": "Atos administrativos",
+ "materia": "direito-administrativo",
+ "nivel": "medio",
+ "id": "direito-admi-atos-administrativos",
+ "atualizado": "2027-01-01",
+ "autor": "Claude",
+ "objetivos": [
+  "Identificar os cinco elementos do ato e quais deles formam o mérito",
+  "Reconhecer os atributos do ato e os atos que não os possuem",
+  "Diferenciar anulação, revogação e convalidação, com prazos e efeitos"
+ ],
+ "abertura": "O **ato administrativo** é a forma como a Administração age no dia a dia: uma licença, uma multa, uma nomeação, uma portaria. É, de longe, um dos temas mais cobrados de Direito Administrativo, em todas as bancas. O Cebraspe adora itens sobre convalidação e prazos; a FGV e a FCC gostam de casos práticos em que você precisa dizer se o ato deve ser anulado ou revogado.\n\nNesta aula vamos montar o ato peça por peça: os **elementos** (e o que é mérito), os **atributos** (os “superpoderes” do ato), os vícios e a **convalidação** e, por fim, as formas de **extinção**, com destaque para anulação e revogação, que é onde mora a maior parte das questões.",
+ "topicos": [
+  {
+   "h": "Elementos do ato e o mérito",
+   "curto": "Elementos",
+   "conceito": "Todo ato tem cinco elementos (ou requisitos de validade). Um jeito fácil de lembrar é **COM-FI-FOR-M-OB**:\n\n- **Competência**: quem pode praticar o ato, definido em lei.\n- **Finalidade**: o interesse público e o fim específico previsto em lei.\n- **Forma**: como o ato se exterioriza (em regra, por escrito), incluindo a **motivação**.\n- **Motivo**: a situação de fato e de direito que leva ao ato.\n- **Objeto**: o conteúdo do ato, o efeito que ele produz.\n\nCompetência, finalidade e forma são sempre **vinculados**. Motivo e objeto podem ser vinculados ou **discricionários**. ==Quando motivo e objeto são discricionários, eles formam o **mérito** administrativo==: o espaço de conveniência e oportunidade do administrador, que o Judiciário não pode substituir.\n\nCuidado para não confundir **motivo** (o fato) com **motivação** (a explicação escrita desse fato). E guarde a **teoria dos motivos determinantes**: se o administrador declara um motivo, fica preso a ele; se o motivo for falso ou inexistente, o ato é inválido, mesmo que a lei nem exigisse motivação.",
+   "exemplos": [
+    {
+     "f": "Multa aplicada a um restaurante por falta de higiene.",
+     "nota": "Competência: fiscal sanitário. Finalidade: proteger a saúde. Forma: auto de infração. Motivo: a sujeira constatada. Objeto: a multa."
+    },
+    {
+     "f": "Exoneração de servidor em cargo comissionado “por falta de verba”, seguida da nomeação de outra pessoa para o mesmo cargo.",
+     "nota": "A exoneração não precisava de motivo, mas o motivo declarado se mostrou falso: ato inválido pela teoria dos motivos determinantes."
+    },
+    {
+     "f": "O Judiciário pode anular um ato discricionário por achar que outra opção seria mais conveniente.",
+     "nota": "Errado: o Judiciário controla a legalidade, não o mérito.",
+     "ok": false
+    }
+   ],
+   "naProva": "A pegadinha clássica é dizer que a finalidade ou a competência “podem ser discricionárias”. Não podem. Outra é afirmar que o Judiciário nunca examina atos discricionários: ele examina, sim, a **legalidade** deles (inclusive razoabilidade e proporcionalidade), só não troca o juízo de conveniência."
+  },
+  {
+   "h": "Atributos do ato (PATI)",
+   "curto": "Atributos",
+   "conceito": "Os atributos são as qualidades que distinguem o ato administrativo de um ato privado. A sigla é **PATI**:\n\n- **Presunção de legitimidade e veracidade**: o ato é presumido legal e os fatos nele afirmados, verdadeiros, até prova em contrário (presunção **relativa**). Existe em **todos** os atos.\n- **Autoexecutoriedade**: a Administração executa o ato por conta própria, sem precisar do Judiciário. Só existe quando a lei prevê ou em situação urgente.\n- **Tipicidade**: o ato deve corresponder a uma figura prevista em lei para aquele fim.\n- **Imperatividade**: o ato se impõe ao particular, independentemente da concordância dele.\n\n==Presunção e tipicidade estão em todos os atos; imperatividade e autoexecutoriedade, não==. Atos que o próprio particular pede (licença, autorização, permissão) e atos enunciativos (certidão, atestado, parecer) não têm imperatividade.",
+   "exemplos": [
+    {
+     "f": "Vigilância sanitária apreende alimentos estragados numa feira, sem ordem judicial.",
+     "nota": "Autoexecutoriedade: situação urgente que permite agir na hora."
+    },
+    {
+     "f": "Multa de trânsito: a Administração pode cobrá-la à força, penhorando bens, sem ir à Justiça.",
+     "nota": "Errado: a cobrança forçada exige execução judicial. O que a Administração pode é usar meios indiretos, como condicionar o licenciamento ao pagamento.",
+     "ok": false
+    },
+    {
+     "f": "Uma certidão emitida pelo órgão tem presunção de veracidade.",
+     "nota": "Certo: a presunção existe em todos os atos, inclusive nos enunciativos.",
+     "ok": true
+    }
+   ],
+   "naProva": "O Cebraspe cobra muito que a presunção é **relativa** (admite prova em contrário) e que ela **inverte o ônus da prova**: é o particular quem precisa provar o vício. Também é comum a afirmação “todos os atos são autoexecutórios”: errado."
+  },
+  {
+   "h": "Vícios e convalidação",
+   "curto": "Convalidação",
+   "conceito": "Um ato com defeito em algum elemento é **inválido**. Mas nem todo defeito é grave. Quando o vício é **sanável**, a Administração pode corrigi-lo e salvar o ato, com efeitos retroativos: é a **convalidação**.\n\nPelo art. 55 da Lei 9.784/99, ==a Administração pode convalidar atos com defeitos sanáveis, desde que não haja lesão ao interesse público nem prejuízo a terceiros==.\n\nQuais vícios são sanáveis? A doutrina e as bancas resumem assim:\n\n- **Competência**: sanável, **salvo** competência exclusiva.\n- **Forma**: sanável, **salvo** quando a forma é essencial à validade do ato.\n- **Finalidade, motivo e objeto**: em regra, **não** se convalidam.\n\nO mnemônico é **FOCO**: só se convalidam vícios de **FO**rma e **CO**mpetência.",
+   "exemplos": [
+    {
+     "f": "Um servidor sem competência pratica ato que cabia ao seu chefe, e a competência não era exclusiva. O chefe ratifica o ato.",
+     "nota": "Convalidação válida: vício de competência não exclusiva."
+    },
+    {
+     "f": "Ato praticado com desvio de finalidade, para perseguir um desafeto.",
+     "nota": "Não pode ser convalidado: vício de finalidade é insanável.",
+     "ok": false
+    },
+    {
+     "f": "A convalidação pode ocorrer mesmo que cause prejuízo a terceiros, desde que atenda ao interesse público.",
+     "nota": "Errado: a lei exige as duas condições, sem lesão ao interesse público **e** sem prejuízo a terceiros.",
+     "ok": false
+    }
+   ],
+   "naProva": "As bancas trocam “competência exclusiva” por “não exclusiva” e trocam forma “essencial” por “não essencial”. Leia a ressalva. E atenção: a lei diz que a Administração **pode** convalidar (faculdade), enquanto anular atos ilegais é um **dever**."
+  },
+  {
+   "h": "Extinção: anulação e revogação",
+   "curto": "Anulação x revogação",
+   "conceito": "A diferença é o **motivo** da retirada:\n\n- **Anulação**: retira um ato **ilegal**. Pode ser feita pela própria Administração (de ofício ou provocada) ou pelo **Judiciário** (quando provocado). Efeitos **ex tunc**: retroage à origem.\n- **Revogação**: retira um ato **válido** que deixou de ser conveniente ou oportuno. ==Só a própria Administração revoga, com efeitos ex nunc== (daqui para a frente), respeitados os direitos adquiridos. O Judiciário só revoga os seus próprios atos administrativos.\n\nO art. 53 da Lei 9.784/99 e a **Súmula 473 do STF** dizem a mesma coisa: a Administração **deve** anular seus atos ilegais e **pode** revogá-los por conveniência ou oportunidade, ressalvada a apreciação judicial.\n\nHá prazo para anular: se o ato gerou **efeitos favoráveis** ao destinatário, o direito de anular **decai em 5 anos** da prática do ato, **salvo comprovada má-fé** (art. 54). Com efeitos patrimoniais contínuos (um adicional pago todo mês), os 5 anos contam do primeiro pagamento.\n\nNão podem ser revogados: atos **vinculados**, atos que já **exauriram** seus efeitos, atos que geraram **direito adquirido** e atos **enunciativos** (como certidões).",
+   "exemplos": [
+    {
+     "f": "Licença concedida a quem não cumpria os requisitos legais.",
+     "nota": "Ato ilegal: **anulação**, com efeitos retroativos."
+    },
+    {
+     "f": "Autorização de uso de praça para feira, retirada porque a prefeitura vai reformar o local.",
+     "nota": "Ato válido que deixou de ser conveniente: **revogação**, com efeitos para o futuro."
+    },
+    {
+     "f": "Licença-prêmio convertida em pecúnia há 7 anos por erro de interpretação, sem má-fé do servidor. A Administração quer anular agora.",
+     "nota": "Em regra, não pode: passou o prazo decadencial de 5 anos do art. 54.",
+     "ok": false
+    },
+    {
+     "f": "O Judiciário revogou uma autorização concedida pelo Executivo por considerá-la inoportuna.",
+     "nota": "Errado: o Judiciário não revoga atos de outro Poder; só anula por ilegalidade.",
+     "ok": false
+    }
+   ],
+   "naProva": "Memorize o par: **anulação = ilegalidade, ex tunc, Administração ou Judiciário**; **revogação = conveniência, ex nunc, só Administração**. O prazo de 5 anos vale para a Administração anular atos **favoráveis**; a ressalva da **má-fé** é a pegadinha mais comum."
+  },
+  {
+   "h": "Outras formas de extinção",
+   "curto": "Cassação e outras",
+   "conceito": "Além de anulação e revogação, as bancas cobram outras formas de extinção, quase sempre pedindo para associar o nome ao caso:\n\n- **Cassação**: o beneficiário **descumpre as condições** para continuar usufruindo do ato. Ex.: licença de funcionamento cassada porque o estabelecimento passou a violar as normas.\n- **Caducidade**: uma **lei nova** torna o ato incompatível. Ex.: permissão de uso que perde o sentido com uma nova lei de zoneamento.\n- **Contraposição** (ou derrubada): um **novo ato**, com efeitos opostos, extingue o anterior. Ex.: a exoneração extingue os efeitos da nomeação.\n- **Extinção natural**: o ato cumpre seus efeitos (uma autorização para evento num dia específico).\n- **Renúncia**: o próprio beneficiário abre mão do direito.\n\nO segredo é perguntar **quem ou o que causou o fim**: o particular (cassação ou renúncia), a lei (caducidade) ou um novo ato (contraposição).",
+   "exemplos": [
+    {
+     "f": "Bar com alvará que passa a funcionar como casa de shows sem autorização.",
+     "nota": "**Cassação**: o particular descumpriu as condições do ato."
+    },
+    {
+     "f": "Permissão para banca de jornal em área que uma nova lei transformou em via expressa.",
+     "nota": "**Caducidade**: a lei superveniente tornou o ato incompatível."
+    },
+    {
+     "f": "Demissão de servidor após processo disciplinar, extinguindo os efeitos da nomeação.",
+     "nota": "**Contraposição**: o novo ato tem efeitos opostos ao anterior."
+    }
+   ],
+   "naProva": "FGV e FCC costumam descrever o caso e pedir o nome. A confusão mais comum é entre **cassação** (culpa do particular) e **caducidade** (lei nova, sem culpa de ninguém)."
+  }
+ ],
+ "esquema": [
+  [
+   "Instituto",
+   "Regra",
+   "Exemplo"
+  ],
+  [
+   "Elementos",
+   "Competência, finalidade, forma (vinculados); motivo e objeto (podem ser discricionários)",
+   "Multa sanitária"
+  ],
+  [
+   "Mérito",
+   "Motivo e objeto discricionários; Judiciário não substitui",
+   "Escolha da data de uma feira"
+  ],
+  [
+   "Atributos",
+   "Presunção e tipicidade em todos; imperatividade e autoexecutoriedade só em alguns",
+   "Certidão não tem imperatividade"
+  ],
+  [
+   "Convalidação",
+   "Vício sanável (competência não exclusiva, forma não essencial), sem lesão nem prejuízo",
+   "Chefe ratifica ato do subordinado"
+  ],
+  [
+   "Anulação",
+   "Ato ilegal; ex tunc; Administração ou Judiciário; 5 anos se favorável, salvo má-fé",
+   "Licença sem requisitos"
+  ],
+  [
+   "Revogação",
+   "Ato válido inconveniente; ex nunc; só Administração; respeita direito adquirido",
+   "Fim de autorização de uso"
+  ],
+  [
+   "Cassação",
+   "Beneficiário descumpriu condições",
+   "Alvará de bar irregular"
+  ],
+  [
+   "Caducidade",
+   "Lei nova torna o ato incompatível",
+   "Nova lei de zoneamento"
+  ],
+  [
+   "Contraposição",
+   "Novo ato com efeitos opostos",
+   "Exoneração x nomeação"
+  ]
+ ],
+ "pegadinhas": [
+  "Dizer que **competência, finalidade ou forma** podem ser discricionárias",
+  "Afirmar que o **Judiciário revoga** atos do Executivo: ele só anula por ilegalidade",
+  "Esquecer a ressalva da **má-fé** no prazo de 5 anos para anular",
+  "Convalidar vício de **finalidade, motivo ou objeto**, ou de competência **exclusiva**",
+  "Achar que **todo** ato é autoexecutório ou imperativo"
+ ],
+ "pontos": [
+  "Elementos: COM-FI-FOR-M-OB; mérito = motivo e objeto discricionários",
+  "Teoria dos motivos determinantes: motivo declarado vincula",
+  "Presunção de legitimidade é relativa e está em todos os atos",
+  "Convalidação: só vícios de forma e competência (FOCO), sem prejuízo",
+  "Anulação: ilegalidade, ex tunc, Administração ou Judiciário",
+  "Revogação: conveniência, ex nunc, só Administração",
+  "Prazo de 5 anos para anular ato favorável, salvo má-fé"
+ ],
+ "exemplos": [
+  {
+   "t": "Caso: em 2020, um servidor passou a receber uma gratificação por erro da Administração, sem qualquer fraude dele. Em 2026, a Administração descobre o erro e quer anular o ato e cortar o pagamento. Pode?",
+   "exp": "O ato gerou efeitos favoráveis e patrimoniais contínuos, então o prazo de 5 anos conta do **primeiro pagamento** (2020). Em 2026 o prazo já passou e não houve má-fé: o direito de anular **decaiu** (art. 54 da Lei 9.784/99)."
+  },
+  {
+   "t": "Caso: o prefeito revoga uma licença para construir já concedida, alegando que a obra deixou de ser conveniente para a cidade, embora o particular cumpra todos os requisitos legais. É válido?",
+   "exp": "Não. A licença é ato **vinculado**: preenchidos os requisitos, o particular tem direito a ela. Atos vinculados não podem ser revogados por conveniência. Se houver interesse público superveniente, o caminho é outro (como a desapropriação do direito, com indenização)."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Quais elementos do ato administrativo formam o mérito, quando discricionários?",
+   "alts": [
+    "Competência e forma",
+    "Motivo e objeto",
+    "Finalidade e forma",
+    "Competência e finalidade"
+   ],
+   "ans": "B",
+   "exp": "O mérito está no motivo e no objeto, quando a lei dá margem de escolha."
+  },
+  {
+   "q": "Pela teoria dos motivos determinantes:",
+   "alts": [
+    "Todo ato precisa ser motivado",
+    "A motivação pode ser dispensada sempre",
+    "O Judiciário pode rever o mérito",
+    "O motivo declarado vincula a validade do ato"
+   ],
+   "ans": "D",
+   "exp": "Se o motivo declarado for falso ou inexistente, o ato é inválido."
+  },
+  {
+   "q": "A presunção de legitimidade do ato administrativo é:",
+   "alts": [
+    "Relativa, admitindo prova em contrário",
+    "Absoluta",
+    "Exclusiva dos atos vinculados",
+    "Inexistente nos atos enunciativos"
+   ],
+   "ans": "A",
+   "exp": "É presunção juris tantum e existe em todos os atos."
+  },
+  {
+   "q": "Pode ser convalidado o ato com vício de:",
+   "alts": [
+    "Finalidade",
+    "Motivo",
+    "Competência não exclusiva",
+    "Objeto ilícito"
+   ],
+   "ans": "C",
+   "exp": "Vícios sanáveis: competência (não exclusiva) e forma (não essencial)."
+  },
+  {
+   "q": "A anulação de um ato administrativo:",
+   "alts": [
+    "Tem efeitos ex nunc",
+    "Só pode ser feita pelo Judiciário",
+    "Depende de conveniência e oportunidade",
+    "Tem efeitos ex tunc e pode ser feita pela Administração ou pelo Judiciário"
+   ],
+   "ans": "D",
+   "exp": "Anulação retira ato ilegal, retroage e cabe às duas esferas."
+  },
+  {
+   "q": "A revogação de um ato administrativo:",
+   "alts": [
+    "Cabe ao Judiciário quanto a atos do Executivo",
+    "Produz efeitos ex nunc e cabe à própria Administração",
+    "Atinge atos ilegais",
+    "Pode atingir atos vinculados"
+   ],
+   "ans": "B",
+   "exp": "Revogação: ato válido, conveniência, efeitos para o futuro, só a Administração."
+  },
+  {
+   "q": "O direito da Administração de anular ato que gerou efeitos favoráveis ao destinatário decai em:",
+   "alts": [
+    "5 anos, salvo comprovada má-fé",
+    "2 anos, sempre",
+    "10 anos",
+    "Nunca decai"
+   ],
+   "ans": "A",
+   "exp": "Art. 54 da Lei 9.784/99."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um servidor de determinado órgão praticou ato cuja competência, não exclusiva, pertencia ao seu superior hierárquico. O ato não causou lesão ao interesse público nem prejuízo a terceiros. Nesse caso, o ato:",
+   "alts": [
+    "deve ser obrigatoriamente anulado",
+    "só pode ser anulado pelo Poder Judiciário",
+    "deve ser revogado, com efeitos ex nunc",
+    "é inexistente e não produz efeitos",
+    "pode ser convalidado pela autoridade competente"
+   ],
+   "ans": "E",
+   "exp": "Vício de competência não exclusiva é sanável, e as condições do art. 55 da Lei 9.784/99 estão presentes."
+  },
+  {
+   "tipo": "me",
+   "q": "A prefeitura concedeu autorização para a instalação de uma banca de flores em praça pública. Meses depois, decidiu retirá-la por entender que o espaço seria mais bem aproveitado como área de lazer. Trata-se de:",
+   "alts": [
+    "revogação, com efeitos prospectivos",
+    "cassação, por descumprimento de condições",
+    "anulação, com efeitos retroativos",
+    "caducidade, por lei superveniente",
+    "convalidação do ato"
+   ],
+   "ans": "A",
+   "exp": "O ato era válido e foi retirado por conveniência e oportunidade: revogação, ex nunc."
+  },
+  {
+   "tipo": "me",
+   "q": "Assinale a alternativa que apresenta atributo presente em todos os atos administrativos:",
+   "alts": [
+    "imperatividade",
+    "autoexecutoriedade",
+    "exigibilidade judicial",
+    "presunção de legitimidade",
+    "discricionariedade"
+   ],
+   "ans": "D",
+   "exp": "Presunção de legitimidade (e tipicidade) estão em todos os atos; imperatividade e autoexecutoriedade, não."
+  },
+  {
+   "tipo": "me",
+   "q": "Um estabelecimento obteve alvará de funcionamento como restaurante, mas passou a funcionar como casa noturna, em desacordo com as condições do alvará. A extinção do ato, nesse caso, denomina-se:",
+   "alts": [
+    "caducidade",
+    "cassação",
+    "contraposição",
+    "revogação",
+    "renúncia"
+   ],
+   "ans": "B",
+   "exp": "Cassação: o beneficiário deixou de cumprir as condições do ato."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre a anulação e a revogação dos atos administrativos, é correto afirmar que:",
+   "alts": [
+    "o Poder Judiciário pode revogar atos do Poder Executivo por inconveniência",
+    "a revogação tem efeitos retroativos",
+    "a Administração deve anular seus atos ilegais e pode revogar os inconvenientes, respeitados os direitos adquiridos",
+    "atos vinculados podem ser revogados a qualquer tempo",
+    "a anulação depende sempre de decisão judicial"
+   ],
+   "ans": "C",
+   "exp": "É o que dizem o art. 53 da Lei 9.784/99 e a Súmula 473 do STF."
+  },
+  {
+   "tipo": "me",
+   "q": "Um servidor foi exonerado de cargo em comissão sob a justificativa de corte de despesas. Na semana seguinte, outra pessoa foi nomeada para o mesmo cargo. A exoneração:",
+   "alts": [
+    "é inválida, pela teoria dos motivos determinantes",
+    "é válida, pois a exoneração ad nutum não exige motivação",
+    "é válida, pois se trata de mérito administrativo",
+    "só pode ser revista pela própria Administração",
+    "deve ser convalidada"
+   ],
+   "ans": "A",
+   "exp": "Embora não precisasse de motivo, o motivo declarado se mostrou falso, o que invalida o ato."
+  },
+  {
+   "tipo": "ce",
+   "q": "O direito da Administração de anular os atos administrativos de que decorram efeitos favoráveis para os destinatários decai em cinco anos, contados da data em que foram praticados, ainda que comprovada a má-fé do beneficiário.",
+   "ans": "E",
+   "exp": "O art. 54 ressalva expressamente a comprovada má-fé: nesse caso, não há a decadência de cinco anos."
+  },
+  {
+   "tipo": "ce",
+   "q": "A revogação de ato administrativo produz efeitos ex nunc e somente pode ser realizada pela própria Administração que o editou.",
+   "ans": "C",
+   "exp": "Revogação atinge ato válido por conveniência, preserva os efeitos passados e é privativa da Administração (o Judiciário só revoga seus próprios atos administrativos)."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Um ato administrativo válido, retirado por não ser mais conveniente, sofre:",
+  "alts": [
+   "anulação",
+   "revogação",
+   "convalidação",
+   "cassação",
+   "caducidade"
+  ],
+  "ans": "B",
+  "exp": "Ato válido + conveniência e oportunidade = revogação, com efeitos ex nunc."
+ },
+ "cartoes": [
+  {
+   "f": "Quais são os elementos do ato?",
+   "b": "Competência, finalidade, forma, motivo e objeto (COM-FI-FOR-M-OB)."
+  },
+  {
+   "f": "Quais atributos existem em todos os atos?",
+   "b": "Presunção de legitimidade/veracidade e tipicidade."
+  },
+  {
+   "f": "Quais vícios podem ser convalidados?",
+   "b": "Competência (não exclusiva) e forma (não essencial), sem lesão ao interesse público nem prejuízo a terceiros."
+  },
+  {
+   "f": "Anulação x revogação: efeitos?",
+   "b": "Anulação: ex tunc. Revogação: ex nunc."
+  },
+  {
+   "f": "Prazo para anular ato favorável?",
+   "b": "5 anos da prática do ato, salvo comprovada má-fé (art. 54 da Lei 9.784/99)."
+  },
+  {
+   "f": "Cassação x caducidade?",
+   "b": "Cassação: o beneficiário descumpriu condições. Caducidade: lei nova tornou o ato incompatível."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Planalto – Lei nº 9.784/1999 (arts. 50 a 55)",
+   "url": "https://planalto.gov.br/ccivil_03/leis/L9784.htm"
+  },
+  {
+   "titulo": "Nova Concursos – Ato administrativo: resumo para concursos",
+   "url": "https://www.novaconcursos.com.br/portal/teoria/ato-administrativo/"
+  },
+  {
+   "titulo": "Enciclopédia Jurídica da PUC-SP – Atributos do ato administrativo",
+   "url": "https://enciclopediajuridica.pucsp.br/verbetes/atributos-do-ato-administrativo/"
+  },
+  {
+   "titulo": "Jus.com.br – Atos administrativos",
+   "url": "https://jus.com.br/artigos/89813/atos-administrativos"
+  },
+  {
+   "titulo": "Gran Questões – Anulação e revogação",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/direito-administrativo-da-anulacao-e-revogacao-408416"
+  },
+  {
+   "titulo": "Gran Questões – Convalidação",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/direito-administrativo-da-convalidacao-422220"
+  }
+ ]
+}

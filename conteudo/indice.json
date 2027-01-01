@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "aulas": [
   "lingua-portu-concordancia-verbal",
   "matematica-f-juros-simples",
@@ -73,6 +73,11 @@
   "matematica-f-desconto-composto",
   "direito-cons-remedios-constitucionais",
   "direito-admi-poderes-administrativos",
-  "estatistica-medidas-de-tendencia-central"
+  "estatistica-medidas-de-tendencia-central",
+  "matematica-f-rendas-e-series-uniformes",
+  "matematica-f-sistemas-de-amortizacao-sac-e-price",
+  "direito-cons-direitos-sociais",
+  "direito-admi-atos-administrativos",
+  "estatistica-medidas-de-dispersao"
  ]
 }

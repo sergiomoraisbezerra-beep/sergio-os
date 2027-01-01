@@ -1,0 +1,418 @@
+{
+ "nome": "Medidas de dispersão",
+ "materia": "estatistica",
+ "nivel": "medio",
+ "id": "estatistica-medidas-de-dispersao",
+ "atualizado": "2027-01-01",
+ "autor": "Claude",
+ "objetivos": [
+  "Calcular amplitude, desvio médio, variância e desvio padrão",
+  "Aplicar as propriedades da variância quando os dados são somados ou multiplicados por uma constante",
+  "Usar o coeficiente de variação para dizer qual conjunto é mais homogêneo"
+ ],
+ "abertura": "A média sozinha engana. Duas turmas podem ter média 6 e serem completamente diferentes: numa, todo mundo tirou perto de 6; na outra, metade tirou 2 e metade tirou 10. As **medidas de dispersão** dizem o quanto os dados se espalham em torno da média. Em concursos, aparecem em provas de área fiscal, bancária e de controle, com Cebraspe, FGV, FCC e Cesgranrio cobrando tanto a conta quanto as **propriedades**, que rendem questões rápidas.\n\nNesta aula vamos ver amplitude e desvio médio, depois variância e desvio padrão (e a diferença entre população e amostra), o atalho de cálculo e as propriedades, e fechar com o coeficiente de variação.",
+ "topicos": [
+  {
+   "h": "Por que medir a dispersão: amplitude e desvio médio",
+   "curto": "Amplitude",
+   "conceito": "A medida mais simples é a **amplitude total**: ==amplitude = maior valor − menor valor==. É rápida, mas olha só para os dois extremos e ignora tudo o que está no meio. Um único valor muito fora da curva (um *outlier*) muda a amplitude inteira.\n\nPara usar todos os dados, medimos quanto cada valor se afasta da média. Esse afastamento é o **desvio** (xᵢ − média). Só que a soma dos desvios é **sempre zero**: os positivos cancelam os negativos. Uma saída é usar o valor absoluto: o **desvio médio** é a média dos desvios em módulo, **DM = Σ|xᵢ − média| ÷ n**.",
+   "exemplos": [
+    {
+     "f": "Conjunto A = {2, 4, 6, 8, 10} e conjunto B = {4, 5, 6, 7, 8}.",
+     "nota": "Os dois têm média 6. Amplitude de A = 10 − 2 = 8; de B = 8 − 4 = 4. B é menos disperso."
+    },
+    {
+     "f": "Desvio médio de A = {2, 4, 6, 8, 10}.",
+     "nota": "Desvios em módulo: 4, 2, 0, 2, 4. Soma 12. DM = 12 ÷ 5 = **2,4**. Para B, o DM é 1,2."
+    },
+    {
+     "f": "A soma dos desvios em relação à média é igual a zero em qualquer conjunto.",
+     "nota": "Certo: é uma propriedade da média aritmética.",
+     "ok": true
+    }
+   ],
+   "naProva": "As bancas gostam de perguntar qual medida é mais sensível a valores extremos: a **amplitude**. E de afirmar que a soma dos desvios em relação à média “mede a dispersão”: errado, porque ela sempre dá zero."
+  },
+  {
+   "h": "Variância e desvio padrão",
+   "curto": "Variância",
+   "conceito": "A outra saída para os desvios não se cancelarem é **elevá-los ao quadrado**. A média desses quadrados é a **variância**. Como a unidade fica ao quadrado (cm², R$²), tiramos a raiz para voltar à unidade original: é o **desvio padrão**.\n\nAqui mora o detalhe mais cobrado: ==na população divide-se por n; na amostra, por n − 1==.\n\n- Variância populacional: σ² = Σ(xᵢ − μ)² ÷ n\n- Variância amostral: s² = Σ(xᵢ − x̄)² ÷ (n − 1)\n\nPor que n − 1 na amostra? Porque a amostra tende a subestimar o espalhamento da população; dividir por um número menor corrige esse viés (a chamada correção de Bessel). Com os mesmos dados, a variância amostral é sempre um pouco maior que a populacional.",
+   "exemplos": [
+    {
+     "f": "Variância populacional de {2, 4, 6, 8, 10}.",
+     "nota": "Média 6. Desvios: −4, −2, 0, 2, 4. Quadrados: 16, 4, 0, 4, 16, soma 40. σ² = 40 ÷ 5 = **8**; σ = √8 ≈ **2,83**."
+    },
+    {
+     "f": "Os mesmos dados tratados como amostra.",
+     "nota": "s² = 40 ÷ 4 = **10**; s = √10 ≈ **3,16**."
+    },
+    {
+     "f": "Conjunto {6, 6, 6, 6, 6}.",
+     "nota": "Todos iguais à média: variância e desvio padrão valem **zero**. Nenhuma medida de dispersão pode ser negativa."
+    }
+   ],
+   "naProva": "Leia se os dados são **população** ou **amostra**. O Cebraspe e a FGV colocam as duas respostas entre as alternativas. Se o enunciado disser “amostra”, divida por n − 1; se não disser nada e tratar o conjunto como completo, divida por n."
+  },
+  {
+   "h": "Atalho de cálculo e propriedades",
+   "curto": "Propriedades",
+   "conceito": "Calcular desvio por desvio dá trabalho. O atalho é: **variância = média dos quadrados − quadrado da média**. Em símbolos, σ² = (Σxᵢ² ÷ n) − (média)². Na amostra, o equivalente é s² = [Σxᵢ² − (Σxᵢ)² ÷ n] ÷ (n − 1).\n\nAs propriedades rendem questões de 30 segundos. Pense numa régua: se você desloca todos os pontos para a direita, a distância entre eles não muda; se estica a régua, muda.\n\n- ==Somar ou subtrair uma constante não altera a variância nem o desvio padrão== (mas altera a média).\n- Multiplicar por k multiplica o desvio padrão por |k| e a **variância por k²**.\n\nLogo, se Y = aX + b: média de Y = a · média de X + b; variância de Y = a² · variância de X; desvio de Y = |a| · desvio de X.",
+   "exemplos": [
+    {
+     "f": "Variância de {1, 2, 3, 4, 5} pelo atalho.",
+     "nota": "Quadrados: 1, 4, 9, 16, 25; média dos quadrados = 55 ÷ 5 = 11. Média = 3, ao quadrado 9. Variância = 11 − 9 = **2**."
+    },
+    {
+     "f": "Somando 10 a cada valor: {11, 12, 13, 14, 15}.",
+     "nota": "A média vira 13, mas a variância continua **2**."
+    },
+    {
+     "f": "X tem média 10 e variância 4. Y = 3X + 2.",
+     "nota": "Média de Y = 3 × 10 + 2 = 32. Variância de Y = 9 × 4 = **36**; desvio padrão = 3 × 2 = 6."
+    },
+    {
+     "f": "Multiplicando todos os valores por 3, a variância também é multiplicada por 3.",
+     "nota": "Errado: a variância é multiplicada por 3² = 9. O desvio padrão é que é multiplicado por 3.",
+     "ok": false
+    }
+   ],
+   "naProva": "Questão típica: “todos os salários tiveram aumento de 10% e, depois, um abono fixo de R$ 200”. O aumento percentual multiplica o desvio padrão por 1,1; o abono fixo não muda nada na dispersão. FCC e Cebraspe cobram exatamente esse raciocínio."
+  },
+  {
+   "h": "Coeficiente de variação",
+   "curto": "CV",
+   "conceito": "O desvio padrão tem unidade e depende do tamanho dos dados. Um desvio de R$ 100 é enorme para salários de R$ 500 e irrelevante para salários de R$ 50.000. Para comparar conjuntos com médias ou unidades diferentes, usamos o **coeficiente de variação**:\n\n==CV = desvio padrão ÷ média== (geralmente em %)\n\nComo desvio e média estão na mesma unidade, o CV é **adimensional**: dá para comparar altura com peso. Quanto **menor** o CV, mais **homogêneo** é o conjunto.\n\nRepare nas propriedades: multiplicar os dados por uma constante positiva não muda o CV (desvio e média são multiplicados igualmente); somar uma constante muda o CV (o desvio fica, a média muda).",
+   "exemplos": [
+    {
+     "f": "Turma A: média 50, desvio 10. Turma B: média 80, desvio 12.",
+     "nota": "CV A = 10 ÷ 50 = 20%. CV B = 12 ÷ 80 = 15%. A turma **B** é mais homogênea, mesmo tendo desvio padrão maior."
+    },
+    {
+     "f": "Altura: média 170 cm, desvio 8,5 cm. Peso: média 70 kg, desvio 7 kg.",
+     "nota": "CV altura = 5%; CV peso = 10%. A altura varia relativamente menos."
+    },
+    {
+     "f": "O conjunto com maior desvio padrão é sempre o mais heterogêneo.",
+     "nota": "Errado: quando as médias são diferentes, quem decide é o CV.",
+     "ok": false
+    }
+   ],
+   "naProva": "Fique de olho nas palavras **homogêneo**, **regular**, **consistente** e **estável**: todas pedem o **menor CV**. A pegadinha é comparar só os desvios padrão quando as médias são diferentes."
+  }
+ ],
+ "esquema": [
+  [
+   "Medida",
+   "Como calcular",
+   "Exemplo {2, 4, 6, 8, 10}"
+  ],
+  [
+   "Amplitude",
+   "Maior − menor",
+   "10 − 2 = 8"
+  ],
+  [
+   "Desvio médio",
+   "Σ|xᵢ − média| ÷ n",
+   "12 ÷ 5 = 2,4"
+  ],
+  [
+   "Variância populacional",
+   "Σ(xᵢ − média)² ÷ n",
+   "40 ÷ 5 = 8"
+  ],
+  [
+   "Variância amostral",
+   "Σ(xᵢ − média)² ÷ (n − 1)",
+   "40 ÷ 4 = 10"
+  ],
+  [
+   "Desvio padrão",
+   "Raiz da variância",
+   "√8 ≈ 2,83"
+  ],
+  [
+   "Atalho",
+   "Média dos quadrados − (média)²",
+   "44 − 36 = 8"
+  ],
+  [
+   "Somar constante",
+   "Variância e desvio não mudam",
+   "+10 → variância 8"
+  ],
+  [
+   "Multiplicar por k",
+   "Desvio × |k|; variância × k²",
+   "×2 → variância 32"
+  ],
+  [
+   "Coeficiente de variação",
+   "Desvio ÷ média",
+   "2,83 ÷ 6 ≈ 47%"
+  ]
+ ],
+ "pegadinhas": [
+  "Dividir por **n** quando os dados são **amostra** (o certo é n − 1)",
+  "Achar que somar uma constante aos dados **aumenta** a variância",
+  "Multiplicar a **variância** por k em vez de **k²**",
+  "Comparar homogeneidade pelo **desvio padrão** quando as médias são diferentes: use o **CV**",
+  "Esquecer que a variância está em **unidade ao quadrado**"
+ ],
+ "pontos": [
+  "Amplitude = maior − menor; é sensível a valores extremos",
+  "Variância: média dos quadrados dos desvios; desvio padrão é a raiz",
+  "População divide por n; amostra divide por n − 1",
+  "Atalho: variância = média dos quadrados − quadrado da média",
+  "Somar constante não muda a dispersão; multiplicar por k multiplica a variância por k²",
+  "CV = desvio ÷ média; menor CV = mais homogêneo"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Calcule a amplitude e o desvio médio do conjunto {3, 5, 7}.",
+   "exp": "Amplitude = 7 − 3 = **4**.\n\nMédia = 15 ÷ 3 = 5. Desvios em módulo: 2, 0, 2. Soma 4.\n\nDM = 4 ÷ 3 ≈ **1,33**."
+  },
+  {
+   "t": "(Fácil) Calcule a variância e o desvio padrão populacionais de {10, 20, 30}. E se for uma amostra?",
+   "exp": "Média = 20. Desvios: −10, 0, 10. Quadrados: 100, 0, 100; soma 200.\n\nPopulação: σ² = 200 ÷ 3 ≈ **66,67**; σ ≈ **8,16**.\n\nAmostra: s² = 200 ÷ 2 = **100**; s = **10**."
+  },
+  {
+   "t": "(Médio) Use o atalho para calcular a variância populacional de {2, 3, 7}.",
+   "exp": "Quadrados: 4, 9, 49; soma 62; média dos quadrados = 62 ÷ 3 ≈ 20,67.\n\nMédia = 12 ÷ 3 = 4; ao quadrado, 16.\n\nVariância ≈ 20,67 − 16 = **4,67** (exatamente 14/3)."
+  },
+  {
+   "t": "(Médio) Os salários de uma empresa têm média de R$ 3.000 e desvio padrão de R$ 400. Todos recebem aumento de 10% e, depois, um abono de R$ 200. Quais são a nova média, o novo desvio padrão e o novo CV?",
+   "exp": "Média: 3.000 × 1,1 + 200 = **R$ 3.500**.\n\nDesvio: só o fator multiplicativo afeta: 400 × 1,1 = **R$ 440**. O abono não muda nada.\n\nCV = 440 ÷ 3.500 ≈ **12,6%** (antes era 400 ÷ 3.000 ≈ 13,3%)."
+  },
+  {
+   "t": "(Banca) Uma amostra de 5 observações tem soma 30 e soma dos quadrados 220. Qual a variância amostral?",
+   "exp": "s² = [Σx² − (Σx)² ÷ n] ÷ (n − 1).\n\n(Σx)² ÷ n = 900 ÷ 5 = 180.\n\ns² = (220 − 180) ÷ 4 = 40 ÷ 4 = **10**."
+  },
+  {
+   "t": "(Banca) Dois fornecedores entregam peças. O fornecedor A tem média de 200 g e desvio de 10 g; o B, média de 50 g e desvio de 4 g. Qual é mais regular?",
+   "exp": "CV A = 10 ÷ 200 = 5%. CV B = 4 ÷ 50 = 8%.\n\nO fornecedor **A** é mais regular (menor CV), embora tenha desvio padrão maior."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Qual medida de dispersão é mais afetada por um único valor extremo?",
+   "alts": [
+    "Amplitude",
+    "Desvio médio",
+    "Variância amostral",
+    "Coeficiente de variação"
+   ],
+   "ans": "A",
+   "exp": "A amplitude depende só do maior e do menor valor."
+  },
+  {
+   "q": "O desvio padrão é:",
+   "alts": [
+    "O quadrado da variância",
+    "A diferença entre maior e menor valor",
+    "A média dos desvios",
+    "A raiz quadrada da variância"
+   ],
+   "ans": "D",
+   "exp": "Desvio padrão = √variância, na mesma unidade dos dados."
+  },
+  {
+   "q": "Na variância amostral, a soma dos quadrados dos desvios é dividida por:",
+   "alts": [
+    "n",
+    "n + 1",
+    "n − 1",
+    "n²"
+   ],
+   "ans": "C",
+   "exp": "Na amostra usa-se n − 1 (correção de Bessel)."
+  },
+  {
+   "q": "Um conjunto tem média 4 e média dos quadrados 20. Sua variância populacional é:",
+   "alts": [
+    "16",
+    "4",
+    "20",
+    "36"
+   ],
+   "ans": "B",
+   "exp": "Variância = 20 − 4² = 20 − 16 = 4."
+  },
+  {
+   "q": "Se X tem variância 5 e Y = 2X + 7, a variância de Y é:",
+   "alts": [
+    "10",
+    "17",
+    "27",
+    "20"
+   ],
+   "ans": "D",
+   "exp": "Variância de Y = 2² × 5 = 20. A constante 7 não altera a variância."
+  },
+  {
+   "q": "Entre conjuntos com médias diferentes, o mais homogêneo é o que tem:",
+   "alts": [
+    "Maior desvio padrão",
+    "Menor amplitude",
+    "Menor coeficiente de variação",
+    "Maior média"
+   ],
+   "ans": "C",
+   "exp": "O CV relativiza o desvio pela média."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Os tempos de serviço, em anos, dos 5 servidores de um setor são 4, 5, 6, 7 e 8. A variância populacional desses tempos é:",
+   "alts": [
+    "1,2",
+    "1,41",
+    "2,5",
+    "2",
+    "4"
+   ],
+   "ans": "D",
+   "exp": "Média 6. Quadrados dos desvios: 4, 1, 0, 1, 4; soma 10. Variância = 10 ÷ 5 = 2. (2,5 seria a variância amostral; 1,2 é o desvio médio.)"
+  },
+  {
+   "tipo": "me",
+   "q": "Todos os servidores de um órgão receberam um auxílio fixo de R$ 300 somado ao salário. Em relação à distribuição anterior, o desvio padrão dos salários:",
+   "alts": [
+    "aumentou R$ 300",
+    "permaneceu o mesmo",
+    "aumentou 300²",
+    "diminuiu",
+    "dobrou"
+   ],
+   "ans": "B",
+   "exp": "Somar uma constante desloca todos os valores igualmente e não altera a dispersão."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma variável X tem média 10 e variância 4. A variável Y = 3X + 2 tem média e variância, respectivamente, iguais a:",
+   "alts": [
+    "32 e 12",
+    "32 e 14",
+    "32 e 38",
+    "30 e 36",
+    "32 e 36"
+   ],
+   "ans": "E",
+   "exp": "Média: 3 × 10 + 2 = 32. Variância: 3² × 4 = 36."
+  },
+  {
+   "tipo": "me",
+   "q": "No departamento A, o salário médio é R$ 4.000, com desvio padrão de R$ 800. No departamento B, a média é R$ 2.500, com desvio de R$ 600. É correto afirmar que:",
+   "alts": [
+    "A é mais homogêneo, pois tem menor coeficiente de variação",
+    "B é mais homogêneo, pois tem menor desvio padrão",
+    "os dois têm a mesma homogeneidade",
+    "A é mais heterogêneo, pois tem maior média",
+    "não é possível comparar conjuntos com médias diferentes"
+   ],
+   "ans": "A",
+   "exp": "CV A = 800 ÷ 4.000 = 20%. CV B = 600 ÷ 2.500 = 24%. A é mais homogêneo."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma amostra de 5 processos apresentou os seguintes tempos de tramitação, em meses: 2, 4, 6, 8 e 10. A variância amostral é:",
+   "alts": [
+    "6",
+    "8",
+    "10",
+    "40",
+    "2,83"
+   ],
+   "ans": "C",
+   "exp": "Média 6; soma dos quadrados dos desvios = 40; amostra: 40 ÷ (5 − 1) = 10."
+  },
+  {
+   "tipo": "me",
+   "q": "As alturas de um grupo, medidas em centímetros, têm desvio padrão de 12 cm. Se as alturas forem convertidas para metros, a variância passará a ser:",
+   "alts": [
+    "0,12 m²",
+    "0,0144 m²",
+    "1,44 m²",
+    "0,144 m²",
+    "144 m²"
+   ],
+   "ans": "B",
+   "exp": "Converter para metros é multiplicar por 0,01. Novo desvio: 0,12 m. Nova variância: 0,12² = 0,0144 m²."
+  },
+  {
+   "tipo": "ce",
+   "q": "A multiplicação de todos os valores de um conjunto de dados por uma constante k ≠ 0 faz com que a média e a variância também fiquem multiplicadas por k.",
+   "ans": "E",
+   "exp": "A média é multiplicada por k, mas a variância é multiplicada por k²."
+  },
+  {
+   "tipo": "ce",
+   "q": "Por ser uma medida adimensional, o coeficiente de variação permite comparar a dispersão de variáveis expressas em unidades diferentes, como massa e altura.",
+   "ans": "C",
+   "exp": "CV = desvio ÷ média; as unidades se cancelam."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Os conjuntos A = {2, 4, 6, 8, 10} e B = {4, 5, 6, 7, 8} têm a mesma média. Sobre eles, é correto afirmar:",
+  "alts": [
+   "Têm a mesma variância",
+   "A é menos disperso que B",
+   "B é menos disperso que A",
+   "Os dois têm amplitude 8",
+   "Não é possível comparar"
+  ],
+  "ans": "C",
+  "exp": "Amplitude de A = 8 e de B = 4; variância de A = 8 e de B = 2. B é menos disperso."
+ },
+ "cartoes": [
+  {
+   "f": "Fórmula da amplitude?",
+   "b": "Maior valor − menor valor."
+  },
+  {
+   "f": "Variância populacional x amostral?",
+   "b": "População: divide por n. Amostra: divide por n − 1."
+  },
+  {
+   "f": "Atalho da variância?",
+   "b": "Média dos quadrados − quadrado da média."
+  },
+  {
+   "f": "O que acontece com a variância se somo 5 a todos os dados?",
+   "b": "Nada. Somar constante não altera variância nem desvio padrão."
+  },
+  {
+   "f": "E se multiplico todos os dados por 3?",
+   "b": "Desvio padrão × 3; variância × 9."
+  },
+  {
+   "f": "Coeficiente de variação?",
+   "b": "CV = desvio padrão ÷ média. Menor CV = mais homogêneo."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Estratégia Militares – Medidas de dispersão: um guia essencial",
+   "url": "https://militares.estrategia.com/portal/materias-e-dicas/matematica/medidas-de-dispersao-um-guia-essencial/"
+  },
+  {
+   "titulo": "Toda Matéria – Medidas de dispersão",
+   "url": "https://todamateria.com.br/medidas-de-dispersao/"
+  },
+  {
+   "titulo": "Toda Matéria – Variância e desvio padrão",
+   "url": "https://todamateria.com.br/variancia-e-desvio-padrao/"
+  },
+  {
+   "titulo": "IFSC – Medidas de dispersão (slides, PDF)",
+   "url": "https://wiki.ifsc.edu.br/images/f/f9/Medidas_Dispersao.pdf"
+  },
+  {
+   "titulo": "Gran Questões – Propriedades da variância (FCC, Cebraspe, Fundep, FAURGS)",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/estatistica-propriedades-da-variancia-7220"
+  }
+ ]
+}

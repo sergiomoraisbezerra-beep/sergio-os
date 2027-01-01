@@ -1,0 +1,421 @@
+{
+ "nome": "Direitos sociais",
+ "materia": "direito-constitucional",
+ "nivel": "medio",
+ "id": "direito-cons-direitos-sociais",
+ "atualizado": "2027-01-01",
+ "autor": "Claude",
+ "objetivos": [
+  "Listar os direitos sociais do art. 6º e entender reserva do possível e mínimo existencial",
+  "Dominar os números do art. 7º que mais caem, já com a EC 141/2026",
+  "Distinguir as regras de sindicato, greve e representação dos arts. 8º a 11"
+ ],
+ "abertura": "Os **direitos sociais** (arts. 6º a 11 da Constituição) são aqueles que exigem uma atuação do Estado: educação, saúde, trabalho digno. Em prova, o tema é quase sempre cobrado pela **letra da lei**, e a banca troca um número (120 por 180 dias, 5 por 2 anos, 14 por 16 anos) ou uma palavra (“exclusivamente”, “vedado”). Quem decora os números certos ganha pontos fáceis em Cebraspe, FGV, FCC, Vunesp e nas bancas menores.\n\nNesta aula vamos ver o rol do art. 6º e os princípios que cercam os direitos sociais, os direitos do trabalhador no art. 7º (incluindo a mudança recente de jornada e repouso da **EC 141/2026**), a proteção ao menor e aos domésticos e, por fim, sindicatos, greve e representação.",
+ "topicos": [
+  {
+   "h": "O art. 6º e a lógica dos direitos sociais",
+   "curto": "Art. 6º",
+   "conceito": "O art. 6º traz o rol: **educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência social, proteção à maternidade e à infância e assistência aos desamparados**. Três desses entraram depois de 1988 por emenda: moradia (EC 26/2000), alimentação (EC 64/2010) e transporte (EC 90/2015). E a EC 114/2021 incluiu um parágrafo único: ==todo brasileiro em situação de vulnerabilidade social tem direito a uma renda básica familiar==, nos termos da lei e respeitada a legislação fiscal e orçamentária.\n\nOs direitos sociais são de **2ª dimensão** (ou geração): pedem prestações do Estado, que custam dinheiro. Daí surgem três ideias que as bancas adoram:\n\n- **Reserva do possível**: o Estado só pode entregar o que cabe no orçamento.\n- **Mínimo existencial**: há um núcleo básico de dignidade que o Estado não pode negar alegando falta de recursos.\n- **Vedação ao retrocesso**: direito social já concretizado não pode simplesmente ser suprimido sem alternativa.",
+   "exemplos": [
+    {
+     "f": "O transporte é direito social previsto expressamente no art. 6º.",
+     "nota": "Certo: incluído pela EC 90/2015.",
+     "ok": true
+    },
+    {
+     "f": "O Estado pode negar tratamento essencial à saúde alegando apenas a reserva do possível.",
+     "nota": "Errado: a reserva do possível não pode atingir o mínimo existencial.",
+     "ok": false
+    },
+    {
+     "f": "“Lazer” e “segurança” estão no rol do art. 6º.",
+     "nota": "Certo. “Cultura” e “esporte” não estão no art. 6º; têm capítulos próprios na Constituição."
+    }
+   ],
+   "naProva": "Questões de rol costumam incluir um intruso plausível: “cultura”, “meio ambiente”, “esporte” ou “previdência privada”. Memorize a lista. Sobre a renda básica, note o sujeito: **todo brasileiro em situação de vulnerabilidade social**, e não “toda pessoa” ou “todo trabalhador”."
+  },
+  {
+   "h": "Art. 7º: os números que mais caem",
+   "curto": "Art. 7º",
+   "conceito": "O art. 7º lista os direitos dos trabalhadores **urbanos e rurais**. A banca cobra os números, então aqui vale a memorização:\n\n- **Jornada**: até 8 horas diárias e, desde a **EC 141/2026**, 40 horas semanais (era 44). A redução é gradual: 42 horas a partir de 16/12/2026 e 40 horas a partir de 16/12/2027, sem redução de salário.\n- **Repouso semanal remunerado**: passou a ser de **2 dias**, um deles preferencialmente aos domingos (EC 141/2026).\n- **Turnos ininterruptos de revezamento**: 6 horas, salvo negociação coletiva.\n- **Hora extra**: no mínimo 50% a mais.\n- **Férias**: com pelo menos 1/3 a mais.\n- **Licença-gestante**: 120 dias. Licença-paternidade: nos termos da lei.\n- **Aviso prévio**: proporcional ao tempo de serviço, no mínimo 30 dias.\n- **Creche e pré-escola** para filhos até 5 anos.\n- ==Prescrição: 5 anos, até o limite de 2 anos após o fim do contrato==, igual para urbanos e rurais.\n\nTambém caem: salário mínimo nacionalmente unificado e **vedada sua vinculação para qualquer fim**; irredutibilidade do salário, **salvo** convenção ou acordo coletivo.",
+   "exemplos": [
+    {
+     "f": "Demitido em jan/2027, o trabalhador pode entrar com ação até jan/2029, cobrando os últimos 5 anos contados do ajuizamento.",
+     "nota": "É a lógica do inciso XXIX: 2 anos para ajuizar; 5 anos para trás a partir da ação."
+    },
+    {
+     "f": "O salário pode ser reduzido por convenção ou acordo coletivo.",
+     "nota": "Certo: a irredutibilidade tem essa ressalva expressa.",
+     "ok": true
+    },
+    {
+     "f": "A licença-gestante prevista na Constituição é de 180 dias.",
+     "nota": "Errado: a Constituição garante 120 dias. Os 180 dias vêm de lei (programa Empresa Cidadã) e de regras para servidores.",
+     "ok": false
+    }
+   ],
+   "naProva": "Atenção à **data do edital e da prova**: questões anteriores a outubro de 2026 trazem 44 horas semanais e repouso “semanal” sem número de dias, que era o texto da época. Nas provas novas, a banca deve cobrar as 40 horas, a transição pelas 42 horas e os 2 dias de repouso. A prescrição é outro alvo: a banca inverte (“2 anos, até 5 após a extinção”) ou cria prazo diferente para o rural, que não existe desde a EC 28/2000."
+  },
+  {
+   "h": "Proteção do menor e dos domésticos",
+   "curto": "Menor e doméstico",
+   "conceito": "O inciso XXXIII tem duas regras diferentes, e a banca mistura as duas:\n\n- Menor de **18**: proibido trabalho **noturno, perigoso ou insalubre**.\n- Menor de **16**: proibido **qualquer** trabalho, ==salvo como aprendiz, a partir dos 14 anos==.\n\nOu seja: com 14 ou 15 anos, só como aprendiz; com 16 ou 17, pode trabalhar, mas não à noite nem em atividade perigosa ou insalubre.\n\nOs **domésticos** não recebem todos os incisos do art. 7º. O antigo parágrafo único (hoje § 1º, após a EC 141/2026) lista os garantidos diretamente, como salário mínimo, irredutibilidade, 13º, jornada, repouso, hora extra, férias, licenças e aviso prévio. Outros, como **FGTS, seguro-desemprego e proteção contra despedida arbitrária**, dependem das condições da lei. Já a regra dos turnos de 6 horas e a do prazo de prescrição não estão na lista.",
+   "exemplos": [
+    {
+     "f": "Um adolescente de 15 anos contratado como aprendiz.",
+     "nota": "Permitido: aprendiz a partir dos 14.",
+     "ok": true
+    },
+    {
+     "f": "Um jovem de 17 anos trabalhando em turno noturno numa fábrica.",
+     "nota": "Proibido: trabalho noturno só a partir dos 18.",
+     "ok": false
+    },
+    {
+     "f": "Um adolescente de 15 anos contratado como empregado comum, em horário diurno.",
+     "nota": "Proibido: abaixo de 16, só como aprendiz.",
+     "ok": false
+    }
+   ],
+   "naProva": "Troca de idades é a pegadinha número um: “vedado trabalho insalubre a menores de 16” (errado, é 18) ou “aprendiz a partir de 16” (errado, é 14). Nos domésticos, a banca costuma afirmar que eles têm “todos os direitos do art. 7º”: errado, a Constituição lista quais."
+  },
+  {
+   "h": "Sindicatos, greve e representação (arts. 8º a 11)",
+   "curto": "Arts. 8º a 11",
+   "conceito": "O art. 8º garante a **liberdade sindical**, mas com um traço peculiar do Brasil: a **unicidade sindical**.\n\n- A lei não pode exigir autorização do Estado para fundar sindicato; basta o **registro** no órgão competente. É vedada a interferência estatal.\n- ==Só pode haver um sindicato da mesma categoria na mesma base territorial, que não pode ser menor que um município==.\n- Ninguém é obrigado a se filiar ou a continuar filiado.\n- A participação do sindicato nas **negociações coletivas é obrigatória**.\n- O aposentado filiado pode votar e ser votado.\n- O dirigente sindical tem estabilidade desde o registro da candidatura até 1 ano após o fim do mandato, salvo falta grave.\n\nO art. 9º assegura a **greve**: os trabalhadores decidem quando fazer e quais interesses defender. A lei define os serviços essenciais e o atendimento das necessidades inadiáveis, e os abusos são punidos.\n\nO art. 10 garante a participação de trabalhadores e empregadores nos colegiados de órgãos públicos que tratem de seus interesses. O art. 11 assegura, nas empresas com **mais de 200 empregados**, a eleição de um representante para promover o entendimento direto com o empregador.",
+   "exemplos": [
+    {
+     "f": "Dois sindicatos de bancários na mesma cidade.",
+     "nota": "Vedado pela unicidade: um por categoria na mesma base territorial.",
+     "ok": false
+    },
+    {
+     "f": "Um sindicato de base territorial restrita a um bairro.",
+     "nota": "Vedado: a base mínima é a área de um município.",
+     "ok": false
+    },
+    {
+     "f": "Empresa com 250 empregados: eles têm direito a eleger um representante.",
+     "nota": "Certo: o art. 11 vale para empresas com mais de 200 empregados.",
+     "ok": true
+    }
+   ],
+   "naProva": "As bancas trocam “registro” por “autorização” (art. 8º, I), dizem que a filiação é obrigatória ou que a estabilidade do dirigente começa com a eleição (começa com o registro da candidatura). No art. 11, atenção ao número: **mais de 200**, não “a partir de 100”."
+  }
+ ],
+ "esquema": [
+  [
+   "Tema",
+   "Regra",
+   "Dispositivo"
+  ],
+  [
+   "Rol dos direitos sociais",
+   "Educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência, maternidade e infância, desamparados",
+   "Art. 6º"
+  ],
+  [
+   "Renda básica familiar",
+   "Todo brasileiro em vulnerabilidade social, nos termos da lei",
+   "Art. 6º, parágrafo único (EC 114/2021)"
+  ],
+  [
+   "Jornada",
+   "8 h diárias e 40 h semanais (42 h na transição)",
+   "Art. 7º, XIII (EC 141/2026)"
+  ],
+  [
+   "Repouso semanal",
+   "2 dias, um preferencialmente aos domingos",
+   "Art. 7º, XV (EC 141/2026)"
+  ],
+  [
+   "Prescrição",
+   "5 anos, até 2 anos após o fim do contrato",
+   "Art. 7º, XXIX"
+  ],
+  [
+   "Licença-gestante / aviso prévio",
+   "120 dias / mínimo de 30 dias, proporcional",
+   "Art. 7º, XVIII e XXI"
+  ],
+  [
+   "Menores",
+   "< 18: nada noturno, perigoso ou insalubre; < 16: só aprendiz, a partir de 14",
+   "Art. 7º, XXXIII"
+  ],
+  [
+   "Unicidade sindical",
+   "Um sindicato por categoria; base mínima = um município",
+   "Art. 8º, II"
+  ],
+  [
+   "Representante dos empregados",
+   "Empresas com mais de 200 empregados",
+   "Art. 11"
+  ]
+ ],
+ "pegadinhas": [
+  "Incluir **cultura**, **esporte** ou **meio ambiente** no rol do art. 6º",
+  "Inverter a prescrição: o certo é **5 anos**, limitados a **2 anos** após o fim do contrato",
+  "Trocar as idades do menor: **18** para noturno/perigoso/insalubre, **16** para qualquer trabalho, **14** para aprendiz",
+  "Usar a jornada antiga de **44 horas** em prova posterior à EC 141/2026",
+  "Dizer que o sindicato precisa de **autorização** do Estado: basta o **registro**"
+ ],
+ "pontos": [
+  "Art. 6º: 11 direitos sociais, transporte incluído pela EC 90/2015",
+  "Renda básica familiar para brasileiros em vulnerabilidade (EC 114/2021)",
+  "Reserva do possível não pode atingir o mínimo existencial",
+  "Jornada de 8 h diárias e 40 h semanais e repouso de 2 dias (EC 141/2026)",
+  "Prescrição trabalhista: 5 anos, até 2 anos após a extinção do contrato",
+  "Menor de 16 só trabalha como aprendiz, a partir de 14",
+  "Unicidade sindical com base mínima de um município"
+ ],
+ "exemplos": [
+  {
+   "t": "Caso: uma trabalhadora foi dispensada em 10/03/2027 e quer cobrar horas extras de todo o contrato, que durou 8 anos. Ela ajuíza a ação em 01/03/2029. O que pode cobrar?",
+   "exp": "Ela ajuizou dentro dos **2 anos** após o fim do contrato, então a ação é tempestiva. Mas só alcança os **5 anos anteriores ao ajuizamento**, ou seja, créditos a partir de 01/03/2024. O período anterior está prescrito."
+  },
+  {
+   "t": "Caso: uma lanchonete quer contratar um jovem de 15 anos para trabalhar no caixa, à tarde, com carteira comum. Pode?",
+   "exp": "Não. Abaixo de 16 anos, só é permitido trabalho na condição de **aprendiz**, a partir dos 14. Se for um contrato de aprendizagem, diurno e sem insalubridade, aí sim."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Qual destes NÃO está no rol do art. 6º da Constituição?",
+   "alts": [
+    "Transporte",
+    "Lazer",
+    "Moradia",
+    "Cultura"
+   ],
+   "ans": "D",
+   "exp": "Cultura tem seção própria (arts. 215 e 216), mas não está no art. 6º."
+  },
+  {
+   "q": "A renda básica familiar do art. 6º, parágrafo único, é assegurada a:",
+   "alts": [
+    "Todo trabalhador desempregado",
+    "Toda pessoa residente no país",
+    "Todo brasileiro em situação de vulnerabilidade social",
+    "Todo idoso acima de 65 anos"
+   ],
+   "ans": "C",
+   "exp": "Texto da EC 114/2021: todo brasileiro em situação de vulnerabilidade social."
+  },
+  {
+   "q": "O mínimo existencial significa que:",
+   "alts": [
+    "Há um núcleo básico que não pode ser negado por falta de recursos",
+    "O Estado só cumpre direitos se houver orçamento",
+    "Direitos sociais não podem ser cobrados na Justiça",
+    "O Estado pode suprimir direitos já concedidos"
+   ],
+   "ans": "A",
+   "exp": "O mínimo existencial limita a alegação de reserva do possível."
+  },
+  {
+   "q": "Após a EC 141/2026, o limite constitucional da jornada semanal passa a ser de:",
+   "alts": [
+    "44 horas",
+    "40 horas, com transição por 42 horas",
+    "42 horas, definitivamente",
+    "36 horas"
+   ],
+   "ans": "B",
+   "exp": "O art. 7º, XIII, fala em 40 horas semanais; a emenda previu 42 horas numa etapa de transição."
+  },
+  {
+   "q": "O prazo prescricional dos créditos trabalhistas é de:",
+   "alts": [
+    "2 anos, até 5 anos após o fim do contrato",
+    "3 anos, sem limite",
+    "5 anos para urbanos e 2 para rurais",
+    "5 anos, até 2 anos após o fim do contrato"
+   ],
+   "ans": "D",
+   "exp": "Art. 7º, XXIX: cinco anos, até o limite de dois anos após a extinção do contrato."
+  },
+  {
+   "q": "Com 15 anos, um adolescente pode trabalhar:",
+   "alts": [
+    "Somente como aprendiz",
+    "Em qualquer atividade diurna",
+    "Em atividade insalubre com autorização dos pais",
+    "Em nenhuma hipótese"
+   ],
+   "ans": "A",
+   "exp": "Abaixo de 16, só como aprendiz, a partir dos 14."
+  },
+  {
+   "q": "Sobre a organização sindical, é correto afirmar que:",
+   "alts": [
+    "Pode haver vários sindicatos da mesma categoria na mesma cidade",
+    "A fundação depende de autorização do Estado",
+    "A base territorial mínima é a área de um município",
+    "A filiação é obrigatória"
+   ],
+   "ans": "C",
+   "exp": "Art. 8º, II: unicidade sindical, base não inferior à área de um município."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "De acordo com o art. 6º da Constituição Federal, são direitos sociais, entre outros:",
+   "alts": [
+    "a moradia, o transporte, a alimentação e a segurança",
+    "a educação, a cultura, o esporte e o lazer",
+    "a saúde, o meio ambiente equilibrado e a previdência privada",
+    "o trabalho, a propriedade, o lazer e a comunicação social",
+    "a assistência aos desamparados, a cultura e a ciência"
+   ],
+   "ans": "A",
+   "exp": "Moradia, transporte, alimentação e segurança estão no art. 6º. Cultura, esporte, meio ambiente, propriedade e ciência não integram esse rol."
+  },
+  {
+   "tipo": "me",
+   "q": "Um empregado teve seu contrato de trabalho extinto. Segundo a Constituição, quanto aos créditos resultantes das relações de trabalho, ele poderá ajuizar ação:",
+   "alts": [
+    "em até 5 anos após a extinção, cobrando os últimos 2 anos",
+    "em até 5 anos, cobrando todo o contrato",
+    "a qualquer tempo, por serem imprescritíveis",
+    "em até 2 anos, se urbano, e 5 anos, se rural",
+    "em até 2 anos após a extinção, cobrando os últimos 5 anos"
+   ],
+   "ans": "E",
+   "exp": "Art. 7º, XXIX: prazo de cinco anos, até o limite de dois anos após a extinção do contrato, para urbanos e rurais."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre o trabalho do menor na Constituição, assinale a alternativa correta:",
+   "alts": [
+    "É proibido trabalho insalubre a menores de 16 anos.",
+    "É permitido trabalho noturno a partir dos 16 anos.",
+    "O aprendiz pode ser contratado a partir dos 12 anos.",
+    "É proibido qualquer trabalho a menores de 16 anos, salvo na condição de aprendiz, a partir de 14 anos.",
+    "É proibido qualquer trabalho a menores de 18 anos."
+   ],
+   "ans": "D",
+   "exp": "É a literalidade do art. 7º, XXXIII. Noturno, perigoso e insalubre são vedados aos menores de 18."
+  },
+  {
+   "tipo": "me",
+   "q": "Com a promulgação da Emenda Constitucional nº 141/2026, o art. 7º da Constituição passou a prever:",
+   "alts": [
+    "jornada de 6 horas diárias para todos os trabalhadores",
+    "extinção do adicional de horas extras",
+    "duração do trabalho não superior a 8 horas diárias e 40 horas semanais e repouso semanal remunerado de 2 dias",
+    "jornada de 44 horas semanais e repouso de 1 dia",
+    "licença-gestante de 180 dias"
+   ],
+   "ans": "C",
+   "exp": "A EC 141/2026 alterou os incisos XIII (8 h diárias e 40 h semanais, com transição por 42 h) e XV (repouso de 2 dias, um preferencialmente aos domingos)."
+  },
+  {
+   "tipo": "me",
+   "q": "Um grupo de trabalhadores pretende fundar um sindicato. De acordo com o art. 8º da Constituição:",
+   "alts": [
+    "precisará de autorização prévia do Ministério do Trabalho",
+    "não poderá obrigar ninguém a se filiar ou a manter-se filiado",
+    "poderá fixar base territorial restrita a um bairro",
+    "poderá criar um segundo sindicato da mesma categoria no mesmo município",
+    "não precisará de qualquer registro em órgão competente"
+   ],
+   "ans": "B",
+   "exp": "Art. 8º, V. A lei não pode exigir autorização, mas pode exigir registro; vigora a unicidade, com base mínima de um município."
+  },
+  {
+   "tipo": "me",
+   "q": "Em ação judicial, o Estado alegou falta de orçamento para fornecer medicamento essencial à sobrevivência de um paciente. A tese que, em regra, afasta essa alegação é a do(a):",
+   "alts": [
+    "reserva do possível",
+    "separação absoluta dos Poderes",
+    "discricionariedade administrativa",
+    "mínimo existencial",
+    "eficácia limitada dos direitos sociais"
+   ],
+   "ans": "D",
+   "exp": "O mínimo existencial impõe um núcleo básico que não pode ser negado por falta de recursos; a reserva do possível é justamente o argumento do Estado."
+  },
+  {
+   "tipo": "ce",
+   "q": "Nas empresas com mais de duzentos empregados, é assegurada a eleição de um representante destes com a finalidade exclusiva de promover-lhes o entendimento direto com os empregadores.",
+   "ans": "C",
+   "exp": "Literalidade do art. 11 da Constituição."
+  },
+  {
+   "tipo": "ce",
+   "q": "Aos trabalhadores domésticos foram estendidos, de forma direta e integral, todos os direitos previstos no art. 7º da Constituição.",
+   "ans": "E",
+   "exp": "O § 1º (antigo parágrafo único) lista os direitos; alguns valem integralmente e outros, como FGTS e seguro-desemprego, dependem das condições fixadas em lei. Outros, como a regra dos turnos de 6 horas, não constam."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Qual destes direitos foi incluído no art. 6º da Constituição pela EC 90/2015?",
+  "alts": [
+   "Moradia",
+   "Alimentação",
+   "Transporte",
+   "Lazer",
+   "Renda básica familiar"
+  ],
+  "ans": "C",
+  "exp": "Moradia veio com a EC 26/2000, alimentação com a EC 64/2010, transporte com a EC 90/2015 e a renda básica familiar com a EC 114/2021."
+ },
+ "cartoes": [
+  {
+   "f": "Prazo da prescrição trabalhista?",
+   "b": "5 anos, até 2 anos após a extinção do contrato (urbanos e rurais)."
+  },
+  {
+   "f": "Jornada constitucional após a EC 141/2026?",
+   "b": "8 h diárias e 40 h semanais (42 h na transição), com repouso semanal de 2 dias."
+  },
+  {
+   "f": "Licença-gestante na Constituição?",
+   "b": "120 dias, sem prejuízo do emprego e do salário."
+  },
+  {
+   "f": "Regras de idade do art. 7º, XXXIII?",
+   "b": "< 18: nada noturno, perigoso ou insalubre. < 16: só aprendiz, a partir de 14."
+  },
+  {
+   "f": "O que é a unicidade sindical?",
+   "b": "Um só sindicato por categoria na mesma base territorial, não inferior a um município."
+  },
+  {
+   "f": "Quando há representante eleito pelos empregados (art. 11)?",
+   "b": "Em empresas com mais de 200 empregados."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Planalto – Constituição Federal de 1988 (texto compilado), arts. 6º a 11",
+   "url": "https://www.planalto.gov.br/ccivil_03/Constituicao/constituicaocompilado.htm"
+  },
+  {
+   "titulo": "Planalto – Emenda Constitucional nº 141, de 16 de outubro de 2026",
+   "url": "https://portaldalegislacao.presidencia.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm"
+  },
+  {
+   "titulo": "Sijur – Emenda Constitucional 141/2026 comentada",
+   "url": "https://www.sijur.com.br/emenda-constitucional-141-2026/"
+  },
+  {
+   "titulo": "Gran Cursos – Artigo 6º da Constituição Federal: veja o que diz",
+   "url": "https://blog.grancursosonline.com.br/artigo-6-da-constituicao-federal-veja-o-que-diz/amp/"
+  },
+  {
+   "titulo": "Gran Questões – Direitos sociais (arts. 6º a 11 da CF)",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/direito-constitucional-direitos-sociais-artigos-6o-a-11-da-cf-405227"
+  },
+  {
+   "titulo": "Aurum – O que são os direitos sociais",
+   "url": "https://www.aurum.com.br/blog/direitos-sociais/"
+  }
+ ]
+}

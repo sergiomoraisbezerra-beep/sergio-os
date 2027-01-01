@@ -1,0 +1,427 @@
+{
+ "nome": "Sistemas de amortização (SAC e Price)",
+ "materia": "matematica-financeira",
+ "nivel": "superior",
+ "id": "matematica-f-sistemas-de-amortizacao-sac-e-price",
+ "atualizado": "2027-01-01",
+ "autor": "Claude",
+ "objetivos": [
+  "Montar a planilha de um empréstimo no SAC e na Tabela Price",
+  "Calcular uma parcela, os juros ou o saldo devedor de um mês qualquer sem fazer a tabela inteira",
+  "Comparar SAC, Price e SAM quanto a parcelas, amortização e total de juros"
+ ],
+ "abertura": "Todo financiamento, do carro à casa própria, segue um **sistema de amortização**: a regra que diz quanto de cada parcela paga os juros e quanto abate a dívida. Os dois sistemas que dominam o mercado e as provas são o **SAC** e a **Tabela Price**. É tema obrigatório em concursos de banco (Caixa, Banco do Brasil, Banrisul) e aparece também em provas fiscais, com Cesgranrio e Cebraspe à frente.\n\nNesta aula vamos entender a lógica comum a todos os sistemas, montar o SAC e o Price passo a passo, aprender os atalhos que evitam montar a tabela inteira e, por fim, comparar os dois (e o SAM, que é a média deles).",
+ "topicos": [
+  {
+   "h": "A lógica comum: parcela = amortização + juros",
+   "curto": "Lógica",
+   "conceito": "Em qualquer sistema, cada parcela tem duas partes: os **juros** do período e a **amortização**, que é o pedaço que realmente reduz a dívida. ==Parcela = Amortização + Juros==.\n\nE os juros são sempre calculados sobre o **saldo devedor** do período anterior: **J = i × saldo anterior**. Por isso, quanto mais a dívida cai, menores ficam os juros.\n\nDepois de cada pagamento, o novo saldo é o saldo anterior menos a amortização. Ao final do prazo, a soma de todas as amortizações é exatamente o valor emprestado. O que muda de um sistema para outro é só **como a amortização é distribuída** ao longo do tempo.",
+   "exemplos": [
+    {
+     "f": "Saldo de R$ 10.000, taxa de 2% a.m., parcela de R$ 1.500.",
+     "nota": "Juros = 0,02 × 10.000 = 200. Amortização = 1.500 − 200 = 1.300. Novo saldo = 10.000 − 1.300 = **R$ 8.700**."
+    },
+    {
+     "f": "Os juros de cada mês incidem sobre o valor original do empréstimo.",
+     "nota": "Errado: incidem sobre o saldo devedor do mês anterior.",
+     "ok": false
+    },
+    {
+     "f": "A soma das amortizações de um empréstimo é igual ao valor emprestado.",
+     "nota": "Certo, em qualquer sistema. O que difere entre eles é o total de juros.",
+     "ok": true
+    }
+   ],
+   "naProva": "A banca gosta de trocar **parcela** por **amortização**. Leia devagar: “amortização constante” é SAC; “prestação constante” é Price. Quando a questão pede “o valor amortizado” ou “a cota de juros”, não responda com a parcela inteira."
+  },
+  {
+   "h": "SAC: amortização constante",
+   "curto": "SAC",
+   "conceito": "No **Sistema de Amortização Constante**, a dívida é dividida em partes iguais: ==A = valor emprestado ÷ número de parcelas==. Todo mês se abate a mesma quantia.\n\nComo o saldo cai sempre o mesmo valor, os juros caem sempre o mesmo valor também (i × A). Resultado: as parcelas **diminuem em progressão aritmética**, com razão −i × A. A primeira parcela é a maior de todas, e a última é a menor.\n\nRoteiro para montar: calcule A; juros do mês = i × saldo anterior; parcela = A + juros; novo saldo = saldo − A.",
+   "exemplos": [
+    {
+     "f": "R$ 12.000 em 4 parcelas mensais no SAC, a 2% a.m.",
+     "nota": "A = 3.000. Mês 1: juros 240, parcela 3.240. Mês 2: juros 180, parcela 3.180. Mês 3: juros 120, parcela 3.120. Mês 4: juros 60, parcela 3.060. Total de juros: **R$ 600**."
+    },
+    {
+     "f": "R$ 30.000 em 10 parcelas no SAC, a 2% a.m. Qual a 1ª parcela?",
+     "nota": "A = 3.000; juros = 0,02 × 30.000 = 600; 1ª parcela = **R$ 3.600**. Cada parcela seguinte cai 0,02 × 3.000 = R$ 60."
+    },
+    {
+     "f": "No SAC, as prestações são iguais.",
+     "nota": "Errado: o que é igual é a amortização. A prestação diminui.",
+     "ok": false
+    }
+   ],
+   "naProva": "O SAC é o sistema preferido da Cesgranrio porque permite perguntar a parcela de um mês qualquer. Nunca monte 120 linhas de tabela: use o atalho do tópico 4. E lembre que a razão da PA das parcelas é **i × A**, não i × saldo."
+  },
+  {
+   "h": "Tabela Price: prestação constante",
+   "curto": "Price",
+   "conceito": "No **Sistema Price** (ou Francês), todas as parcelas são **iguais**. A parcela é a de uma série uniforme postecipada: ==PMT = valor emprestado ÷ aₙ¬ᵢ==, com aₙ¬ᵢ = [1 − (1 + i)⁻ⁿ] ÷ i.\n\nDentro da parcela fixa, a composição muda: no começo, o saldo é alto e quase tudo vai para juros; com o tempo, os juros caem e a **amortização cresce**. E cresce de um jeito bem definido: cada amortização é a anterior vezes (1 + i), ou seja, as amortizações formam uma **progressão geométrica** de razão (1 + i).\n\nRoteiro: calcule PMT; juros = i × saldo anterior; amortização = PMT − juros; novo saldo = saldo − amortização.",
+   "exemplos": [
+    {
+     "f": "R$ 10.000 em 3 parcelas na Price, a 10% a.m.",
+     "nota": "PMT = 10.000 ÷ 2,486852 ≈ 4.021,15. Mês 1: juros 1.000, amortiza 3.021,15, saldo 6.978,85. Mês 2: juros 697,89, amortiza 3.323,26, saldo 3.655,59. Mês 3: juros 365,56, amortiza 3.655,59, saldo zero."
+    },
+    {
+     "f": "Conferindo a PG: 3.021,15 × 1,1 ≈ 3.323,26.",
+     "nota": "Certo: na Price, cada amortização é a anterior multiplicada por (1 + i).",
+     "ok": true
+    },
+    {
+     "f": "R$ 50.000 na Price em 10 parcelas a 2% a.m., PMT ≈ 5.566,33. Qual a 1ª amortização?",
+     "nota": "Juros do 1º mês = 0,02 × 50.000 = 1.000. Amortização = 5.566,33 − 1.000 = **R$ 4.566,33**."
+    }
+   ],
+   "naProva": "Na Price, a banca costuma dar a parcela pronta (ou o fator) e pedir juros, amortização ou saldo de um mês. Se pedir a 2ª amortização, não refaça tudo: multiplique a 1ª por (1 + i). Cuidado com “taxa anual com capitalização mensal”: use a taxa mensal proporcional, como manda a tradição da Price."
+  },
+  {
+   "h": "Atalhos para não montar a tabela",
+   "curto": "Atalhos",
+   "conceito": "No SAC, o saldo depois de k − 1 parcelas é **P − (k − 1) · A**. Então:\n\n- Juros da parcela k: **i × [P − (k − 1) · A]**\n- ==Parcela k no SAC = A + i × [P − (k − 1) · A]==\n- Total de juros no SAC: **i × P × (n + 1) ÷ 2** (soma de uma PA)\n\nNa Price:\n\n- 1ª amortização = PMT − i × P\n- Amortização k = 1ª amortização × (1 + i)ᵏ⁻¹\n- Saldo após k parcelas = valor presente das parcelas que faltam: **PMT × aₙ₋ₖ¬ᵢ**\n\nEsses atalhos resolvem em uma linha o que a tabela levaria dez minutos para fazer.",
+   "exemplos": [
+    {
+     "f": "SAC de R$ 120.000 em 120 meses a 1% a.m. Qual a 10ª parcela?",
+     "nota": "A = 1.000. Saldo antes da 10ª: 120.000 − 9 × 1.000 = 111.000. Juros: 1.110. Parcela = **R$ 2.110**."
+    },
+    {
+     "f": "SAC de R$ 60.000 em 24 meses a 1,5% a.m. Qual a 13ª parcela?",
+     "nota": "A = 2.500. Saldo antes: 60.000 − 12 × 2.500 = 30.000. Juros: 450. Parcela = **R$ 2.950**."
+    },
+    {
+     "f": "Total de juros do SAC de R$ 12.000 em 4 meses a 2%.",
+     "nota": "0,02 × 12.000 × 5 ÷ 2 = **R$ 600**, igual à soma da tabela (240 + 180 + 120 + 60)."
+    }
+   ],
+   "naProva": "O erro clássico no SAC é usar k em vez de **k − 1**: os juros da 10ª parcela incidem sobre o saldo depois de **9** amortizações. Confira sempre com a 1ª parcela: para k = 1, a fórmula tem de dar A + i × P."
+  },
+  {
+   "h": "SAC x Price x SAM",
+   "curto": "Comparação",
+   "conceito": "Com o mesmo valor, taxa e prazo:\n\n- A **1ª parcela** do SAC é **maior** que a da Price (o SAC amortiza mais no início).\n- O **saldo devedor** do SAC cai mais rápido, então ==o SAC paga menos juros no total que a Price==.\n- Em algum momento as parcelas do SAC ficam menores que a parcela fixa da Price.\n- Com taxa zero, os dois coincidem: tudo vira valor ÷ n.\n\nO **SAM** (Sistema de Amortização Misto) é a **média aritmética** do SAC e da Price, mês a mês: parcela, juros, amortização e saldo do SAM são a média dos dois. Por isso, seu total de juros fica entre os dois.",
+   "exemplos": [
+    {
+     "f": "R$ 20.000 em 4 meses a 5%: SAC tem parcelas 6.000, 5.750, 5.500, 5.250; Price tem 4 × 5.640,24.",
+     "nota": "Juros no SAC: **R$ 2.500**. Juros na Price: 4 × 5.640,24 − 20.000 = **R$ 2.560,96**. O SAC paga menos."
+    },
+    {
+     "f": "1ª parcela do SAM nesse mesmo empréstimo.",
+     "nota": "(6.000 + 5.640,24) ÷ 2 = **R$ 5.820,12**."
+    },
+    {
+     "f": "No SAC, o total de juros pago é maior que na Price, pois a primeira parcela é maior.",
+     "nota": "Errado: a primeira parcela maior abate mais dívida cedo, e o total de juros fica menor.",
+     "ok": false
+    }
+   ],
+   "naProva": "Itens do Cebraspe costumam afirmar que a Price “amortiza mais rápido” ou que o SAC “tem prestações constantes”: ambos errados. Se a questão falar em SAM, calcule SAC e Price do mesmo mês e tire a média."
+  }
+ ],
+ "esquema": [
+  [
+   "Característica",
+   "SAC",
+   "Price"
+  ],
+  [
+   "Amortização",
+   "Constante: P ÷ n",
+   "Crescente em PG de razão (1 + i)"
+  ],
+  [
+   "Parcela",
+   "Decrescente em PA (razão −i·A)",
+   "Constante: P ÷ aₙ¬ᵢ"
+  ],
+  [
+   "Juros",
+   "Decrescentes em PA",
+   "Decrescentes (mais devagar)"
+  ],
+  [
+   "1ª parcela",
+   "Maior: A + i·P",
+   "Menor"
+  ],
+  [
+   "Saldo devedor",
+   "Cai linearmente (mais rápido)",
+   "Cai mais devagar no início"
+  ],
+  [
+   "Total de juros",
+   "Menor: i·P·(n + 1) ÷ 2",
+   "Maior"
+  ],
+  [
+   "Parcela k",
+   "A + i·[P − (k − 1)·A]",
+   "Sempre PMT"
+  ],
+  [
+   "SAM",
+   "Média aritmética de SAC e Price mês a mês",
+   "Juros totais entre os dois"
+  ]
+ ],
+ "pegadinhas": [
+  "Dizer que no SAC as **prestações** são constantes: constante é a **amortização**",
+  "Calcular os juros da parcela k do SAC sobre P − k·A em vez de P − (k − 1)·A",
+  "Achar que a Price paga menos juros porque a parcela inicial é menor",
+  "Confundir **parcela** com **amortização** quando o enunciado pede a cota de amortização",
+  "Na Price, esquecer que a amortização cresce em **PG** (multiplica por 1 + i), e não em PA"
+ ],
+ "pontos": [
+  "Parcela = amortização + juros; juros = i × saldo anterior",
+  "SAC: amortização constante, parcelas decrescentes em PA",
+  "Price: parcelas iguais, amortização crescente em PG",
+  "Parcela k do SAC = A + i·[P − (k − 1)·A]",
+  "Mesmas condições: SAC paga menos juros que a Price",
+  "SAM é a média do SAC e da Price"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Um empréstimo de R$ 24.000 será pago em 12 parcelas mensais pelo SAC, a 1% a.m. Qual a amortização mensal e a 1ª parcela?",
+   "exp": "A = 24.000 ÷ 12 = **R$ 2.000**.\n\nJuros do 1º mês = 0,01 × 24.000 = 240.\n\n1ª parcela = 2.000 + 240 = **R$ 2.240**."
+  },
+  {
+   "t": "(Fácil) No mesmo empréstimo do exercício anterior, quanto a parcela cai de um mês para o outro?",
+   "exp": "No SAC, a parcela cai i × A por mês.\n\n0,01 × 2.000 = **R$ 20** por mês. Logo: 2.240, 2.220, 2.200..."
+  },
+  {
+   "t": "(Médio) Um financiamento de R$ 90.000 em 36 meses pelo SAC, a 1% a.m. Qual a última parcela e o total de juros?",
+   "exp": "A = 90.000 ÷ 36 = 2.500.\n\nAntes da última, o saldo é só uma amortização: 2.500. Juros: 25. Última parcela = **R$ 2.525**.\n\nTotal de juros = 0,01 × 90.000 × 37 ÷ 2 = **R$ 16.650**."
+  },
+  {
+   "t": "(Médio) Um empréstimo de R$ 50.000 pela Price em 10 parcelas a 2% a.m. tem PMT ≈ R$ 5.566,33. Qual a 2ª amortização?",
+   "exp": "1ª amortização = 5.566,33 − 0,02 × 50.000 = 4.566,33.\n\n2ª amortização = 4.566,33 × 1,02 ≈ **R$ 4.657,66**.\n\nConferindo: saldo após a 1ª = 45.433,67; juros do 2º mês = 908,67; 5.566,33 − 908,67 = 4.657,66."
+  },
+  {
+   "t": "(Banca) Um imóvel financiado em R$ 240.000 pelo SAC, em 200 meses, à taxa de 1% a.m. Qual o valor da 51ª prestação?",
+   "exp": "A = 240.000 ÷ 200 = 1.200.\n\nSaldo antes da 51ª = 240.000 − 50 × 1.200 = 180.000.\n\nJuros = 0,01 × 180.000 = 1.800.\n\n51ª prestação = 1.200 + 1.800 = **R$ 3.000**."
+  },
+  {
+   "t": "(Banca) R$ 20.000 em 4 parcelas mensais a 5% a.m. Calcule a 2ª parcela pelo SAM, sabendo que a parcela Price é R$ 5.640,24.",
+   "exp": "SAC: A = 5.000; saldo antes da 2ª = 15.000; juros 750; parcela 5.750.\n\nPrice: 5.640,24.\n\nSAM = (5.750 + 5.640,24) ÷ 2 = **R$ 5.695,12**."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Os juros de cada parcela, em qualquer sistema de amortização, incidem sobre:",
+   "alts": [
+    "O valor original emprestado",
+    "A amortização do período",
+    "O saldo devedor do período anterior",
+    "A parcela do período"
+   ],
+   "ans": "C",
+   "exp": "J = i × saldo devedor anterior."
+  },
+  {
+   "q": "No SAC, o que permanece constante?",
+   "alts": [
+    "A amortização",
+    "Os juros",
+    "A parcela",
+    "O saldo devedor"
+   ],
+   "ans": "A",
+   "exp": "Amortização constante = P ÷ n. A parcela diminui."
+  },
+  {
+   "q": "Na Tabela Price, as amortizações:",
+   "alts": [
+    "São constantes",
+    "Crescem em PA",
+    "Diminuem",
+    "Crescem em PG de razão (1 + i)"
+   ],
+   "ans": "D",
+   "exp": "A parcela é fixa e os juros caem, então a amortização cresce, multiplicando-se por (1 + i)."
+  },
+  {
+   "q": "SAC de R$ 100.000 em 100 meses a 1% a.m. A 21ª parcela é:",
+   "alts": [
+    "R$ 1.790",
+    "R$ 1.800",
+    "R$ 1.810",
+    "R$ 2.000"
+   ],
+   "ans": "B",
+   "exp": "A = 1.000. Saldo antes: 100.000 − 20 × 1.000 = 80.000. Juros 800. Parcela = R$ 1.800."
+  },
+  {
+   "q": "Com mesmo valor, taxa positiva e prazo, qual sistema paga menos juros no total?",
+   "alts": [
+    "SAC",
+    "Price",
+    "Os dois pagam igual",
+    "Depende do valor emprestado"
+   ],
+   "ans": "A",
+   "exp": "O SAC reduz o saldo mais rápido, então os juros totais são menores."
+  },
+  {
+   "q": "A parcela do SAM em um mês é:",
+   "alts": [
+    "A soma das parcelas SAC e Price",
+    "Sempre igual ao SAC",
+    "Sempre igual à Price",
+    "A média das parcelas SAC e Price"
+   ],
+   "ans": "D",
+   "exp": "O SAM é a média aritmética do SAC e da Price."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um cliente financiou R$ 36.000 pelo SAC, em 18 parcelas mensais, a 2% a.m. O valor da 1ª parcela é:",
+   "alts": [
+    "R$ 2.000",
+    "R$ 2.360",
+    "R$ 2.040",
+    "R$ 2.720",
+    "R$ 2.160"
+   ],
+   "ans": "D",
+   "exp": "A = 36.000 ÷ 18 = 2.000. Juros = 0,02 × 36.000 = 720. 1ª parcela = R$ 2.720."
+  },
+  {
+   "tipo": "me",
+   "q": "Um financiamento habitacional de R$ 300.000 pelo SAC, em 300 meses, a 0,8% a.m. O valor da 101ª prestação é:",
+   "alts": [
+    "R$ 2.600",
+    "R$ 2.808",
+    "R$ 2.800",
+    "R$ 3.400",
+    "R$ 2.408"
+   ],
+   "ans": "A",
+   "exp": "A = 300.000 ÷ 300 = 1.000. Saldo antes da 101ª = 300.000 − 100 × 1.000 = 200.000. Juros = 0,008 × 200.000 = 1.600. Prestação = 1.000 + 1.600 = R$ 2.600."
+  },
+  {
+   "tipo": "me",
+   "q": "Um empréstimo de R$ 10.000 será pago pela Tabela Price em 3 parcelas mensais de R$ 4.021,15, a 10% a.m. O saldo devedor logo após o pagamento da 1ª parcela é:",
+   "alts": [
+    "R$ 5.978,85",
+    "R$ 7.321,15",
+    "R$ 7.000,00",
+    "R$ 6.666,67",
+    "R$ 6.978,85"
+   ],
+   "ans": "E",
+   "exp": "Juros = 1.000; amortização = 4.021,15 − 1.000 = 3.021,15; saldo = 10.000 − 3.021,15 = R$ 6.978,85."
+  },
+  {
+   "tipo": "me",
+   "q": "Um empréstimo de R$ 40.000 pelo SAC, em 20 parcelas mensais, a 1,5% a.m. O total de juros pagos é:",
+   "alts": [
+    "R$ 6.000",
+    "R$ 12.000",
+    "R$ 6.300",
+    "R$ 12.600",
+    "R$ 5.700"
+   ],
+   "ans": "C",
+   "exp": "Total de juros = i × P × (n + 1) ÷ 2 = 0,015 × 40.000 × 21 ÷ 2 = R$ 6.300."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre os sistemas SAC e Price, com mesmo valor financiado, taxa positiva e prazo, assinale a alternativa correta:",
+   "alts": [
+    "No SAC, as prestações são constantes.",
+    "A primeira prestação do SAC é maior que a da Price.",
+    "Na Price, a amortização é constante.",
+    "O total de juros na Price é menor que no SAC.",
+    "Nos dois sistemas, os juros crescem ao longo do tempo."
+   ],
+   "ans": "B",
+   "exp": "No SAC a 1ª parcela é A + i·P, maior que a parcela fixa da Price. As demais estão invertidas ou erradas: os juros caem nos dois."
+  },
+  {
+   "tipo": "me",
+   "q": "Um empréstimo pela Price tem 1ª amortização de R$ 2.000 e taxa de 5% a.m. A 3ª amortização é:",
+   "alts": [
+    "R$ 2.100,00",
+    "R$ 2.200,00",
+    "R$ 2.000,00",
+    "R$ 2.315,25",
+    "R$ 2.205,00"
+   ],
+   "ans": "E",
+   "exp": "Amortizações em PG de razão 1,05: 2.000 × 1,05² = 2.000 × 1,1025 = R$ 2.205,00."
+  },
+  {
+   "tipo": "ce",
+   "q": "No sistema de amortização constante, as prestações decrescem segundo uma progressão aritmética cuja razão, em módulo, é igual ao produto da taxa de juros pela cota de amortização.",
+   "ans": "C",
+   "exp": "Cada mês o saldo cai A, então os juros caem i × A, e a parcela também."
+  },
+  {
+   "tipo": "ce",
+   "q": "No sistema de amortização misto (SAM), o valor de cada prestação corresponde à soma das prestações calculadas pelo SAC e pela Tabela Price para o mesmo período.",
+   "ans": "E",
+   "exp": "É a média aritmética, não a soma."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Um empréstimo de R$ 12.000 será pago em 4 parcelas mensais pelo SAC, a 2% a.m. A 1ª parcela é:",
+  "alts": [
+   "R$ 3.000",
+   "R$ 3.060",
+   "R$ 3.240",
+   "R$ 3.151,49",
+   "R$ 3.600"
+  ],
+  "ans": "C",
+  "exp": "A = 3.000; juros = 0,02 × 12.000 = 240; parcela = R$ 3.240."
+ },
+ "cartoes": [
+  {
+   "f": "Fórmula da amortização no SAC?",
+   "b": "A = valor emprestado ÷ número de parcelas."
+  },
+  {
+   "f": "Parcela k no SAC?",
+   "b": "A + i × [P − (k − 1) × A]"
+  },
+  {
+   "f": "Como é a parcela na Price?",
+   "b": "Constante: PMT = P ÷ aₙ¬ᵢ."
+  },
+  {
+   "f": "Como crescem as amortizações na Price?",
+   "b": "Em PG de razão (1 + i)."
+  },
+  {
+   "f": "Qual sistema paga menos juros no total?",
+   "b": "O SAC (mesmo valor, taxa e prazo)."
+  },
+  {
+   "f": "O que é o SAM?",
+   "b": "A média aritmética, mês a mês, do SAC e da Price."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Só Matemática – Comparação entre SAC e Price",
+   "url": "https://www.somatematica.com.br/emedio/sac-e-price.php"
+  },
+  {
+   "titulo": "Só Matemática – Sistema de amortização misto (SAM)",
+   "url": "https://www.somatematica.com.br/emedio/sistema-amortizacao-misto.php"
+  },
+  {
+   "titulo": "Cursa – Matemática financeira para o concurso da Caixa: sistemas de amortização",
+   "url": "https://cursa.app/pt/pagina/matematica-financeira-para-o-concurso-da-caixa-economica-federal-sistemas-de-amortizacao"
+  },
+  {
+   "titulo": "Serasa – Sistema SAC e Price: saiba como decidir entre eles",
+   "url": "https://www.serasa.com.br/credito/blog/sistema-sac-e-price-saiba-como-decidir-entre-eles/"
+  }
+ ]
+}
