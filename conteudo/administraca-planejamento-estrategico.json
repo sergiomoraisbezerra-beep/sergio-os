@@ -1,0 +1,405 @@
+{
+ "nome": "Planejamento estratégico",
+ "materia": "administracao-publica",
+ "nivel": "medio",
+ "id": "administraca-planejamento-estrategico",
+ "atualizado": "2027-01-02",
+ "autor": "Claude",
+ "objetivos": [
+  "Diferenciar os níveis estratégico, tático e operacional do planejamento",
+  "Definir missão, visão e valores e montar a análise SWOT com suas quatro posturas",
+  "Reconhecer as ferramentas mais cobradas (BSC, Porter, BCG) e suas adaptações ao setor público"
+ ],
+ "abertura": "Planejamento estratégico é o tema mais cobrado de Administração Geral e Pública. As bancas adoram pegar uma situação (“o órgão identificou que a nova lei é uma oportunidade e que sua equipe é pequena…”) e pedir que você classifique: é força ou fraqueza? Interno ou externo? Nível tático ou estratégico? São pontos de raciocínio, não só de memória.\n\nNesta aula vamos ver o que é planejar estrategicamente e os três níveis do planejamento, as etapas do processo com missão, visão e valores, a matriz SWOT e suas posturas, e as ferramentas que completam o tema: BSC, Porter e matriz BCG, sempre com o olhar do setor público.",
+ "topicos": [
+  {
+   "h": "O que é planejamento estratégico e seus três níveis",
+   "curto": "Níveis",
+   "conceito": "Planejar é decidir hoje o que fazer para chegar a um futuro desejado. O **planejamento estratégico** é o plano “mãe”: olha a organização **como um todo**, no **longo prazo**, e considera tanto o ambiente interno quanto o externo. Ele é desdobrado em planos menores:\n\n- **Estratégico**: feito pela **alta administração**; longo prazo; abrange toda a organização; define objetivos e grandes caminhos.\n- **Tático**: feito pela **gerência intermediária**; médio prazo; abrange uma **área ou departamento** (ex.: plano de capacitação do setor de pessoas).\n- **Operacional**: feito pela **supervisão**; curto prazo; trata de **tarefas e rotinas** (ex.: a escala de trabalho de uma unidade de saúde).\n\n==Quanto mais alto o nível, maior o prazo, maior a abrangência e maior a incerteza.== Cuidado também com dois termos vizinhos: **planejamento estratégico** é o processo de definir objetivos e caminhos; **gestão estratégica** é o ciclo completo, que inclui executar, acompanhar e corrigir.",
+   "exemplos": [
+    {
+     "f": "O plano do tribunal para os próximos seis anos, com objetivos para toda a instituição.",
+     "nota": "Nível estratégico: longo prazo e abrangência total.",
+     "ok": true
+    },
+    {
+     "f": "O cronograma semanal de atendimento do protocolo.",
+     "nota": "Nível operacional: curto prazo, tarefa específica."
+    },
+    {
+     "f": "O planejamento tático é de longo prazo e o estratégico é de curto prazo.",
+     "nota": "Errado: é o inverso.",
+     "ok": false
+    }
+   ],
+   "naProva": "A pegadinha clássica inverte os prazos ou a abrangência. Outra: dizer que o planejamento estratégico é feito **só** pela alta administração, “dispensada a participação das demais áreas”. A alta cúpula conduz, mas a doutrina moderna valoriza a participação, e no setor público também a participação social. No Brasil, o **PPA** costuma ser associado ao papel estratégico, desdobrado na LDO e na LOA."
+  },
+  {
+   "h": "Etapas do processo: missão, visão e valores",
+   "curto": "Missão e visão",
+   "conceito": "Os autores numeram as etapas de formas diferentes, mas a lógica é sempre a mesma: **saber quem somos → analisar o ambiente → escolher para onde ir → executar e controlar**. A ENAP, por exemplo, usa quatro etapas: construção das premissas, grandes escolhas, elaboração do plano e implantação com monitoramento. E lembra que não são etapas rígidas: o processo vai e volta.\n\nAs três definições que mais caem:\n\n- **Missão**: a **razão de ser** da organização, o que ela faz e para quem. No setor público, a missão é limitada pela lei que cria o órgão.\n- **Visão**: o **futuro desejado**, aonde se quer chegar em certo prazo. É inspiradora e costuma ter data (“ser referência até 2030”).\n- **Valores**: os **princípios** que orientam o comportamento de todos (ética, transparência, respeito ao cidadão).\n\n==Missão olha para o presente (por que existimos); visão olha para o futuro (aonde queremos chegar).== Depois vêm os **objetivos estratégicos** (de preferência SMART: específicos, mensuráveis, alcançáveis, relevantes e com prazo), os indicadores, as metas e os projetos.",
+   "exemplos": [
+    {
+     "f": "“Garantir o pagamento correto e no prazo dos benefícios previdenciários.”",
+     "nota": "Missão: descreve a razão de existir do órgão.",
+     "ok": true
+    },
+    {
+     "f": "“Ser reconhecido, até 2030, como a agência mais eficiente do país.”",
+     "nota": "Visão: futuro desejado com prazo. Uma banca que chame isso de missão está errada.",
+     "ok": true
+    },
+    {
+     "f": "“Integridade, transparência e foco no cidadão.”",
+     "nota": "Valores: princípios de conduta."
+    }
+   ],
+   "naProva": "FCC e FGV cobram muito a troca entre missão e visão: a alternativa errada diz que a visão é a “razão de ser” ou que a missão é o “futuro almejado”. Tenha a regra do tempo na cabeça: presente = missão, futuro = visão."
+  },
+  {
+   "h": "Análise SWOT e as quatro posturas",
+   "curto": "SWOT",
+   "conceito": "A **análise SWOT** (em português, **FOFA**) é um diagnóstico em quatro quadrantes:\n\n- **Ambiente interno** (a organização controla): **Forças** (*Strengths*) e **Fraquezas** (*Weaknesses*).\n- **Ambiente externo** (a organização não controla): **Oportunidades** (*Opportunities*) e **Ameaças** (*Threats*).\n\n==Forças e fraquezas são internas; oportunidades e ameaças são externas.== Uma lei nova, uma crise econômica, uma tecnologia que surge, um corte no orçamento decidido pelo Congresso: tudo isso é externo. Equipe qualificada, sistema próprio, processos lentos: internos.\n\nO cruzamento dos quadrantes gera quatro **posturas estratégicas** (nomenclatura de Djalma de Oliveira, muito usada em prova):\n\n- **Força + Oportunidade → Desenvolvimento** (postura ofensiva: expandir, criar produtos, diversificar).\n- **Força + Ameaça → Manutenção** (usar os pontos fortes para resistir: estabilidade, nicho, especialização).\n- **Fraqueza + Oportunidade → Crescimento** (reforçar o que é fraco para aproveitar a chance: parcerias, *joint ventures*, inovação).\n- **Fraqueza + Ameaça → Sobrevivência** (postura defensiva: cortar custos, desinvestir, no limite até encerrar).",
+   "exemplos": [
+    {
+     "f": "A prefeitura tem equipe de TI muito qualificada.",
+     "nota": "Força: fator interno e positivo.",
+     "ok": true
+    },
+    {
+     "f": "Uma lei federal passa a liberar recursos para digitalização de serviços.",
+     "nota": "Oportunidade: fator externo e positivo. Não é força, porque a prefeitura não controla a lei.",
+     "ok": true
+    },
+    {
+     "f": "Orçamento cortado e sistemas antigos: o órgão corta custos e suspende projetos.",
+     "nota": "Ameaça + fraqueza = postura de sobrevivência."
+    },
+    {
+     "f": "Oportunidades e forças são internas; fraquezas e ameaças são externas.",
+     "nota": "Errado: a divisão é interno (forças e fraquezas) x externo (oportunidades e ameaças).",
+     "ok": false
+    }
+   ],
+   "naProva": "O erro número um é classificar pelo “bom ou ruim” e esquecer o “dentro ou fora”. A pergunta certa é: **a organização controla esse fator?** Se sim, é interno (força ou fraqueza). Se não, é externo. Nas posturas, lembre a ordem das ideias: quem tem força e chance **desenvolve**; quem tem força mas enfrenta ameaça **mantém**; quem é fraco mas tem chance **cresce**; quem é fraco e ameaçado **sobrevive**."
+  },
+  {
+   "h": "BSC, Porter e matriz BCG",
+   "curto": "Ferramentas",
+   "conceito": "O **Balanced Scorecard (BSC)**, de Kaplan e Norton, traduz a estratégia em objetivos e indicadores equilibrados em **quatro perspectivas**: **financeira**, **clientes**, **processos internos** e **aprendizado e crescimento** (pessoas, tecnologia, inovação). As perspectivas se ligam por causa e efeito num **mapa estratégico**: gente capacitada melhora os processos, que satisfazem os clientes, que trazem resultado.\n\n==No setor público, o lucro não é o fim: a missão e o valor entregue à sociedade vão para o topo do mapa==, o cidadão ocupa o lugar do cliente e a perspectiva financeira vira orçamentária, um meio para cumprir a missão.\n\nDuas ferramentas do setor privado também aparecem em provas:\n\n- **Michael Porter**: as **cinco forças** que definem a competição num setor (rivalidade entre concorrentes, ameaça de novos entrantes, ameaça de substitutos, poder de barganha dos fornecedores e dos clientes) e as **estratégias genéricas** (liderança em custo, diferenciação e enfoque).\n- **Matriz BCG**: classifica produtos pela participação de mercado e pelo crescimento do mercado — **estrela** (alta participação, alto crescimento), **vaca leiteira** (alta participação, baixo crescimento), **interrogação** (baixa participação, alto crescimento) e **abacaxi** ou cão (baixa participação, baixo crescimento).",
+   "exemplos": [
+    {
+     "f": "Indicador “horas de capacitação por servidor”.",
+     "nota": "Perspectiva de aprendizado e crescimento.",
+     "ok": true
+    },
+    {
+     "f": "Indicador “tempo médio para concluir um processo”.",
+     "nota": "Perspectiva de processos internos."
+    },
+    {
+     "f": "O BSC mede apenas indicadores financeiros.",
+     "nota": "Errado: a ideia do “balanced” é justamente equilibrar indicadores financeiros e não financeiros.",
+     "ok": false
+    }
+   ],
+   "naProva": "Sobre o BSC, a banca diz que ele é exclusivo do setor privado (errado: é amplamente usado por tribunais, ministérios e agências) ou que no setor público a perspectiva financeira fica no topo (errado: no topo fica a missão/sociedade). Na BCG, a troca mais comum é entre **estrela** e **vaca leiteira**: a vaca já tem alta participação, mas num mercado que cresce pouco, e por isso gera caixa."
+  }
+ ],
+ "esquema": [
+  [
+   "Conceito",
+   "O que é",
+   "Dica"
+  ],
+  [
+   "Nível estratégico",
+   "Alta cúpula, longo prazo, organização toda",
+   "Maior incerteza"
+  ],
+  [
+   "Nível tático",
+   "Gerência média, médio prazo, uma área",
+   "Desdobra o estratégico"
+  ],
+  [
+   "Nível operacional",
+   "Supervisão, curto prazo, tarefas",
+   "Rotinas e cronogramas"
+  ],
+  [
+   "Missão",
+   "Razão de ser da organização",
+   "Presente"
+  ],
+  [
+   "Visão",
+   "Futuro desejado, com prazo",
+   "Futuro"
+  ],
+  [
+   "Valores",
+   "Princípios de conduta",
+   "Ética, transparência"
+  ],
+  [
+   "SWOT interno",
+   "Forças e fraquezas",
+   "A organização controla"
+  ],
+  [
+   "SWOT externo",
+   "Oportunidades e ameaças",
+   "A organização não controla"
+  ],
+  [
+   "Posturas SWOT",
+   "F+O desenvolvimento; F+A manutenção; Fr+O crescimento; Fr+A sobrevivência",
+   "Ofensiva → defensiva"
+  ],
+  [
+   "BSC",
+   "Financeira, clientes, processos internos, aprendizado e crescimento",
+   "No setor público, missão no topo"
+  ]
+ ],
+ "pegadinhas": [
+  "Inverter os prazos: o **estratégico** é de longo prazo e o **operacional** de curto prazo",
+  "Chamar de **missão** uma frase de futuro desejado com data, que é **visão**",
+  "Classificar como força um fator que a organização não controla (lei, economia, tecnologia nova)",
+  "Trocar as posturas: força + ameaça é **manutenção**, fraqueza + oportunidade é **crescimento**",
+  "Dizer que o BSC só usa indicadores financeiros ou que é exclusivo do setor privado"
+ ],
+ "pontos": [
+  "Estratégico: longo prazo e toda a organização; tático: médio prazo e uma área; operacional: curto prazo e tarefas",
+  "Missão é a razão de ser; visão é o futuro desejado; valores são os princípios",
+  "SWOT: forças e fraquezas são internas; oportunidades e ameaças são externas",
+  "Posturas: desenvolvimento, manutenção, crescimento e sobrevivência",
+  "BSC: financeira, clientes, processos internos e aprendizado e crescimento, ligadas por causa e efeito"
+ ],
+ "exemplos": [
+  {
+   "t": "Caso: uma agência reguladora tem servidores muito qualificados, mas um sistema de dados lento. O governo anunciou verba para projetos de inovação, e ao mesmo tempo o Congresso discute reduzir as competências da agência. Classifique cada fator.",
+   "exp": "- Servidores qualificados: **força** (interno, positivo).\n- Sistema lento: **fraqueza** (interno, negativo).\n- Verba para inovação: **oportunidade** (externo, positivo).\n- Projeto que reduz competências: **ameaça** (externo, negativo).\n\nSe a agência usar seus servidores para disputar a verba, adota a postura de **desenvolvimento** (força + oportunidade)."
+  },
+  {
+   "t": "Caso: um tribunal define como objetivo “reduzir em 20% o tempo médio de julgamento até dezembro de 2028”, com indicador mensal. Em que perspectiva do BSC e de que nível de planejamento?",
+   "exp": "O objetivo trata da eficiência do trabalho interno, então está na perspectiva de **processos internos**. Como é um objetivo da instituição como um todo e de prazo longo, faz parte do **planejamento estratégico**, que depois se desdobra em planos táticos (de cada secretaria) e operacionais (rotinas dos cartórios)."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "O planejamento de médio prazo, elaborado pela gerência intermediária e voltado a uma área da organização, é o:",
+   "alts": [
+    "estratégico",
+    "normativo",
+    "operacional",
+    "tático"
+   ],
+   "ans": "D",
+   "exp": "Tático: médio prazo, gerência intermediária, um departamento ou área."
+  },
+  {
+   "q": "A frase que expressa a razão de ser de uma organização corresponde à sua:",
+   "alts": [
+    "missão",
+    "meta",
+    "visão",
+    "política"
+   ],
+   "ans": "A",
+   "exp": "Missão é a razão de existir; visão é o futuro desejado."
+  },
+  {
+   "q": "Na análise SWOT, uma nova lei que amplia o orçamento do órgão é:",
+   "alts": [
+    "uma força",
+    "uma oportunidade",
+    "uma fraqueza",
+    "uma ameaça"
+   ],
+   "ans": "B",
+   "exp": "É um fator externo (o órgão não controla a lei) e positivo."
+  },
+  {
+   "q": "A combinação de fraquezas internas com ameaças externas leva à postura de:",
+   "alts": [
+    "desenvolvimento",
+    "manutenção",
+    "sobrevivência",
+    "crescimento"
+   ],
+   "ans": "C",
+   "exp": "Fraqueza + ameaça = sobrevivência, a postura mais defensiva."
+  },
+  {
+   "q": "São perspectivas do Balanced Scorecard:",
+   "alts": [
+    "estratégica, tática, operacional e financeira",
+    "financeira, clientes, processos internos e aprendizado e crescimento",
+    "forças, fraquezas, oportunidades e ameaças",
+    "custo, diferenciação, enfoque e inovação"
+   ],
+   "ans": "B",
+   "exp": "As quatro perspectivas de Kaplan e Norton. As demais listas são de outros conceitos."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Um tribunal de contas elaborou seu plano para o período 2026-2031. O documento declara que o órgão existe para “fiscalizar a aplicação dos recursos públicos em benefício da sociedade”, pretende “ser referência nacional em controle externo até 2031” e orienta-se por “ética, independência e transparência”. Esses três elementos são, respectivamente:",
+   "alts": [
+    "visão, missão e valores",
+    "objetivos, metas e políticas",
+    "valores, missão e visão",
+    "missão, valores e visão",
+    "missão, visão e valores"
+   ],
+   "ans": "E",
+   "exp": "Razão de existir = missão; futuro com prazo = visão; princípios de conduta = valores."
+  },
+  {
+   "tipo": "me",
+   "q": "Na análise SWOT de uma secretaria municipal, qual fator deve ser classificado como ameaça?",
+   "alts": [
+    "Servidores com alto nível de qualificação",
+    "Processos internos lentos e pouco padronizados",
+    "Redução, pelo governo federal, das transferências voluntárias ao município",
+    "Disponibilidade de um sistema próprio de atendimento on-line",
+    "Baixa rotatividade da equipe"
+   ],
+   "ans": "C",
+   "exp": "Ameaça é fator externo e negativo, fora do controle da secretaria. As alternativas A, D e E são forças e a B é fraqueza."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma organização que possui fortes competências internas, mas enfrenta ameaças relevantes no ambiente externo, deve, segundo a matriz SWOT, adotar a postura estratégica de:",
+   "alts": [
+    "manutenção",
+    "crescimento",
+    "sobrevivência",
+    "desenvolvimento",
+    "liquidação"
+   ],
+   "ans": "A",
+   "exp": "Força + ameaça = manutenção: usar os pontos fortes para resistir às ameaças."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre os níveis de planejamento, é correto afirmar que o planejamento:",
+   "alts": [
+    "operacional tem horizonte de longo prazo e abrange toda a organização",
+    "tático é elaborado pela alta administração e trata das tarefas rotineiras",
+    "estratégico considera os ambientes interno e externo e tem horizonte de longo prazo",
+    "estratégico dispensa a análise do ambiente externo",
+    "tático e o operacional não precisam estar alinhados ao estratégico"
+   ],
+   "ans": "C",
+   "exp": "O estratégico é o plano mãe, de longo prazo, que olha a organização toda e seu ambiente. Táticos e operacionais devem desdobrá-lo."
+  },
+  {
+   "tipo": "me",
+   "q": "Na adaptação do Balanced Scorecard para organizações públicas, é correto afirmar que:",
+   "alts": [
+    "a perspectiva financeira ocupa o topo do mapa estratégico, pois o lucro é o objetivo final",
+    "a missão e o valor gerado para a sociedade ganham destaque no topo do mapa, e o orçamento passa a ser um meio",
+    "a perspectiva de clientes é eliminada, pois o Estado não tem clientes",
+    "o BSC não pode ser aplicado no setor público",
+    "as perspectivas deixam de ter relação de causa e efeito"
+   ],
+   "ans": "B",
+   "exp": "No setor público a finalidade não é o lucro. A missão e a sociedade vão para o topo, o cidadão ocupa o lugar do cliente e a perspectiva financeira vira meio."
+  },
+  {
+   "tipo": "me",
+   "q": "Na matriz BCG, um serviço com alta participação em um mercado de baixo crescimento, que gera recursos para financiar outras unidades, é classificado como:",
+   "alts": [
+    "vaca leiteira",
+    "interrogação",
+    "abacaxi",
+    "estrela",
+    "criança-problema"
+   ],
+   "ans": "A",
+   "exp": "Vaca leiteira: alta participação e baixo crescimento, geradora de caixa. Estrela tem alta participação em mercado de alto crescimento."
+  },
+  {
+   "tipo": "ce",
+   "q": "Na análise SWOT, as oportunidades e as forças referem-se ao ambiente interno da organização, enquanto as fraquezas e as ameaças referem-se ao ambiente externo.",
+   "ans": "E",
+   "exp": "Forças e fraquezas são internas; oportunidades e ameaças são externas."
+  },
+  {
+   "tipo": "ce",
+   "q": "Cronogramas diários de execução, ordens de serviço e fluxogramas de rotinas são instrumentos típicos do planejamento estratégico.",
+   "ans": "E",
+   "exp": "São instrumentos do nível operacional, de curto prazo e voltados a tarefas."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Na análise SWOT de um órgão público, o envelhecimento da população atendida, que muda a demanda por serviços, é um fator do ambiente:",
+  "alts": [
+   "interno, classificado como força",
+   "interno, classificado como fraqueza",
+   "externo, que pode ser oportunidade ou ameaça conforme a situação do órgão",
+   "operacional",
+   "tático"
+  ],
+  "ans": "C",
+  "exp": "Tendências demográficas estão fora do controle do órgão: são externas. Se é oportunidade ou ameaça depende de como afetam sua atuação."
+ },
+ "cartoes": [
+  {
+   "f": "Três níveis do planejamento e seus prazos?",
+   "b": "Estratégico: longo prazo, toda a organização. Tático: médio prazo, uma área. Operacional: curto prazo, tarefas."
+  },
+  {
+   "f": "Missão x visão?",
+   "b": "Missão: razão de ser (presente). Visão: futuro desejado, em geral com prazo."
+  },
+  {
+   "f": "Quadrantes da SWOT?",
+   "b": "Internos: forças e fraquezas. Externos: oportunidades e ameaças."
+  },
+  {
+   "f": "Quatro posturas da SWOT?",
+   "b": "F+O desenvolvimento; F+A manutenção; Fr+O crescimento; Fr+A sobrevivência."
+  },
+  {
+   "f": "Perspectivas do BSC?",
+   "b": "Financeira, clientes, processos internos, aprendizado e crescimento."
+  },
+  {
+   "f": "Quadrantes da matriz BCG?",
+   "b": "Estrela, vaca leiteira, interrogação e abacaxi (cão)."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Direção Concursos – Matriz SWOT",
+   "url": "https://www.direcaoconcursos.com.br/artigos/matriz-swot"
+  },
+  {
+   "titulo": "Direção Concursos – Matriz SWOT (parte 2)",
+   "url": "https://www.direcaoconcursos.com.br/artigos/matriz-swot-2"
+  },
+  {
+   "titulo": "Qconcursos – Gestão estratégica: conceitos e prática nos concursos públicos",
+   "url": "https://www.qconcursos.com/resumos/gestao-estrategica-conceitos-e-pratica-nos-concursos-publicos"
+  },
+  {
+   "titulo": "Gran Questões – Planejamento estratégico",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/administracao-geral-planejamento-estrategico-404609"
+  },
+  {
+   "titulo": "ENAP – Módulo 4: etapas do planejamento estratégico (Gestão da estratégia com uso do BSC)",
+   "url": "https://repositorio.enap.gov.br/bitstream/1/1123/1/M%C3%B3dulo_4.pdf"
+  },
+  {
+   "titulo": "eduCAPES – Estratégia nas organizações públicas",
+   "url": "https://educapes.capes.gov.br/bitstream/capes/719558/2/Estrat%C3%A9gia%20nas%20Organiza%C3%A7%C3%B5es%20P%C3%BAblicas.pdf"
+  }
+ ]
+}

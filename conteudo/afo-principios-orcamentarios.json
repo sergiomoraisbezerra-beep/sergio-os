@@ -1,0 +1,425 @@
+{
+ "nome": "Princípios orçamentários",
+ "materia": "afo",
+ "nivel": "medio",
+ "id": "afo-principios-orcamentarios",
+ "atualizado": "2027-01-02",
+ "autor": "Claude",
+ "objetivos": [
+  "Definir cada princípio orçamentário e localizar sua base legal",
+  "Memorizar as exceções que as bancas cobram (exclusividade, não afetação, anualidade)",
+  "Distinguir princípios parecidos, como unidade x universalidade e especificação x proibição do estorno"
+ ],
+ "abertura": "Os **princípios orçamentários** são as regras de base que dizem como o orçamento deve ser montado e executado. São a porta de entrada de AFO e caem em praticamente toda prova que tem a matéria: Cebraspe, FCC, FGV e Cesgranrio adoram trocar o nome de um princípio pela definição de outro ou inventar uma exceção que não existe.\n\nNesta aula vamos ver o trio da Lei 4.320/64 (unidade, universalidade e anualidade), a exclusividade e o orçamento bruto, a não afetação das receitas de impostos com suas exceções, a especificação e a proibição do estorno e, por fim, equilíbrio, legalidade, publicidade e os demais princípios que completam o quadro.",
+ "topicos": [
+  {
+   "h": "Unidade, universalidade e anualidade",
+   "curto": "Lei 4.320",
+   "conceito": "O art. 2º da Lei 4.320/64 traz o trio clássico: ==a Lei de Orçamento obedecerá aos princípios de unidade, universalidade e anualidade==.\n\n- **Unidade (ou totalidade)**: cada ente tem **um só orçamento** por exercício. A LOA da União se divide em orçamento fiscal, da seguridade social e de investimento das estatais (art. 165, § 5º, da CF), mas isso não quebra a unidade: é uma lei só, com três partes. Por isso a doutrina moderna fala em **totalidade**: documentos separados, vistos de forma consolidada.\n- **Universalidade**: o orçamento deve conter **todas** as receitas e **todas** as despesas. Exceção clássica: as entradas compensatórias, como as operações de crédito por antecipação de receita (ARO), não entram como receita orçamentária (art. 3º, parágrafo único, da Lei 4.320). E, no orçamento de investimento, as estatais só têm os **investimentos** incluídos, não as receitas e despesas operacionais.\n- **Anualidade (ou periodicidade)**: o orçamento vale por um exercício financeiro, que no Brasil **coincide com o ano civil** (1º de janeiro a 31 de dezembro). A exceção: **créditos especiais e extraordinários** autorizados nos **últimos quatro meses** do exercício podem ser reabertos no exercício seguinte, nos limites dos seus saldos (art. 167, § 2º, da CF).",
+   "exemplos": [
+    {
+     "f": "A LOA da União tem orçamento fiscal, da seguridade e de investimento; isso fere o princípio da unidade.",
+     "nota": "Errado: é um único projeto de lei, com três partes.",
+     "ok": false
+    },
+    {
+     "f": "Crédito especial aberto em outubro pode ser reaberto no ano seguinte, no limite do saldo.",
+     "nota": "Certo: exceção à anualidade para especiais e extraordinários dos últimos 4 meses.",
+     "ok": true
+    },
+    {
+     "f": "Crédito suplementar aberto em novembro pode ser reaberto no ano seguinte.",
+     "nota": "Errado: a reabertura só vale para créditos especiais e extraordinários.",
+     "ok": false
+    }
+   ],
+   "naProva": "A troca mais comum é entre **unidade** e **universalidade**. Pense assim: unidade é “**um** orçamento”; universalidade é “o **universo** de receitas e despesas”. Se a assertiva fala em incluir todas as receitas e despesas de todos os Poderes, está descrevendo a universalidade, mesmo que diga “unidade”."
+  },
+  {
+   "h": "Exclusividade e orçamento bruto",
+   "curto": "Exclusividade",
+   "conceito": "O princípio da **exclusividade** (art. 165, § 8º, da CF) diz que ==a LOA não conterá dispositivo estranho à previsão da receita e à fixação da despesa==. O motivo é histórico: antes, o orçamento virava carona para todo tipo de assunto (as chamadas “caudas orçamentárias” ou “orçamentos rabilongos”), porque era uma lei que precisava ser aprovada.\n\nA própria Constituição abre **duas exceções**:\n\n- a **autorização para abertura de créditos suplementares**;\n- a **contratação de operações de crédito**, ainda que por **antecipação de receita** (ARO), nos termos da lei.\n\nJá o **orçamento bruto** (art. 6º da Lei 4.320/64) exige que receitas e despesas apareçam **pelos valores totais, vedadas quaisquer deduções**. Se um município arrecada um tributo e tem custo para cobrá-lo, a receita entra inteira e o custo entra como despesa. É como o contracheque: o orçamento mostra o salário bruto, não o líquido.",
+   "exemplos": [
+    {
+     "f": "A LOA autoriza o Executivo a abrir créditos suplementares até 10% da despesa fixada.",
+     "nota": "Permitido: é exceção expressa à exclusividade.",
+     "ok": true
+    },
+    {
+     "f": "A LOA autoriza o Executivo a abrir créditos especiais para novos programas.",
+     "nota": "Não é exceção: créditos especiais dependem de lei própria.",
+     "ok": false
+    },
+    {
+     "f": "A LOA cria uma gratificação para os servidores da Saúde.",
+     "nota": "Fere a exclusividade: é matéria estranha a receita e despesa.",
+     "ok": false
+    }
+   ],
+   "naProva": "A pegadinha favorita da FCC e do Cebraspe é incluir “créditos **especiais**” ao lado dos suplementares como exceção. Só os **suplementares** estão na exceção. Outra: esquecer que a ARO também está autorizada (“operações de crédito, **ainda que** por antecipação de receita”)."
+  },
+  {
+   "h": "Não afetação (não vinculação) das receitas",
+   "curto": "Não afetação",
+   "conceito": "O art. 167, IV, da CF proíbe vincular receita de **impostos** a órgão, fundo ou despesa. A ideia é dar liberdade ao gestor: se cada real já nascesse carimbado, não sobraria espaço para decidir prioridades. ==O princípio alcança apenas impostos, não taxas, contribuições ou outras receitas.==\n\nAs exceções, previstas no próprio inciso, são muitas e caem bastante:\n\n- a **repartição** do produto da arrecadação com outros entes (arts. 158 e 159, como os fundos de participação);\n- os recursos para **ações e serviços públicos de saúde**;\n- os recursos para **manutenção e desenvolvimento do ensino**;\n- os recursos para as **atividades da administração tributária**;\n- a **garantia às operações de crédito por antecipação de receita**;\n- as garantias e contragarantias à União e o pagamento de débitos com ela (§ 4º).\n\nFora do art. 167, a Constituição ainda **faculta** aos Estados e ao DF vincular até 0,5% da receita tributária líquida a programas de inclusão social (art. 204) e a fundos de cultura (art. 216).",
+   "exemplos": [
+    {
+     "f": "Lei estadual destina 30% do ICMS arrecadado ao fundo de segurança pública.",
+     "nota": "Inconstitucional: ICMS é imposto, e segurança não está entre as exceções.",
+     "ok": false
+    },
+    {
+     "f": "Lei vincula a receita de uma taxa de fiscalização ao órgão fiscalizador.",
+     "nota": "Não ofende o art. 167, IV: taxa não é imposto.",
+     "ok": true
+    },
+    {
+     "f": "Aplicação mínima de impostos na educação.",
+     "nota": "Permitida: manutenção e desenvolvimento do ensino é exceção expressa."
+    }
+   ],
+   "naProva": "O erro mais cobrado é estender o princípio a “tributos” ou a “todas as receitas”. Repita: **impostos, impostos, impostos**. O segundo erro é inventar exceções: segurança pública, assistência social ou cultura (pelo art. 167, IV) não estão na lista; cultura e inclusão social aparecem só como faculdade em outros artigos."
+  },
+  {
+   "h": "Especificação, proibição do estorno e legalidade",
+   "curto": "Especificação",
+   "conceito": "A **especificação** (também chamada especialização ou discriminação) proíbe **dotações globais**: receitas e despesas devem vir detalhadas, para que o Legislativo saiba exatamente o que está aprovando (art. 5º da Lei 4.320/64). Exceções citadas pela doutrina: a **reserva de contingência** (valor guardado para passivos contingentes e imprevistos) e os **programas especiais de trabalho**, que pela natureza não dá para detalhar antes.\n\nA **proibição do estorno** (art. 167, VI, da CF) é a consequência prática: ==o gestor não pode transpor, remanejar ou transferir recursos de uma categoria de programação para outra, ou de um órgão para outro, sem prévia autorização legislativa==. Se o Legislativo aprovou o dinheiro para a obra A, o Executivo não pode mandá-lo para a obra B por conta própria. Exceção: em **ciência, tecnologia e inovação**, essas mudanças podem ser feitas por ato do Executivo (art. 167, § 5º, incluído pela EC 85/2015).\n\nA **legalidade** exige que o orçamento seja aprovado **por lei** e que nenhuma despesa seja feita sem autorização legislativa. A exceção mais lembrada é o **crédito extraordinário**, aberto por **medida provisória** para despesas imprevisíveis e urgentes, como guerra, comoção interna ou calamidade pública.",
+   "exemplos": [
+    {
+     "f": "A LOA traz uma dotação única de R$ 50 milhões “para despesas diversas do município”.",
+     "nota": "Fere a especificação: é dotação global.",
+     "ok": false
+    },
+    {
+     "f": "Por decreto, o prefeito transfere recursos da Secretaria de Obras para a de Esportes.",
+     "nota": "Viola a proibição do estorno: precisa de prévia autorização legislativa.",
+     "ok": false
+    },
+    {
+     "f": "Por ato do Executivo, remanejam-se recursos entre projetos de pesquisa e inovação.",
+     "nota": "Permitido: exceção de ciência, tecnologia e inovação (art. 167, § 5º).",
+     "ok": true
+    }
+   ],
+   "naProva": "As bancas confundem **especificação** (como o orçamento é escrito: detalhado) com **proibição do estorno** (como ele é executado: sem mudar de destino sem lei). E cobram a reserva de contingência como exceção à especificação. Cuidado: medida provisória só serve para crédito **extraordinário**; MP para crédito suplementar ou especial é vedada."
+  },
+  {
+   "h": "Equilíbrio, publicidade e demais princípios",
+   "curto": "Outros princípios",
+   "conceito": "Completam o quadro:\n\n- **Equilíbrio**: a despesa fixada não deve superar a receita prevista. A expressão mais forte disso na Constituição é a **regra de ouro** (art. 167, III): ==é vedado contratar operações de crédito que excedam as despesas de capital==, ou seja, não se pega empréstimo para pagar despesa corrente, salvo autorização por créditos suplementares ou especiais aprovados por maioria absoluta do Legislativo.\n- **Publicidade**: o orçamento deve ser divulgado oficialmente, para que tenha validade e possa ser conhecido. A **transparência** vai além: linguagem acessível, audiências públicas, relatórios periódicos (LRF, art. 48). Alguns autores tratam os dois juntos; outros separam. As duas formas aparecem em prova.\n- **Clareza**: linguagem compreensível para quem elabora, executa e fiscaliza.\n- **Exatidão (ou realismo)**: as estimativas devem ser tão precisas quanto possível, sem inflar receitas para abrir espaço a gastos.\n- **Programação**: o orçamento deve expressar programas, com objetivos e metas, e não só uma lista de gastos.\n- **Dever de execução** (art. 165, § 10, incluído pela EC 100/2019): a Administração tem o dever de executar as programações orçamentárias para entregar bens e serviços à sociedade, salvo impedimento técnico ou legal.",
+   "exemplos": [
+    {
+     "f": "O Estado toma empréstimo para pagar a folha de salários, sem autorização especial do Legislativo.",
+     "nota": "Fere a regra de ouro: operação de crédito financiando despesa corrente.",
+     "ok": false
+    },
+    {
+     "f": "O município superestima a receita do IPTU para poder fixar mais despesas.",
+     "nota": "Fere a exatidão (realismo) e ameaça o equilíbrio.",
+     "ok": false
+    },
+    {
+     "f": "O governo publica uma versão simplificada do orçamento na internet e promove audiências públicas.",
+     "nota": "Concretiza publicidade e transparência.",
+     "ok": true
+    }
+   ],
+   "naProva": "Fique atento a duas ideias. Primeira: um princípio **não precisa estar expresso na Constituição** para existir; vários estão na Lei 4.320, na LRF, no MTO ou só na doutrina. A banca já cobrou que “todos os princípios estão expressos na CF” como errado. Segunda: a regra de ouro não proíbe o empréstimo; proíbe que o total das operações de crédito supere as **despesas de capital**."
+  }
+ ],
+ "esquema": [
+  [
+   "Princípio",
+   "Regra",
+   "Exceção ou base"
+  ],
+  [
+   "Unidade / totalidade",
+   "Um só orçamento por ente e exercício",
+   "Art. 2º Lei 4.320; LOA em três partes não quebra"
+  ],
+  [
+   "Universalidade",
+   "Todas as receitas e despesas no orçamento",
+   "ARO e entradas compensatórias; só investimentos das estatais"
+  ],
+  [
+   "Anualidade",
+   "Vale por um exercício (ano civil)",
+   "Reabertura de especiais e extraordinários dos últimos 4 meses"
+  ],
+  [
+   "Exclusividade",
+   "LOA só trata de receita e despesa",
+   "Créditos suplementares e operações de crédito, inclusive ARO"
+  ],
+  [
+   "Orçamento bruto",
+   "Valores totais, sem deduções",
+   "Art. 6º Lei 4.320"
+  ],
+  [
+   "Não afetação",
+   "Impostos não podem ser vinculados",
+   "Repartição, saúde, ensino, adm. tributária, garantias (art. 167, IV)"
+  ],
+  [
+   "Especificação",
+   "Vedadas dotações globais",
+   "Reserva de contingência; programas especiais"
+  ],
+  [
+   "Proibição do estorno",
+   "Sem transpor ou remanejar sem lei",
+   "Ciência, tecnologia e inovação (art. 167, § 5º)"
+  ],
+  [
+   "Equilíbrio / regra de ouro",
+   "Crédito não pode superar despesas de capital",
+   "Art. 167, III, salvo aprovação por maioria absoluta"
+  ]
+ ],
+ "pegadinhas": [
+  "Incluir créditos **especiais** como exceção à exclusividade: só os **suplementares** (e as operações de crédito)",
+  "Dizer que a não afetação vale para **tributos** em geral: vale só para **impostos**",
+  "Trocar **unidade** (um orçamento) por **universalidade** (todas as receitas e despesas)",
+  "Achar que créditos suplementares podem ser reabertos no exercício seguinte",
+  "Afirmar que todos os princípios orçamentários estão expressos na Constituição"
+ ],
+ "pontos": [
+  "Lei 4.320/64, art. 2º: unidade, universalidade e anualidade",
+  "Exclusividade: LOA só com receita e despesa, salvo créditos suplementares e operações de crédito (inclusive ARO)",
+  "Não afetação: só impostos, com as exceções do art. 167, IV",
+  "Anualidade: especiais e extraordinários dos últimos 4 meses podem ser reabertos no ano seguinte",
+  "Proibição do estorno: nada de remanejar sem lei, salvo ciência, tecnologia e inovação",
+  "Regra de ouro: operações de crédito não podem superar as despesas de capital"
+ ],
+ "exemplos": [
+  {
+   "t": "Caso: o projeto de LOA de um Estado traz: (1) autorização para abrir créditos suplementares até 15%; (2) autorização para contratar ARO; (3) um artigo que altera a alíquota do ICMS sobre combustíveis. Qual dispositivo é problemático?",
+   "exp": "Os itens 1 e 2 são as duas exceções expressas à **exclusividade** (art. 165, § 8º). O item 3 é matéria tributária, estranha à previsão de receita e fixação de despesa: fere a exclusividade e deve sair da LOA, indo para lei própria."
+  },
+  {
+   "t": "Caso: um município cria, por lei, um fundo de esportes e destina a ele 5% da arrecadação do ISS e 100% da taxa de uso de ginásios. As vinculações são válidas?",
+   "exp": "A do **ISS** não: é imposto, e esporte não está entre as exceções do art. 167, IV. A da **taxa** sim: o princípio da não afetação alcança apenas impostos."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Segundo o art. 2º da Lei 4.320/64, a Lei de Orçamento obedecerá aos princípios de:",
+   "alts": [
+    "exclusividade, equilíbrio e clareza",
+    "legalidade, publicidade e eficiência",
+    "unidade, universalidade e anualidade",
+    "unidade, exclusividade e não afetação"
+   ],
+   "ans": "C",
+   "exp": "O trio clássico da Lei 4.320/64."
+  },
+  {
+   "q": "É exceção ao princípio da exclusividade:",
+   "alts": [
+    "a autorização para abertura de créditos especiais",
+    "a fixação de alíquotas de impostos",
+    "a criação de cargos públicos",
+    "a autorização para abertura de créditos suplementares"
+   ],
+   "ans": "D",
+   "exp": "Art. 165, § 8º: créditos suplementares e operações de crédito, ainda que por ARO."
+  },
+  {
+   "q": "O princípio da não afetação, previsto no art. 167, IV, da CF, aplica-se às receitas de:",
+   "alts": [
+    "impostos",
+    "contribuições sociais",
+    "taxas",
+    "todos os tributos"
+   ],
+   "ans": "A",
+   "exp": "A vedação de vinculação alcança apenas impostos."
+  },
+  {
+   "q": "Podem ser reabertos no exercício seguinte, nos limites de seus saldos, os créditos:",
+   "alts": [
+    "suplementares autorizados no último trimestre",
+    "especiais e extraordinários autorizados nos últimos quatro meses",
+    "de qualquer espécie, se houver saldo",
+    "apenas extraordinários, em qualquer mês"
+   ],
+   "ans": "B",
+   "exp": "Art. 167, § 2º: especiais e extraordinários promulgados nos últimos quatro meses."
+  },
+  {
+   "q": "A transferência de recursos de um órgão para outro sem prévia autorização legislativa viola o princípio da:",
+   "alts": [
+    "publicidade",
+    "universalidade",
+    "anualidade",
+    "proibição do estorno"
+   ],
+   "ans": "D",
+   "exp": "Art. 167, VI: vedada a transposição, o remanejamento ou a transferência sem prévia autorização legislativa."
+  },
+  {
+   "q": "A chamada regra de ouro veda que as operações de crédito:",
+   "alts": [
+    "excedam o montante das despesas de capital",
+    "sejam contratadas em ano eleitoral",
+    "financiem investimentos",
+    "superem 10% da receita corrente"
+   ],
+   "ans": "A",
+   "exp": "Art. 167, III: não se pode usar empréstimo para financiar despesa corrente além do permitido."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "A lei orçamentária anual da União compreende o orçamento fiscal, o orçamento de investimento das empresas estatais e o orçamento da seguridade social. Essa organização em um único documento legal, consolidando as várias peças, relaciona-se ao princípio da:",
+   "alts": [
+    "exclusividade",
+    "especificação",
+    "anualidade",
+    "unidade (ou totalidade)",
+    "não afetação"
+   ],
+   "ans": "D",
+   "exp": "A divisão em três partes não quebra a unidade: trata-se de uma só lei, vista de forma consolidada, o que a doutrina chama de totalidade."
+  },
+  {
+   "tipo": "me",
+   "q": "Um deputado apresentou emenda ao projeto de LOA para incluir dispositivo que cria o programa de bolsas de estudo para servidores e fixa seus requisitos. A emenda deve ser rejeitada com base no princípio da:",
+   "alts": [
+    "orçamento bruto",
+    "universalidade",
+    "publicidade",
+    "anualidade",
+    "exclusividade"
+   ],
+   "ans": "E",
+   "exp": "A LOA não pode conter dispositivo estranho à previsão da receita e à fixação da despesa. Criar programa com requisitos é matéria de lei própria."
+  },
+  {
+   "tipo": "me",
+   "q": "Constitui exceção ao princípio da não vinculação da receita de impostos a destinação de recursos para:",
+   "alts": [
+    "a manutenção e o desenvolvimento do ensino",
+    "o pagamento de precatórios",
+    "a segurança pública",
+    "o fundo de previdência dos servidores",
+    "a construção de estradas"
+   ],
+   "ans": "A",
+   "exp": "Ensino, saúde, repartição de receitas, administração tributária e garantias estão entre as exceções do art. 167, IV. As demais não."
+  },
+  {
+   "tipo": "me",
+   "q": "O princípio orçamentário que determina que todas as receitas e despesas constem da lei orçamentária pelos seus totais, vedadas quaisquer deduções, é o princípio do(a):",
+   "alts": [
+    "universalidade",
+    "equilíbrio",
+    "orçamento bruto",
+    "exatidão",
+    "unidade"
+   ],
+   "ans": "C",
+   "exp": "Art. 6º da Lei 4.320/64. A universalidade fala em incluir todas as receitas e despesas; o orçamento bruto, em incluí-las sem deduções."
+  },
+  {
+   "tipo": "me",
+   "q": "Em relação aos princípios orçamentários, assinale a alternativa correta.",
+   "alts": [
+    "Pelo princípio da anualidade, qualquer crédito adicional pode ser reaberto no exercício seguinte.",
+    "A reserva de contingência é considerada exceção ao princípio da especificação.",
+    "O princípio da exclusividade não admite exceções.",
+    "A não afetação aplica-se a todas as espécies tributárias.",
+    "Pelo princípio da legalidade, créditos suplementares podem ser abertos por medida provisória."
+   ],
+   "ans": "B",
+   "exp": "A reserva de contingência é dotação global admitida, exceção à especificação. Só especiais e extraordinários podem ser reabertos; a exclusividade tem duas exceções; a não afetação é só de impostos; MP só para créditos extraordinários."
+  },
+  {
+   "tipo": "me",
+   "q": "O governador editou decreto remanejando recursos de um programa de pesquisa científica para outro programa de inovação tecnológica, sem autorização legislativa específica. À luz da Constituição, o ato:",
+   "alts": [
+    "é válido, pois a Constituição admite essas alterações no âmbito das atividades de ciência, tecnologia e inovação",
+    "é inválido, por violar a proibição do estorno",
+    "é válido apenas se feito por medida provisória",
+    "é inválido, pois fere a exclusividade",
+    "é válido em qualquer área, desde que não altere o total do orçamento"
+   ],
+   "ans": "A",
+   "exp": "O art. 167, § 5º, permite transposição, remanejamento ou transferência entre categorias de programação em ciência, tecnologia e inovação por ato do Executivo, sem prévia autorização legislativa."
+  },
+  {
+   "tipo": "ce",
+   "q": "Para ser considerado princípio orçamentário, o preceito deve estar expressamente previsto na Constituição Federal.",
+   "ans": "E",
+   "exp": "Há princípios previstos em lei (Lei 4.320/64, LRF), em manuais e na doutrina, como clareza e exatidão."
+  },
+  {
+   "tipo": "ce",
+   "q": "O princípio da universalidade determina que a lei orçamentária contenha todas as receitas e todas as despesas do ente, referentes aos seus Poderes, fundos, órgãos e entidades.",
+   "ans": "C",
+   "exp": "Essa é a definição de universalidade (art. 165, § 5º, CF; arts. 3º e 4º da Lei 4.320/64). Não confundir com unidade, que é ter um só orçamento."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "A vedação de vincular a receita de impostos a órgão, fundo ou despesa, ressalvadas as exceções constitucionais, corresponde ao princípio da:",
+  "alts": [
+   "exclusividade",
+   "não afetação",
+   "especificação",
+   "unidade",
+   "legalidade"
+  ],
+  "ans": "B",
+  "exp": "Não afetação (ou não vinculação), art. 167, IV, da Constituição."
+ },
+ "cartoes": [
+  {
+   "f": "Exceções à exclusividade?",
+   "b": "Autorização para créditos suplementares e para operações de crédito, ainda que por ARO (art. 165, § 8º)."
+  },
+  {
+   "f": "Não afetação vale para quais receitas?",
+   "b": "Só impostos. Exceções: repartição, saúde, ensino, administração tributária, garantias de ARO e garantias à União."
+  },
+  {
+   "f": "Exceção à anualidade?",
+   "b": "Créditos especiais e extraordinários autorizados nos últimos 4 meses podem ser reabertos no exercício seguinte, no limite dos saldos."
+  },
+  {
+   "f": "Unidade x universalidade?",
+   "b": "Unidade: um só orçamento por ente. Universalidade: todas as receitas e despesas nele."
+  },
+  {
+   "f": "Proibição do estorno e sua exceção?",
+   "b": "Sem transpor, remanejar ou transferir sem prévia autorização legislativa (art. 167, VI), salvo ciência, tecnologia e inovação (§ 5º)."
+  },
+  {
+   "f": "Regra de ouro?",
+   "b": "Operações de crédito não podem exceder as despesas de capital (art. 167, III), salvo créditos aprovados por maioria absoluta."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Câmara dos Deputados – Curso de processo orçamentário: princípios orçamentários",
+   "url": "https://www2.camara.leg.br/orcamento-da-uniao/cidadao/entenda/cursopo/principios"
+  },
+  {
+   "titulo": "Direção Concursos – Princípios orçamentários: veja o que estudar sobre o tema",
+   "url": "https://www.direcaoconcursos.com.br/artigos/principios-orcamentarios-veja-o-que-estudar-sobre-o-tema/"
+  },
+  {
+   "titulo": "Estratégia Concursos – Princípios do orçamento público para a SEFAZ-BA",
+   "url": "https://www.estrategiaconcursos.com.br/blog/principios-orcamento-publico-sefaz-ba/"
+  },
+  {
+   "titulo": "Planalto – Lei nº 4.320, de 17 de março de 1964",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l4320.htm"
+  }
+ ]
+}

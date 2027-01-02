@@ -1,0 +1,454 @@
+{
+ "nome": "Nacionalidade e direitos políticos",
+ "materia": "direito-constitucional",
+ "nivel": "medio",
+ "id": "direito-cons-nacionalidade-e-direitos-politicos",
+ "atualizado": "2027-01-02",
+ "autor": "Claude",
+ "objetivos": [
+  "Distinguir brasileiro nato de naturalizado e saber os cargos privativos de nato",
+  "Aplicar as regras de perda da nacionalidade já com a EC 131/2023",
+  "Dominar alistamento, idades de elegibilidade, inelegibilidades e o art. 15"
+ ],
+ "abertura": "Nacionalidade (arts. 12 e 13) e direitos políticos (arts. 14 a 16) são dos temas mais “decoráveis” da Constituição, e por isso caem tanto. A banca pega um caso concreto — um filho de brasileiro nascido na Itália, um prefeito que quer ser governador, um cunhado candidato — e pergunta se pode. Quem domina a letra da lei resolve em segundos.\n\nNesta aula vamos ver quem é brasileiro nato e naturalizado, as diferenças permitidas entre eles, a perda da nacionalidade depois da **EC 131/2023**, o voto e as condições de elegibilidade, as inelegibilidades (inclusive a reflexa) e, por fim, perda e suspensão dos direitos políticos.",
+ "topicos": [
+  {
+   "h": "Brasileiro nato e naturalizado",
+   "curto": "Nato x naturalizado",
+   "conceito": "O Brasil adota como regra o **critério do solo** (*ius soli*): nasceu aqui, é brasileiro nato, ainda que os pais sejam estrangeiros. A única exceção é quando os pais estrangeiros estão **a serviço do seu país**, como um diplomata. O critério do sangue (*ius sanguinis*) entra para quem nasce fora, filho de pai ou mãe brasileiros, em três situações:\n\n- o pai ou a mãe estava **a serviço do Brasil**;\n- a criança foi **registrada em repartição brasileira competente** (um consulado, por exemplo);\n- a pessoa veio **morar no Brasil** e, depois de atingir a maioridade, **optou** pela nacionalidade brasileira, a qualquer tempo.\n\nJá o naturalizado adquire a nacionalidade por vontade própria. Na **naturalização ordinária**, quem é originário de país de língua portuguesa precisa de apenas ==1 ano ininterrupto de residência e idoneidade moral==; os demais seguem a Lei de Migração. Na **extraordinária**, o estrangeiro de qualquer país que mora aqui há **mais de 15 anos ininterruptos**, sem condenação penal, tem direito a se naturalizar se pedir. A diferença de natureza cai muito: a ordinária é ato **discricionário** do Estado; a extraordinária, preenchidos os requisitos, é **vinculada**.",
+   "exemplos": [
+    {
+     "f": "Filha de turistas franceses nasce em Salvador.",
+     "nota": "Brasileira nata: nasceu no Brasil e os pais não estavam a serviço da França.",
+     "ok": true
+    },
+    {
+     "f": "Filho de diplomata japonês a serviço do Japão nasce em Brasília e é brasileiro nato.",
+     "nota": "Errado: pais estrangeiros a serviço do seu país afastam o critério do solo.",
+     "ok": false
+    },
+    {
+     "f": "Filho de mãe brasileira nasce em Lisboa e é registrado no consulado brasileiro.",
+     "nota": "Brasileiro nato pelo registro em repartição competente, sem precisar morar no Brasil.",
+     "ok": true
+    },
+    {
+     "f": "Angolano mora no Brasil há 1 ano ininterrupto e tem idoneidade moral.",
+     "nota": "Pode pedir naturalização ordinária: país de língua portuguesa. Mas o Estado não é obrigado a conceder."
+    }
+   ],
+   "naProva": "As pegadinhas são de número e de natureza: “15 anos” na extraordinária (não 10, nem 30), “1 ano” para língua portuguesa (não 5). Materiais antigos e versões desatualizadas da Constituição trazem 30 anos, que era o texto original de 1988, alterado pela Emenda de Revisão 3/1994. Outro clássico: afirmar que a opção deve ser feita “até os 18 anos”. Errado: a pessoa vem morar aqui antes ou depois, mas só pode optar **depois da maioridade**, e a qualquer tempo."
+  },
+  {
+   "h": "Diferenças permitidas e portugueses",
+   "curto": "Cargos de nato",
+   "conceito": "A regra é a igualdade: ==a lei não pode distinguir nato de naturalizado, só a própria Constituição==. E ela distingue em poucos pontos, que você precisa decorar.\n\nOs **cargos privativos de brasileiro nato** (art. 12, § 3º) são os da linha sucessória da Presidência e os ligados à segurança nacional:\n\n- Presidente e Vice-Presidente da República;\n- Presidente da Câmara dos Deputados e Presidente do Senado;\n- Ministro do STF;\n- carreira diplomática;\n- oficial das Forças Armadas;\n- Ministro de Estado da Defesa.\n\nO mnemônico **MP3.COM** ajuda: Ministro do STF, os 3 Presidentes, Carreira diplomática, Oficial das Forças Armadas, Ministro da Defesa. Fora da lista, outras diferenças: 6 cidadãos **natos** no Conselho da República; a **extradição**, proibida para o nato e possível para o naturalizado em caso de crime comum anterior à naturalização ou envolvimento comprovado com tráfico de drogas; e a propriedade de empresa jornalística e de radiodifusão, restrita a natos ou naturalizados há mais de 10 anos.\n\nJá o **português** com residência permanente no Brasil, havendo reciprocidade em favor dos brasileiros, recebe os direitos inerentes ao brasileiro, salvo os casos da Constituição. É a chamada **quase-nacionalidade**: ele não vira brasileiro, mas é tratado como naturalizado.",
+   "exemplos": [
+    {
+     "f": "Um naturalizado pode ser Senador e até Presidente do Senado.",
+     "nota": "Errado na segunda parte: pode ser Senador, mas a Presidência do Senado é privativa de nato.",
+     "ok": false
+    },
+    {
+     "f": "Um naturalizado pode ser Ministro do STJ, Governador ou Ministro da Fazenda.",
+     "nota": "Certo: nenhum desses cargos está na lista do § 3º.",
+     "ok": true
+    },
+    {
+     "f": "Lei ordinária reserva a brasileiros natos o cargo de delegado da Polícia Federal.",
+     "nota": "Inconstitucional: só a Constituição pode criar distinções.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca troca cargos parecidos: Ministro do **STF** (nato) por Ministro do STJ ou do TSE (não é nato); Ministro da **Defesa** (nato) por Ministro da Fazenda ou da Justiça; Presidente da Câmara (nato) por Deputado Federal (qualquer brasileiro). Se o cargo não estiver literalmente na lista, o naturalizado pode ocupar."
+  },
+  {
+   "h": "Perda da nacionalidade após a EC 131/2023",
+   "curto": "Perda",
+   "conceito": "A **EC 131/2023** mudou bastante o art. 12, § 4º, e isso é alvo certo nas provas novas. Antes, o brasileiro (até o nato) perdia a nacionalidade ao adquirir outra voluntariamente, salvo exceções. ==Hoje, adquirir outra nacionalidade não faz ninguém perder a brasileira.== A perda só ocorre em duas hipóteses:\n\n- **Cancelamento da naturalização** por **sentença judicial**, em razão de **fraude** no processo de naturalização ou de **atentado contra a ordem constitucional e o Estado Democrático**. Só atinge o naturalizado, claro.\n- **Pedido expresso** de perda feito pela própria pessoa à autoridade brasileira competente, **ressalvadas as situações que gerem apatridia** (a pessoa não pode ficar sem nenhuma nacionalidade).\n\nO novo § 5º completa: quem renunciou pode **readquirir a nacionalidade originária**, nos termos da lei. O porquê da mudança é simples: milhões de brasileiros vivem no exterior e, ao se naturalizarem lá, corriam risco de perder a nacionalidade sem querer.",
+   "exemplos": [
+    {
+     "f": "Brasileira nata se naturaliza norte-americana para trabalhar nos EUA e, por isso, perde a nacionalidade brasileira.",
+     "nota": "Errado após a EC 131/2023: aquisição de outra nacionalidade não gera perda.",
+     "ok": false
+    },
+    {
+     "f": "Naturalizado que obteve a naturalização com documentos falsos pode ter a naturalização cancelada por sentença judicial.",
+     "nota": "Certo: fraude no processo de naturalização.",
+     "ok": true
+    },
+    {
+     "f": "Brasileiro sem outra nacionalidade pede para deixar de ser brasileiro.",
+     "nota": "O pedido não pode ser atendido: ele ficaria apátrida."
+    }
+   ],
+   "naProva": "Cuidado com questões e materiais anteriores a outubro de 2023, que trazem “atividade nociva ao interesse nacional” e a perda por aquisição de outra nacionalidade. Nas provas atuais, as pegadinhas são: dizer que o **nato** pode ter a nacionalidade cassada por sentença (não: o cancelamento judicial é só da **naturalização**), dizer que a renúncia é definitiva (não: o § 5º permite readquirir) e dizer que a nacionalidade é irrenunciável em qualquer caso (não: há o pedido expresso)."
+  },
+  {
+   "h": "Voto, alistamento e condições de elegibilidade",
+   "curto": "Voto e elegibilidade",
+   "conceito": "O art. 14 divide o tema em duas capacidades. A **capacidade eleitoral ativa** é votar. O alistamento e o voto são:\n\n- **obrigatórios** para maiores de 18 anos;\n- **facultativos** para analfabetos, maiores de 70 anos e jovens entre 16 e 18 anos.\n\nNão podem se alistar os **estrangeiros** e, durante o serviço militar obrigatório, os **conscritos**.\n\nA **capacidade eleitoral passiva** é ser votado. As condições de elegibilidade são: nacionalidade brasileira, pleno exercício dos direitos políticos, alistamento, domicílio eleitoral na circunscrição, filiação partidária e idade mínima. As idades:\n\n- ==35 anos: Presidente, Vice e Senador; 30: Governador e Vice; 21: Deputados, Prefeito, Vice e juiz de paz; 18: Vereador==.\n\nUm detalhe da lei eleitoral que as bancas cobram: a idade é verificada na **data da posse**, salvo a de 18 anos (vereador), aferida na data-limite do pedido de registro da candidatura.",
+   "exemplos": [
+    {
+     "f": "Jovem de 17 anos quer votar para prefeito.",
+     "nota": "Pode: voto facultativo entre 16 e 18 anos.",
+     "ok": true
+    },
+    {
+     "f": "Candidata a Senadora com 33 anos.",
+     "nota": "Não pode: Senador exige 35 anos.",
+     "ok": false
+    },
+    {
+     "f": "Candidato a Deputado Estadual com 20 anos na eleição, que fará 21 antes da posse.",
+     "nota": "Pode: a idade de 21 anos é verificada na data da posse.",
+     "ok": true
+    }
+   ],
+   "naProva": "As bancas gostam de misturar Senador com Deputado (35 e 21) e Governador com Presidente (30 e 35). Outro ponto: o analfabeto **pode votar** (facultativo), mas **não pode ser votado** — é inelegível pelo § 4º. E o conscrito não é “todo militar”: só quem presta o serviço militar obrigatório."
+  },
+  {
+   "h": "Inelegibilidades e perda ou suspensão dos direitos políticos",
+   "curto": "Inelegibilidade e art. 15",
+   "conceito": "Algumas pessoas preenchem as condições, mas esbarram numa **inelegibilidade**:\n\n- **Absoluta**: inalistáveis e analfabetos não podem concorrer a nenhum cargo.\n- **Reeleição**: chefes do Executivo (e quem os substituiu ou sucedeu nos 6 meses anteriores) só podem ser reeleitos para **um único período subsequente**.\n- **Desincompatibilização**: para concorrer a **outro cargo**, Presidente, Governadores e Prefeitos devem **renunciar até 6 meses antes** do pleito.\n- **Reflexa**: cônjuge e parentes até o **2º grau** (sangue, afinidade ou adoção) do chefe do Executivo são inelegíveis no **território de jurisdição** do titular, ==salvo se já titular de mandato eletivo e candidato à reeleição==. A Súmula Vinculante 18 fecha uma brecha: a separação no curso do mandato não afasta essa inelegibilidade.\n\nJá o art. 15 proíbe a **cassação** de direitos políticos, mas admite **perda** ou **suspensão** em cinco casos: cancelamento da naturalização por sentença transitada em julgado; incapacidade civil absoluta; condenação criminal transitada em julgado, enquanto durarem os efeitos; recusa de cumprir obrigação a todos imposta ou prestação alternativa; e improbidade administrativa. Em regra, o cancelamento da naturalização gera **perda** e os demais geram **suspensão**; na recusa de obrigação a todos imposta, a doutrina diverge, e a lei de prestação alternativa ao serviço militar trata como suspensão.\n\nPor fim, a **anterioridade eleitoral** (art. 16): a lei que altera o processo eleitoral vale desde a publicação, mas não se aplica à eleição que ocorra até **1 ano** de sua vigência.",
+   "exemplos": [
+    {
+     "f": "Irmão do governador do Paraná quer ser deputado estadual pelo Paraná, sem nunca ter tido mandato.",
+     "nota": "Inelegível: parente de 2º grau no território de jurisdição do titular.",
+     "ok": false
+    },
+    {
+     "f": "Esposa do prefeito de Campinas candidata a vereadora em Ribeirão Preto.",
+     "nota": "Pode: Ribeirão Preto fica fora do território de jurisdição do marido.",
+     "ok": true
+    },
+    {
+     "f": "Prefeito em primeiro mandato candidato à reeleição sem se afastar do cargo.",
+     "nota": "Pode: a desincompatibilização de 6 meses é para concorrer a outro cargo.",
+     "ok": true
+    }
+   ],
+   "naProva": "A reflexa é a campeã de casos concretos. Pergunte sempre: (1) o parente está até o 2º grau? Primo é 4º grau, então fica fora; cunhado é afim de 2º grau, então entra. (2) A eleição é no território do titular? Parente de governador não pode concorrer a nada no Estado, inclusive vereador de qualquer município dele. (3) Ele já tem mandato e busca a reeleição? Então a exceção o salva. No art. 15, a banca escreve “cassação” para testar: a Constituição **veda** a cassação."
+  }
+ ],
+ "esquema": [
+  [
+   "Tema",
+   "Regra",
+   "Dispositivo"
+  ],
+  [
+   "Nato pelo solo",
+   "Nascido no Brasil, salvo pais estrangeiros a serviço do seu país",
+   "Art. 12, I, a"
+  ],
+  [
+   "Nato nascido fora",
+   "Pai ou mãe a serviço do Brasil; registro consular; ou residência + opção após a maioridade",
+   "Art. 12, I, b e c"
+  ],
+  [
+   "Naturalização ordinária",
+   "Língua portuguesa: 1 ano ininterrupto + idoneidade moral; ato discricionário",
+   "Art. 12, II, a"
+  ],
+  [
+   "Naturalização extraordinária",
+   "Mais de 15 anos ininterruptos, sem condenação penal, a pedido; ato vinculado",
+   "Art. 12, II, b"
+  ],
+  [
+   "Cargos de nato",
+   "Presidente e Vice, Presidentes da Câmara e do Senado, Ministro do STF, diplomata, oficial das FA, Ministro da Defesa",
+   "Art. 12, § 3º"
+  ],
+  [
+   "Perda da nacionalidade",
+   "Sentença por fraude ou atentado à democracia (naturalizado) ou pedido expresso sem apatridia",
+   "Art. 12, § 4º (EC 131/2023)"
+  ],
+  [
+   "Voto",
+   "Obrigatório acima de 18; facultativo para analfabeto, maior de 70 e entre 16 e 18",
+   "Art. 14, § 1º"
+  ],
+  [
+   "Idades mínimas",
+   "35 Presidente/Senador; 30 Governador; 21 Deputado/Prefeito; 18 Vereador",
+   "Art. 14, § 3º, VI"
+  ],
+  [
+   "Inelegibilidade reflexa",
+   "Cônjuge e parentes até 2º grau no território do titular, salvo reeleição",
+   "Art. 14, § 7º"
+  ],
+  [
+   "Perda e suspensão",
+   "Vedada a cassação; 5 hipóteses; anterioridade eleitoral de 1 ano",
+   "Arts. 15 e 16"
+  ]
+ ],
+ "pegadinhas": [
+  "Dizer que adquirir outra nacionalidade faz perder a brasileira: isso acabou com a **EC 131/2023**",
+  "Trocar Ministro do **STF** e da **Defesa** (natos) por Ministro do STJ ou da Fazenda (qualquer brasileiro)",
+  "Achar que a lei ordinária pode criar diferença entre nato e naturalizado: só a Constituição pode",
+  "Confundir **reeleição** (não exige afastamento) com candidatura a **outro cargo** (renúncia 6 meses antes)",
+  "Dizer que o analfabeto não pode votar: ele vota facultativamente, mas é **inelegível**"
+ ],
+ "pontos": [
+  "Regra do solo: nascido no Brasil é nato, salvo pais estrangeiros a serviço do seu país",
+  "Naturalização: 1 ano para língua portuguesa (discricionária) e 15 anos para os demais (vinculada)",
+  "Cargos de nato: linha sucessória da Presidência, STF, diplomacia, oficiais das Forças Armadas e Ministro da Defesa",
+  "Após a EC 131/2023, só se perde a nacionalidade por sentença (naturalizado) ou pedido expresso",
+  "Idades: 35, 30, 21 e 18 anos, conferidas na posse, salvo a de vereador",
+  "Inelegibilidade reflexa: cônjuge e parentes até 2º grau no território do titular, salvo quem busca reeleição",
+  "A Constituição veda a cassação; admite perda ou suspensão dos direitos políticos no art. 15"
+ ],
+ "exemplos": [
+  {
+   "t": "Caso: Marcos nasceu na Alemanha, filho de pai brasileiro que trabalhava numa empresa privada alemã. Não foi registrado no consulado. Aos 25 anos, veio morar em Recife. Pode ser brasileiro nato?",
+   "exp": "Pode. O pai não estava a serviço do Brasil e não houve registro consular, mas resta a terceira via: **residir no Brasil e optar**, depois da maioridade, pela nacionalidade brasileira, a qualquer tempo. Feita a opção perante a Justiça Federal, Marcos será brasileiro **nato**, inclusive podendo um dia ser Presidente."
+  },
+  {
+   "t": "Caso: a mulher do Governador de Minas Gerais, sem mandato, quer concorrer a Deputada Federal por Minas. E se ela quisesse ser Deputada Federal por São Paulo?",
+   "exp": "Por Minas, não pode: a circunscrição da eleição de deputado federal é o Estado, que coincide com o território de jurisdição do marido (**inelegibilidade reflexa**). Por São Paulo, não há impedimento do § 7º, desde que tenha domicílio eleitoral lá."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Filho de casal de turistas argentinos nascido em Foz do Iguaçu é:",
+   "alts": [
+    "Brasileiro nato",
+    "Argentino, pois segue a nacionalidade dos pais",
+    "Brasileiro naturalizado",
+    "Brasileiro nato só se optar após a maioridade"
+   ],
+   "ans": "A",
+   "exp": "Critério do solo: nasceu no Brasil e os pais não estavam a serviço da Argentina."
+  },
+  {
+   "q": "A naturalização extraordinária exige residência ininterrupta no Brasil de mais de:",
+   "alts": [
+    "1 ano",
+    "5 anos",
+    "30 anos",
+    "15 anos"
+   ],
+   "ans": "D",
+   "exp": "Mais de 15 anos ininterruptos e sem condenação penal, a pedido (art. 12, II, b)."
+  },
+  {
+   "q": "Qual destes cargos pode ser ocupado por brasileiro naturalizado?",
+   "alts": [
+    "Ministro do STF",
+    "Ministro do STJ",
+    "Presidente da Câmara dos Deputados",
+    "Ministro de Estado da Defesa"
+   ],
+   "ans": "B",
+   "exp": "O STJ não está na lista do art. 12, § 3º. Os demais são privativos de nato."
+  },
+  {
+   "q": "Depois da EC 131/2023, o brasileiro nato pode perder a nacionalidade:",
+   "alts": [
+    "Ao adquirir outra nacionalidade por naturalização voluntária",
+    "Por sentença judicial em razão de atividade nociva",
+    "Por pedido expresso, desde que não fique apátrida",
+    "Em nenhuma hipótese"
+   ],
+   "ans": "C",
+   "exp": "Para o nato resta só o pedido expresso, ressalvada a apatridia. O cancelamento judicial atinge só a naturalização."
+  },
+  {
+   "q": "A idade mínima para concorrer a Governador é de:",
+   "alts": [
+    "18 anos",
+    "21 anos",
+    "35 anos",
+    "30 anos"
+   ],
+   "ans": "D",
+   "exp": "30 anos para Governador e Vice-Governador de Estado e do DF."
+  },
+  {
+   "q": "São inelegíveis no território de jurisdição do titular o cônjuge e os parentes do chefe do Executivo até o:",
+   "alts": [
+    "2º grau",
+    "1º grau",
+    "3º grau",
+    "4º grau"
+   ],
+   "ans": "A",
+   "exp": "Até o 2º grau, por sangue, afinidade ou adoção, salvo se já titular de mandato e candidato à reeleição."
+  },
+  {
+   "q": "Sobre os direitos políticos, a Constituição:",
+   "alts": [
+    "Admite a cassação por decisão do Congresso",
+    "Veda a cassação, mas admite perda ou suspensão em casos previstos",
+    "Admite a suspensão apenas por condenação criminal",
+    "Veda a perda, admitindo só a suspensão"
+   ],
+   "ans": "B",
+   "exp": "Art. 15: é vedada a cassação; perda ou suspensão só nos cinco casos listados."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Lúcia nasceu na Itália, filha de mãe brasileira e pai italiano. Nenhum deles estava a serviço de qualquer país. Lúcia foi registrada no consulado brasileiro em Roma e nunca morou no Brasil. À luz da Constituição, Lúcia é:",
+   "alts": [
+    "brasileira nata, pelo registro em repartição brasileira competente",
+    "brasileira naturalizada, desde que resida um ano no Brasil",
+    "estrangeira, pois nunca residiu no Brasil",
+    "brasileira nata, apenas se optar pela nacionalidade após a maioridade",
+    "brasileira nata, apenas se a mãe estivesse a serviço do Brasil"
+   ],
+   "ans": "A",
+   "exp": "O registro em repartição brasileira competente basta para a nacionalidade originária (art. 12, I, c), sem exigência de residência ou opção."
+  },
+  {
+   "tipo": "me",
+   "q": "Um brasileiro naturalizado há 20 anos, com carreira política consolidada, NÃO poderá ocupar o cargo de:",
+   "alts": [
+    "Senador da República",
+    "Governador de Estado",
+    "Ministro do Superior Tribunal de Justiça",
+    "Ministro de Estado da Fazenda",
+    "Presidente do Senado Federal"
+   ],
+   "ans": "E",
+   "exp": "A Presidência do Senado é privativa de nato por estar na linha sucessória. Os demais cargos estão fora do art. 12, § 3º."
+  },
+  {
+   "tipo": "me",
+   "q": "Após a Emenda Constitucional nº 131/2023, será declarada a perda da nacionalidade do brasileiro que:",
+   "alts": [
+    "adquirir outra nacionalidade, salvo se originária",
+    "tiver cancelada sua naturalização por sentença judicial, em virtude de fraude no processo de naturalização",
+    "tiver cancelada sua naturalização por ato do Ministro da Justiça",
+    "exercer atividade nociva ao interesse nacional, ainda que nato",
+    "residir no exterior por mais de dez anos"
+   ],
+   "ans": "B",
+   "exp": "O novo § 4º, I, prevê o cancelamento por sentença judicial por fraude na naturalização ou atentado contra a ordem constitucional e o Estado Democrático. A aquisição de outra nacionalidade deixou de gerar perda."
+  },
+  {
+   "tipo": "me",
+   "q": "Quanto ao alistamento eleitoral e ao voto, é correto afirmar que são:",
+   "alts": [
+    "obrigatórios para os maiores de 16 anos",
+    "facultativos para os analfabetos, que também são elegíveis",
+    "facultativos para os maiores de 65 anos",
+    "vedados aos conscritos durante o serviço militar obrigatório",
+    "obrigatórios para os estrangeiros com residência permanente"
+   ],
+   "ans": "D",
+   "exp": "Conscritos, durante o serviço militar obrigatório, e estrangeiros não podem se alistar. O voto é facultativo para maiores de 70 (não 65), e o analfabeto é inelegível."
+  },
+  {
+   "tipo": "me",
+   "q": "João, irmão do atual Prefeito de Sobral (CE), nunca exerceu mandato eletivo. Nas próximas eleições, João poderá concorrer, sem impedimento constitucional, ao cargo de:",
+   "alts": [
+    "Vereador em Sobral",
+    "Vice-Prefeito de Sobral",
+    "Deputado Estadual pelo Ceará",
+    "Prefeito de Sobral",
+    "Prefeito de Sobral, se o irmão renunciar no último mês do mandato"
+   ],
+   "ans": "C",
+   "exp": "A inelegibilidade reflexa alcança o território de jurisdição do titular, que é o município de Sobral. A eleição de deputado estadual abrange todo o Estado, fora do alcance da jurisdição do prefeito. Renunciar no último mês não resolve: o prazo é de 6 meses."
+  },
+  {
+   "tipo": "me",
+   "q": "A idade mínima como condição de elegibilidade para o cargo de Deputado Federal é de:",
+   "alts": [
+    "18 anos",
+    "21 anos",
+    "25 anos",
+    "30 anos",
+    "35 anos"
+   ],
+   "ans": "B",
+   "exp": "21 anos para Deputado Federal, Estadual ou Distrital, Prefeito, Vice-Prefeito e juiz de paz (art. 14, § 3º, VI, c)."
+  },
+  {
+   "tipo": "ce",
+   "q": "Lei ordinária federal pode estabelecer que determinados cargos do Poder Executivo sejam privativos de brasileiros natos, desde que por motivo de segurança nacional.",
+   "ans": "E",
+   "exp": "Só a Constituição pode distinguir natos e naturalizados (art. 12, § 2º)."
+  },
+  {
+   "tipo": "ce",
+   "q": "O Governador que pretenda concorrer ao Senado deve renunciar ao mandato até seis meses antes do pleito; se pretender a reeleição para o governo, não precisa se afastar.",
+   "ans": "C",
+   "exp": "A desincompatibilização de 6 meses (art. 14, § 6º) vale para outros cargos. Para a reeleição, não há exigência de afastamento."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Um brasileiro nato que se naturaliza canadense por vontade própria, hoje:",
+  "alts": [
+   "perde automaticamente a nacionalidade brasileira",
+   "perde a nacionalidade apenas se residir no Canadá",
+   "mantém a nacionalidade brasileira",
+   "passa a ser considerado brasileiro naturalizado",
+   "perde os direitos políticos, mas mantém a nacionalidade"
+  ],
+  "ans": "C",
+  "exp": "Desde a EC 131/2023, adquirir outra nacionalidade não gera perda. Só o pedido expresso (sem apatridia) faria o nato perder a nacionalidade."
+ },
+ "cartoes": [
+  {
+   "f": "Mnemônico dos cargos privativos de nato?",
+   "b": "MP3.COM: Ministro do STF, 3 Presidentes (República/Vice, Câmara, Senado), Carreira diplomática, Oficial das FA, Ministro da Defesa."
+  },
+  {
+   "f": "Requisitos da naturalização extraordinária?",
+   "b": "Mais de 15 anos ininterruptos no Brasil, sem condenação penal, e requerimento. Ato vinculado."
+  },
+  {
+   "f": "Hipóteses de perda da nacionalidade após a EC 131/2023?",
+   "b": "Cancelamento da naturalização por sentença (fraude ou atentado à ordem democrática) e pedido expresso, ressalvada a apatridia."
+  },
+  {
+   "f": "Idades mínimas de elegibilidade?",
+   "b": "35: Presidente, Vice e Senador. 30: Governador e Vice. 21: Deputados, Prefeito, Vice e juiz de paz. 18: Vereador."
+  },
+  {
+   "f": "Inelegibilidade reflexa?",
+   "b": "Cônjuge e parentes até 2º grau do chefe do Executivo, no território de jurisdição dele, salvo se já titular de mandato e candidato à reeleição."
+  },
+  {
+   "f": "Anterioridade eleitoral?",
+   "b": "Lei que altera o processo eleitoral vige na publicação, mas não se aplica à eleição que ocorra até 1 ano da vigência."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Planalto – Emenda Constitucional nº 131, de 3 de outubro de 2023",
+   "url": "https://www.planalto.gov.br/ccivil_03/Constituicao/Emendas/Emc/emc131.htm"
+  },
+  {
+   "titulo": "Direção Concursos – As diferenças entre brasileiros natos e naturalizados",
+   "url": "https://www.direcaoconcursos.com.br/artigos/as-diferencas-entre-brasileiros-natos-e-naturalizados"
+  },
+  {
+   "titulo": "Direção Concursos – Entenda as espécies de naturalização",
+   "url": "https://www.direcaoconcursos.com.br/artigos/especies-de-naturalizacao"
+  },
+  {
+   "titulo": "Gran Questões – Perda da nacionalidade",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/direito-constitucional-perda-da-nacionalidade-407583"
+  },
+  {
+   "titulo": "USP – Legislação: direitos políticos (arts. 14 a 16 da CF)",
+   "url": "https://sites.usp.br/guiacseb/cidadania/direitos-civis-e-politicos/legislacao-direitos-politicos"
+  },
+  {
+   "titulo": "Migalhas – EC 131/23 abre portas para múltiplas nacionalidades aos brasileiros",
+   "url": "https://www.migalhas.com.br/depeso/396877/ec-131-23-abre-portas-para-multiplas-nacionalidades-aos-brasileiros"
+  }
+ ]
+}

@@ -1,0 +1,429 @@
+{
+ "nome": "Agentes públicos",
+ "materia": "direito-administrativo",
+ "nivel": "medio",
+ "id": "direito-admi-agentes-publicos",
+ "atualizado": "2027-01-02",
+ "autor": "Claude",
+ "objetivos": [
+  "Classificar agentes públicos segundo Hely Lopes Meirelles e Maria Sylvia Di Pietro",
+  "Diferenciar cargo, emprego e função, e cargo em comissão de função de confiança",
+  "Aplicar as regras de acumulação de cargos e reconhecer o agente de fato"
+ ],
+ "abertura": "Antes de estudar a Lei 8.112/90, improbidade ou responsabilidade do Estado, você precisa saber **quem** age em nome da Administração. Esse é o tema de agentes públicos, e as bancas cobram de dois jeitos: pedindo para classificar um caso (“o mesário é agente de que espécie?”) e testando a letra do art. 37 da Constituição sobre cargos, funções e acumulação.\n\nNesta aula vamos ver o conceito amplo de agente público, as classificações doutrinárias mais cobradas, as espécies de agentes administrativos, a diferença entre cargo em comissão e função de confiança, as regras de acumulação e, por fim, o agente de fato.",
+ "topicos": [
+  {
+   "h": "Conceito amplo de agente público",
+   "curto": "Conceito",
+   "conceito": "**Agente público** é o gênero: toda pessoa física que exerce uma função pública, ==ainda que de forma transitória e sem remuneração, qualquer que seja o vínculo==. Pode ser eleito, nomeado, contratado, requisitado ou designado. O presidente da República, a servidora do INSS, o mesário e o jurado são todos agentes públicos.\n\nPor que o conceito é tão largo? Porque o Direito quer responsabilizar qualquer pessoa que atue em nome do Estado. A **Lei de Improbidade** (Lei 8.429/92, art. 2º, com a redação da Lei 14.230/21) segue essa linha: considera agente público o agente político, o servidor e todo aquele que exerce, ainda que transitoriamente ou sem remuneração, mandato, cargo, emprego ou função nas entidades protegidas pela lei. O Código Penal faz algo parecido com o conceito de “funcionário público” para fins penais.\n\nGuarde a hierarquia dos termos: **agente público** é o gênero; **servidor público** é uma espécie (em sentido estrito, quem ocupa cargo sob regime estatutário).",
+   "exemplos": [
+    {
+     "f": "O jurado, convocado para o Tribunal do Júri, é agente público.",
+     "nota": "Certo: exerce função pública, ainda que transitória e sem remuneração.",
+     "ok": true
+    },
+    {
+     "f": "Só é agente público quem tem vínculo remunerado e permanente com o Estado.",
+     "nota": "Errado: o conceito alcança quem atua transitoriamente e sem remuneração.",
+     "ok": false
+    },
+    {
+     "f": "Todo agente público é servidor público.",
+     "nota": "Errado: o servidor é só uma das espécies do gênero agente público.",
+     "ok": false
+    }
+   ],
+   "naProva": "A armadilha mais comum é usar “agente público” e “servidor público” como sinônimos. Outra: afirmar que o particular nunca é agente público. Errado: o particular em colaboração (mesário, concessionário) também é agente, embora não seja servidor."
+  },
+  {
+   "h": "Classificações doutrinárias",
+   "curto": "Classificações",
+   "conceito": "Cada autor divide os agentes de um jeito, e a banca costuma dizer qual está usando. As duas mais cobradas:\n\n**Hely Lopes Meirelles** (cinco espécies):\n\n- **Políticos**: ocupam o topo da estrutura, com atribuições vindas da Constituição — chefes do Executivo e seus auxiliares diretos (ministros, secretários), parlamentares e, para Hely, também magistrados, membros do MP e dos Tribunais de Contas.\n- **Administrativos**: atuam de forma profissional e hierarquizada (servidores, empregados públicos e temporários).\n- **Honoríficos**: cidadãos convocados pela sua honorabilidade, sem vínculo profissional e em geral sem remuneração — mesários, jurados.\n- **Delegados**: particulares que executam serviço público **em nome próprio, por sua conta e risco**, sob fiscalização do Estado — concessionários, permissionários, tabeliães, leiloeiros e tradutores públicos.\n- **Credenciados**: recebem a incumbência de representar a Administração em um ato ou atividade específica, mediante remuneração — alguém enviado para representar o país num evento internacional.\n\n**Maria Sylvia Di Pietro** (quatro espécies): agentes **políticos**, **servidores públicos** (estatutários, empregados públicos e temporários), **militares** e **particulares em colaboração** (por delegação, por requisição ou designação, como mesários e jurados, e os gestores de negócio, que agem espontaneamente numa emergência).\n\n==A ideia central: honoríficos, delegados e credenciados de Hely correspondem, em Di Pietro, aos particulares em colaboração.==",
+   "exemplos": [
+    {
+     "f": "Tradutor juramentado, mesário e representante do Brasil em feira internacional.",
+     "nota": "Segundo Hely: delegado, honorífico e credenciado, nessa ordem."
+    },
+    {
+     "f": "Concessionária de transporte coletivo que presta o serviço por sua conta e risco.",
+     "nota": "Agente delegado: executa em nome próprio, sob fiscalização do poder concedente.",
+     "ok": true
+    },
+    {
+     "f": "Militares das Forças Armadas, na classificação de Di Pietro, são servidores públicos civis.",
+     "nota": "Errado: Di Pietro coloca os militares em categoria própria. Desde a EC 18/1998 a Constituição não os chama mais de servidores militares.",
+     "ok": false
+    }
+   ],
+   "naProva": "Duas pegadinhas frequentes. Primeira: incluir magistrados e membros do MP entre agentes políticos é a visão **ampla** (Hely, adotada também pelo STF em alguns julgados); a visão **restrita** de Celso Antônio Bandeira de Mello limita os políticos aos chefes do Executivo, seus auxiliares e parlamentares. Quando a banca não diz o autor, a visão ampla costuma prevalecer. Segunda: trocar delegado por credenciado. O delegado presta um serviço de forma contínua, em nome próprio; o credenciado representa a Administração num ato específico."
+  },
+  {
+   "h": "Cargo, emprego, função e as espécies de servidores",
+   "curto": "Cargo e função",
+   "conceito": "Dentro dos agentes administrativos, há três espécies, e cada uma combina com uma “posição”:\n\n- **Servidor estatutário** ocupa **cargo público**, criado por lei, sob regime estatutário (na União, a Lei 8.112/90). O vínculo é legal, não contratual.\n- **Empregado público** ocupa **emprego público**, sob regime da **CLT**, típico das empresas públicas e sociedades de economia mista. Também precisa de concurso, mas não tem a estabilidade do art. 41.\n- **Temporário** é contratado por tempo determinado para atender **necessidade temporária de excepcional interesse público** (art. 37, IX). Não ocupa cargo nem emprego: exerce só uma **função**. Na União, a regra está na Lei 8.745/93.\n\nE o regime jurídico único? A EC 19/98 tirou a obrigatoriedade do caput do art. 39, mas o STF suspendeu essa mudança em 2007. Em **novembro de 2024**, no julgamento final da **ADI 2135**, o STF declarou a emenda constitucional, ==com efeitos apenas dali para frente==: os entes podem voltar a contratar pela CLT na administração direta, autarquias e fundações, mas quem já é servidor não muda de regime.",
+   "exemplos": [
+    {
+     "f": "Recenseador do IBGE contratado por 12 meses para o censo.",
+     "nota": "Temporário (art. 37, IX): exerce função, sem cargo nem emprego.",
+     "ok": true
+    },
+    {
+     "f": "Empregado da Caixa Econômica Federal, admitido por concurso, tem estabilidade igual à do servidor efetivo.",
+     "nota": "Errado: é empregado público celetista; a estabilidade do art. 41 é para cargo efetivo.",
+     "ok": false
+    },
+    {
+     "f": "Após a ADI 2135, servidor estatutário antigo pode ser transferido para o regime celetista.",
+     "nota": "Errado: o STF vedou a mudança de regime dos servidores atuais.",
+     "ok": false
+    }
+   ],
+   "naProva": "As provas anteriores a novembro de 2024 dizem que o regime jurídico único era obrigatório por força da cautelar do STF. Nas provas novas, a banca tende a cobrar o resultado final da ADI 2135: emenda constitucional, efeitos *ex nunc*, sem mudança para quem já está no serviço. Sobre os temporários, não caia em “o temporário ocupa cargo temporário”: ele exerce apenas função."
+  },
+  {
+   "h": "Cargo em comissão x função de confiança",
+   "curto": "Comissão x confiança",
+   "conceito": "O art. 37, V, é uma das frases mais cobradas do Direito Administrativo. Ele diz que:\n\n- as **funções de confiança** são exercidas ==exclusivamente por servidores ocupantes de cargo efetivo==;\n- os **cargos em comissão** são preenchidos por servidores de carreira nos casos, condições e percentuais mínimos previstos em lei — ou seja, o restante pode ir para pessoas de fora;\n- **ambos** se destinam **apenas** às atribuições de **direção, chefia e assessoramento**.\n\nO porquê: a função de confiança é um “plus” de atribuições dado a quem já é servidor efetivo (e um acréscimo na remuneração). O cargo em comissão é um cargo próprio, de livre nomeação e exoneração (*ad nutum*), sem concurso, e pode ser ocupado por quem não tem vínculo nenhum com a Administração. Nenhum dos dois serve para tarefas técnicas ou burocráticas comuns: aí a regra é o concurso.",
+   "exemplos": [
+    {
+     "f": "Pessoa sem vínculo com a Administração é nomeada para função de confiança de chefe de seção.",
+     "nota": "Inválido: função de confiança é exclusiva de quem ocupa cargo efetivo.",
+     "ok": false
+    },
+    {
+     "f": "Pessoa sem vínculo é nomeada para cargo em comissão de assessor do secretário.",
+     "nota": "Válido, respeitado o percentual mínimo de cargos reservados a servidores de carreira.",
+     "ok": true
+    },
+    {
+     "f": "Lei cria cargos em comissão de “digitador” para evitar concurso.",
+     "nota": "Inconstitucional: cargo em comissão só para direção, chefia e assessoramento.",
+     "ok": false
+    }
+   ],
+   "naProva": "A banca inverte os dois: “cargos em comissão são exclusivos de servidores efetivos” (errado, isso é da função de confiança) ou “funções de confiança podem ser exercidas por qualquer pessoa” (errado). Também aparece a troca de “direção, chefia e assessoramento” por “direção, chefia e **execução**”. Leia devagar."
+  },
+  {
+   "h": "Acumulação de cargos e agente de fato",
+   "curto": "Acumulação e fato",
+   "conceito": "A regra é a **proibição** de acumular cargos públicos remunerados. O art. 37, XVI, abre exceções, sempre com **compatibilidade de horários** e respeito ao **teto** remuneratório:\n\n- ==dois cargos de professor==;\n- um de **professor** com outro **técnico ou científico**;\n- dois cargos ou empregos privativos de **profissionais de saúde**, com profissões regulamentadas.\n\nO inciso XVII estende a proibição a empregos e funções em autarquias, fundações, empresas públicas, sociedades de economia mista e suas subsidiárias. Repare na lógica: a Constituição abre exceção para funções em que o país precisa de mais profissionais (ensino e saúde). Para a combinação “professor + técnico/científico”, o segundo cargo precisa exigir conhecimento específico de nível técnico ou superior; cargo de atribuições burocráticas simples não serve. E dois cargos de analista administrativo, nunca.\n\nPor fim, o **agente de fato** é quem exerce função pública sem investidura regular. Há dois tipos:\n\n- **Putativo**: atua com aparência de legalidade, em situação normal, mas a investidura tem vício (ex.: nomeado sem preencher um requisito). Pela **teoria da aparência**, seus atos valem perante terceiros de boa-fé, e ele tem direito à remuneração pelo trabalho feito, para evitar enriquecimento sem causa do Estado.\n- **Necessário**: assume a função em situação de **emergência** (enchente, calamidade) para evitar danos, sem investidura.\n\nNão confunda com o **usurpador de função**, que se apropria da função sabendo que não tem direito: seus atos são considerados inexistentes, e a conduta é crime.",
+   "exemplos": [
+    {
+     "f": "Professora de escola estadual pela manhã e professora de escola municipal à noite.",
+     "nota": "Permitido: dois cargos de professor, com horários compatíveis.",
+     "ok": true
+    },
+    {
+     "f": "Enfermeiro em hospital federal e técnico judiciário (área administrativa) no TRF.",
+     "nota": "Proibido: não é a combinação de dois cargos de saúde nem professor com técnico.",
+     "ok": false
+    },
+    {
+     "f": "Servidor cuja posse é anulada anos depois tem todos os seus atos anulados e deve devolver os salários.",
+     "nota": "Errado: como agente putativo, seus atos valem para terceiros de boa-fé e a remuneração pelo trabalho prestado não precisa ser devolvida.",
+     "ok": false
+    }
+   ],
+   "naProva": "Na acumulação, a banca testa a lista: “dois cargos técnicos” (não existe), “professor com qualquer outro cargo” (errado, o outro precisa ser técnico ou científico) e esquecer a compatibilidade de horários. No agente de fato, o clássico é dizer que os atos do putativo são sempre nulos perante terceiros: errado, a teoria da aparência protege a boa-fé."
+  }
+ ],
+ "esquema": [
+  [
+   "Espécie",
+   "Característica",
+   "Exemplo"
+  ],
+  [
+   "Agente político",
+   "Atribuições vindas da Constituição; cúpula do Estado",
+   "Presidente, ministros, parlamentares"
+  ],
+  [
+   "Agente administrativo",
+   "Vínculo profissional e hierarquia",
+   "Servidor, empregado público, temporário"
+  ],
+  [
+   "Agente honorífico",
+   "Convocado por honorabilidade; em geral sem remuneração",
+   "Mesário, jurado"
+  ],
+  [
+   "Agente delegado",
+   "Particular que presta serviço em nome próprio, por sua conta e risco",
+   "Concessionário, tabelião, leiloeiro"
+  ],
+  [
+   "Agente credenciado",
+   "Representa a Administração em ato específico, com remuneração",
+   "Representante em evento internacional"
+  ],
+  [
+   "Função de confiança",
+   "Só servidor efetivo; direção, chefia e assessoramento",
+   "Chefe de seção"
+  ],
+  [
+   "Cargo em comissão",
+   "Livre nomeação e exoneração; parte reservada a servidores de carreira",
+   "Assessor de secretário"
+  ],
+  [
+   "Acumulação lícita",
+   "2 de professor; professor + técnico/científico; 2 de saúde; horários compatíveis",
+   "Médico em dois hospitais públicos"
+  ],
+  [
+   "Agente de fato",
+   "Putativo (vício na investidura) ou necessário (emergência)",
+   "Voluntário que organiza abrigo na enchente"
+  ]
+ ],
+ "pegadinhas": [
+  "Tratar **agente público** e **servidor público** como sinônimos",
+  "Dizer que **cargo em comissão** é exclusivo de servidor efetivo: isso é a **função de confiança**",
+  "Afirmar que o **temporário** ocupa cargo ou emprego: ele exerce só função",
+  "Aceitar acumulação de “dois cargos técnicos” ou de professor com qualquer cargo",
+  "Dizer que os atos do **agente putativo** são nulos perante terceiros de boa-fé"
+ ],
+ "pontos": [
+  "Agente público é o gênero: qualquer pessoa que exerce função pública, mesmo transitória e sem remuneração",
+  "Hely: políticos, administrativos, honoríficos, delegados e credenciados",
+  "Di Pietro: políticos, servidores públicos, militares e particulares em colaboração",
+  "Estatutário ocupa cargo; celetista ocupa emprego; temporário exerce função",
+  "Função de confiança só para efetivos; ambos só para direção, chefia e assessoramento",
+  "Acumulação: 2 professor, professor + técnico/científico, 2 saúde, com horários compatíveis e teto"
+ ],
+ "exemplos": [
+  {
+   "t": "Caso: um município nomeia o sobrinho do prefeito, sem vínculo com o serviço público, para a “função de confiança” de coordenador de compras. Há algum problema além do parentesco?",
+   "exp": "Sim. Mesmo ignorando o nepotismo (Súmula Vinculante 13), **função de confiança** só pode ser exercida por **servidor ocupante de cargo efetivo** (art. 37, V). Para alguém sem vínculo, o único caminho seria um **cargo em comissão**, criado por lei, para direção, chefia ou assessoramento."
+  },
+  {
+   "t": "Caso: durante uma enchente, um morador assume a coordenação de um abrigo público, distribuindo doações e organizando vagas até a Defesa Civil chegar. Como a doutrina o classifica?",
+   "exp": "Ele é **agente de fato necessário**: assumiu a função pública numa emergência, sem investidura, para evitar danos. Na classificação de Di Pietro, também se fala em **gestor de negócios**, um particular em colaboração. Seus atos podem ser reconhecidos pela Administração."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "O mesário convocado pela Justiça Eleitoral é, segundo Hely Lopes Meirelles, agente:",
+   "alts": [
+    "político",
+    "delegado",
+    "credenciado",
+    "honorífico"
+   ],
+   "ans": "D",
+   "exp": "Honoríficos são cidadãos convocados por sua honorabilidade, sem vínculo profissional e em geral sem remuneração."
+  },
+  {
+   "q": "Na classificação de Hely, o tabelião e o concessionário de serviço público são agentes:",
+   "alts": [
+    "delegados",
+    "administrativos",
+    "credenciados",
+    "honoríficos"
+   ],
+   "ans": "A",
+   "exp": "Executam serviço público em nome próprio, por sua conta e risco, sob fiscalização do Estado."
+  },
+  {
+   "q": "Na classificação de Di Pietro, os particulares que colaboram com o Estado por delegação, requisição ou gestão de negócio são:",
+   "alts": [
+    "agentes políticos",
+    "servidores públicos",
+    "particulares em colaboração com o Poder Público",
+    "militares"
+   ],
+   "ans": "C",
+   "exp": "Di Pietro reúne nessa categoria os que Hely chama de honoríficos, delegados e credenciados."
+  },
+  {
+   "q": "O contratado por tempo determinado com base no art. 37, IX, da Constituição:",
+   "alts": [
+    "ocupa cargo público efetivo",
+    "exerce função, sem ocupar cargo ou emprego",
+    "ocupa emprego público celetista",
+    "é agente político"
+   ],
+   "ans": "B",
+   "exp": "O temporário exerce função pública para necessidade temporária de excepcional interesse público."
+  },
+  {
+   "q": "De acordo com o art. 37, V, da Constituição, as funções de confiança:",
+   "alts": [
+    "são exercidas exclusivamente por servidores ocupantes de cargo efetivo",
+    "podem ser exercidas por qualquer pessoa",
+    "destinam-se a quaisquer atribuições administrativas",
+    "exigem concurso específico"
+   ],
+   "ans": "A",
+   "exp": "Exclusivas de efetivos e destinadas apenas a direção, chefia e assessoramento."
+  },
+  {
+   "q": "É permitida, havendo compatibilidade de horários, a acumulação de:",
+   "alts": [
+    "dois cargos de analista administrativo",
+    "três cargos de profissional de saúde",
+    "um cargo de professor com outro técnico ou científico",
+    "um cargo de técnico com qualquer emprego público"
+   ],
+   "ans": "C",
+   "exp": "As exceções são: 2 de professor; professor + técnico/científico; 2 privativos de saúde com profissão regulamentada."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Tradutor público juramentado, jurado do Tribunal do Júri e cidadão designado para representar o Brasil em congresso internacional são, segundo a classificação de Hely Lopes Meirelles, respectivamente, agentes:",
+   "alts": [
+    "credenciados, honoríficos e delegados",
+    "honoríficos, delegados e políticos",
+    "administrativos, políticos e credenciados",
+    "delegados, honoríficos e credenciados",
+    "delegados, administrativos e honoríficos"
+   ],
+   "ans": "D",
+   "exp": "O tradutor juramentado presta serviço em nome próprio (delegado), o jurado é convocado por honorabilidade (honorífico) e o representante atua em ato específico (credenciado)."
+  },
+  {
+   "tipo": "me",
+   "q": "Sobre cargos em comissão e funções de confiança, assinale a alternativa correta.",
+   "alts": [
+    "Ambos destinam-se apenas às atribuições de direção, chefia e assessoramento.",
+    "As funções de confiança podem ser ocupadas por pessoas sem vínculo com a Administração.",
+    "Os cargos em comissão são exclusivos de servidores ocupantes de cargo efetivo.",
+    "Os cargos em comissão dependem de aprovação em concurso de provas e títulos.",
+    "As funções de confiança destinam-se a atribuições técnicas e operacionais."
+   ],
+   "ans": "A",
+   "exp": "Art. 37, V: funções de confiança só para efetivos; cargos em comissão com percentual mínimo para servidores de carreira; ambos para direção, chefia e assessoramento."
+  },
+  {
+   "tipo": "me",
+   "q": "Joana é médica concursada de um hospital estadual e foi aprovada em concurso para médica de um município vizinho. À luz da Constituição, a acumulação:",
+   "alts": [
+    "é vedada, pois os cargos pertencem a entes diferentes",
+    "é permitida apenas se uma das remunerações for inferior ao salário mínimo",
+    "é permitida independentemente de horários, pois a saúde é direito fundamental",
+    "é vedada, pois só se admite a acumulação de dois cargos de professor",
+    "é permitida, por se tratar de dois cargos privativos de profissionais de saúde com profissão regulamentada, desde que haja compatibilidade de horários"
+   ],
+   "ans": "E",
+   "exp": "Art. 37, XVI, c: dois cargos ou empregos privativos de profissionais de saúde, com profissões regulamentadas, com compatibilidade de horários e respeito ao teto."
+  },
+  {
+   "tipo": "me",
+   "q": "Um servidor tomou posse e exerceu o cargo por três anos, até que se descobriu que não possuía o diploma exigido no edital. Sua investidura foi anulada. Os atos praticados por ele perante terceiros de boa-fé:",
+   "alts": [
+    "são inexistentes, pois ele é usurpador de função",
+    "são válidos, pela teoria da aparência, pois se trata de agente de fato putativo",
+    "são nulos e devem ser todos desfeitos",
+    "só valem se ratificados pelo Poder Legislativo",
+    "são válidos apenas se ele devolver toda a remuneração recebida"
+   ],
+   "ans": "B",
+   "exp": "O agente putativo tem vício na investidura, mas atua com aparência de legalidade; seus atos valem perante terceiros de boa-fé. O usurpador, ao contrário, age sabendo que não tem direito."
+  },
+  {
+   "tipo": "me",
+   "q": "Segundo a classificação de Maria Sylvia Zanella Di Pietro, são espécies de agentes públicos:",
+   "alts": [
+    "agentes políticos, administrativos, honoríficos, delegados e credenciados",
+    "agentes políticos, servidores públicos, militares e particulares em colaboração com o Poder Público",
+    "servidores estatutários, empregados públicos e comissionados",
+    "agentes políticos, magistrados e servidores públicos",
+    "agentes de direito, agentes de fato e usurpadores"
+   ],
+   "ans": "B",
+   "exp": "Essa é a divisão de Di Pietro. A alternativa A traz a classificação de Hely Lopes Meirelles."
+  },
+  {
+   "tipo": "me",
+   "q": "Um estado contratou, por prazo determinado, professores substitutos para cobrir licenças. Esses profissionais:",
+   "alts": [
+    "exercem função pública, sem ocupar cargo ou emprego, com base no art. 37, IX, da Constituição",
+    "são empregados públicos regidos pela CLT com estabilidade",
+    "ocupam cargos públicos efetivos após o fim do contrato",
+    "são agentes políticos",
+    "não são agentes públicos, pois o vínculo é temporário"
+   ],
+   "ans": "A",
+   "exp": "Temporários atendem necessidade temporária de excepcional interesse público e exercem função. São agentes públicos, pois o conceito inclui vínculos transitórios."
+  },
+  {
+   "tipo": "ce",
+   "q": "O conceito de agente público abrange apenas aqueles que mantêm vínculo remunerado e permanente com a Administração Pública, excluindo-se os particulares em colaboração.",
+   "ans": "E",
+   "exp": "Agente público inclui quem exerce função pública transitoriamente e sem remuneração, como mesários, jurados e delegados."
+  },
+  {
+   "tipo": "ce",
+   "q": "Ao concluir o julgamento da ADI 2135 em 2024, o STF considerou constitucional a alteração feita pela EC 19/98 no caput do art. 39, com efeitos prospectivos, vedada a mudança de regime dos servidores atuais.",
+   "ans": "C",
+   "exp": "O STF declarou a constitucionalidade da emenda com efeitos ex nunc, permitindo novas contratações celetistas, sem transposição de quem já é servidor."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "O cidadão convocado para ser mesário nas eleições é:",
+  "alts": [
+   "um servidor público temporário",
+   "um agente público, na espécie de agente honorífico",
+   "um agente político",
+   "um empregado público",
+   "alguém que não é agente público, pois não é remunerado"
+  ],
+  "ans": "B",
+  "exp": "É agente público (o conceito dispensa remuneração) e, para Hely, agente honorífico."
+ },
+ "cartoes": [
+  {
+   "f": "Cinco espécies de agentes segundo Hely?",
+   "b": "Políticos, administrativos, honoríficos, delegados e credenciados."
+  },
+  {
+   "f": "Quatro espécies segundo Di Pietro?",
+   "b": "Políticos, servidores públicos, militares e particulares em colaboração."
+  },
+  {
+   "f": "Função de confiança x cargo em comissão?",
+   "b": "Função: só servidor efetivo. Cargo em comissão: livre nomeação, com percentual mínimo para servidores de carreira. Ambos só para direção, chefia e assessoramento."
+  },
+  {
+   "f": "Hipóteses de acumulação lícita?",
+   "b": "2 de professor; professor + técnico/científico; 2 privativos de saúde com profissão regulamentada. Sempre com horários compatíveis e teto."
+  },
+  {
+   "f": "Agente putativo x necessário?",
+   "b": "Putativo: vício na investidura com aparência de legalidade. Necessário: assume a função numa emergência."
+  },
+  {
+   "f": "O que decidiu o STF na ADI 2135 (2024)?",
+   "b": "EC 19/98 constitucional; fim da obrigatoriedade do regime jurídico único com efeitos ex nunc; servidores atuais não mudam de regime."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "Politize – Agentes públicos: conceito, função e classificação",
+   "url": "https://www.politize.com.br/agentes-publicos-conceito-funcao-e-classificacao/"
+  },
+  {
+   "titulo": "InfoEscola – Agentes públicos",
+   "url": "https://www.infoescola.com/direito/agentes-publicos/"
+  },
+  {
+   "titulo": "Gran Questões – Agentes credenciados",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/direito-administrativo-agentes-credenciados-407998"
+  },
+  {
+   "titulo": "Migalhas – STF valida emenda que autoriza contratação celetista de servidores (ADI 2135)",
+   "url": "https://www.migalhas.com.br/quentes/417819/stf-valida-emenda-que-autoriza-contratacao-celetista-de-servidores"
+  },
+  {
+   "titulo": "Planalto – Constituição Federal de 1988, art. 37",
+   "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+  }
+ ]
+}

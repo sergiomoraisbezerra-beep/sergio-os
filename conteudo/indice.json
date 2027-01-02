@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "aulas": [
   "lingua-portu-concordancia-verbal",
   "matematica-f-juros-simples",
@@ -78,6 +78,11 @@
   "matematica-f-sistemas-de-amortizacao-sac-e-price",
   "direito-cons-direitos-sociais",
   "direito-admi-atos-administrativos",
-  "estatistica-medidas-de-dispersao"
+  "estatistica-medidas-de-dispersao",
+  "direito-cons-nacionalidade-e-direitos-politicos",
+  "direito-admi-agentes-publicos",
+  "administraca-planejamento-estrategico",
+  "afo-principios-orcamentarios",
+  "estatistica-graficos-e-tabelas"
  ]
 }

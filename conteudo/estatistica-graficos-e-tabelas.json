@@ -1,0 +1,451 @@
+{
+ "nome": "Gráficos e tabelas",
+ "materia": "estatistica",
+ "nivel": "medio",
+ "id": "estatistica-graficos-e-tabelas",
+ "atualizado": "2027-01-02",
+ "autor": "Claude",
+ "objetivos": [
+  "Reconhecer os elementos de uma tabela, os sinais convencionais e os tipos de série estatística",
+  "Montar uma distribuição de frequências com frequência relativa, acumulada e ponto médio",
+  "Escolher e ler o gráfico certo: barras, setores, linhas, histograma, polígono e ogiva"
+ ],
+ "abertura": "Quase toda prova de Estatística, e muitas de Matemática e Raciocínio Lógico, traz uma tabela ou um gráfico para você ler. FGV, Vunesp e Cesgranrio gostam de perguntar “qual percentual ganha menos de tanto” ou “quantos graus tem o setor”; Cebraspe e FCC cobram também a teoria: o que é um histograma, o que significa um traço numa tabela, quando usar cada gráfico. São pontos baratos para quem treina.\n\nNesta aula vamos ver a estrutura de uma tabela e os sinais convencionais, os tipos de séries estatísticas, a distribuição de frequências (com frequência relativa, acumulada e ponto médio), os gráficos para categorias e para o tempo e, por fim, histograma, polígono de frequências e ogiva.",
+ "topicos": [
+  {
+   "h": "A tabela estatística e os sinais convencionais",
+   "curto": "Tabelas",
+   "conceito": "Pelas normas do IBGE, uma tabela tem partes com nome próprio:\n\n- **Título**: no topo, diz **o quê**, **onde** e **quando** (o fato, o local e a época).\n- **Cabeçalho**: indica o conteúdo das colunas.\n- **Coluna indicadora**: indica o conteúdo das linhas.\n- **Corpo**: as linhas e colunas com os dados; cada cruzamento é uma **casa** ou **célula**.\n- **Rodapé**: **fonte** (quem produziu os dados), **notas** (esclarecimentos gerais) e **chamadas** (esclarecimentos sobre um item específico).\n\nUm detalhe que cai: ==a tabela não é fechada nas laterais por traços verticais==; usam-se só traços horizontais (no topo, abaixo do cabeçalho e no fim). Quadro fechado por todos os lados é “quadro”, usado para texto, não para dados numéricos.\n\nE os **sinais convencionais**, usados quando não há número para pôr na casa:\n\n- **–** (traço): o dado é **zero absoluto**, não resultante de arredondamento;\n- **0**, **0,0**: zero **resultante de arredondamento** (o valor existe, mas é pequeno);\n- **...** (três pontos): dado **não disponível**;\n- **..** (dois pontos): **não se aplica** dado numérico;\n- **x**: dado **omitido** para não identificar o informante.",
+   "exemplos": [
+    {
+     "f": "Na tabela de acidentes por município, a casa de Pedra Branca traz “–”.",
+     "nota": "Não houve nenhum acidente ali: zero absoluto.",
+     "ok": true
+    },
+    {
+     "f": "Na coluna de produção em mil toneladas, um município aparece com “0”.",
+     "nota": "Houve produção, mas inferior a meia unidade (500 toneladas), e o arredondamento zerou."
+    },
+    {
+     "f": "Uma tabela deve ter traços verticais nas laterais para ficar bem delimitada.",
+     "nota": "Errado: as normas recomendam laterais abertas.",
+     "ok": false
+    }
+   ],
+   "naProva": "As bancas trocam “–” (zero de verdade) por “0” (zero de arredondamento) e “...” (não disponível) por “..” (não se aplica). Um truque: **três pontos** = faltam dados, a informação existe mas não foi obtida; **dois pontos** = a pergunta nem faz sentido para aquela casa. Quanto aos elementos, lembre que a **fonte** é obrigatória e fica no rodapé."
+  },
+  {
+   "h": "Séries estatísticas",
+   "curto": "Séries",
+   "conceito": "Toda série estatística tem três elementos: **tempo** (quando), **espaço** (onde) e **espécie** (o quê). O tipo da série depende de ==qual desses elementos varia, enquanto os outros ficam fixos==:\n\n- **Temporal** (histórica, cronológica ou evolutiva): varia o **tempo**. Ex.: matrículas no ensino médio no Brasil, de 2020 a 2025.\n- **Geográfica** (espacial, territorial ou de localização): varia o **local**. Ex.: matrículas no ensino médio por região, em 2025.\n- **Específica** (categórica ou especificativa): varia o **fato** ou a categoria. Ex.: matrículas no Brasil em 2025, por etapa de ensino.\n\nQuando mais de um elemento varia ao mesmo tempo, a série é **conjugada** ou **mista** (ex.: matrículas por região e por ano, numa tabela de dupla entrada). E existe ainda a **distribuição de frequências**, em que tempo, local e espécie ficam fixos e os dados são agrupados em classes de valores.",
+   "exemplos": [
+    {
+     "f": "Taxa de desemprego no Brasil, trimestre a trimestre, de 2023 a 2025.",
+     "nota": "Série temporal: só o tempo varia.",
+     "ok": true
+    },
+    {
+     "f": "População estimada dos estados do Nordeste em 2025.",
+     "nota": "Série geográfica: varia o local; o ano e o fato são fixos.",
+     "ok": true
+    },
+    {
+     "f": "Frota de veículos de Goiânia em 2025, por tipo (carro, moto, caminhão), em cada ano de 2021 a 2025.",
+     "nota": "Série conjugada: variam a espécie e o tempo."
+    }
+   ],
+   "naProva": "A banca descreve a tabela em palavras e pergunta o tipo. Procure o que **muda de linha para linha**: se são anos, temporal; se são lugares, geográfica; se são categorias, específica. Se o título tiver “por região **e** por ano”, é conjugada."
+  },
+  {
+   "h": "Distribuição de frequências",
+   "curto": "Frequências",
+   "conceito": "Quando há muitos dados numéricos, agrupamos em **classes**. A notação **4 |– 6** significa “de 4, inclusive, até 6, exclusive”. As medidas de cada classe:\n\n- **Amplitude da classe (h)**: limite superior menos o inferior.\n- **Ponto médio**: (limite inferior + limite superior) ÷ 2. Ele representa a classe nos cálculos.\n- **Frequência absoluta (fi)**: quantos dados caem na classe.\n- **Frequência relativa (fr)**: fi ÷ n, em fração ou percentual.\n- **Frequência acumulada (Fi)**: soma das frequências até aquela classe. ==A última acumulada é sempre n (ou 100%).==\n\nQuantas classes usar? A **regra de Sturges** sugere **k ≈ 1 + 3,3 · log n**. Algumas fontes escrevem 3,322, que é a mesma ideia com mais precisão (vem de log₂ n).",
+   "exemplos": [
+    {
+     "f": "Notas de 40 alunos: 0 |– 2: 4; 2 |– 4: 10; 4 |– 6: 14; 6 |– 8: 8; 8 |– 10: 4. Calcule fr e Fi.",
+     "nota": "fr: 4/40 = 10%; 10/40 = 25%; 14/40 = 35%; 8/40 = 20%; 4/40 = 10%. Fi: 4; 14; 28; 36; 40. A última acumulada é 40 = n."
+    },
+    {
+     "f": "Qual o ponto médio e a amplitude da classe 4 |– 6?",
+     "nota": "Amplitude = 6 − 4 = 2. Ponto médio = (4 + 6) ÷ 2 = 5."
+    },
+    {
+     "f": "Pela regra de Sturges, quantas classes para n = 100 dados?",
+     "nota": "log 100 = 2. k = 1 + 3,3 × 2 = 7,6 ≈ 8 classes."
+    },
+    {
+     "f": "Na tabela das notas, 28 alunos tiraram menos de 6.",
+     "nota": "Certo: é a acumulada até a classe 4 |– 6 (4 + 10 + 14 = 28), ou seja, 70%.",
+     "ok": true
+    }
+   ],
+   "naProva": "As perguntas mais comuns são “qual o percentual abaixo de X” e “quantos estão entre X e Y”. Use a **acumulada** e faça subtrações: entre 2 e 8, por exemplo, são 36 − 4 = 32 alunos. Cuidado com o limite: em 4 |– 6, a nota 6 **não** está na classe; vai para a seguinte."
+  },
+  {
+   "h": "Gráficos para categorias e para o tempo",
+   "curto": "Barras e setores",
+   "conceito": "Cada gráfico tem uma vocação. Escolher o gráfico certo é meio caminho:\n\n- **Colunas** (verticais) e **barras** (horizontais): comparam quantidades de categorias. Barras horizontais são boas quando os nomes das categorias são longos. As colunas ficam **separadas** por espaços.\n- **Setores** (pizza): mostram a **parte de um todo**. Cada fatia tem ângulo proporcional à frequência relativa: ==ângulo = fr × 360°==. Funciona bem com poucas categorias que somam 100%.\n- **Linhas**: mostram a **evolução no tempo** (séries temporais), com o tempo no eixo horizontal.\n- **Pictograma**: usa figuras (bonequinhos, sacos de dinheiro); tem apelo visual, mas pouca precisão.\n- **Cartograma**: dados sobre um **mapa**; ideal para séries geográficas.\n\nRegras de boa prática: título, fonte e legenda; eixo vertical começando no zero nos gráficos de colunas e barras, para não exagerar diferenças.",
+   "exemplos": [
+    {
+     "f": "Num gráfico de setores, a categoria “transporte” representa 25% dos gastos. Qual o ângulo?",
+     "nota": "0,25 × 360° = 90°."
+    },
+    {
+     "f": "Um setor de 72° representa qual percentual?",
+     "nota": "72 ÷ 360 = 0,2 = 20%."
+    },
+    {
+     "f": "Para mostrar a evolução mensal da inflação em 2025, o gráfico mais adequado é o de setores.",
+     "nota": "Errado: evolução no tempo pede gráfico de linhas.",
+     "ok": false
+    }
+   ],
+   "naProva": "FGV e Vunesp adoram o cálculo do ângulo, nos dois sentidos (percentual → graus e graus → quantidade de pessoas). Regra de três resolve: 360° está para 100% assim como o ângulo está para o percentual. Outra pegadinha: dizer que o gráfico de setores serve para variável quantitativa contínua; ele serve para categorias que formam um todo."
+  },
+  {
+   "h": "Histograma, polígono de frequências e ogiva",
+   "curto": "Histograma",
+   "conceito": "Para dados agrupados em classes, há três gráficos clássicos:\n\n- **Histograma**: retângulos **justapostos** (sem espaço entre eles), com a base em cada classe. ==A área de cada retângulo é proporcional à frequência da classe.== Se todas as classes têm a mesma amplitude, a altura pode ser a própria frequência. Se as amplitudes são **diferentes**, a altura tem de ser a **densidade de frequência** (frequência ÷ amplitude), senão a classe larga parece maior do que é.\n- **Polígono de frequências**: linha que une os **pontos médios** do topo de cada retângulo do histograma. Fecha-se no eixo horizontal, ligando aos pontos médios de classes imaginárias de frequência zero antes da primeira e depois da última.\n- **Ogiva** (polígono de frequências acumuladas): mostra a **frequência acumulada**, marcada nos **limites superiores** das classes. É sempre crescente e serve para ler “quantos estão abaixo de X”, inclusive aproximando valores dentro de uma classe.\n\nO histograma não serve para dados qualitativos (categorias): para isso existem colunas e setores. E a **classe modal** é a do retângulo mais alto (em densidade).",
+   "exemplos": [
+    {
+     "f": "Classes 0 |– 10 com 20 pessoas e 10 |– 30 com 40 pessoas. Qual a altura de cada retângulo?",
+     "nota": "Amplitudes diferentes: use densidade. 20 ÷ 10 = 2 e 40 ÷ 20 = 2. Os retângulos têm a mesma altura, embora a segunda classe tenha o dobro de pessoas (a área é que é o dobro)."
+    },
+    {
+     "f": "Na ogiva das notas dos 40 alunos, qual o ponto marcado sobre a nota 6?",
+     "nota": "A acumulada até o limite superior 6: 28 alunos (70%)."
+    },
+    {
+     "f": "Pela ogiva, aproximadamente quantos alunos tiraram menos de 5?",
+     "nota": "Até a nota 4, a acumulada é 14 (4 + 10). A classe 4 |– 6 tem 14 alunos; supondo distribuição uniforme, metade (7) fica abaixo de 5. Total ≈ 14 + 7 = 21 alunos (52,5%)."
+    },
+    {
+     "f": "O polígono de frequências é formado unindo os pontos mais altos dos limites superiores das classes.",
+     "nota": "Errado: une os pontos médios do topo dos retângulos. Limites superiores são usados na ogiva.",
+     "ok": false
+    }
+   ],
+   "naProva": "Três confusões caem direto: (1) polígono (pontos **médios**, frequência simples) x ogiva (limites **superiores**, frequência **acumulada**); (2) histograma x colunas: histograma tem retângulos **colados** e eixo numérico; colunas são separadas e para categorias; (3) classes de amplitudes diferentes, em que a altura é a **densidade**. FCC e Cesgranrio já cobraram histogramas em densidade pedindo o número de pessoas numa classe: multiplique densidade × amplitude para achar a frequência relativa."
+  }
+ ],
+ "esquema": [
+  [
+   "Recurso",
+   "Para que serve",
+   "Regra-chave"
+  ],
+  [
+   "Tabela",
+   "Organizar dados com título, cabeçalho, corpo e fonte",
+   "Laterais abertas; fonte no rodapé"
+  ],
+  [
+   "Sinais “–”, “0”, “...”, “..”, “x”",
+   "Casas sem número",
+   "Zero absoluto; zero arredondado; não disponível; não se aplica; omitido"
+  ],
+  [
+   "Série temporal / geográfica / específica",
+   "Varia tempo / local / categoria",
+   "Conjugada: varia mais de um"
+  ],
+  [
+   "Frequência relativa",
+   "Proporção da classe",
+   "fr = fi ÷ n"
+  ],
+  [
+   "Frequência acumulada",
+   "Quantos até a classe",
+   "Última = n (100%)"
+  ],
+  [
+   "Regra de Sturges",
+   "Número de classes",
+   "k ≈ 1 + 3,3 · log n"
+  ],
+  [
+   "Setores",
+   "Parte do todo",
+   "Ângulo = fr × 360°"
+  ],
+  [
+   "Linhas",
+   "Evolução no tempo",
+   "Tempo no eixo horizontal"
+  ],
+  [
+   "Histograma",
+   "Distribuição de dados em classes",
+   "Área proporcional à frequência; densidade se amplitudes diferentes"
+  ],
+  [
+   "Polígono / ogiva",
+   "Simples / acumulada",
+   "Pontos médios / limites superiores"
+  ]
+ ],
+ "pegadinhas": [
+  "Trocar “–” (zero absoluto) por “0” (zero por arredondamento) e “...” (não disponível) por “..” (não se aplica)",
+  "Usar a frequência como altura do histograma quando as classes têm **amplitudes diferentes**: o certo é a densidade",
+  "Confundir **polígono** (pontos médios) com **ogiva** (acumulada nos limites superiores)",
+  "Incluir o limite superior na classe: em 4 |– 6, o 6 pertence à classe seguinte",
+  "Usar setores para mostrar evolução no tempo, que pede gráfico de linhas"
+ ],
+ "pontos": [
+  "Tabela: título (o quê, onde, quando), cabeçalho, coluna indicadora, corpo e rodapé com fonte; laterais abertas",
+  "Série temporal, geográfica ou específica conforme varie o tempo, o local ou a categoria",
+  "fr = fi ÷ n; a acumulada termina em n; ponto médio = média dos limites da classe",
+  "Setores: ângulo = fr × 360°; linhas para o tempo; colunas e barras para categorias",
+  "Histograma: retângulos colados com área proporcional à frequência; polígono nos pontos médios; ogiva com a acumulada"
+ ],
+ "exemplos": [
+  {
+   "t": "(Fácil) Numa pesquisa com 120 pessoas, 30 usam ônibus para ir ao trabalho. Qual a frequência relativa e o ângulo desse grupo num gráfico de setores?",
+   "exp": "fr = 30 ÷ 120 = 0,25 = **25%**.\n\nÂngulo = 0,25 × 360° = **90°**."
+  },
+  {
+   "t": "(Fácil) Uma distribuição tem as classes 5 |– 15, 15 |– 25 e 25 |– 35. Qual a amplitude de cada classe e o ponto médio da segunda?",
+   "exp": "Amplitude = 15 − 5 = **10** (igual nas três).\n\nPonto médio de 15 |– 25 = (15 + 25) ÷ 2 = **20**."
+  },
+  {
+   "t": "(Médio) Uma tabela com 35 observações tem frequências 5, 8, 12, ? e 3 nas cinco classes. Qual a frequência que falta e as acumuladas?",
+   "exp": "A soma deve dar 35: 5 + 8 + 12 + 3 = 28, então faltam **7**.\n\nAcumuladas: 5; 5 + 8 = 13; 13 + 12 = 25; 25 + 7 = 32; 32 + 3 = **35**. A última bate com n, o que confere a conta."
+  },
+  {
+   "t": "(Médio) Num gráfico de setores sobre 400 servidores de um órgão, o setor “nível superior” tem 54°. Quantos servidores têm nível superior?",
+   "exp": "Percentual = 54 ÷ 360 = 0,15 = 15%.\n\nServidores = 0,15 × 400 = **60**."
+  },
+  {
+   "t": "(Nível banca) Um histograma em densidade de frequência relativa mostra a renda de um grupo. A classe [1.000; 3.000) tem densidade 1,5 × 10⁻⁴ e contém 60 pessoas. A classe [3.000; 8.000) tem densidade 0,8 × 10⁻⁴. Quantas pessoas há no grupo e quantas na segunda classe?",
+   "exp": "Frequência relativa = densidade × amplitude.\n\n1ª classe: 1,5 × 10⁻⁴ × 2.000 = 0,30. Se 30% correspondem a 60 pessoas, o total é 60 ÷ 0,30 = **200 pessoas**.\n\n2ª classe: 0,8 × 10⁻⁴ × 5.000 = 0,40. Logo, 0,40 × 200 = **80 pessoas**."
+  },
+  {
+   "t": "(Nível banca) Salários de 50 funcionários, em mil reais: 1 |– 3: 10; 3 |– 5: 15; 5 |– 7: 12; 7 |– 9: 8; 9 |– 11: 5. Usando a ogiva (distribuição uniforme dentro da classe), quantos funcionários ganham menos de 6 mil?",
+   "exp": "Acumulada até 5 mil: 10 + 15 = 25.\n\nA classe 5 |– 7 tem 12 funcionários em 2 mil reais de amplitude. Até 6 mil vai metade da classe: 12 ÷ 2 = 6.\n\nTotal ≈ 25 + 6 = **31 funcionários** (62%)."
+  }
+ ],
+ "fixacao": [
+  {
+   "q": "Em uma tabela do IBGE, a casa preenchida com “...” indica:",
+   "alts": [
+    "zero absoluto",
+    "zero resultante de arredondamento",
+    "dado omitido para evitar identificação",
+    "dado não disponível"
+   ],
+   "ans": "D",
+   "exp": "Três pontos: dado não disponível. Traço é zero absoluto, “0” é arredondamento e “x” é omissão."
+  },
+  {
+   "q": "A tabela “Número de casamentos registrados no Brasil, de 2018 a 2025” é uma série:",
+   "alts": [
+    "temporal",
+    "geográfica",
+    "específica",
+    "conjugada"
+   ],
+   "ans": "A",
+   "exp": "Só o tempo varia; local e fato são fixos."
+  },
+  {
+   "q": "Em uma distribuição com 80 dados, uma classe tem frequência absoluta 12. Sua frequência relativa é:",
+   "alts": [
+    "12%",
+    "20%",
+    "15%",
+    "6,7%"
+   ],
+   "ans": "C",
+   "exp": "12 ÷ 80 = 0,15 = 15%."
+  },
+  {
+   "q": "Em um gráfico de setores, uma categoria com 40% do total ocupa um ângulo de:",
+   "alts": [
+    "40°",
+    "144°",
+    "90°",
+    "160°"
+   ],
+   "ans": "B",
+   "exp": "0,40 × 360° = 144°."
+  },
+  {
+   "q": "O gráfico formado pela união dos pontos médios dos topos dos retângulos de um histograma é o:",
+   "alts": [
+    "ogiva",
+    "polígono de frequências",
+    "gráfico de setores",
+    "cartograma"
+   ],
+   "ans": "B",
+   "exp": "O polígono usa pontos médios e frequência simples; a ogiva usa a acumulada nos limites superiores."
+  }
+ ],
+ "questoes": [
+  {
+   "tipo": "me",
+   "q": "Em uma tabela de produção agrícola por município, a casa correspondente à produção de café de um município aparece preenchida com o sinal “–”. De acordo com as normas de apresentação tabular do IBGE, isso significa que:",
+   "alts": [
+    "o município não produziu café, sendo o dado igual a zero não resultante de arredondamento",
+    "a produção foi inferior à metade da unidade adotada",
+    "o dado não estava disponível na data da publicação",
+    "o dado foi omitido para não identificar o produtor",
+    "não se aplica dado numérico àquela casa"
+   ],
+   "ans": "A",
+   "exp": "O traço indica zero absoluto. Inferior à metade da unidade seria “0”; não disponível, “...”; omitido, “x”; não se aplica, “..”."
+  },
+  {
+   "tipo": "me",
+   "q": "Uma tabela apresenta o número de leitos hospitalares em 2025 em cada um dos estados da Região Sul. Trata-se de uma série:",
+   "alts": [
+    "temporal",
+    "distribuição de frequências",
+    "específica",
+    "conjugada",
+    "geográfica"
+   ],
+   "ans": "E",
+   "exp": "Varia o local (os estados); o ano e o fato (leitos) são fixos."
+  },
+  {
+   "tipo": "me",
+   "q": "Os salários, em mil reais, de 50 servidores estão distribuídos assim: 1 |– 3: 10; 3 |– 5: 15; 5 |– 7: 12; 7 |– 9: 8; 9 |– 11: 5. O percentual de servidores que ganham menos de 7 mil reais é:",
+   "alts": [
+    "24%",
+    "50%",
+    "76%",
+    "74%",
+    "90%"
+   ],
+   "ans": "D",
+   "exp": "Acumulada até 7: 10 + 15 + 12 = 37. 37 ÷ 50 = 0,74 = 74%."
+  },
+  {
+   "tipo": "me",
+   "q": "Na LOA de um município, 30% das despesas são destinadas à saúde. Em um gráfico de setores que represente o orçamento, o setor da saúde terá ângulo central de:",
+   "alts": [
+    "30°",
+    "108°",
+    "90°",
+    "120°",
+    "180°"
+   ],
+   "ans": "B",
+   "exp": "0,30 × 360° = 108°."
+  },
+  {
+   "tipo": "me",
+   "q": "Na construção de um histograma cujas classes têm amplitudes diferentes, para que a área de cada retângulo seja proporcional à frequência, a altura de cada retângulo deve corresponder:",
+   "alts": [
+    "à frequência absoluta da classe",
+    "à frequência relativa da classe",
+    "à densidade de frequência da classe",
+    "ao ponto médio da classe",
+    "à amplitude da classe"
+   ],
+   "ans": "C",
+   "exp": "Densidade = frequência ÷ amplitude. Assim, área = densidade × amplitude = frequência."
+  },
+  {
+   "tipo": "me",
+   "q": "Um analista quer mostrar, num relatório, a evolução mensal do número de atendimentos de um órgão ao longo de 2025, e também a participação de cada canal (presencial, telefone, internet) no total do ano. Os gráficos mais adequados são, respectivamente:",
+   "alts": [
+    "setores e histograma",
+    "pictograma e polígono de frequências",
+    "histograma e ogiva",
+    "ogiva e linhas",
+    "linhas e setores"
+   ],
+   "ans": "E",
+   "exp": "Evolução no tempo pede linhas; participação de categorias no todo pede setores."
+  },
+  {
+   "tipo": "ce",
+   "q": "Segundo as normas de apresentação tabular, as tabelas devem ser delimitadas lateralmente por traços verticais, para separar claramente os dados do texto.",
+   "ans": "E",
+   "exp": "As normas recomendam não fechar as laterais; usam-se traços horizontais."
+  },
+  {
+   "tipo": "ce",
+   "q": "A ogiva é o gráfico das frequências acumuladas, cujos pontos são marcados sobre os limites superiores das classes, e permite estimar quantas observações estão abaixo de determinado valor.",
+   "ans": "C",
+   "exp": "Essa é a definição da ogiva (polígono de frequências acumuladas)."
+  }
+ ],
+ "preTeste": {
+  "tipo": "me",
+  "q": "Qual é o ponto médio da classe 10 |– 20?",
+  "alts": [
+   "10",
+   "12,5",
+   "15",
+   "20",
+   "30"
+  ],
+  "ans": "C",
+  "exp": "(10 + 20) ÷ 2 = 15."
+ },
+ "cartoes": [
+  {
+   "f": "Significado de “–”, “0”, “...”, “..” e “x” numa tabela?",
+   "b": "Zero absoluto; zero por arredondamento; não disponível; não se aplica; omitido para não identificar."
+  },
+  {
+   "f": "Como identificar o tipo de série?",
+   "b": "Veja o que varia: tempo (temporal), local (geográfica), categoria (específica); mais de um (conjugada)."
+  },
+  {
+   "f": "Fórmula de Sturges?",
+   "b": "k ≈ 1 + 3,3 · log n (número de classes)."
+  },
+  {
+   "f": "Ângulo no gráfico de setores?",
+   "b": "fr × 360°."
+  },
+  {
+   "f": "Altura do histograma com classes de amplitudes diferentes?",
+   "b": "Densidade de frequência = frequência ÷ amplitude."
+  },
+  {
+   "f": "Polígono x ogiva?",
+   "b": "Polígono: pontos médios, frequência simples. Ogiva: limites superiores, frequência acumulada."
+  }
+ ],
+ "videos": [],
+ "fontes": [
+  {
+   "titulo": "IBGE – Normas de apresentação tabular (3ª edição)",
+   "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv23907.pdf"
+  },
+  {
+   "titulo": "UFPel – Estatística: tabelas, séries e gráficos (Aula 2)",
+   "url": "https://wp.ufpel.edu.br/clause/files/2021/03/Aula-2.pdf"
+  },
+  {
+   "titulo": "Estratégia Concursos – Estatística descritiva para a SEFAZ-PA",
+   "url": "https://www.estrategiaconcursos.com.br/blog/estatistica-descritiva-sefaz-pa/"
+  },
+  {
+   "titulo": "Gran Questões – Polígono de frequência",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/estatistica-poligono-de-frequencia-400223"
+  },
+  {
+   "titulo": "Gran Questões – Histograma baseado em densidade de frequência",
+   "url": "https://questoes.grancursosonline.com.br/questoes-de-concursos/estatistica-histograma-baseado-em-densidade-de-frequencia-7191"
+  },
+  {
+   "titulo": "Toda Matéria – Histograma",
+   "url": "https://www.todamateria.com.br/histograma/"
+  },
+  {
+   "titulo": "Toda Matéria – Tabela de frequência",
+   "url": "https://www.todamateria.com.br/tabela-de-frequencia-como-fazer-tipos-de-frequencia-e-classes/"
+  },
+  {
+   "titulo": "Unitins – Estatística, aula 5: gráficos",
+   "url": "https://www2.unitins.br/BibliotecaMidia/Files/Documento/AVA_633848867397330000estatistica___aula_5.pdf"
+  }
+ ]
+}
